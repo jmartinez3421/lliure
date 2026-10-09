@@ -1,0 +1,26 @@
+import { contentManifest } from '../src/content/content-manifest'
+import { validateContent } from '../src/content/validation'
+
+const issues = validateContent(contentManifest)
+const errors = issues.filter((issue) => issue.level === 'error')
+const warnings = issues.filter((issue) => issue.level === 'warning')
+
+for (const issue of issues) {
+  const label = issue.level === 'error' ? 'ERROR' : 'WARN '
+  const location = issue.ref ? ` (${issue.ref})` : ''
+  console.log(`${label} [${issue.code}] ${issue.message}${location}`)
+}
+
+const summary = [
+  `Contenido v${contentManifest.version}:`,
+  `${contentManifest.exercises.length} ejercicios,`,
+  `${contentManifest.routines.length} rutinas,`,
+  `${contentManifest.assessments.length} evaluaciones.`,
+].join(' ')
+
+console.log(`\n${summary}`)
+console.log(`${errors.length} errores, ${warnings.length} avisos.`)
+
+if (errors.length > 0) {
+  process.exit(1)
+}

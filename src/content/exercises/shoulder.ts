@@ -1,0 +1,208 @@
+import type { Exercise } from '../../domain/exercise/types'
+
+export const shoulderExercises: Exercise[] = [
+  {
+    id: 'shoulder-car',
+    slug: 'shoulder-car',
+    version: 1,
+    name: {
+      es: 'CAR de hombro',
+      ca: "CAR d'espatlla",
+      en: 'Shoulder CAR',
+    },
+    aliases: ['círculos controlados de hombro'],
+    summary: {
+      es: 'Exploración activa del rango de hombro con control.',
+    },
+    regions: ['shoulder-scapula'],
+    movements: ['overhead', 'rotation'],
+    methods: ['car'],
+    goals: ['shoulder-flexion', 'shoulder-external-rotation'],
+    sports: ['crossfit', 'kickboxing', 'mma'],
+    timing: ['morning', 'pre-crossfit', 'pre-combat'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'Dibuja el círculo más amplio posible con el brazo, lento.',
+        'Incluye rotación externa en la parte alta y flexión del codo.',
+        'Mantén el resto del cuerpo quieto.',
+      ],
+    },
+    cues: {
+      es: ['Rango cómodo y controlado.', 'Sin compensar con el tronco.'],
+    },
+    commonMistakes: {
+      es: ['Ir rápido.', 'Arquear la espalda para subir más.'],
+    },
+    regressions: [],
+    progressions: ['wall-slide-liftoff'],
+    stopSignals: {
+      es: ['Dolor o pinzamiento en el hombro.'],
+    },
+    contraindicationTags: ['acute-shoulder-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 3,
+      unit: 'reps',
+      perSide: true,
+      restSeconds: 20,
+      targetRpe: [2, 3],
+    },
+    evidence: [{ level: 'expert-practice' }],
+    media: [],
+  },
+  {
+    id: 'wall-slide-liftoff',
+    slug: 'wall-slide-liftoff',
+    version: 1,
+    name: {
+      es: 'Slide en pared con elevación',
+      ca: 'Slide a la paret amb elevació',
+      en: 'Wall slide with lift-off',
+    },
+    aliases: ['wall slide'],
+    summary: {
+      es: 'Control escapular y flexión de hombro contra la pared.',
+    },
+    regions: ['shoulder-scapula'],
+    movements: ['overhead', 'pull'],
+    methods: ['loaded-rom'],
+    goals: ['scapular-control', 'shoulder-flexion'],
+    sports: ['crossfit', 'kickboxing', 'mma'],
+    timing: ['pre-crossfit', 'dedicated'],
+    equipment: ['wall'],
+    instructions: {
+      es: [
+        'Apoya antebrazos y manos en la pared frente a ti.',
+        'Desliza hacia arriba manteniendo el contacto y las costillas abajo.',
+        'En la parte alta, separa ligeramente las manos de la pared y vuelve.',
+      ],
+    },
+    cues: {
+      es: ['Costillas abajo.', 'Hombros lejos de las orejas.'],
+    },
+    commonMistakes: {
+      es: ['Arquear la lumbar.', 'Encoger los hombros.'],
+    },
+    regressions: ['shoulder-car'],
+    progressions: ['scapular-pull-up'],
+    stopSignals: {
+      es: ['Pinzamiento o dolor en el hombro.'],
+    },
+    contraindicationTags: ['acute-shoulder-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 8,
+      unit: 'reps',
+      perSide: false,
+      restSeconds: 30,
+      targetRpe: [3, 5],
+    },
+    evidence: [{ level: 'low' }],
+    media: [],
+  },
+  {
+    id: 'band-external-rotation',
+    slug: 'band-external-rotation',
+    version: 1,
+    name: {
+      es: 'Rotación externa con banda',
+      ca: 'Rotació externa amb banda',
+      en: 'Band external rotation',
+    },
+    aliases: ['rotación externa'],
+    summary: {
+      es: 'Fuerza del manguito rotador con banda elástica.',
+    },
+    regions: ['shoulder-scapula'],
+    movements: ['rotation', 'pull'],
+    methods: ['loaded-rom'],
+    goals: ['shoulder-external-rotation', 'scapular-control'],
+    sports: ['crossfit', 'kickboxing', 'mma'],
+    timing: ['pre-crossfit', 'dedicated'],
+    equipment: ['band'],
+    instructions: {
+      es: [
+        'Con el codo pegado al cuerpo a 90°, sujeta la banda.',
+        'Rota el antebrazo hacia fuera sin separar el codo.',
+        'Vuelve de forma lenta y controlada.',
+      ],
+    },
+    cues: {
+      es: ['Codo fijo en el costado.', 'Movimiento solo del antebrazo.'],
+    },
+    commonMistakes: {
+      es: ['Separar el codo.', 'Usar demasiada tensión.'],
+    },
+    regressions: [],
+    progressions: [],
+    stopSignals: {
+      es: ['Dolor en la parte delantera del hombro.'],
+    },
+    contraindicationTags: ['acute-shoulder-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 12,
+      unit: 'reps',
+      perSide: true,
+      restSeconds: 30,
+      targetRpe: [3, 5],
+    },
+    evidence: [{ level: 'low' }],
+    media: [],
+  },
+  {
+    id: 'scapular-pull-up',
+    slug: 'scapular-pull-up',
+    version: 1,
+    name: {
+      es: 'Dominada escapular',
+      ca: 'Dominada escapular',
+      en: 'Scapular pull-up',
+    },
+    aliases: ['scap pull-up'],
+    summary: {
+      es: 'Control activo de escápula colgado de la barra.',
+    },
+    regions: ['shoulder-scapula'],
+    movements: ['pull'],
+    methods: ['loaded-rom'],
+    goals: ['scapular-control'],
+    sports: ['crossfit', 'kickboxing', 'mma'],
+    timing: ['pre-crossfit', 'dedicated'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'Cuélgate de la barra con los brazos estirados.',
+        'Sin doblar los codos, lleva las escápulas hacia abajo y atrás.',
+        'Baja de forma controlada.',
+      ],
+    },
+    cues: {
+      es: ['Codos estirados.', 'Cuello relajado.'],
+    },
+    commonMistakes: {
+      es: ['Doblar los codos.', 'Encoger los hombros hacia las orejas.'],
+    },
+    regressions: ['wall-slide-liftoff'],
+    progressions: [],
+    stopSignals: {
+      es: ['Dolor en el hombro o en el codo.'],
+    },
+    contraindicationTags: ['acute-shoulder-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 8,
+      unit: 'reps',
+      perSide: false,
+      restSeconds: 45,
+      targetRpe: [4, 6],
+    },
+    evidence: [{ level: 'expert-practice' }],
+    media: [],
+  },
+]

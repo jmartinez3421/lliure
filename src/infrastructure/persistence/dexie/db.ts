@@ -1,0 +1,66 @@
+import Dexie, { type Table } from 'dexie'
+import type { AssessmentResult } from '@/domain/assessment/types'
+import type {
+  AppSettings,
+  CustomRoutine,
+  Favorite,
+  Restriction,
+  UserProfile,
+  WeeklyPlan,
+} from '@/domain/profile/types'
+import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
+import type { PersistedPlayer } from '@/domain/session/player'
+
+export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION_KEY = 'schemaVersion'
+export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
+export const CONTENT_VERSION_KEY = 'contentVersion'
+
+/** Registro de migraciones aplicadas (forward-only). */
+export const MIGRATIONS = ['001_initial', '002_active_session'] as const
+
+export type SyncMeta = {
+  key: string
+  value: string
+}
+
+export type StoredSettings = AppSettings & { id: string }
+
+export type ActiveSessionRecord = PersistedPlayer & { id: string }
+
+export class LliureDatabase extends Dexie {
+  sessions!: Table<SessionLog, string>
+  checkIns!: Table<DailyCheckIn, string>
+  assessments!: Table<AssessmentResult, string>
+  profiles!: Table<UserProfile, string>
+  weeklyPlans!: Table<WeeklyPlan, string>
+  customRoutines!: Table<CustomRoutine, string>
+  favorites!: Table<Favorite, string>
+  restrictions!: Table<Restriction, string>
+  settings!: Table<StoredSettings, string>
+  activeSessions!: Table<ActiveSessionRecord, string>
+  meta!: Table<SyncMeta, string>
+
+  constructor(name = 'lliure') {
+    super(name)
+
+    // 001_initial: esquema base.
+    this.version(1).stores({
+      sessions: 'id, startedAt, templateId',
+      checkIns: 'id, createdAt',
+      assessments: 'id, protocolId, performedAt',
+      profiles: 'id',
+      weeklyPlans: 'id, weekStart',
+      customRoutines: 'id, updatedAt',
+      favorites: 'id, refType, refId',
+      restrictions: 'id, region',
+      settings: 'id',
+      meta: 'key',
+    })
+
+    // 002_active_session: sesión activa restaurable.
+    this.version(2).stores({
+      activeSessions: 'id',
+    })
+  }
+}

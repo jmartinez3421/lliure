@@ -1,0 +1,208 @@
+import type { Exercise } from '../../domain/exercise/types'
+
+export const ankleExercises: Exercise[] = [
+  {
+    id: 'knee-to-wall',
+    slug: 'knee-to-wall',
+    version: 1,
+    name: {
+      es: 'Rodilla a la pared',
+      ca: 'Genoll a la paret',
+      en: 'Knee-to-wall',
+    },
+    aliases: ['knee to wall', 'dorsiflexión en pared'],
+    summary: {
+      es: 'Movilidad dinámica de dorsiflexión de tobillo con el talón apoyado.',
+    },
+    regions: ['ankle-foot'],
+    movements: ['gait', 'squat'],
+    methods: ['dynamic'],
+    goals: ['ankle-dorsiflexion'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['morning', 'pre-crossfit', 'pre-combat'],
+    equipment: ['wall'],
+    instructions: {
+      es: [
+        'Coloca el pie en la pared con el talón apoyado en el suelo.',
+        'Lleva la rodilla hacia la pared sin levantar el talón.',
+        'Vuelve de forma controlada.',
+      ],
+    },
+    cues: {
+      es: ['Talón pegado al suelo.', 'Rodilla en línea con el segundo dedo.'],
+    },
+    commonMistakes: {
+      es: ['Levantar el talón.', 'Girar el pie hacia fuera para ganar rango.'],
+    },
+    regressions: [],
+    progressions: ['ankle-dorsiflexion-isometric'],
+    stopSignals: {
+      es: ['Dolor punzante en la parte delantera del tobillo.'],
+    },
+    contraindicationTags: ['acute-ankle-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 10,
+      unit: 'reps',
+      perSide: true,
+      restSeconds: 15,
+      targetRpe: [2, 4],
+    },
+    evidence: [{ level: 'moderate' }],
+    media: [],
+  },
+  {
+    id: 'soleus-stretch',
+    slug: 'soleus-stretch',
+    version: 1,
+    name: {
+      es: 'Estiramiento de sóleo',
+      ca: 'Estirament del soli',
+      en: 'Soleus stretch',
+    },
+    aliases: ['sóleo en pared', 'soleus'],
+    summary: {
+      es: 'Estiramiento estático del sóleo con la rodilla flexionada.',
+    },
+    regions: ['ankle-foot'],
+    movements: ['gait'],
+    methods: ['static'],
+    goals: ['ankle-dorsiflexion'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['night', 'dedicated', 'post-workout'],
+    equipment: ['wall'],
+    instructions: {
+      es: [
+        'Apoya las manos en la pared y da un paso atrás.',
+        'Flexiona la rodilla de atrás manteniendo el talón en el suelo.',
+        'Sostén hasta notar tensión, sin dolor.',
+      ],
+    },
+    cues: {
+      es: ['Rodilla doblada.', 'Talón sin despegar.'],
+    },
+    commonMistakes: {
+      es: ['Levantar el talón.', 'Buscar dolor en lugar de tensión.'],
+    },
+    regressions: [],
+    progressions: ['gastrocnemius-stretch'],
+    stopSignals: {
+      es: ['Dolor agudo en el tendón de Aquiles.'],
+    },
+    contraindicationTags: ['acute-achilles-pain'],
+    defaultPrescription: {
+      mode: 'duration',
+      sets: 2,
+      value: 30,
+      unit: 'seconds',
+      perSide: true,
+      restSeconds: 15,
+      targetRpe: [2, 4],
+    },
+    evidence: [{ level: 'high' }],
+    media: [],
+  },
+  {
+    id: 'gastrocnemius-stretch',
+    slug: 'gastrocnemius-stretch',
+    version: 1,
+    name: {
+      es: 'Estiramiento de gemelo',
+      ca: 'Estirament del bessó',
+      en: 'Gastrocnemius stretch',
+    },
+    aliases: ['gemelo en pared'],
+    summary: {
+      es: 'Estiramiento estático del gemelo con la rodilla extendida.',
+    },
+    regions: ['ankle-foot'],
+    movements: ['gait'],
+    methods: ['static'],
+    goals: ['ankle-dorsiflexion'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['night', 'dedicated', 'post-workout'],
+    equipment: ['wall'],
+    instructions: {
+      es: [
+        'Apoya las manos en la pared y da un paso atrás.',
+        'Mantén la rodilla de atrás extendida y el talón en el suelo.',
+        'Sostén hasta notar tensión, sin dolor.',
+      ],
+    },
+    cues: {
+      es: ['Rodilla estirada.', 'Cadera hacia delante.'],
+    },
+    commonMistakes: {
+      es: ['Bloquear la respiración.', 'Redondear la espalda.'],
+    },
+    regressions: [],
+    progressions: ['soleus-stretch'],
+    stopSignals: {
+      es: ['Dolor agudo en el tendón de Aquiles.'],
+    },
+    contraindicationTags: ['acute-achilles-pain'],
+    defaultPrescription: {
+      mode: 'duration',
+      sets: 2,
+      value: 30,
+      unit: 'seconds',
+      perSide: true,
+      restSeconds: 15,
+      targetRpe: [2, 4],
+    },
+    evidence: [{ level: 'high' }],
+    media: [],
+  },
+  {
+    id: 'ankle-dorsiflexion-isometric',
+    slug: 'ankle-dorsiflexion-isometric',
+    version: 1,
+    name: {
+      es: 'Isométrico de dorsiflexión',
+      ca: 'Isomètric de dorsiflexió',
+      en: 'Ankle dorsiflexion isometric',
+    },
+    aliases: ['dorsiflexión activa isométrica'],
+    summary: {
+      es: 'Fuerza isométrica al final de rango para convertir rango pasivo en control.',
+    },
+    regions: ['ankle-foot'],
+    movements: ['gait', 'squat'],
+    methods: ['isometric'],
+    goals: ['end-range-strength', 'ankle-dorsiflexion'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['dedicated'],
+    equipment: ['wall'],
+    instructions: {
+      es: [
+        'Con el pie apoyado, empuja el empeine contra una resistencia fija.',
+        'Mantén la contracción sin mover la articulación.',
+        'Relaja de forma controlada.',
+      ],
+    },
+    cues: {
+      es: ['Sin dolor articular.', 'Respira durante la contracción.'],
+    },
+    commonMistakes: {
+      es: ['Aguantar la respiración.', 'Buscar esfuerzo máximo.'],
+    },
+    regressions: ['knee-to-wall'],
+    progressions: [],
+    stopSignals: {
+      es: ['Dolor punzante o sensación de bloqueo.'],
+    },
+    contraindicationTags: ['acute-ankle-pain'],
+    defaultPrescription: {
+      mode: 'duration',
+      sets: 3,
+      value: 20,
+      unit: 'seconds',
+      perSide: true,
+      restSeconds: 30,
+      targetRpe: [4, 6],
+    },
+    evidence: [{ level: 'expert-practice' }],
+    media: [],
+  },
+]

@@ -33,4 +33,30 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     css: false,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /node_modules\/(react|react-dom|react-router|scheduler)\//,
+            },
+            {
+              name: 'vendor-heroui',
+              test: /node_modules\/(@heroui|react-aria|@react-aria|@react-stately|@react-types|@internationalized|@radix-ui|tailwind-variants|tailwind-merge|clsx)\//,
+            },
+            {
+              name: 'vendor-i18n',
+              test: /node_modules\/(i18next|react-i18next|i18next-browser-languagedetector)\//,
+            },
+            {
+              name: 'vendor-dexie',
+              test: /node_modules\/dexie\//,
+            },
+          ],
+        },
+      },
+    },
+  },
 })

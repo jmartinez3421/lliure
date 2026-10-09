@@ -1,0 +1,169 @@
+import type {
+  AssessmentRepository,
+  CheckInRepository,
+  ExerciseRepository,
+  FavoriteRepository,
+  ProfileRepository,
+  RestrictionRepository,
+  RoutineRepository,
+  SessionRepository,
+  SettingsRepository,
+} from '@/application/ports/repositories'
+import type { ActiveSessionStore } from '@/application/ports/active-session'
+import type { PersistedPlayer } from '@/domain/session/player'
+import { exercises, exercisesById, routines } from '@/content'
+import type { AppSettings } from '@/domain/profile/types'
+import { type LliureDatabase, type StoredSettings } from './db'
+
+const SETTINGS_ID = 'app'
+
+function toAppSettings(stored: StoredSettings): AppSettings {
+  return {
+    theme: stored.theme,
+    locale: stored.locale,
+    haptics: stored.haptics,
+    sound: stored.sound,
+    voice: stored.voice,
+  }
+}
+
+/** El contenido es estático y viene del bundle: no toca IndexedDB. */
+export function createContentExerciseRepository(): ExerciseRepository {
+  return {
+    list: async () => exercises,
+    getById: async (id) => exercisesById.get(id),
+  }
+}
+
+export function createRoutineRepository(db: LliureDatabase): RoutineRepository {
+  return {
+    listTemplates: async () => routines,
+    getTemplateById: async (id) =>
+      routines.find((routine) => routine.id === id),
+    listCustom: () => db.customRoutines.toArray(),
+    saveCustom: async (routine) => {
+      await db.customRoutines.put(routine)
+    },
+    deleteCustom: async (id) => {
+      await db.customRoutines.delete(id)
+    },
+  }
+}
+
+export function createSessionRepository(db: LliureDatabase): SessionRepository {
+  return {
+    save: async (log) => {
+      await db.sessions.put(log)
+    },
+    getById: (id) => db.sessions.get(id),
+    list: () => db.sessions.orderBy('startedAt').reverse().toArray(),
+    remove: async (id) => {
+      await db.sessions.delete(id)
+    },
+  }
+}
+
+export function createCheckInRepository(db: LliureDatabase): CheckInRepository {
+  return {
+    save: async (checkIn) => {
+      await db.checkIns.put(checkIn)
+    },
+    getById: (id) => db.checkIns.get(id),
+    list: () => db.checkIns.orderBy('createdAt').reverse().toArray(),
+  }
+}
+
+export function createAssessmentRepository(
+  db: LliureDatabase,
+): AssessmentRepository {
+  return {
+    save: async (result) => {
+      await db.assessments.put(result)
+    },
+    list: () => db.assessments.orderBy('performedAt').reverse().toArray(),
+    listByProtocol: (protocolId) =>
+      db.assessments.where('protocolId').equals(protocolId).toArray(),
+    remove: async (id) => {
+      await db.assessments.delete(id)
+    },
+  }
+}
+
+export function createProfileRepository(db: LliureDatabase): ProfileRepository {
+  return {
+    get: () => db.profiles.toCollection().first(),
+    save: async (profile) => {
+      await db.profiles.put(profile)
+    },
+    getWeeklyPlan: (id) => db.weeklyPlans.get(id),
+    saveWeeklyPlan: async (plan) => {
+      await db.weeklyPlans.put(plan)
+    },
+  }
+}
+
+export function createSettingsRepository(
+  db: LliureDatabase,
+): SettingsRepository {
+  return {
+    get: async () => {
+      const stored = await db.settings.get(SETTINGS_ID)
+      return stored ? toAppSettings(stored) : undefined
+    },
+    save: async (settings) => {
+      await db.settings.put({ id: SETTINGS_ID, ...settings })
+    },
+  }
+}
+
+export function createFavoriteRepository(
+  db: LliureDatabase,
+): FavoriteRepository {
+  return {
+    list: () => db.favorites.toArray(),
+    add: async (favorite) => {
+      await db.favorites.put(favorite)
+    },
+    remove: async (id) => {
+      await db.favorites.delete(id)
+    },
+  }
+}
+
+export function createRestrictionRepository(
+  db: LliureDatabase,
+): RestrictionRepository {
+  return {
+    list: () => db.restrictions.toArray(),
+    save: async (restriction) => {
+      await db.restrictions.put(restriction)
+    },
+    remove: async (id) => {
+      await db.restrictions.delete(id)
+    },
+  }
+}
+
+export function createActiveSessionStore(
+  db: LliureDatabase,
+): ActiveSessionStore {
+  return {
+    load: async (): Promise<PersistedPlayer | undefined> => {
+      const record = await db.activeSessions.get('active')
+      if (!record) return undefined
+      return {
+        plan: record.plan,
+        status: record.status,
+        stepIndex: record.stepIndex,
+        remainingMs: record.remainingMs,
+        savedAtMs: record.savedAtMs,
+      }
+    },
+    save: async (snapshot) => {
+      await db.activeSessions.put({ id: 'active', ...snapshot })
+    },
+    clear: async () => {
+      await db.activeSessions.delete('active')
+    },
+  }
+}

@@ -1,0 +1,69 @@
+import type { AssessmentResult } from '@/domain/assessment/types'
+import type { Exercise } from '@/domain/exercise/types'
+import type {
+  AppSettings,
+  CustomRoutine,
+  Favorite,
+  Restriction,
+  UserProfile,
+  WeeklyPlan,
+} from '@/domain/profile/types'
+import type { RoutineTemplate } from '@/domain/routine/types'
+import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
+
+export interface ExerciseRepository {
+  list(): Promise<Exercise[]>
+  getById(id: string): Promise<Exercise | undefined>
+}
+
+export interface RoutineRepository {
+  listTemplates(): Promise<RoutineTemplate[]>
+  getTemplateById(id: string): Promise<RoutineTemplate | undefined>
+  listCustom(): Promise<CustomRoutine[]>
+  saveCustom(routine: CustomRoutine): Promise<void>
+  deleteCustom(id: string): Promise<void>
+}
+
+export interface SessionRepository {
+  save(log: SessionLog): Promise<void>
+  getById(id: string): Promise<SessionLog | undefined>
+  list(): Promise<SessionLog[]>
+  remove(id: string): Promise<void>
+}
+
+export interface CheckInRepository {
+  save(checkIn: DailyCheckIn): Promise<void>
+  getById(id: string): Promise<DailyCheckIn | undefined>
+  list(): Promise<DailyCheckIn[]>
+}
+
+export interface AssessmentRepository {
+  save(result: AssessmentResult): Promise<void>
+  list(): Promise<AssessmentResult[]>
+  listByProtocol(protocolId: string): Promise<AssessmentResult[]>
+  remove(id: string): Promise<void>
+}
+
+export interface ProfileRepository {
+  get(): Promise<UserProfile | undefined>
+  save(profile: UserProfile): Promise<void>
+  getWeeklyPlan(id: string): Promise<WeeklyPlan | undefined>
+  saveWeeklyPlan(plan: WeeklyPlan): Promise<void>
+}
+
+export interface SettingsRepository {
+  get(): Promise<AppSettings | undefined>
+  save(settings: AppSettings): Promise<void>
+}
+
+export interface FavoriteRepository {
+  list(): Promise<Favorite[]>
+  add(favorite: Favorite): Promise<void>
+  remove(id: string): Promise<void>
+}
+
+export interface RestrictionRepository {
+  list(): Promise<Restriction[]>
+  save(restriction: Restriction): Promise<void>
+  remove(id: string): Promise<void>
+}

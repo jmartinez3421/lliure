@@ -37,6 +37,32 @@ src/
 volumen) se calcula, no se persiste, salvo caché invalidada explícitamente. Los
 componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
 
+## Persistencia (ADR 0010)
+
+- Puertos en `src/application/ports` (repositorios + `ExportImportService`).
+- Adaptador **Dexie** en `src/infrastructure/persistence/dexie`; funciona en web y en el
+  WebView de Capacitor. Sustituible por SQLite detrás de los mismos puertos.
+- Esquema forward-only `001_initial`; `meta` guarda `schemaVersion`,
+  `appliedMigrations` y `contentVersion`. `initializePersistence` es idempotente.
+- Esquema **v2** (`002_active_session`) añade la tabla `activeSessions` para la sesión
+  activa restaurable, tras el puerto `ActiveSessionStore` (ADR 0013).
+- Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`); la importación es
+  destructiva y permite backup previo.
+- El contenido estático no se persiste: se sirve del bundle.
+- `localStorage` queda prohibido para sesiones y evaluaciones.
+- `PersistenceProvider` monta la persistencia y es tolerante a su ausencia (ADR 0011):
+  si no hay IndexedDB, `status = 'unavailable'` y la app degrada sin romperse. Las features
+  usan `useRepositories()` (estricto) o `useRepositoriesOrNull()`/`useProfile()` (tolerante).
+
+## Onboarding (Fase 4)
+
+- Wizard de 9 pasos (`src/features/onboarding`): límites → deportes → semana → objetivos →
+  equipo → zonas sensibles → preferencias → evaluación → plan.
+- La lógica pura vive en `model.ts` (validación por paso, `buildProfile`, `buildInitialPlan`,
+  `planReasons`) y es la que se testea; la UI solo orquesta.
+- Es **editable**: si ya existe perfil, el wizard se rellena con `draftFromProfile`.
+- Al finalizar guarda `UserProfile`, `WeeklyPlan` y `AppSettings` y navega a Hoy.
+
 ## Internacionalización (i18n)
 
 - Idiomas: **español (`es`), catalán (`ca`), inglés (`en`)**; fallback `es` (ADR 0008).
@@ -46,7 +72,7 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
 - La elección de idioma se persiste temporalmente en `localStorage` (`lliure.lang`) y
   migrará al `SettingsRepository`.
 
-## Estructura implementada (Fase 1)
+## Estructura implementada (Fases 1–2)
 
 ```text
 src/
@@ -59,10 +85,18 @@ src/
   components/
     feedback/               ErrorBoundary, ErrorState, EmptyState, NotFound, RouteError
     ui/                     icons, ThemeToggle, LanguageSwitcher, PagePlaceholder
+  domain/
+    shared/                 LocalizedText, taxonomía, evidencia, locales
+    exercise/ routine/ assessment/ session/ safety/ profile/ recommendation/
+  content/
+    exercises/ routines/ assessments/ sources/   datos + validation.ts + manifest
   features/                 today, routines, exercises, progress, profile, player, onboarding
-  domain/ application/ infrastructure/ content/ hooks/ lib/   (carpetas reservadas)
+  application/ports/        repositorios + ExportImportService
+  infrastructure/persistence/  Dexie (db, repos, export/import, initialize)
+  hooks/ lib/               (carpetas reservadas)
   styles/globals.css        Tailwind v4 + @heroui/styles
-  tests/                    setup + tests
+  tests/                    setup + tests de i18n, dominio, contenido, persistencia y shell
+scripts/validate-content.ts  runner de content:validate
 ```
 
 ## Motor de recomendación
@@ -85,6 +119,12 @@ intenso); overhead + hombro sin dolor (torácica/escápula/rotación/ramp-up); d
 libre (estático suave + respiración); DOMS alto de gemelo antes de montaña (excluir
 excéntricos).
 
+Implementado en `src/domain/recommendation/engine.ts` (ADR 0012): función pura con
+catálogo inyectado, políticas versionadas (`DEFAULT_RECOMMENDATION_POLICY` +
+`DEFAULT_SAFETY_POLICY`), motivos/exclusiones como claves i18n y salida determinista.
+Cubierto por `src/tests/recommendation.test.ts`. La UI de Hoy (`features/today`) recoge el
+check-in y pinta el resultado; el reproductor consumirá los items en la Fase 6.
+
 ## Reproductor
 
 Máquina de estados explícita (`PlayerState`) con reducer puro y efectos aislados
@@ -99,8 +139,19 @@ idle → preparing → running ⇄ paused → completed | abandoned
 - Botones grandes, controles de una mano, `aria-live` solo en cambio de ejercicio.
 - Confirmar abandono sin bloquear una salida segura.
 
+Implementado en `src/domain/session/player.ts` + `src/features/player` (ADR 0013): máquina
+pura con pasos por lado, tiempo por timestamps, auto-avance, pausa/salto/sustitución,
+sesión activa persistida en `activeSessions` (esquema v2) restaurable tras cierre o
+background, y resumen que guarda un `SessionLog`.
+
 ## Contenido
 
-Pipeline `validate → build`. La validación (`content:validate`) comprueba IDs/slugs,
-referencias, dosis, ciclos de progresión, seguridad, evidencia, media y duración. El
-contenido inválido rompe el build.
+Pipeline `validate → build`. El contenido declarativo vive en `src/content/**` y se
+valida con `validateContent(manifest)` antes de empaquetar (ADR 0009):
+
+- `LocalizedText` / `LocalizedList`: `es` obligatorio, `ca`/`en` opcionales con fallback.
+- Relaciones por **id** (`regressions`/`progressions`, items de rutina) en lugar de texto
+  duplicado; bloques genéricos de calentamiento como items `label`.
+- El validador comprueba ids/slugs, referencias, prescripciones, duración, textos en `es`
+  y fuentes. El contenido inválido rompe el build.
+- Guía para editar contenido: `docs/CONTENT_GUIDE.md`.

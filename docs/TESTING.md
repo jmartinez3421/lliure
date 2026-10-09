@@ -18,10 +18,21 @@ bun run test:watch   # modo watch
 - `css: false`: las hojas (Tailwind/HeroUI) no se procesan en tests; los componentes usan
   clases, no CSS importado directamente.
 
-## Estado actual (Fase 1)
+## Estado actual (Fases 1–6)
 
 - `src/tests/locales.test.ts` — paridad de claves entre `en` (base), `es` y `ca`.
 - `src/tests/shell.test.tsx` — render de la shell, navegación inferior y cambio de idioma.
+- `src/tests/localized.test.ts` — `localize`/`localizeList` y fallback a español.
+- `src/tests/prescription.test.ts` — estimación de duración y coherencia mode/unit.
+- `src/tests/readiness.test.ts` — semáforo verde/ámbar/rojo y banderas rojas.
+- `src/tests/content.test.ts` — el manifiesto valida sin errores y detecta contenido inválido.
+- `src/tests/persistence.test.ts` — Dexie con `fake-indexeddb`: persistencia tras reapertura, export/import con backup, import destructivo, rechazo de `schemaVersion` futuro y migraciones idempotentes.
+- `src/tests/onboarding-model.test.ts` — validación por paso, frecuencia por defecto, plan inicial determinista y semana ISO.
+- `src/tests/onboarding.test.tsx` — flujo completo del wizard con repositorios reales sobre `fake-indexeddb` (crea y guarda el perfil) y prefill en modo edición.
+- `src/tests/recommendation.test.ts` — casos obligatorios del motor (bandera roja, dolor 6, dolor 4, kickboxing en 2 h + aductor, overhead, día doble, noche, DOMS de gemelo antes de montaña) y determinismo.
+- `src/tests/today.test.tsx` — check-in verde → recomendación lista; bandera roja → parada con mensaje de seguridad.
+- `src/tests/player-machine.test.ts` — pasos por lado, tiempo por timestamps, pausa/reanudación, avance a completado y restauración con tiempo transcurrido.
+- `src/tests/active-session.test.ts` — guardar/cargar/limpiar la sesión activa y sobrevivir a una reapertura.
 
 ## Pendiente
 

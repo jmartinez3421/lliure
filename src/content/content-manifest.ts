@@ -1,0 +1,25 @@
+import type { AssessmentProtocol } from '../domain/assessment/types'
+import type { Exercise } from '../domain/exercise/types'
+import type { RoutineTemplate } from '../domain/routine/types'
+import { assessments } from './assessments/assessments'
+import { exercises } from './exercises'
+import { routines } from './routines/routines'
+import { sources, type Source } from './sources/sources'
+
+export type ContentManifest = {
+  version: string
+  updatedAt: string
+  exercises: Exercise[]
+  routines: RoutineTemplate[]
+  assessments: AssessmentProtocol[]
+  sources: Source[]
+}
+
+export const contentManifest: ContentManifest = {
+  version: '1.0.0',
+  updatedAt: '2026-10-09',
+  exercises,
+  routines,
+  assessments,
+  sources,
+}

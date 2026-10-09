@@ -1,0 +1,79 @@
+import 'fake-indexeddb/auto'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter } from 'react-router'
+import { RouterProvider } from 'react-router/dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import i18n from '@/app/i18n'
+import { AppProviders } from '@/app/providers/AppProviders'
+import { routes } from '@/app/router/routes'
+import type { UserProfile } from '@/domain/profile/types'
+import { createRepositories } from '@/infrastructure/persistence/createRepositories'
+import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
+
+const databases: LliureDatabase[] = []
+
+const profile: UserProfile = {
+  id: 'u1',
+  sports: ['crossfit'],
+  weeklySessions: { crossfit: 3, kickboxing: 0, mma: 0, hiking: 0 },
+  trainingDays: ['mon', 'wed', 'fri'],
+  doubleDays: [],
+  goals: ['general-mobility'],
+  equipment: ['none', 'wall'],
+  sensitiveRegions: [],
+  preferredSessionMinutes: 20,
+  locale: 'es',
+}
+
+function makeRepositories() {
+  const db = new LliureDatabase(
+    `lliure-today-${Math.random().toString(36).slice(2)}`,
+  )
+  databases.push(db)
+  return createRepositories(db)
+}
+
+afterEach(async () => {
+  await Promise.all(databases.splice(0).map((db) => db.delete()))
+})
+
+async function renderToday() {
+  await i18n.changeLanguage('es')
+  const repositories = makeRepositories()
+  await repositories.profile.save(profile)
+  const router = createMemoryRouter(routes, { initialEntries: ['/today'] })
+  render(
+    <AppProviders repositories={repositories}>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  )
+  return repositories
+}
+
+describe('today check-in', () => {
+  it('shows a ready recommendation for a green check-in', async () => {
+    await renderToday()
+    expect(await screen.findByText('Check-in rápido')).toBeInTheDocument()
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Obtener recomendación' }),
+    )
+
+    expect(await screen.findByText('Listo para entrenar')).toBeInTheDocument()
+  })
+
+  it('stops and shows the safety message with a red flag', async () => {
+    await renderToday()
+    await screen.findByText('Check-in rápido')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Dolor agudo' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Obtener recomendación' }),
+    )
+
+    expect(
+      await screen.findByText('Detente y busca valoración'),
+    ).toBeInTheDocument()
+  })
+})
