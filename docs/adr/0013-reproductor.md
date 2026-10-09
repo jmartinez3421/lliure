@@ -11,9 +11,15 @@ con temporizador, lados y sustituciones.
 ## Decisión
 
 - Máquina **pura** en `src/domain/session/player.ts`: `PlayerState`
-  (`running | paused | completed | abandoned | idle`). `buildSteps` parte cada item por
-  lado (`left`/`right`) y calcula la duración **de un solo lado** (el estimador ya
-  multiplica por `perSide`, por lo que no se cuenta dos veces).
+  (`running | paused | completed | abandoned | idle`). `buildSteps` parte cada item en
+  **un paso por serie y lado** (`left`/`right`); la duración de cada paso es el **tiempo de
+  trabajo** prescrito (una serie, sin lados ni descanso), de modo que el contador coincide
+  con los segundos que muestra la dosis. Los controles de anterior/siguiente navegan
+  **paso a paso** (no saltan de ejercicio entero).
+- **Descanso**: el plan lleva `restSeconds` (configurable en el perfil, 5 s por defecto,
+  opciones 5/10/15/20) y `buildSteps` inserta un paso de descanso **entre series y entre
+  ejercicios** (nunca tras el último), que el reproductor muestra como «Descanso» con un
+  botón para saltarlo.
 - **Tiempo por timestamps**: `running` guarda `stepStartedAtMs` (reloj monotónico); el
   restante se **calcula**, nunca se decrementa. La persistencia guarda `remainingMs` +
   `savedAtMs` (epoch) y al restaurar ajusta por el tiempo transcurrido; si el paso venció

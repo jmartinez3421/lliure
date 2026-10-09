@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+/* Importar después de HeroUI. Tema oscuro de Lliure. */
+:root.dark,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0b1416;
+  --surface: #132125;
+  --surface-secondary: #1b2d32;
+  --surface-tertiary: #243b42;
+  --foreground: #f1f7f6;
+  --muted: #a7bcbc;
+  --accent: #65dec8;
+  --accent-foreground: #082721;
+  --brand-secondary: #b9adfa;
+  --success: #91d6a3;
+  --warning: #f3c77b;
+  --danger: #ff979b;
+  --border: #385158;
+  --surface-foreground: var(--foreground);
+  --default: var(--surface-tertiary);
+  --default-foreground: var(--foreground);
+  --field-background: var(--background);
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border: #648087;
+  --separator: var(--border);
+  --focus: var(--accent);
+  --link: var(--accent);
+  --success-foreground: #082721;
+  --warning-foreground: #302009;
+  --danger-foreground: #350e15;
+  --accent-hover: #82e7d5;
+
+  /* Degradados de marca. */
+  --gradient-accent: linear-gradient(
+    120deg,
+    #6ee0c9 0%,
+    #65dec8 45%,
+    #b9adfa 100%
+  );
+  --gradient-surface: linear-gradient(
+    160deg,
+    #17282d 0%,
+    #132125 55%,
+    #0e1b1f 100%
+  );
+  --gradient-glow: radial-gradient(
+    120% 80% at 50% -10%,
+    rgba(101, 222, 200, 0.16) 0%,
+    rgba(185, 173, 250, 0.06) 35%,
+    rgba(11, 20, 22, 0) 70%
+  );
+}
+
+@theme inline {
+  --color-brand-secondary: var(--brand-secondary);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

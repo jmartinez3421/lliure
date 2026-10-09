@@ -1,0 +1,42 @@
+# Changelog
+
+Todas las versiones relevantes de Lliure.
+
+## 1.0.0 — 2026-10-09
+
+Primera versión estable (MVP): app de movilidad y estiramientos para CrossFit, kickboxing,
+MMA y montaña. Mobile-first, offline-first y Android (Capacitor).
+
+Incluye:
+
+- **Onboarding** guiado y editable: deportes, **organizador semanal** (qué entreno se hace
+  cada día: Lun–Dom), objetivos, equipo, zonas sensibles, preferencias (duración de sesión y
+  **descanso entre series**) y evaluación opcional; plan inicial explicable.
+- **Hoy**: saludo, métricas de la semana, **plan del día planificado por algoritmo**
+  (analiza la actividad de hoy y la carga reciente) y **check-in diario persistido** con motor
+  de recomendación determinista y explicable (semáforo, alternativas etiquetadas según su
+  diferencia real con la principal, y exclusiones).
+- **Reproductor**: temporizador fiel a la dosis (un paso por serie y lado), **descansos
+  configurables** (5/10/15/20 s; 5 s por defecto) entre series y ejercicios, saltables; lados,
+  sustitución, pausa/salto, persistencia/restauración de la sesión activa y resumen con
+  `SessionLog`.
+- **Biblioteca**: **40 ejercicios** trilingües con búsqueda, filtros por región/método/equipo,
+  detalle, favoritos y recursos externos **enlazados** (no redistribuidos).
+- **Rutinas**: **13 plantillas** + rutinas propias, con constructor (dosis/duración) y ejecución.
+- **Progreso**: adherencia, minutos por zona/método, evaluaciones con tendencias, seguimiento
+  a 24 h y **evolución de check-ins** (ejes, tendencia y tooltips).
+- **Recordatorios** locales (mañana/noche/evaluación), con permiso solicitado solo al activar.
+- **Diseño**: tema oscuro, degradados de marca y animaciones (Framer Motion) respetando
+  `prefers-reduced-motion`.
+- **Calidad**: i18n español/catalán/inglés, accesibilidad (axe), offline, Android (`minSdk 24`,
+  `targetSdk 36`), APK/AAB firmados, `content:validate`, tests y cobertura.
+- **Persistencia** Dexie con export/import local y migración de exports antiguos.
+
+Limitaciones conocidas:
+
+- Contenido **trilingüe**: cualquier ejercicio, rutina o evaluación debe incluir es/ca/en;
+  `content:validate` lo exige y rompe el build si falta alguno.
+- Los **recursos externos** se enlazan, no se redistribuyen.
+- Las notificaciones programadas solo funcionan en Android (en web no hay servidor).
+- El **keystore de release** (`android/lliure-release.jks`) queda fuera del repo: hay que
+  respaldarlo para poder publicar actualizaciones de la app.

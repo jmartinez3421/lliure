@@ -41,11 +41,13 @@ export type PlayerController = {
   currentDurationMs: number
   progress: { index: number; total: number }
   canSubstitute: boolean
+  canGoPrevious: boolean
   lastLog?: SessionLog
   start: (plan: PlayerPlan) => void
   restore: () => Promise<boolean>
   play: () => void
   pause: () => void
+  previous: () => void
   skip: () => void
   substitute: () => void
   complete: () => void
@@ -84,7 +86,10 @@ export function usePlayer(): PlayerController {
   )
   const [lastLog, setLastLog] = useState<SessionLog | undefined>(undefined)
 
-  const steps = useMemo(() => (plan ? buildSteps(plan.items) : []), [plan])
+  const steps = useMemo(
+    () => (plan ? buildSteps(plan.items, plan.restSeconds) : []),
+    [plan],
+  )
 
   const planRef = useRef(plan)
   const stateRef = useRef(state)
@@ -209,7 +214,7 @@ export function usePlayer(): PlayerController {
       .load()
       .catch(() => undefined)
     if (!persisted) return false
-    const rebuilt = buildSteps(persisted.plan.items)
+    const rebuilt = buildSteps(persisted.plan.items, persisted.plan.restSeconds)
     const restored = restoreState(persisted, rebuilt, clock(), Date.now())
     feedbackStepRef.current =
       restored.status === 'running' ? restored.stepIndex : -1
@@ -229,6 +234,22 @@ export function usePlayer(): PlayerController {
 
   const skip = useCallback(() => {
     setState((current) => advance(current, stepsRef.current, clock()))
+  }, [clock])
+
+  const previous = useCallback(() => {
+    const now = clock()
+    setState((current) => {
+      if (current.status !== 'running' && current.status !== 'paused') {
+        return current
+      }
+      feedbackStepRef.current = -1
+      return {
+        status: 'running',
+        sessionId: current.sessionId,
+        stepIndex: Math.max(0, current.stepIndex - 1),
+        stepStartedAtMs: now,
+      }
+    })
   }, [clock])
 
   const complete = useCallback(() => {
@@ -278,7 +299,7 @@ export function usePlayer(): PlayerController {
       prescription: regression.defaultPrescription,
     }
     const nextPlan = { ...currentPlan, items }
-    const nextSteps = buildSteps(items)
+    const nextSteps = buildSteps(items, currentPlan.restSeconds)
     const firstStep = nextSteps.findIndex(
       (candidate) => candidate.itemIndex === step.itemIndex,
     )
@@ -328,11 +349,15 @@ export function usePlayer(): PlayerController {
     canSubstitute: Boolean(
       currentExercise && currentExercise.regressions.length > 0,
     ),
+    canGoPrevious:
+      (state.status === 'running' || state.status === 'paused') &&
+      state.stepIndex > 0,
     lastLog,
     start,
     restore,
     play,
     pause,
+    previous,
     skip,
     substitute,
     complete,

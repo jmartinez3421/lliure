@@ -34,8 +34,11 @@ Contenido inválido **rompe el build**.
 ```
 
 - `es` es **obligatorio** (fuente de verdad).
-- `ca` y `en` son opcionales; si faltan, `localize()` cae a `es`.
-- Los nombres de ejercicios y rutinas se mantienen en los tres idiomas.
+- `ca` y `en` son **obligatorios en el contenido** (ejercicios, rutinas y evaluaciones);
+  `content:validate` lo comprueba y rompe el build si falta alguno. `localize()` cae a `es`
+  solo como red de seguridad.
+- Nombres, resúmenes, instrucciones, cues, errores, señales de parada y notas de seguridad
+  están en los tres idiomas.
 
 ## Añadir un ejercicio
 
@@ -53,6 +56,31 @@ Contenido inválido **rompe el build**.
   - `{ kind: 'label', label }` — bloque genérico de calentamiento (raise, respiración…).
 - `estimatedMinutes` debe ser coherente con la suma de prescripciones (el validador avisa
   si se desborda).
+
+## Media (opcional)
+
+El campo `media` queda disponible para futuros assets propios (imagen/vídeo) del ejercicio.
+Ahora mismo está vacío: la app no muestra imagen y los visuales se resuelven con los
+**recursos externos** enlazados (ver abajo), que no se redistribuyen.
+
+```ts
+media: [{ type: 'image', url: '/media/exercises/<slug>.svg', alt: { es, ca, en } }]
+```
+
+### Recursos externos
+
+Cada ejercicio puede enlazar recursos de terceros (`externalResources`) que **se abren fuera
+de la app** (no se redistribuyen):
+
+```ts
+externalResources: [
+  { url: 'https://…', source: 'Nombre de la fuente', type: 'video', status: 'validated', note: { es: '…' } },
+]
+```
+
+- `type`: `video | playlist | article | exercise-page | exercise-category | hospital-patient-info | pdf-handout`.
+- `status`: `validated | candidate | needs-review` (se muestra en la ficha del ejercicio).
+- `content:validate` comprueba URL `http(s)`, fuente no vacía y tipos/estados válidos.
 
 ## Reglas de seguridad y lenguaje
 

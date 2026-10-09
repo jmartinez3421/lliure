@@ -76,4 +76,16 @@ describe('today check-in', () => {
       await screen.findByText('Detente y busca valoración'),
     ).toBeInTheDocument()
   })
+
+  it('keeps the check-in for the day and shows its summary', async () => {
+    const repositories = await renderToday()
+    await screen.findByText('Check-in rápido')
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Obtener recomendación' }),
+    )
+
+    expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
+    expect(await repositories.checkIns.list()).toHaveLength(1)
+  })
 })

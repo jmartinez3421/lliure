@@ -20,6 +20,8 @@ export type RoutineExerciseItem = {
 export type RoutineLabelItem = {
   kind: 'label'
   label: LocalizedText
+  /** Descripción breve para mostrar durante el entreno. */
+  note?: LocalizedText
   prescription?: Prescription
 }
 

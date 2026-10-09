@@ -4,6 +4,7 @@ import type { UserProfile, Weekday } from '../profile/types'
 import type { RoutineItem } from '../routine/types'
 import { DEFAULT_SAFETY_POLICY, type SafetyPolicy } from '../safety/types'
 import { computeReadiness } from '../safety/readiness'
+import { dailyCheckIns, dayKey } from '../session/checkin'
 import type { ActivityKind, DailyCheckIn, SessionLog } from '../session/types'
 import type { BodyRegion, Goal, Method, Timing } from '../shared/taxonomy'
 import {
@@ -113,27 +114,68 @@ function collectRecentLoad(
   return { regions, methods }
 }
 
+/**
+ * Ajusta una prescripción para que no supere un presupuesto de segundos,
+ * reduciendo series (mínimo 1) para que un solo ejercicio no acapare la rutina.
+ */
+function scaleToBudget(
+  prescription: Prescription,
+  budgetSeconds: number,
+): Prescription {
+  if (estimatePrescriptionSeconds(prescription) <= budgetSeconds) {
+    return prescription
+  }
+  for (let sets = prescription.sets - 1; sets >= 1; sets -= 1) {
+    const candidate = { ...prescription, sets }
+    if (estimatePrescriptionSeconds(candidate) <= budgetSeconds) {
+      return candidate
+    }
+  }
+  return { ...prescription, sets: 1 }
+}
+
+/**
+ * Construye una rutina completa repartiendo el tiempo objetivo entre varios
+ * ejercicios (nunca uno solo): limita cada ejercicio a una fracción del total,
+ * garantiza un mínimo de ejercicios y para al cubrir el tiempo objetivo.
+ */
 function buildGeneratedRoutine(
   pool: Exercise[],
   targetMinutes: number,
   volumeMultiplier: number,
   titleKey: string,
   id: string,
+  policy: RecommendationPolicy,
 ): GeneratedRoutine {
+  const targetSeconds = Math.max(60, Math.round(targetMinutes * 60))
+  const maxPerExercise = Math.max(
+    90,
+    Math.round(targetSeconds * policy.maxExerciseShare),
+  )
   const items: RoutineItem[] = []
   let seconds = 0
-  const limit = targetMinutes * 60
 
   for (const exercise of pool) {
-    const prescription = scalePrescription(
+    if (items.length >= policy.maxExercises) break
+    const scaled = scalePrescription(
       exercise.defaultPrescription,
       volumeMultiplier,
     )
+    const prescription = scaleToBudget(scaled, maxPerExercise)
     const itemSeconds = estimatePrescriptionSeconds(prescription)
-    if (seconds + itemSeconds > limit && items.length >= 1) break
+    // No añadir un ejercicio que dispare el tiempo (salvo el mínimo).
+    if (
+      items.length >= policy.minExercises &&
+      seconds + itemSeconds > targetSeconds * 1.15
+    ) {
+      break
+    }
     items.push({ kind: 'exercise', exerciseId: exercise.id, prescription })
     seconds += itemSeconds
-    if (seconds >= limit) break
+    // Suficientes ejercicios y tiempo cubierto: rutina completa.
+    if (items.length >= policy.minExercises && seconds >= targetSeconds * 0.9) {
+      break
+    }
   }
 
   return {
@@ -143,6 +185,101 @@ function buildGeneratedRoutine(
     estimatedMinutes: Math.max(1, Math.round(seconds / 60)),
     origin: 'generated',
   }
+}
+
+type CheckInTrend = {
+  persistentPain: boolean
+  persistentFatigue: boolean
+  samples: number
+}
+
+/**
+ * Tendencia reciente de check-ins. Si el dolor o la fatiga se mantienen altos
+ * varios días, la sesión se modera aunque hoy el semáforo sea verde.
+ */
+function analyzeCheckInTrend(
+  checkIns: DailyCheckIn[],
+  now: Date,
+  currentId: string,
+  policy: RecommendationPolicy,
+): CheckInTrend {
+  const since = new Date(now)
+  since.setDate(since.getDate() - (policy.trendDays - 1))
+  const sinceKey = dayKey(since)
+  const recent = dailyCheckIns(checkIns).filter(
+    (checkIn) =>
+      checkIn.id !== currentId &&
+      dayKey(new Date(checkIn.createdAt)) >= sinceKey,
+  )
+  const samples = recent.length
+  if (samples < policy.trendMinSamples) {
+    return { persistentPain: false, persistentFatigue: false, samples }
+  }
+  const avgPain = recent.reduce((total, item) => total + item.pain, 0) / samples
+  const avgFatigue =
+    recent.reduce((total, item) => total + item.fatigue, 0) / samples
+  return {
+    persistentPain: avgPain >= policy.trendPainThreshold,
+    persistentFatigue: avgFatigue >= policy.trendFatigueThreshold,
+    samples,
+  }
+}
+
+/** Regiones y métodos que cubre una rutina, para comparar enfoques. */
+function routineTraits(
+  items: RoutineItem[],
+  catalog: RecommendationCatalog,
+): { regions: Set<BodyRegion>; methods: Set<Method> } {
+  const byId = new Map(
+    catalog.exercises.map((exercise) => [exercise.id, exercise]),
+  )
+  const regions = new Set<BodyRegion>()
+  const methods = new Set<Method>()
+  for (const item of items) {
+    if (item.kind !== 'exercise') continue
+    const exercise = byId.get(item.exerciseId)
+    if (!exercise) continue
+    for (const region of exercise.regions) regions.add(region)
+    for (const method of exercise.methods) methods.add(method)
+  }
+  return { regions, methods }
+}
+
+/** Proporción de valores de `a` que también están en `b` (0–1). */
+function overlapRatio<T>(a: Set<T>, b: Set<T>): number {
+  if (a.size === 0) return 0
+  let shared = 0
+  for (const value of a) {
+    if (b.has(value)) shared += 1
+  }
+  return shared / a.size
+}
+
+/**
+ * Etiqueta una alternativa según su relación real con la principal: si es más
+ * corta y/o si aporta zonas o métodos que la principal no trabaja (otro enfoque).
+ */
+function alternativeTitleKey(
+  alternative: GeneratedRoutine,
+  primary: GeneratedRoutine,
+  catalog: RecommendationCatalog,
+): string {
+  const primaryTraits = routineTraits(primary.items, catalog)
+  const traits = routineTraits(alternative.items, catalog)
+  const newTraitShare =
+    (1 -
+      overlapRatio(traits.regions, primaryTraits.regions) +
+      (1 - overlapRatio(traits.methods, primaryTraits.methods))) /
+    2
+  const shorter = alternative.estimatedMinutes <= primary.estimatedMinutes - 2
+  const different = newTraitShare >= 0.3
+
+  if (shorter && different) {
+    return 'recommendation.routine.alternativeShorterDifferent'
+  }
+  if (shorter) return 'recommendation.routine.alternativeShorter'
+  if (different) return 'recommendation.routine.alternativeDifferent'
+  return 'recommendation.routine.alternative'
 }
 
 /**
@@ -159,6 +296,7 @@ export function generateRecommendation(
     checkIn,
     profile,
     recentSessions = [],
+    recentCheckIns = [],
     restrictions = [],
     now,
   } = input
@@ -189,6 +327,11 @@ export function generateRecommendation(
     }
   }
 
+  // 2b. Tendencia de los últimos días: modera aunque hoy sea verde.
+  const trend = analyzeCheckInTrend(recentCheckIns, now, checkIn.id, policy)
+  const cautious =
+    readiness === 'amber' || trend.persistentPain || trend.persistentFatigue
+
   const hour = now.getHours()
   const isNight = hour >= policy.nightHourStart || hour < policy.nightHourEnd
   const activity = checkIn.nextActivity
@@ -204,34 +347,51 @@ export function generateRecommendation(
 
   // 3-5. Demanda inmediata y exclusión de fatiga contraproducente.
   if (imminent && isCombat) {
-    excluded.set('pnf', 'recommendation.excluded.combatSoon')
-    excluded.set('eccentric', 'recommendation.excluded.combatSoon')
+    excluded.set('pnf', 'recommendation.excludedReason.combatSoon')
+    excluded.set('eccentric', 'recommendation.excludedReason.combatSoon')
     reasons.push({ key: 'recommendation.reason.imminentActivity' })
   }
   if (activity?.kind === 'hiking') {
-    excluded.set('eccentric', 'recommendation.excluded.hiking')
+    excluded.set('eccentric', 'recommendation.excludedReason.hiking')
   }
   if (
     checkIn.domsRegions.includes('ankle-foot') &&
     activity?.kind === 'hiking'
   ) {
-    excluded.set('eccentric', 'recommendation.excluded.calfDomsHiking')
+    excluded.set('eccentric', 'recommendation.excludedReason.calfDomsHiking')
   }
   if (checkIn.domsRegions.length > 0 && !excluded.has('eccentric')) {
-    excluded.set('eccentric', 'recommendation.excluded.domsEccentric')
+    excluded.set('eccentric', 'recommendation.excludedReason.domsEccentric')
   }
   if (isNight && !activity) {
-    excluded.set('eccentric', 'recommendation.excluded.night')
-    excluded.set('loaded-rom', 'recommendation.excluded.night')
+    excluded.set('eccentric', 'recommendation.excludedReason.night')
+    excluded.set('loaded-rom', 'recommendation.excludedReason.night')
     reasons.push({ key: 'recommendation.reason.night' })
   }
-  if (readiness === 'amber') {
+  if (cautious) {
     if (!excluded.has('eccentric')) {
-      excluded.set('eccentric', 'recommendation.excluded.amber')
+      excluded.set(
+        'eccentric',
+        readiness === 'amber'
+          ? 'recommendation.excludedReason.amber'
+          : 'recommendation.excludedReason.persistent',
+      )
     }
     reasons.push({ key: 'recommendation.reason.amber' })
   } else {
     reasons.push({ key: 'recommendation.reason.green' })
+  }
+  if (trend.persistentPain) {
+    reasons.push({
+      key: 'recommendation.reason.persistentPain',
+      params: { days: trend.samples },
+    })
+  }
+  if (trend.persistentFatigue) {
+    reasons.push({
+      key: 'recommendation.reason.persistentFatigue',
+      params: { days: trend.samples },
+    })
   }
   if (isDoubleDay) reasons.push({ key: 'recommendation.reason.doubleDay' })
 
@@ -272,7 +432,7 @@ export function generateRecommendation(
     intersects(recentLoad.regions, [...targetRegions]) &&
     !excluded.has('eccentric')
   ) {
-    excluded.set('eccentric', 'recommendation.excluded.recentLoad')
+    excluded.set('eccentric', 'recommendation.excludedReason.recentLoad')
   }
 
   const restrictedRegions = new Set(restrictions.map((item) => item.region))
@@ -322,8 +482,7 @@ export function generateRecommendation(
   }
 
   // 8. Ajustar volumen por dolor/fatiga.
-  const volumeMultiplier =
-    readiness === 'amber' ? policy.amberVolumeMultiplier : 1
+  const volumeMultiplier = cautious ? policy.amberVolumeMultiplier : 1
 
   let targetMinutes = Math.min(
     checkIn.availableMinutes,
@@ -345,6 +504,7 @@ export function generateRecommendation(
     volumeMultiplier,
     'recommendation.routine.primary',
     'generated-primary',
+    policy,
   )
 
   const primaryIds = new Set(
@@ -352,37 +512,36 @@ export function generateRecommendation(
       .filter((item) => item.kind === 'exercise')
       .map((item) => item.exerciseId),
   )
-  const remaining = pool.filter((exercise) => !primaryIds.has(exercise.id))
   const alternatives: GeneratedRoutine[] = []
-  if (remaining.length > 0 && policy.maxAlternatives > 0) {
-    alternatives.push(
-      buildGeneratedRoutine(
-        remaining,
-        Math.max(policy.minRoutineMinutes, targetMinutes - 3),
-        volumeMultiplier,
-        'recommendation.routine.alternative1',
-        'generated-alt-1',
-      ),
+  const usedIds = new Set(primaryIds)
+
+  const addAlternative = (id: string, candidateMinutes: number): void => {
+    const candidatePool = pool.filter((exercise) => !usedIds.has(exercise.id))
+    if (candidatePool.length < policy.minExercises) return
+    const routine = buildGeneratedRoutine(
+      candidatePool,
+      Math.max(policy.minRoutineMinutes, candidateMinutes),
+      volumeMultiplier,
+      'recommendation.routine.alternative',
+      id,
+      policy,
     )
-  }
-  if (remaining.length > 3 && policy.maxAlternatives > 1) {
-    const altIds = new Set(
-      alternatives[0]?.items
-        .filter((item) => item.kind === 'exercise')
-        .map((item) => item.exerciseId) ?? [],
-    )
-    const thirdPool = remaining.filter((exercise) => !altIds.has(exercise.id))
-    if (thirdPool.length > 0) {
-      alternatives.push(
-        buildGeneratedRoutine(
-          thirdPool,
-          Math.max(policy.minRoutineMinutes, targetMinutes - 6),
-          volumeMultiplier,
-          'recommendation.routine.alternative2',
-          'generated-alt-2',
-        ),
-      )
+    const count = routine.items.filter(
+      (item) => item.kind === 'exercise',
+    ).length
+    if (count < policy.minExercises) return
+    routine.titleKey = alternativeTitleKey(routine, primary, catalog)
+    alternatives.push(routine)
+    for (const item of routine.items) {
+      if (item.kind === 'exercise') usedIds.add(item.exerciseId)
     }
+  }
+
+  if (policy.maxAlternatives > 0) {
+    addAlternative('generated-alt-1', targetMinutes - 3)
+  }
+  if (policy.maxAlternatives > 1) {
+    addAlternative('generated-alt-2', targetMinutes - 6)
   }
 
   reasons.push({
@@ -392,7 +551,7 @@ export function generateRecommendation(
 
   // 10. Explicar la selección.
   return {
-    status: readiness === 'amber' ? 'modify' : 'ready',
+    status: cautious ? 'modify' : 'ready',
     primary: primary.items.length > 0 ? primary : undefined,
     alternatives,
     reasons,

@@ -32,6 +32,11 @@ export default defineConfig({
     setupFiles: ['./src/tests/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     css: false,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text-summary'],
+      include: ['src/domain/**', 'src/application/**'],
+    },
   },
   build: {
     rollupOptions: {
@@ -53,6 +58,10 @@ export default defineConfig({
             {
               name: 'vendor-dexie',
               test: /node_modules\/dexie\//,
+            },
+            {
+              name: 'vendor-motion',
+              test: /node_modules\/(framer-motion|motion-dom|motion-utils)\//,
             },
           ],
         },

@@ -7,6 +7,10 @@ import type { BodyRegion, Equipment, Goal, Sport } from '../shared/taxonomy'
 
 export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
 
+/** Opciones de descanso entre series (segundos). */
+export const SET_REST_OPTIONS = [5, 10, 15, 20] as const
+export const DEFAULT_SET_REST_SECONDS = 5
+
 export type UserProfile = {
   id: string
   name?: string
@@ -14,10 +18,14 @@ export type UserProfile = {
   weeklySessions: Record<Sport, number>
   trainingDays: Weekday[]
   doubleDays: Weekday[]
+  /** Entrenos programados por día de la semana (vacío = descanso). */
+  weeklySchedule?: Record<Weekday, ActivityKind[]>
   goals: Goal[]
   equipment: Equipment[]
   sensitiveRegions: BodyRegion[]
   preferredSessionMinutes: number
+  /** Descanso entre series del reproductor (segundos). Por defecto 5. */
+  setRestSeconds?: number
   locale: SupportedLocale
   onboardingCompletedAt?: string
 }

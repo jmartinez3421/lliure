@@ -8,6 +8,8 @@ export type PlayerPlan = {
   sessionId: string
   templateId?: string
   titleKey?: string
+  /** Descanso entre series (segundos). */
+  restSeconds?: number
   items: RoutineItem[]
 }
 
@@ -16,10 +18,9 @@ export type PlayerStep = {
   itemIndex: number
   side?: PlayerSide
   durationMs: number
+  /** Paso de descanso entre series. */
+  isRest?: boolean
 }
-
-export type PlayerStatus =
-  'idle' | 'running' | 'paused' | 'completed' | 'abandoned'
 
 export type PlayerState =
   | { status: 'idle' }
@@ -51,27 +52,51 @@ export function prescriptionDurationMs(seconds: number): number {
   return Math.max(0, Math.round(seconds * 1000))
 }
 
-export function buildSteps(items: RoutineItem[]): PlayerStep[] {
+export function buildSteps(
+  items: RoutineItem[],
+  restSeconds = 0,
+): PlayerStep[] {
   const steps: PlayerStep[] = []
+  const restMs = Math.max(0, Math.round(restSeconds * 1000))
   items.forEach((item, itemIndex) => {
-    // Duración de un solo lado: el estimador ya multiplica por `perSide`.
-    const durationMs = item.prescription
-      ? singleStepDurationMs(item.prescription)
-      : 0
-    if (item.kind === 'exercise' && item.prescription.perSide) {
-      steps.push({ itemIndex, side: 'left', durationMs })
-      steps.push({ itemIndex, side: 'right', durationMs })
-    } else {
-      steps.push({ itemIndex, durationMs })
+    const prescription = item.prescription
+    if (!prescription) {
+      steps.push({ itemIndex, durationMs: 0 })
+      return
+    }
+    // Un paso por serie y lado: así el contador dura exactamente los segundos
+    // prescritos (sin sumar el descanso al tiempo de trabajo).
+    const perSetMs = singleStepDurationMs(prescription)
+    const sets = Math.max(1, prescription.sets)
+    const sides: (PlayerSide | undefined)[] = prescription.perSide
+      ? ['left', 'right']
+      : [undefined]
+    for (let set = 0; set < sets; set += 1) {
+      for (const side of sides) {
+        steps.push({ itemIndex, side, durationMs: perSetMs })
+      }
+      // Descanso entre series (no después de la última).
+      if (restMs > 0 && set < sets - 1) {
+        steps.push({ itemIndex, durationMs: restMs, isRest: true })
+      }
+    }
+    // Descanso entre ejercicios (no después del último).
+    if (restMs > 0 && itemIndex < items.length - 1) {
+      steps.push({ itemIndex, durationMs: restMs, isRest: true })
     }
   })
   return steps
 }
 
-/** Duración de un paso sin partir por lado (útil para mostrar/estimar). */
+/** Duración de trabajo de una sola serie, sin contar el descanso. */
 export function singleStepDurationMs(prescription: Prescription): number {
   return prescriptionDurationMs(
-    estimatePrescriptionSeconds({ ...prescription, perSide: false }),
+    estimatePrescriptionSeconds({
+      ...prescription,
+      sets: 1,
+      perSide: false,
+      restSeconds: 0,
+    }),
   )
 }
 

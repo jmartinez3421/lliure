@@ -3,10 +3,13 @@ import { AppShell } from '@/app/layout/AppShell'
 import { NotFoundPage } from '@/components/feedback/NotFoundPage'
 import { RouteErrorPage } from '@/components/feedback/RouteErrorPage'
 import { ExercisesPage } from '@/features/exercises/ExercisesPage'
+import { ExerciseDetailPage } from '@/features/exercises/ExerciseDetailPage'
 import { OnboardingPage } from '@/features/onboarding/OnboardingPage'
 import { PlayerPage } from '@/features/player/PlayerPage'
 import { ProfilePage } from '@/features/profile/ProfilePage'
 import { ProgressPage } from '@/features/progress/ProgressPage'
+import { RoutineBuilderPage } from '@/features/routines/RoutineBuilderPage'
+import { RoutineDetailPage } from '@/features/routines/RoutineDetailPage'
 import { RoutinesPage } from '@/features/routines/RoutinesPage'
 import { TodayPage } from '@/features/today/TodayPage'
 
@@ -19,7 +22,11 @@ export const routes: RouteObject[] = [
       { index: true, element: <Navigate to="/today" replace /> },
       { path: 'today', element: <TodayPage /> },
       { path: 'routines', element: <RoutinesPage /> },
+      { path: 'routines/new', element: <RoutineBuilderPage /> },
+      { path: 'routines/:id', element: <RoutineDetailPage /> },
+      { path: 'routines/:id/edit', element: <RoutineBuilderPage /> },
       { path: 'exercises', element: <ExercisesPage /> },
+      { path: 'exercises/:slug', element: <ExerciseDetailPage /> },
       { path: 'progress', element: <ProgressPage /> },
       { path: 'profile', element: <ProfilePage /> },
     ],

@@ -48,8 +48,8 @@ const assessment: AssessmentResult = {
 describe('persistence', () => {
   it('serves content without touching the database', async () => {
     const repos = createRepositories(freshDb())
-    expect(await repos.exercises.list()).toHaveLength(21)
-    expect(await repos.routines.listTemplates()).toHaveLength(8)
+    expect(await repos.exercises.list()).toHaveLength(40)
+    expect(await repos.routines.listTemplates()).toHaveLength(13)
   })
 
   it('persists data across a reopen', async () => {
@@ -136,6 +136,7 @@ describe('persistence', () => {
     expect(migrations && JSON.parse(migrations.value)).toEqual([
       '001_initial',
       '002_active_session',
+      '003_reminders',
     ])
 
     const content = await db.meta.get('contentVersion')

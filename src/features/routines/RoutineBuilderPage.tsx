@@ -1,0 +1,312 @@
+import { Button } from '@heroui/react'
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useNavigate, useParams } from 'react-router'
+import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { exercises, exercisesById } from '@/content'
+import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
+import type { CustomRoutine } from '@/domain/profile/types'
+import { estimateRoutineMinutes } from '@/domain/routine/duration'
+import type { RoutineItem } from '@/domain/routine/types'
+import type { SupportedLocale } from '@/domain/shared/locales'
+import { localize } from '@/domain/shared/localized'
+import { newId } from '@/lib/id'
+
+const UNITS: PrescriptionUnit[] = ['reps', 'seconds', 'breaths', 'meters']
+
+export function RoutineBuilderPage() {
+  const { id } = useParams<{ id: string }>()
+  const editing = Boolean(id)
+  const { t, i18n } = useTranslation()
+  const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
+  const repositories = useRepositoriesOrNull()
+  const navigate = useNavigate()
+
+  const [name, setName] = useState('')
+  const [items, setItems] = useState<RoutineItem[]>([])
+  const [createdAt, setCreatedAt] = useState<string | undefined>(undefined)
+  const [query, setQuery] = useState('')
+  const needsLoad = Boolean(editing && repositories && id)
+  const [loaded, setLoaded] = useState(!needsLoad)
+  const [error, setError] = useState<string | undefined>(undefined)
+
+  useEffect(() => {
+    if (!needsLoad || !repositories || !id) return
+    let active = true
+    repositories.routines
+      .listCustom()
+      .then((list) => {
+        if (!active) return
+        const existing = list.find((routine) => routine.id === id)
+        if (existing) {
+          setName(localize(existing.name, locale))
+          setItems(existing.items)
+          setCreatedAt(existing.createdAt)
+        }
+        setLoaded(true)
+      })
+      .catch(() => {
+        if (active) setLoaded(true)
+      })
+    return () => {
+      active = false
+    }
+  }, [needsLoad, repositories, id, locale])
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return exercises
+      .filter(
+        (exercise) =>
+          !q ||
+          localize(exercise.name, locale).toLowerCase().includes(q) ||
+          exercise.aliases.some((alias) => alias.toLowerCase().includes(q)),
+      )
+      .slice(0, 8)
+  }, [query, locale])
+
+  function exerciseName(exerciseId: string): string {
+    const exercise = exercisesById.get(exerciseId)
+    return exercise ? localize(exercise.name, locale) : exerciseId
+  }
+
+  function addExercise(exerciseId: string) {
+    const exercise = exercisesById.get(exerciseId)
+    if (!exercise) return
+    setItems((current) => [
+      ...current,
+      {
+        kind: 'exercise',
+        exerciseId,
+        prescription: exercise.defaultPrescription,
+      },
+    ])
+    setQuery('')
+  }
+
+  function patchItem(index: number, patch: Partial<Prescription>) {
+    setItems((current) =>
+      current.map((item, itemIndex) =>
+        item.kind === 'exercise' && itemIndex === index
+          ? { ...item, prescription: { ...item.prescription, ...patch } }
+          : item,
+      ),
+    )
+  }
+
+  function removeItem(index: number) {
+    setItems((current) => current.filter((_, itemIndex) => itemIndex !== index))
+  }
+
+  function move(index: number, direction: number) {
+    setItems((current) => {
+      const target = index + direction
+      if (target < 0 || target >= current.length) return current
+      const next = current.slice()
+      const a = next[index]
+      const b = next[target]
+      if (!a || !b) return current
+      next[index] = b
+      next[target] = a
+      return next
+    })
+  }
+
+  async function save() {
+    if (!repositories) return
+    if (!name.trim() || items.length === 0) {
+      setError(t('builder.errors'))
+      return
+    }
+    const now = new Date().toISOString()
+    const routine: CustomRoutine = {
+      id: id ?? newId(),
+      name: { es: name.trim() },
+      items,
+      createdAt: createdAt ?? now,
+      updatedAt: now,
+    }
+    await repositories.routines.saveCustom(routine).catch(() => undefined)
+    void navigate(`/routines/${routine.id}`)
+  }
+
+  if (!loaded) return null
+
+  return (
+    <section className="flex flex-col gap-4">
+      <h1 className="text-2xl font-semibold">
+        {editing ? t('builder.editTitle') : t('builder.title')}
+      </h1>
+
+      <label className="flex flex-col gap-1 text-sm" htmlFor="routine-name">
+        <span>{t('builder.name')}</span>
+        <input
+          id="routine-name"
+          value={name}
+          placeholder={t('builder.namePlaceholder')}
+          onChange={(event) => setName(event.target.value)}
+          className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
+        />
+      </label>
+
+      <div className="flex flex-col gap-2">
+        <input
+          type="search"
+          value={query}
+          placeholder={t('builder.searchPlaceholder')}
+          aria-label={t('builder.searchPlaceholder')}
+          onChange={(event) => setQuery(event.target.value)}
+          className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
+        />
+        {query.trim() ? (
+          results.length === 0 ? (
+            <p className="text-sm text-muted">{t('builder.noResults')}</p>
+          ) : (
+            <ul className="flex flex-col gap-1">
+              {results.map((exercise) => (
+                <li key={exercise.id}>
+                  <button
+                    type="button"
+                    onClick={() => addExercise(exercise.id)}
+                    className="w-full rounded border border-border px-3 py-2 text-left text-sm"
+                  >
+                    + {localize(exercise.name, locale)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )
+        ) : null}
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <h2 className="text-lg font-medium">{t('builder.items')}</h2>
+        {items.length === 0 ? (
+          <p className="text-sm text-muted">{t('builder.emptyItems')}</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {items.map((item, index) => (
+              <li
+                key={`${index}-${item.kind === 'exercise' ? item.exerciseId : 'label'}`}
+                className="flex flex-col gap-2 rounded border border-border p-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm">
+                    {item.kind === 'exercise'
+                      ? exerciseName(item.exerciseId)
+                      : localize(item.label, locale)}
+                  </span>
+                  <span className="flex gap-1">
+                    <button
+                      type="button"
+                      aria-label={t('builder.moveUp')}
+                      onClick={() => move(index, -1)}
+                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t('builder.moveDown')}
+                      onClick={() => move(index, 1)}
+                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                    >
+                      ↓
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t('builder.remove')}
+                      onClick={() => removeItem(index)}
+                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                    >
+                      ✕
+                    </button>
+                  </span>
+                </div>
+
+                {item.kind === 'exercise' ? (
+                  <div className="flex flex-wrap items-end gap-3 text-xs">
+                    <label className="flex flex-col gap-1">
+                      <span>{t('builder.sets')}</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={10}
+                        value={item.prescription.sets}
+                        onChange={(event) =>
+                          patchItem(index, {
+                            sets: Math.max(1, Number(event.target.value)),
+                          })
+                        }
+                        className="w-16 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1">
+                      <span>{t('builder.value')}</span>
+                      <input
+                        type="number"
+                        min={1}
+                        value={item.prescription.value}
+                        onChange={(event) =>
+                          patchItem(index, {
+                            value: Math.max(1, Number(event.target.value)),
+                          })
+                        }
+                        className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1">
+                      <span>{t('builder.unit')}</span>
+                      <select
+                        value={item.prescription.unit}
+                        onChange={(event) =>
+                          patchItem(index, {
+                            unit: event.target.value as PrescriptionUnit,
+                          })
+                        }
+                        className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                      >
+                        {UNITS.map((unit) => (
+                          <option key={unit} value={unit}>
+                            {t(`units.${unit}`)}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={item.prescription.perSide}
+                        onChange={(event) =>
+                          patchItem(index, { perSide: event.target.checked })
+                        }
+                        style={{ accentColor: 'var(--accent)' }}
+                      />
+                      <span>{t('builder.perSide')}</span>
+                    </label>
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <p className="text-sm text-muted">
+        {t('builder.estimated', {
+          count: estimateRoutineMinutes(items),
+        })}
+      </p>
+      {error ? <p className="text-sm text-danger">{error}</p> : null}
+
+      <div className="flex gap-2">
+        <Button variant="primary" onPress={() => void save()}>
+          {t('builder.save')}
+        </Button>
+        <Button variant="tertiary" onPress={() => void navigate('/routines')}>
+          {t('builder.cancel')}
+        </Button>
+      </div>
+    </section>
+  )
+}

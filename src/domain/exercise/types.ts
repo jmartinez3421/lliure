@@ -31,6 +31,26 @@ export type MediaAsset = {
   alt?: LocalizedText
 }
 
+export type ExternalResourceType =
+  | 'video'
+  | 'playlist'
+  | 'article'
+  | 'exercise-page'
+  | 'exercise-category'
+  | 'hospital-patient-info'
+  | 'pdf-handout'
+
+export type ExternalResourceStatus = 'validated' | 'candidate' | 'needs-review'
+
+/** Enlace a un recurso externo (se enlaza, no se redistribuye). */
+export type ExternalResource = {
+  url: string
+  source: string
+  type: ExternalResourceType
+  status: ExternalResourceStatus
+  note?: LocalizedText
+}
+
 export type Exercise = {
   id: string
   slug: string
@@ -57,4 +77,6 @@ export type Exercise = {
   defaultPrescription: Prescription
   evidence: EvidenceReference[]
   media: MediaAsset[]
+  /** Enlaces externos (se abren fuera de la app). */
+  externalResources?: ExternalResource[]
 }

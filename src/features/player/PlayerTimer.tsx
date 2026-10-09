@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion'
+
 type PlayerTimerProps = {
   remainingMs: number
   durationMs: number
@@ -11,9 +13,15 @@ export function PlayerTimer({ remainingMs, durationMs }: PlayerTimerProps) {
   const ratio = Math.max(0, Math.min(1, remainingMs / total))
   const offset = CIRCUMFERENCE * (1 - ratio)
   const seconds = Math.max(0, Math.ceil(remainingMs / 1000))
+  const urgent = durationMs > 0 && remainingMs <= 3000
 
   return (
-    <div className="relative flex items-center justify-center">
+    <div
+      className={[
+        'relative flex items-center justify-center',
+        urgent ? 'animate-timer-pulse' : '',
+      ].join(' ')}
+    >
       <svg
         width="140"
         height="140"
@@ -21,6 +29,12 @@ export function PlayerTimer({ remainingMs, durationMs }: PlayerTimerProps) {
         aria-hidden="true"
         className="-rotate-90"
       >
+        <defs>
+          <linearGradient id="timer-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="var(--accent)" />
+            <stop offset="100%" stopColor="var(--brand-secondary)" />
+          </linearGradient>
+        </defs>
         <circle
           cx="70"
           cy="70"
@@ -30,21 +44,29 @@ export function PlayerTimer({ remainingMs, durationMs }: PlayerTimerProps) {
           strokeOpacity="0.15"
           strokeWidth="8"
         />
-        <circle
+        <motion.circle
           cx="70"
           cy="70"
           r={RADIUS}
           fill="none"
-          stroke="var(--accent)"
+          stroke={urgent ? 'var(--warning)' : 'url(#timer-ring)'}
           strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}
-          strokeDashoffset={offset}
+          initial={false}
+          animate={{ strokeDashoffset: offset }}
+          transition={{ duration: 0.2, ease: 'linear' }}
         />
       </svg>
-      <span className="absolute text-3xl font-semibold tabular-nums">
+      <motion.span
+        key={seconds}
+        initial={{ opacity: 0, y: -6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.18, ease: 'easeOut' }}
+        className="absolute text-3xl font-semibold tabular-nums"
+      >
         {seconds}
-      </span>
+      </motion.span>
     </div>
   )
 }

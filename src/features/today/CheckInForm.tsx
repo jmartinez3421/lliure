@@ -2,9 +2,11 @@ import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RED_FLAGS, type RedFlagId } from '@/domain/safety/types'
+import { levelToScore, scoreToLevel } from '@/domain/session/checkin'
 import type { ActivityKind, DailyCheckIn } from '@/domain/session/types'
 import type { BodyRegion } from '@/domain/shared/taxonomy'
 import { newId } from '@/lib/id'
+import { nowIso } from '@/lib/time'
 
 const ACTIVITY_KINDS: ActivityKind[] = [
   'crossfit',
@@ -65,9 +67,41 @@ function NumberField({
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="w-20 rounded border border-foreground/20 bg-surface px-2 py-1 text-right text-foreground"
+        className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-right text-foreground"
       />
     </label>
+  )
+}
+
+function LevelSlider({
+  id,
+  label,
+  value,
+  onChange,
+}: {
+  id: string
+  label: string
+  value: number
+  onChange: (value: number) => void
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center justify-between text-sm">
+        <label htmlFor={id}>{label}</label>
+        <span className="tabular-nums text-muted">{value}/5</span>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={1}
+        max={5}
+        step={1}
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+        className="w-full"
+        style={{ accentColor: 'var(--accent)' }}
+      />
+    </div>
   )
 }
 
@@ -75,11 +109,17 @@ function Chip({
   label,
   selected,
   onToggle,
+  tone = 'default',
 }: {
   label: string
   selected: boolean
   onToggle: (selected: boolean) => void
+  tone?: 'default' | 'danger'
 }) {
+  const selectedClass =
+    tone === 'danger'
+      ? 'border-danger bg-danger-soft text-danger'
+      : 'border-accent bg-accent-soft text-accent'
   return (
     <button
       type="button"
@@ -87,9 +127,7 @@ function Chip({
       onClick={() => onToggle(!selected)}
       className={[
         'min-h-9 rounded-full border px-3 text-xs transition-colors',
-        selected
-          ? 'border-accent bg-accent/10 text-accent'
-          : 'border-foreground/20 text-foreground/70',
+        selected ? selectedClass : 'border-field-border text-muted',
       ].join(' ')}
     >
       {label}
@@ -99,33 +137,51 @@ function Chip({
 
 type CheckInFormProps = {
   availableMinutesDefault: number
+  initial?: DailyCheckIn
   onSubmit: (checkIn: DailyCheckIn) => void
+  onCancel?: () => void
 }
 
 export function CheckInForm({
   availableMinutesDefault,
+  initial,
   onSubmit,
+  onCancel,
 }: CheckInFormProps) {
   const { t } = useTranslation()
-  const [pain, setPain] = useState(0)
-  const [fatigue, setFatigue] = useState(2)
-  const [stiffness, setStiffness] = useState(2)
-  const [minutes, setMinutes] = useState(availableMinutesDefault)
-  const [activityKind, setActivityKind] = useState<ActivityKind | 'none'>(
-    'none',
+  const [pain, setPain] = useState(initial ? scoreToLevel(initial.pain) : 1)
+  const [fatigue, setFatigue] = useState(
+    initial ? scoreToLevel(initial.fatigue) : 2,
   )
-  const [startsIn, setStartsIn] = useState(120)
-  const [redFlags, setRedFlags] = useState<RedFlagId[]>([])
-  const [painRegions, setPainRegions] = useState<BodyRegion[]>([])
-  const [domsRegions, setDomsRegions] = useState<BodyRegion[]>([])
+  const [stiffness, setStiffness] = useState(
+    initial ? scoreToLevel(initial.stiffness) : 2,
+  )
+  const [minutes, setMinutes] = useState(
+    initial?.availableMinutes ?? availableMinutesDefault,
+  )
+  const [activityKind, setActivityKind] = useState<ActivityKind | 'none'>(
+    initial?.nextActivity?.kind ?? 'none',
+  )
+  const [startsIn, setStartsIn] = useState(
+    initial?.nextActivity?.startsInMinutes ?? 120,
+  )
+  const [redFlags, setRedFlags] = useState<RedFlagId[]>(
+    (initial?.redFlags as RedFlagId[] | undefined) ?? [],
+  )
+  const [painRegions, setPainRegions] = useState<BodyRegion[]>(
+    initial?.painRegions ?? [],
+  )
+  const [domsRegions, setDomsRegions] = useState<BodyRegion[]>(
+    initial?.domsRegions ?? [],
+  )
 
   function submit() {
     onSubmit({
-      id: newId(),
-      createdAt: new Date().toISOString(),
-      stiffness,
-      fatigue,
-      pain,
+      id: initial?.id ?? newId(),
+      createdAt: initial?.createdAt ?? nowIso(),
+      stiffness: levelToScore(stiffness),
+      fatigue: levelToScore(fatigue),
+      pain: levelToScore(pain),
       painRegions,
       domsRegions,
       redFlags: [...redFlags],
@@ -138,39 +194,44 @@ export function CheckInForm({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-md border border-foreground/10 p-4">
+    <div className="flex flex-col gap-3 rounded-md border border-border p-4">
       <div>
         <h2 className="text-lg font-medium">{t('checkIn.title')}</h2>
-        <p className="text-xs text-foreground/60">{t('checkIn.help')}</p>
+        <p className="text-xs text-muted">{t('checkIn.help')}</p>
       </div>
 
-      <NumberField
+      <LevelSlider
         id="pain"
         label={t('checkIn.pain')}
         value={pain}
         onChange={setPain}
       />
-      <NumberField
+      <LevelSlider
         id="fatigue"
         label={t('checkIn.fatigue')}
         value={fatigue}
         onChange={setFatigue}
       />
-      <NumberField
+      <LevelSlider
         id="stiffness"
         label={t('checkIn.stiffness')}
         value={stiffness}
         onChange={setStiffness}
       />
-      <NumberField
-        id="minutes"
-        label={t('checkIn.availableMinutes')}
-        value={minutes}
-        min={MIN_MINUTES}
-        max={MAX_MINUTES}
-        step={5}
-        onChange={setMinutes}
-      />
+
+      <label className="flex flex-col gap-1 text-sm" htmlFor="minutes">
+        <span>{t('checkIn.availableMinutes')}</span>
+        <input
+          id="minutes"
+          type="number"
+          min={MIN_MINUTES}
+          max={MAX_MINUTES}
+          step={5}
+          value={minutes}
+          onChange={(event) => setMinutes(Number(event.target.value))}
+          className="w-32 rounded border border-field-border bg-surface px-2 py-1 tabular-nums text-foreground"
+        />
+      </label>
 
       <label className="flex flex-col gap-1 text-sm" htmlFor="activity">
         <span>{t('checkIn.nextActivity')}</span>
@@ -180,7 +241,7 @@ export function CheckInForm({
           onChange={(event) =>
             setActivityKind(event.target.value as ActivityKind | 'none')
           }
-          className="rounded border border-foreground/20 bg-surface px-2 py-1 text-foreground"
+          className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
         >
           <option value="none">—</option>
           {ACTIVITY_KINDS.map((kind) => (
@@ -241,15 +302,14 @@ export function CheckInForm({
 
       <fieldset className="flex flex-col gap-2">
         <legend className="text-sm font-medium">{t('checkIn.redFlags')}</legend>
-        <p className="text-xs text-foreground/60">
-          {t('checkIn.redFlagsHelp')}
-        </p>
+        <p className="text-xs text-muted">{t('checkIn.redFlagsHelp')}</p>
         <div className="flex flex-wrap gap-2">
           {RED_FLAGS.map((flag) => (
             <Chip
               key={flag}
               label={t(`enums.redFlags.${flag}`)}
               selected={redFlags.includes(flag)}
+              tone="danger"
               onToggle={(selected) =>
                 setRedFlags((current) => toggle(current, flag, selected))
               }
@@ -258,9 +318,16 @@ export function CheckInForm({
         </div>
       </fieldset>
 
-      <Button variant="primary" onPress={submit}>
-        {t('checkIn.submit')}
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button variant="primary" onPress={submit}>
+          {t('checkIn.submit')}
+        </Button>
+        {onCancel ? (
+          <Button variant="tertiary" size="sm" onPress={onCancel}>
+            {t('checkIn.cancel')}
+          </Button>
+        ) : null}
+      </div>
     </div>
   )
 }

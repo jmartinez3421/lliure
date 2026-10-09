@@ -13,6 +13,8 @@ export const shoulderExercises: Exercise[] = [
     aliases: ['círculos controlados de hombro'],
     summary: {
       es: 'Exploración activa del rango de hombro con control.',
+      ca: "Exploració activa del rang d'espatlla amb control.",
+      en: 'Active exploration of shoulder range with control.',
     },
     regions: ['shoulder-scapula'],
     movements: ['overhead', 'rotation'],
@@ -27,17 +29,33 @@ export const shoulderExercises: Exercise[] = [
         'Incluye rotación externa en la parte alta y flexión del codo.',
         'Mantén el resto del cuerpo quieto.',
       ],
+      ca: [
+        'Dibuixa el cercle més ampli possible amb el braç, lent.',
+        'Inclou rotació externa a la part alta i flexió del colze.',
+        'Mantén la resta del cos quiet.',
+      ],
+      en: [
+        'Draw the widest possible circle with the arm, slowly.',
+        'Include external rotation at the top and elbow flexion.',
+        'Keep the rest of the body still.',
+      ],
     },
     cues: {
       es: ['Rango cómodo y controlado.', 'Sin compensar con el tronco.'],
+      ca: ['Rang còmode i controlat.', 'Sense compensar amb el tronc.'],
+      en: ['Comfortable, controlled range.', 'No compensating with the torso.'],
     },
     commonMistakes: {
       es: ['Ir rápido.', 'Arquear la espalda para subir más.'],
+      ca: ['Anar de pressa.', "Arquejar l'esquena per pujar més."],
+      en: ['Rushing.', 'Arching the back to go higher.'],
     },
     regressions: [],
     progressions: ['wall-slide-liftoff'],
     stopSignals: {
       es: ['Dolor o pinzamiento en el hombro.'],
+      ca: ["Dolor o impingement a l'espatlla."],
+      en: ['Shoulder pain or pinching.'],
     },
     contraindicationTags: ['acute-shoulder-pain'],
     defaultPrescription: {
@@ -50,6 +68,17 @@ export const shoulderExercises: Exercise[] = [
       targetRpe: [2, 3],
     },
     evidence: [{ level: 'expert-practice' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/playlist?list=PLSx-k42dXliVlSkOaE0qz5CUBiVyXttoo',
+        source: 'All CARs playlist',
+        type: 'playlist',
+        status: 'candidate',
+        note: {
+          es: 'Playlist centrada en CARs; enlace provisional hasta elegir un vídeo concreto.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -64,6 +93,8 @@ export const shoulderExercises: Exercise[] = [
     aliases: ['wall slide'],
     summary: {
       es: 'Control escapular y flexión de hombro contra la pared.',
+      ca: "Control escapular i flexió d'espatlla contra la paret.",
+      en: 'Scapular control and shoulder flexion against the wall.',
     },
     regions: ['shoulder-scapula'],
     movements: ['overhead', 'pull'],
@@ -78,17 +109,33 @@ export const shoulderExercises: Exercise[] = [
         'Desliza hacia arriba manteniendo el contacto y las costillas abajo.',
         'En la parte alta, separa ligeramente las manos de la pared y vuelve.',
       ],
+      ca: [
+        'Recolza avantbraços i mans a la paret davant teu.',
+        'Llisca cap amunt mantenint el contacte i les costelles avall.',
+        'A la part alta, separa lleugerament les mans de la paret i torna.',
+      ],
+      en: [
+        'Place your forearms and hands on the wall in front of you.',
+        'Slide up keeping contact and the ribs down.',
+        'At the top, lift the hands slightly off the wall and return.',
+      ],
     },
     cues: {
       es: ['Costillas abajo.', 'Hombros lejos de las orejas.'],
+      ca: ['Costelles avall.', 'Espatlles lluny de les orelles.'],
+      en: ['Ribs down.', 'Shoulders away from the ears.'],
     },
     commonMistakes: {
       es: ['Arquear la lumbar.', 'Encoger los hombros.'],
+      ca: ['Arquejar la lumbar.', 'Encorbar les espatlles.'],
+      en: ['Arching the low back.', 'Shrugging the shoulders.'],
     },
     regressions: ['shoulder-car'],
     progressions: ['scapular-pull-up'],
     stopSignals: {
       es: ['Pinzamiento o dolor en el hombro.'],
+      ca: ["Impingement o dolor a l'espatlla."],
+      en: ['Shoulder pinching or pain.'],
     },
     contraindicationTags: ['acute-shoulder-pain'],
     defaultPrescription: {
@@ -101,6 +148,17 @@ export const shoulderExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'low' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=QvhbxEUDDf0',
+        source: 'YouTube',
+        type: 'video',
+        status: 'needs-review',
+        note: {
+          es: 'Se centra en wall shoulder CARs; aproximación, no es un wall slide liftoff puro.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -115,6 +173,8 @@ export const shoulderExercises: Exercise[] = [
     aliases: ['rotación externa'],
     summary: {
       es: 'Fuerza del manguito rotador con banda elástica.',
+      ca: 'Força del manegot rotador amb banda elàstica.',
+      en: 'Rotator cuff strength with a resistance band.',
     },
     regions: ['shoulder-scapula'],
     movements: ['rotation', 'pull'],
@@ -129,17 +189,33 @@ export const shoulderExercises: Exercise[] = [
         'Rota el antebrazo hacia fuera sin separar el codo.',
         'Vuelve de forma lenta y controlada.',
       ],
+      ca: [
+        'Amb el colze enganxat al cos a 90°, subjecta la banda.',
+        "Rota l'avantbraç cap enfora sense separar el colze.",
+        'Torna de manera lenta i controlada.',
+      ],
+      en: [
+        'With the elbow tucked to the body at 90°, hold the band.',
+        'Rotate the forearm outward without moving the elbow.',
+        'Return slowly and under control.',
+      ],
     },
     cues: {
       es: ['Codo fijo en el costado.', 'Movimiento solo del antebrazo.'],
+      ca: ['Colze fix al costat.', "Moviment només de l'avantbraç."],
+      en: ['Elbow fixed at the side.', 'Only the forearm moves.'],
     },
     commonMistakes: {
       es: ['Separar el codo.', 'Usar demasiada tensión.'],
+      ca: ['Separar el colze.', 'Fer servir massa tensió.'],
+      en: ['Letting the elbow drift.', 'Using too much tension.'],
     },
     regressions: [],
     progressions: [],
     stopSignals: {
       es: ['Dolor en la parte delantera del hombro.'],
+      ca: ["Dolor a la part davantera de l'espatlla."],
+      en: ['Pain at the front of the shoulder.'],
     },
     contraindicationTags: ['acute-shoulder-pain'],
     defaultPrescription: {
@@ -152,6 +228,17 @@ export const shoulderExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'low' }],
+    externalResources: [
+      {
+        url: 'https://www.uhs.nhs.uk/departments/trauma-and-orthopaedics/shoulders/patient-information/rotator-cuff-repair/rotator-cuff-repair-exercises',
+        source: 'University Hospital Southampton',
+        type: 'hospital-patient-info',
+        status: 'validated',
+        note: {
+          es: 'Incluye rotación externa de pie con codo a 90° y control escapular.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -166,6 +253,8 @@ export const shoulderExercises: Exercise[] = [
     aliases: ['scap pull-up'],
     summary: {
       es: 'Control activo de escápula colgado de la barra.',
+      ca: "Control actiu d'escàpula penjat de la barra.",
+      en: 'Active scapular control hanging from the bar.',
     },
     regions: ['shoulder-scapula'],
     movements: ['pull'],
@@ -180,17 +269,33 @@ export const shoulderExercises: Exercise[] = [
         'Sin doblar los codos, lleva las escápulas hacia abajo y atrás.',
         'Baja de forma controlada.',
       ],
+      ca: [
+        "Penga't de la barra amb els braços estesos.",
+        'Sense doblegar els colzes, porta les escàpules avall i enrere.',
+        'Baixa de manera controlada.',
+      ],
+      en: [
+        'Hang from the bar with straight arms.',
+        'Without bending the elbows, pull the shoulder blades down and back.',
+        'Lower under control.',
+      ],
     },
     cues: {
       es: ['Codos estirados.', 'Cuello relajado.'],
+      ca: ['Colzes estesos.', 'Coll relaxat.'],
+      en: ['Elbows straight.', 'Neck relaxed.'],
     },
     commonMistakes: {
       es: ['Doblar los codos.', 'Encoger los hombros hacia las orejas.'],
+      ca: ['Doblegar els colzes.', 'Encorbar les espatlles cap a les orelles.'],
+      en: ['Bending the elbows.', 'Shrugging the shoulders to the ears.'],
     },
     regressions: ['wall-slide-liftoff'],
     progressions: [],
     stopSignals: {
       es: ['Dolor en el hombro o en el codo.'],
+      ca: ["Dolor a l'espatlla o al colze."],
+      en: ['Shoulder or elbow pain.'],
     },
     contraindicationTags: ['acute-shoulder-pain'],
     defaultPrescription: {
@@ -203,6 +308,152 @@ export const shoulderExercises: Exercise[] = [
       targetRpe: [4, 6],
     },
     evidence: [{ level: 'expert-practice' }],
+    externalResources: [
+      {
+        url: 'https://www.rehabhero.ca/exercise/category/Scapula',
+        source: 'Rehab Hero',
+        type: 'exercise-category',
+        status: 'validated',
+        note: { es: 'Categoría de escápula con drills específicos.' },
+      },
+    ],
+    media: [],
+  },
+  {
+    id: 'prone-y-raise',
+    slug: 'prone-y-raise',
+    version: 1,
+    name: {
+      es: 'Y boca abajo',
+      ca: 'Y bocaterrosa',
+      en: 'Prone Y raise',
+    },
+    aliases: ['prone y', 'y-raise'],
+    summary: {
+      es: 'Trabajo activo de escápula y manguito en diagonal.',
+      ca: "Treball actiu d'escàpula i manegot en diagonal.",
+      en: 'Active scapular and cuff work in a Y diagonal.',
+    },
+    regions: ['shoulder-scapula', 'thoracic-spine'],
+    movements: ['pull', 'overhead'],
+    methods: ['isometric'],
+    goals: ['scapular-control', 'shoulder-flexion', 'end-range-strength'],
+    sports: ['crossfit', 'mma'],
+    timing: ['dedicated', 'morning'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'Túmbate boca abajo con la frente apoyada.',
+        'Lleva los brazos en diagonal (forma de Y) despegando del suelo.',
+        'Sostén un instante y baja despacio.',
+      ],
+      ca: [
+        "Estira't bocaterrosa amb el front recolzat.",
+        'Porta els braços en diagonal (forma de Y) separant-los del terra.',
+        'Aguanta un instant i baixa a poc a poc.',
+      ],
+      en: [
+        'Lie face down with the forehead supported.',
+        'Lift the arms in a diagonal (Y shape) off the floor.',
+        'Hold briefly and lower slowly.',
+      ],
+    },
+    cues: {
+      es: ['Hombros lejos de las orejas.', 'Sin encoger el cuello.'],
+      ca: ['Espatlles lluny de les orelles.', 'Sense encongir el coll.'],
+      en: ['Shoulders away from the ears.', 'No shrugging the neck.'],
+    },
+    commonMistakes: {
+      es: ['Subir con impulso.', 'Arquear la lumbar.'],
+      ca: ['Pujar amb impuls.', 'Arquejar la lumbar.'],
+      en: ['Lifting with momentum.', 'Arching the low back.'],
+    },
+    regressions: ['wall-slide-liftoff'],
+    progressions: ['scapular-pull-up'],
+    stopSignals: {
+      es: ['Dolor en el hombro al elevar el brazo.'],
+      ca: ['Dolor a l’espatlla en elevar el braç.'],
+      en: ['Shoulder pain when lifting the arm.'],
+    },
+    contraindicationTags: ['acute-shoulder-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 8,
+      unit: 'reps',
+      perSide: false,
+      restSeconds: 40,
+      targetRpe: [3, 5],
+    },
+    evidence: [{ level: 'expert-practice' }],
+    media: [],
+  },
+  {
+    id: 'sleeper-stretch',
+    slug: 'sleeper-stretch',
+    version: 1,
+    name: {
+      es: 'Estiramiento del dormilón',
+      ca: 'Estirament del dorment',
+      en: 'Sleeper stretch',
+    },
+    aliases: ['posterior shoulder stretch'],
+    summary: {
+      es: 'Estiramiento suave de la parte posterior del hombro.',
+      ca: "Estirament suau de la part posterior de l'espatlla.",
+      en: 'Gentle stretch of the back of the shoulder.',
+    },
+    regions: ['shoulder-scapula'],
+    movements: ['rotation'],
+    methods: ['static'],
+    goals: ['shoulder-external-rotation'],
+    sports: ['crossfit', 'mma', 'kickboxing'],
+    timing: ['post-workout', 'dedicated'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'Túmbate de lado con el hombro de abajo y el codo a 90°.',
+        'Con la otra mano, empuja el antebrazo hacia el suelo suavemente.',
+        'Mantén sin dolor y cambia de lado.',
+      ],
+      ca: [
+        "Estira't de costat amb l'espatlla de sota i el colze a 90°.",
+        "Amb l'altra mà, empeny l'avantbraç cap al terra suaument.",
+        'Mantén sense dolor i canvia de costat.',
+      ],
+      en: [
+        'Lie on your side with the lower shoulder and the elbow at 90°.',
+        'With the other hand, gently push the forearm toward the floor.',
+        'Hold without pain and switch sides.',
+      ],
+    },
+    cues: {
+      es: ['Presión suave.', 'El codo no se despega.'],
+      ca: ['Pressió suau.', 'El colze no es desenganxa.'],
+      en: ['Gentle pressure.', 'The elbow stays pinned.'],
+    },
+    commonMistakes: {
+      es: ['Forzar el rango.', 'Hacer palanca con dolor.'],
+      ca: ['Forçar el rang.', 'Fer palanca amb dolor.'],
+      en: ['Forcing range.', 'Cranking into pain.'],
+    },
+    regressions: ['wrist-car'],
+    progressions: [],
+    stopSignals: {
+      es: ['Dolor o pinzamiento en el hombro.'],
+      ca: ['Dolor o pinçament a l’espatlla.'],
+      en: ['Shoulder pain or pinching.'],
+    },
+    contraindicationTags: ['acute-shoulder-pain'],
+    defaultPrescription: {
+      mode: 'duration',
+      sets: 2,
+      value: 25,
+      unit: 'seconds',
+      perSide: true,
+      restSeconds: 15,
+    },
+    evidence: [{ level: 'low' }],
     media: [],
   },
 ]

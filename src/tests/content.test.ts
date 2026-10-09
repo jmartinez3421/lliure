@@ -16,9 +16,9 @@ describe('content manifest', () => {
     expect(errors).toEqual([])
   })
 
-  it('ships 21 exercises and 8 routines', () => {
-    expect(contentManifest.exercises).toHaveLength(21)
-    expect(contentManifest.routines).toHaveLength(8)
+  it('ships the expected exercise and routine counts', () => {
+    expect(contentManifest.exercises).toHaveLength(40)
+    expect(contentManifest.routines).toHaveLength(13)
   })
 
   it('flags a routine that references a missing exercise', () => {
@@ -68,5 +68,26 @@ describe('content manifest', () => {
 
     const codes = validateContent(faulty).map((issue) => issue.code)
     expect(codes).toContain('prescription-mode-mismatch')
+  })
+
+  it('has no banned editorial language', () => {
+    const codes = validateContent(contentManifest).map((issue) => issue.code)
+    expect(codes).not.toContain('banned-language')
+  })
+
+  it('flags banned editorial language', () => {
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        {
+          ...first(contentManifest.exercises),
+          summary: { es: 'Ayuda a desbloquear la cadera.' },
+        },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'banned-language',
+    )
   })
 })

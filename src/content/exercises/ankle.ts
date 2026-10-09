@@ -13,6 +13,8 @@ export const ankleExercises: Exercise[] = [
     aliases: ['knee to wall', 'dorsiflexión en pared'],
     summary: {
       es: 'Movilidad dinámica de dorsiflexión de tobillo con el talón apoyado.',
+      ca: 'Mobilitat dinàmica de dorsiflexió de turmell amb el taló recolzat.',
+      en: 'Dynamic ankle dorsiflexion mobility with the heel down.',
     },
     regions: ['ankle-foot'],
     movements: ['gait', 'squat'],
@@ -27,17 +29,33 @@ export const ankleExercises: Exercise[] = [
         'Lleva la rodilla hacia la pared sin levantar el talón.',
         'Vuelve de forma controlada.',
       ],
+      ca: [
+        'Col·loca el peu a la paret amb el taló recolzat a terra.',
+        'Porta el genoll cap a la paret sense aixecar el taló.',
+        'Torna de manera controlada.',
+      ],
+      en: [
+        'Place the foot against the wall with the heel on the floor.',
+        'Drive the knee toward the wall without lifting the heel.',
+        'Return under control.',
+      ],
     },
     cues: {
       es: ['Talón pegado al suelo.', 'Rodilla en línea con el segundo dedo.'],
+      ca: ['Taló enganxat a terra.', 'Genoll en línia amb el segon dit.'],
+      en: ['Heel glued to the floor.', 'Knee in line with the second toe.'],
     },
     commonMistakes: {
       es: ['Levantar el talón.', 'Girar el pie hacia fuera para ganar rango.'],
+      ca: ['Aixecar el taló.', 'Girar el peu cap enfora per guanyar rang.'],
+      en: ['Lifting the heel.', 'Turning the foot out to gain range.'],
     },
     regressions: [],
     progressions: ['ankle-dorsiflexion-isometric'],
     stopSignals: {
       es: ['Dolor punzante en la parte delantera del tobillo.'],
+      ca: ['Dolor punxant a la part davantera del turmell.'],
+      en: ['Sharp pain at the front of the ankle.'],
     },
     contraindicationTags: ['acute-ankle-pain'],
     defaultPrescription: {
@@ -50,6 +68,17 @@ export const ankleExercises: Exercise[] = [
       targetRpe: [2, 4],
     },
     evidence: [{ level: 'moderate' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
+        source: 'Body Fix Exercises',
+        type: 'video',
+        status: 'validated',
+        note: {
+          es: 'El vídeo incluye el test rodilla-a-pared a partir de 0:21 y explica la mecánica sin levantar el talón.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -64,6 +93,8 @@ export const ankleExercises: Exercise[] = [
     aliases: ['sóleo en pared', 'soleus'],
     summary: {
       es: 'Estiramiento estático del sóleo con la rodilla flexionada.',
+      ca: 'Estirament estàtic del soli amb el genoll flexionat.',
+      en: 'Static soleus stretch with the knee bent.',
     },
     regions: ['ankle-foot'],
     movements: ['gait'],
@@ -78,17 +109,33 @@ export const ankleExercises: Exercise[] = [
         'Flexiona la rodilla de atrás manteniendo el talón en el suelo.',
         'Sostén hasta notar tensión, sin dolor.',
       ],
+      ca: [
+        'Recolza les mans a la paret i fes un pas enrere.',
+        'Flexiona el genoll del darrere mantenint el taló a terra.',
+        'Aguanta fins a notar tensió, sense dolor.',
+      ],
+      en: [
+        'Place your hands on the wall and step back.',
+        'Bend the back knee keeping the heel on the floor.',
+        'Hold until you feel tension, not pain.',
+      ],
     },
     cues: {
       es: ['Rodilla doblada.', 'Talón sin despegar.'],
+      ca: ['Genoll doblegat.', 'Taló sense desenganxar.'],
+      en: ['Knee bent.', 'Heel stays down.'],
     },
     commonMistakes: {
       es: ['Levantar el talón.', 'Buscar dolor en lugar de tensión.'],
+      ca: ['Aixecar el taló.', 'Buscar dolor en lloc de tensió.'],
+      en: ['Lifting the heel.', 'Chasing pain instead of tension.'],
     },
     regressions: [],
     progressions: ['gastrocnemius-stretch'],
     stopSignals: {
       es: ['Dolor agudo en el tendón de Aquiles.'],
+      ca: ["Dolor agut al tendó d'Aquil·les."],
+      en: ['Sharp pain in the Achilles tendon.'],
     },
     contraindicationTags: ['acute-achilles-pain'],
     defaultPrescription: {
@@ -101,6 +148,17 @@ export const ankleExercises: Exercise[] = [
       targetRpe: [2, 4],
     },
     evidence: [{ level: 'high' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
+        source: 'Body Fix Exercises',
+        type: 'video',
+        status: 'validated',
+        note: {
+          es: 'La parte de sóleo aparece sobre 3:00; se enfatiza rodilla flexionada para sesgar el estiramiento al sóleo.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -115,6 +173,8 @@ export const ankleExercises: Exercise[] = [
     aliases: ['gemelo en pared'],
     summary: {
       es: 'Estiramiento estático del gemelo con la rodilla extendida.',
+      ca: 'Estirament estàtic del bessó amb el genoll estès.',
+      en: 'Static gastrocnemius stretch with the knee straight.',
     },
     regions: ['ankle-foot'],
     movements: ['gait'],
@@ -129,17 +189,33 @@ export const ankleExercises: Exercise[] = [
         'Mantén la rodilla de atrás extendida y el talón en el suelo.',
         'Sostén hasta notar tensión, sin dolor.',
       ],
+      ca: [
+        'Recolza les mans a la paret i fes un pas enrere.',
+        'Mantén el genoll del darrere estès i el taló a terra.',
+        'Aguanta fins a notar tensió, sense dolor.',
+      ],
+      en: [
+        'Place your hands on the wall and step back.',
+        'Keep the back knee straight and the heel on the floor.',
+        'Hold until you feel tension, not pain.',
+      ],
     },
     cues: {
       es: ['Rodilla estirada.', 'Cadera hacia delante.'],
+      ca: ['Genoll estès.', 'Maluc cap endavant.'],
+      en: ['Knee straight.', 'Hips forward.'],
     },
     commonMistakes: {
       es: ['Bloquear la respiración.', 'Redondear la espalda.'],
+      ca: ['Bloquejar la respiració.', "Arrodonir l'esquena."],
+      en: ['Holding your breath.', 'Rounding the back.'],
     },
     regressions: [],
     progressions: ['soleus-stretch'],
     stopSignals: {
       es: ['Dolor agudo en el tendón de Aquiles.'],
+      ca: ["Dolor agut al tendó d'Aquil·les."],
+      en: ['Sharp pain in the Achilles tendon.'],
     },
     contraindicationTags: ['acute-achilles-pain'],
     defaultPrescription: {
@@ -152,6 +228,17 @@ export const ankleExercises: Exercise[] = [
       targetRpe: [2, 4],
     },
     evidence: [{ level: 'high' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
+        source: 'Body Fix Exercises',
+        type: 'video',
+        status: 'validated',
+        note: {
+          es: 'La parte de gastrocnemio aparece sobre 1:50; rodilla recta para focalizar el gemelo.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -166,6 +253,8 @@ export const ankleExercises: Exercise[] = [
     aliases: ['dorsiflexión activa isométrica'],
     summary: {
       es: 'Fuerza isométrica al final de rango para convertir rango pasivo en control.',
+      ca: 'Força isomètrica al final de rang per convertir rang passiu en control.',
+      en: 'End-range isometric strength to turn passive range into control.',
     },
     regions: ['ankle-foot'],
     movements: ['gait', 'squat'],
@@ -180,17 +269,33 @@ export const ankleExercises: Exercise[] = [
         'Mantén la contracción sin mover la articulación.',
         'Relaja de forma controlada.',
       ],
+      ca: [
+        "Amb el peu recolzat, empeny l'empenya contra una resistència fixa.",
+        "Mantén la contracció sense moure l'articulació.",
+        'Relaxa de manera controlada.',
+      ],
+      en: [
+        'With the foot supported, push the top of the foot against a fixed resistance.',
+        'Hold the contraction without moving the joint.',
+        'Release under control.',
+      ],
     },
     cues: {
       es: ['Sin dolor articular.', 'Respira durante la contracción.'],
+      ca: ['Sense dolor articular.', 'Respira durant la contracció.'],
+      en: ['No joint pain.', 'Breathe during the contraction.'],
     },
     commonMistakes: {
       es: ['Aguantar la respiración.', 'Buscar esfuerzo máximo.'],
+      ca: ['Aguantar la respiració.', 'Buscar esforç màxim.'],
+      en: ['Holding your breath.', 'Going for maximum effort.'],
     },
     regressions: ['knee-to-wall'],
     progressions: [],
     stopSignals: {
       es: ['Dolor punzante o sensación de bloqueo.'],
+      ca: ['Dolor punxant o sensació de bloqueig.'],
+      en: ['Sharp pain or a feeling of locking.'],
     },
     contraindicationTags: ['acute-ankle-pain'],
     defaultPrescription: {
@@ -201,6 +306,155 @@ export const ankleExercises: Exercise[] = [
       perSide: true,
       restSeconds: 30,
       targetRpe: [4, 6],
+    },
+    evidence: [{ level: 'expert-practice' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=S5osfAZ2kSo',
+        source: 'Move More',
+        type: 'video',
+        status: 'validated',
+        note: {
+          es: 'Variantes de dorsiflexión con pulsos e isométricos en lunge y media rodilla.',
+        },
+      },
+    ],
+    media: [],
+  },
+  {
+    id: 'ankle-dorsiflexion-rock',
+    slug: 'ankle-dorsiflexion-rock',
+    version: 1,
+    name: {
+      es: 'Balanceo de dorsiflexión',
+      ca: 'Balanceig de dorsiflexió',
+      en: 'Dorsiflexion rock',
+    },
+    aliases: ['ankle rock', 'rodilla a la pared dinámico'],
+    summary: {
+      es: 'Dorsiflexión dinámica y repetida contra la pared.',
+      ca: 'Dorsiflexió dinàmica i repetida contra la paret.',
+      en: 'Dynamic, repeated dorsiflexion against the wall.',
+    },
+    regions: ['ankle-foot'],
+    movements: ['squat'],
+    methods: ['dynamic'],
+    goals: ['ankle-dorsiflexion'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['morning', 'pre-crossfit', 'dedicated'],
+    equipment: ['wall'],
+    instructions: {
+      es: [
+        'Apoya el pie a un palmo de la pared con el talón en el suelo.',
+        'Lleva la rodilla hacia la pared y vuelve sin despegar el talón.',
+        'Repite de forma rítmica y controlada.',
+      ],
+      ca: [
+        'Recolza el peu a un pam de la paret amb el taló al terra.',
+        'Porta el genoll cap a la paret i torna sense separar el taló.',
+        'Repeteix de manera rítmica i controlada.',
+      ],
+      en: [
+        'Place the foot a hand-width from the wall with the heel down.',
+        'Drive the knee toward the wall and return without lifting the heel.',
+        'Repeat rhythmically and under control.',
+      ],
+    },
+    cues: {
+      es: ['Talón pegado al suelo.', 'Rodilla alineada con el pie.'],
+      ca: ['Taló enganxat al terra.', 'Genoll alineat amb el peu.'],
+      en: ['Heel glued to the floor.', 'Knee aligned with the foot.'],
+    },
+    commonMistakes: {
+      es: ['Levantar el talón.', 'Girar el pie hacia fuera.'],
+      ca: ['Aixecar el taló.', 'Girar el peu cap enfora.'],
+      en: ['Lifting the heel.', 'Turning the foot out.'],
+    },
+    regressions: ['ankle-dorsiflexion-isometric'],
+    progressions: ['knee-to-wall'],
+    stopSignals: {
+      es: ['Dolor en el frontal del tobillo o en el tendón.'],
+      ca: ['Dolor a la part frontal del turmell o al tendó.'],
+      en: ['Pain at the front of the ankle or in the tendon.'],
+    },
+    contraindicationTags: ['acute-ankle-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 12,
+      unit: 'reps',
+      perSide: true,
+      restSeconds: 15,
+      targetRpe: [2, 4],
+    },
+    evidence: [{ level: 'low' }],
+    media: [],
+  },
+  {
+    id: 'ankle-circle',
+    slug: 'ankle-circle',
+    version: 1,
+    name: {
+      es: 'Círculos de tobillo',
+      ca: 'Cercles de turmell',
+      en: 'Ankle circles',
+    },
+    aliases: ['ankle CAR'],
+    summary: {
+      es: 'Exploración activa del rango del tobillo en círculos.',
+      ca: 'Exploració activa del rang del turmell en cercles.',
+      en: 'Active ankle range exploration in circles.',
+    },
+    regions: ['ankle-foot'],
+    movements: ['rotation'],
+    methods: ['car'],
+    goals: ['ankle-dorsiflexion', 'general-mobility'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['morning', 'pre-crossfit', 'dedicated'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'Sentado o de pie, levanta ligeramente un pie.',
+        'Dibuja círculos lentos y amplios con el tobillo.',
+        'Cambia de sentido y de pie.',
+      ],
+      ca: [
+        'Assegut o dempeus, aixeca lleugerament un peu.',
+        'Dibuixa cercles lents i amplis amb el turmell.',
+        'Canvia de sentit i de peu.',
+      ],
+      en: [
+        'Sitting or standing, lift one foot slightly.',
+        'Draw slow, wide circles with the ankle.',
+        'Reverse direction and switch feet.',
+      ],
+    },
+    cues: {
+      es: ['Movimiento lento.', 'Sin dolor en el tobillo.'],
+      ca: ['Moviment lent.', 'Sense dolor al turmell.'],
+      en: ['Slow movement.', 'No ankle pain.'],
+    },
+    commonMistakes: {
+      es: ['Ir rápido.', 'Mover la rodilla en lugar del tobillo.'],
+      ca: ['Anar de pressa.', 'Moure el genoll en lloc del turmell.'],
+      en: ['Rushing.', 'Moving the knee instead of the ankle.'],
+    },
+    regressions: [],
+    progressions: ['ankle-dorsiflexion-rock'],
+    stopSignals: {
+      es: ['Dolor o pinchazo en el tobillo.'],
+      ca: ['Dolor o punxada al turmell.'],
+      en: ['Ankle pain or a stabbing sensation.'],
+    },
+    contraindicationTags: ['acute-ankle-pain'],
+    defaultPrescription: {
+      mode: 'reps',
+      sets: 2,
+      value: 6,
+      unit: 'reps',
+      perSide: true,
+      restSeconds: 10,
+      targetRpe: [1, 3],
     },
     evidence: [{ level: 'expert-practice' }],
     media: [],

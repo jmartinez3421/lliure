@@ -1,11 +1,12 @@
 import { Button } from '@heroui/react'
+import { motion } from 'framer-motion'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
+import { pageVariants } from '@/components/motion/variants'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
-import { routines } from '@/content'
+import { SET_REST_OPTIONS } from '@/domain/profile/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
-import { localize } from '@/domain/shared/localized'
 import type {
   BodyRegion,
   Equipment,
@@ -99,7 +100,7 @@ type CheckRowProps = {
 
 function CheckRow({ id, label, checked, onChange, children }: CheckRowProps) {
   return (
-    <div className="flex items-center gap-3 rounded-md border border-foreground/10 p-3">
+    <div className="flex items-center gap-3 rounded-md border border-border p-3">
       <input
         id={id}
         type="checkbox"
@@ -141,8 +142,8 @@ function DayToggle({
       className={[
         'min-h-11 rounded-md border px-3 text-sm transition-colors disabled:opacity-40',
         selected
-          ? 'border-accent bg-accent/10 text-accent'
-          : 'border-foreground/20 text-foreground/80',
+          ? 'border-accent bg-accent-soft text-accent'
+          : 'border-field-border text-muted',
       ].join(' ')}
     >
       {label}
@@ -154,7 +155,7 @@ function SectionHeader({ title, help }: { title: string; help: string }) {
   return (
     <div className="flex flex-col gap-1">
       <h2 className="text-xl font-semibold">{title}</h2>
-      <p className="text-sm text-foreground/60">{help}</p>
+      <p className="text-sm text-muted">{help}</p>
     </div>
   )
 }
@@ -193,11 +194,6 @@ export function OnboardingPage() {
     [draft],
   )
 
-  const routineNames = useMemo(
-    () => new Map(routines.map((routine) => [routine.id, routine.name])),
-    [],
-  )
-
   function update(partial: Partial<OnboardingDraft>) {
     setDraft((current) => ({ ...current, ...partial }))
   }
@@ -228,7 +224,7 @@ export function OnboardingPage() {
               title={t('onboarding.welcome.title')}
               help={t('onboarding.welcome.body')}
             />
-            <p className="text-xs text-foreground/50">{t('app.disclaimer')}</p>
+            <p className="text-xs text-muted">{t('app.disclaimer')}</p>
             <CheckRow
               id="accept-purpose"
               label={t('onboarding.welcome.accept')}
@@ -258,28 +254,47 @@ export function OnboardingPage() {
                 }
               >
                 {draft.sports.includes(sport) ? (
-                  <span className="flex items-center gap-2 text-xs text-foreground/60">
-                    <input
-                      type="number"
-                      min={1}
-                      max={7}
-                      value={draft.weeklySessions[sport]}
-                      aria-label={`${t(`enums.sports.${sport}`)} ${t('onboarding.perWeek', { count: draft.weeklySessions[sport] })}`}
-                      onChange={(event) =>
-                        update({
+                  <span className="flex items-center gap-2 text-muted">
+                    <button
+                      type="button"
+                      aria-label={`${t('onboarding.decrease')} ${t(`enums.sports.${sport}`)}`}
+                      onClick={() =>
+                        setDraft((current) => ({
+                          ...current,
                           weeklySessions: {
-                            ...draft.weeklySessions,
-                            [sport]: clamp(Number(event.target.value), 1, 7),
+                            ...current.weeklySessions,
+                            [sport]: Math.max(
+                              1,
+                              current.weeklySessions[sport] - 1,
+                            ),
                           },
-                        })
+                        }))
                       }
-                      className="w-14 rounded border border-foreground/20 bg-surface px-1 py-1 text-center text-foreground"
-                    />
-                    <span>
+                      className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
+                    >
+                      −
+                    </button>
+                    <span className="w-20 text-center text-sm tabular-nums text-foreground">
                       {t('onboarding.perWeek', {
                         count: draft.weeklySessions[sport],
                       })}
                     </span>
+                    <button
+                      type="button"
+                      aria-label={`${t('onboarding.increase')} ${t(`enums.sports.${sport}`)}`}
+                      onClick={() =>
+                        setDraft((current) => ({
+                          ...current,
+                          weeklySessions: {
+                            ...current.weeklySessions,
+                            [sport]: current.weeklySessions[sport] + 1,
+                          },
+                        }))
+                      }
+                      className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
+                    >
+                      +
+                    </button>
                   </span>
                 ) : null}
               </CheckRow>
@@ -294,46 +309,42 @@ export function OnboardingPage() {
               title={t('onboarding.schedule.title')}
               help={t('onboarding.schedule.help')}
             />
-            <p className="text-sm font-medium">
-              {t('onboarding.schedule.trainingDays')}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {WEEKDAYS.map((day) => (
-                <DayToggle
+            {WEEKDAYS.map((day) => {
+              const dayActivities = draft.weeklySchedule[day] ?? []
+              return (
+                <div
                   key={day}
-                  day={`training-${day}`}
-                  label={t(`enums.weekdays.${day}`)}
-                  selected={draft.trainingDays.includes(day)}
-                  onToggle={(selected) =>
-                    update({
-                      trainingDays: toggleIn(draft.trainingDays, day, selected),
-                    })
-                  }
-                />
-              ))}
-            </div>
-            <p className="text-sm font-medium">
-              {t('onboarding.schedule.doubleDays')}{' '}
-              <span className="text-foreground/50">
-                ({t('onboarding.optional')})
-              </span>
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {WEEKDAYS.map((day) => (
-                <DayToggle
-                  key={day}
-                  day={`double-${day}`}
-                  label={t(`enums.weekdays.${day}`)}
-                  selected={draft.doubleDays.includes(day)}
-                  disabled={!draft.trainingDays.includes(day)}
-                  onToggle={(selected) =>
-                    update({
-                      doubleDays: toggleIn(draft.doubleDays, day, selected),
-                    })
-                  }
-                />
-              ))}
-            </div>
+                  className="flex flex-col gap-2 rounded-md border border-border p-3"
+                >
+                  <span className="text-sm font-medium">
+                    {t(`enums.weekdays.${day}`)}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {draft.sports.map((sport) => (
+                      <DayToggle
+                        key={sport}
+                        day={`${day}-${sport}`}
+                        label={t(`enums.sports.${sport}`)}
+                        selected={dayActivities.includes(sport)}
+                        onToggle={(selected) =>
+                          update({
+                            weeklySchedule: {
+                              ...draft.weeklySchedule,
+                              [day]: toggleIn(dayActivities, sport, selected),
+                            },
+                          })
+                        }
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs text-muted">
+                    {dayActivities.length === 0
+                      ? t('onboarding.schedule.rest')
+                      : ''}
+                  </span>
+                </div>
+              )
+            })}
           </div>
         )
 
@@ -433,9 +444,30 @@ export function OnboardingPage() {
                     ),
                   })
                 }
-                className="w-24 rounded border border-foreground/20 bg-surface px-2 py-1 text-foreground"
+                className="w-24 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
               />
             </label>
+            <div className="flex flex-col gap-1 text-sm">
+              <span>{t('onboarding.preferences.setRest')}</span>
+              <div className="flex flex-wrap gap-2">
+                {SET_REST_OPTIONS.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={draft.setRestSeconds === value}
+                    onClick={() => update({ setRestSeconds: value })}
+                    className={[
+                      'min-h-9 rounded-full border px-3 text-sm tabular-nums transition-colors',
+                      draft.setRestSeconds === value
+                        ? 'border-accent bg-accent-soft text-accent'
+                        : 'border-field-border text-muted',
+                    ].join(' ')}
+                  >
+                    {value} {t('units.seconds')}
+                  </button>
+                ))}
+              </div>
+            </div>
             <CheckRow
               id="reminder"
               label={t('onboarding.preferences.reminder')}
@@ -452,7 +484,7 @@ export function OnboardingPage() {
                 onChange={(event) =>
                   update({ reminderTime: event.target.value })
                 }
-                className="w-32 rounded border border-foreground/20 bg-surface px-2 py-1 text-foreground disabled:opacity-40"
+                className="w-32 rounded border border-field-border bg-surface px-2 py-1 text-foreground disabled:opacity-40"
               />
             </label>
           </div>
@@ -465,7 +497,7 @@ export function OnboardingPage() {
               title={t('onboarding.assessment.title')}
               help={t('onboarding.assessment.help')}
             />
-            <label className="flex items-center gap-3 rounded-md border border-foreground/10 p-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border border-border p-3 text-sm">
               <input
                 type="radio"
                 name="assessment"
@@ -475,7 +507,7 @@ export function OnboardingPage() {
               />
               {t('onboarding.assessment.skip')}
             </label>
-            <label className="flex items-center gap-3 rounded-md border border-foreground/10 p-3 text-sm">
+            <label className="flex items-center gap-3 rounded-md border border-border p-3 text-sm">
               <input
                 type="radio"
                 name="assessment"
@@ -499,25 +531,22 @@ export function OnboardingPage() {
               {previewPlan.days.map((day) => (
                 <li
                   key={day.day}
-                  className="flex flex-col gap-1 rounded-md border border-foreground/10 p-3"
+                  className="flex flex-col gap-1 rounded-md border border-border p-3"
                 >
                   <span className="text-sm font-medium">
                     {t(`enums.weekdays.${day.day}`)}
                   </span>
-                  <span className="text-xs text-foreground/70">
-                    {day.routineIds.length === 0
-                      ? '—'
-                      : day.routineIds
-                          .map((id) => {
-                            const name = routineNames.get(id)
-                            return name ? localize(name, locale) : id
-                          })
+                  <span className="text-xs text-muted">
+                    {day.activities.length === 0
+                      ? t('onboarding.schedule.rest')
+                      : day.activities
+                          .map((activity) => t(`enums.activities.${activity}`))
                           .join(' · ')}
                   </span>
                 </li>
               ))}
             </ul>
-            <ul className="list-disc pl-5 text-xs text-foreground/60">
+            <ul className="list-disc pl-5 text-xs text-muted">
               {planReasons(draft).map((reason) => (
                 <li key={reason.key}>{t(reason.key, reason.params)}</li>
               ))}
@@ -529,7 +558,7 @@ export function OnboardingPage() {
 
   return (
     <div
-      className="mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-4 bg-background p-4 text-foreground"
+      className="mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-4 p-4 text-foreground"
       style={{
         paddingTop: 'calc(var(--app-safe-top) + 1rem)',
         paddingBottom: 'calc(var(--app-safe-bottom) + 1rem)',
@@ -538,7 +567,7 @@ export function OnboardingPage() {
       <header className="flex items-start justify-between gap-2">
         <div>
           <h1 className="text-lg font-semibold">{t('onboarding.title')}</h1>
-          <p className="text-xs text-foreground/60">
+          <p className="text-xs text-muted">
             {t('onboarding.progress', {
               current: stepIndex + 1,
               total: ONBOARDING_STEPS.length,
@@ -548,7 +577,26 @@ export function OnboardingPage() {
         <LanguageSwitcher />
       </header>
 
-      <div className="flex-1">{renderStep()}</div>
+      <div className="bg-surface-secondary h-1 w-full overflow-hidden rounded-full">
+        <motion.div
+          className="bg-gradient-accent h-full rounded-full"
+          initial={false}
+          animate={{
+            width: `${((stepIndex + 1) / ONBOARDING_STEPS.length) * 100}%`,
+          }}
+          transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+        />
+      </div>
+
+      <motion.div
+        key={stepIndex}
+        variants={pageVariants}
+        initial="hidden"
+        animate="show"
+        className="flex-1"
+      >
+        {renderStep()}
+      </motion.div>
 
       <footer className="flex items-center justify-between gap-2">
         <Button

@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
+import { MotionGlobalConfig } from 'framer-motion'
 import { afterEach } from 'vitest'
+
+// En tests las animaciones son instantáneas: evita la WAAPI de happy-dom.
+MotionGlobalConfig.skipAnimations = true
 
 afterEach(() => {
   cleanup()

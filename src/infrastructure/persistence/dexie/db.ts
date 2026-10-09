@@ -4,6 +4,7 @@ import type {
   AppSettings,
   CustomRoutine,
   Favorite,
+  Reminder,
   Restriction,
   UserProfile,
   WeeklyPlan,
@@ -11,13 +12,17 @@ import type {
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import type { PersistedPlayer } from '@/domain/session/player'
 
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
 
 /** Registro de migraciones aplicadas (forward-only). */
-export const MIGRATIONS = ['001_initial', '002_active_session'] as const
+export const MIGRATIONS = [
+  '001_initial',
+  '002_active_session',
+  '003_reminders',
+] as const
 
 export type SyncMeta = {
   key: string
@@ -39,6 +44,7 @@ export class LliureDatabase extends Dexie {
   restrictions!: Table<Restriction, string>
   settings!: Table<StoredSettings, string>
   activeSessions!: Table<ActiveSessionRecord, string>
+  reminders!: Table<Reminder, string>
   meta!: Table<SyncMeta, string>
 
   constructor(name = 'lliure') {
@@ -61,6 +67,11 @@ export class LliureDatabase extends Dexie {
     // 002_active_session: sesión activa restaurable.
     this.version(2).stores({
       activeSessions: 'id',
+    })
+
+    // 003_reminders: recordatorios locales.
+    this.version(3).stores({
+      reminders: 'id',
     })
   }
 }

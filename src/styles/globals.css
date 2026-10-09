@@ -1,11 +1,23 @@
-@import 'tailwindcss';
-@import '@heroui/styles';
+/*
+ * Global stylesheet. The brand theme (Tailwind + @heroui/styles imports and the
+ * Lliure dark tokens) lives in `lliure-theme.css`; this file only adds
+ * app-level tokens and shape overrides on top. See docs/BRAND.md.
+ */
+@import './lliure-theme.css';
 
 :root {
+  /* App tokens */
   --app-safe-top: env(safe-area-inset-top, 0px);
   --app-safe-bottom: env(safe-area-inset-bottom, 0px);
   --motion-fast: 120ms;
   --motion-normal: 200ms;
+
+  /* Controls ≈ 12px (field-radius = radius * 1.5) */
+  --radius: 0.5rem;
+}
+
+html {
+  font-size: 16px;
 }
 
 html,
@@ -16,11 +28,84 @@ body,
 
 body {
   margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  background-image: var(--gradient-glow);
+  background-attachment: fixed;
+}
+
+/* Cards use a softer 20px radius than the default component radius. */
+.card {
+  border-radius: 1.25rem;
+}
+
+/* Degradados de marca reutilizables. */
+.bg-gradient-accent {
+  background-image: var(--gradient-accent);
+}
+
+.bg-gradient-surface {
+  background-image: var(--gradient-surface);
+}
+
+.text-gradient-accent {
+  background-image: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* CTA con degradado de marca y respuesta táctil. */
+.button--primary {
+  background-image: var(--gradient-accent);
+  background-color: var(--accent);
+  transition:
+    transform var(--motion-fast) ease-out,
+    filter var(--motion-normal) ease-out;
+}
+
+.button--primary:hover {
+  background-image: var(--gradient-accent);
+  filter: brightness(1.06);
+}
+
+.button--primary:active {
+  transform: scale(0.97);
+}
+
+/* Indicador activo de la navegación inferior: translúcido de serie, con la
+ * transparencia dentro del propio degradado para que ninguna animación la
+ * pueda sobrescribir. */
+.nav-pill {
+  background-image: linear-gradient(
+    120deg,
+    rgba(101, 222, 200, 0.24) 0%,
+    rgba(185, 173, 250, 0.24) 100%
+  );
+}
+
+/* Pulso del temporizador cuando queda poco tiempo. */
+@keyframes lliure-timer-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-timer-pulse {
+  animation: lliure-timer-pulse 1s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;
     --motion-normal: 0ms;
+  }
+
+  .animate-timer-pulse {
+    animation: none;
   }
 }

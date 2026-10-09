@@ -1,8 +1,10 @@
 import { useEffect, type ReactNode } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { I18nextProvider, useTranslation } from 'react-i18next'
 import i18n from '@/app/i18n'
 import type { Repositories } from '@/infrastructure/persistence'
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary'
+import { NativeShell } from './NativeShell'
 import { PersistenceProvider } from './PersistenceProvider'
 import { ThemeProvider } from './ThemeProvider'
 
@@ -28,8 +30,11 @@ export function AppProviders({ children, repositories }: AppProvidersProps) {
       <I18nextProvider i18n={i18n}>
         <PersistenceProvider repositories={repositories}>
           <ThemeProvider>
-            <LanguageSync />
-            {children}
+            <MotionConfig reducedMotion="user">
+              <LanguageSync />
+              <NativeShell />
+              {children}
+            </MotionConfig>
           </ThemeProvider>
         </PersistenceProvider>
       </I18nextProvider>

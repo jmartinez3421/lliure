@@ -1,8 +1,14 @@
+import { Capacitor } from '@capacitor/core'
+import { Haptics, ImpactStyle } from '@capacitor/haptics'
+
 /**
- * Vibración best-effort. En Android/iOS se puede sustituir por
- * `@capacitor/haptics` detrás de esta misma función en una fase posterior.
+ * Vibración: usa háptica nativa en Android/iOS y `navigator.vibrate` en web.
  */
 export function vibrate(pattern: number | number[] = 30): void {
+  if (Capacitor.isNativePlatform()) {
+    void Haptics.impact({ style: ImpactStyle.Light }).catch(() => undefined)
+    return
+  }
   if (typeof navigator === 'undefined') return
   if (typeof navigator.vibrate === 'function') {
     navigator.vibrate(pattern)

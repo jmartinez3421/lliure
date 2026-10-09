@@ -12,7 +12,7 @@ export function LanguageSwitcher() {
     <label className="text-sm">
       <span className="sr-only">{t('language.label')}</span>
       <select
-        className="rounded-md border border-foreground/20 bg-surface px-2 py-1 text-foreground"
+        className="rounded-md border border-field-border bg-surface px-2 py-1 text-foreground"
         value={value}
         aria-label={t('language.label')}
         onChange={(event) => {

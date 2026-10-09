@@ -7,9 +7,9 @@ type SafetyBannerProps = {
 }
 
 const STATUS_CLASSES: Record<RecommendationStatus, string> = {
-  ready: 'border-accent/40 bg-accent/10',
-  modify: 'border-amber-500/40 bg-amber-500/10',
-  stop: 'border-red-500/50 bg-red-500/10',
+  ready: 'border-accent/50 bg-accent-soft',
+  modify: 'border-warning/50 bg-warning-soft',
+  stop: 'border-danger/60 bg-danger-soft',
 }
 
 export function SafetyBanner({ status, messageKey }: SafetyBannerProps) {
@@ -23,9 +23,7 @@ export function SafetyBanner({ status, messageKey }: SafetyBannerProps) {
       )}
     >
       <p className="font-medium">{t(`recommendation.status.${status}`)}</p>
-      {messageKey ? (
-        <p className="mt-1 text-foreground/80">{t(messageKey)}</p>
-      ) : null}
+      {messageKey ? <p className="mt-1 text-muted">{t(messageKey)}</p> : null}
     </div>
   )
 }

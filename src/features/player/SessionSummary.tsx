@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PostRatings } from './usePlayer'
@@ -47,7 +48,7 @@ export function SessionSummary({ onSave, onDone }: SessionSummaryProps) {
   return (
     <Card>
       <Card.Header>
-        <Card.Title>{t('player.summary.title')}</Card.Title>
+        <SectionTitle>{t('player.summary.title')}</SectionTitle>
       </Card.Header>
       <Card.Content>
         <div className="flex flex-col gap-3">

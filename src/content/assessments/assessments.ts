@@ -16,6 +16,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Distancia máxima del dedo del pie a la pared manteniendo el talón apoyado.',
+      ca: 'Distància màxima del dit del peu a la paret mantenint el taló recolzat.',
+      en: 'Maximum toe-to-wall distance keeping the heel down.',
     },
     unit: 'cm',
     sides: 'both',
@@ -24,6 +26,16 @@ export const assessments: AssessmentProtocol[] = [
         'Coloca el pie con el talón apoyado y el segundo dedo alineado.',
         'Lleva la rodilla a tocar la pared sin levantar el talón.',
         'Registra la distancia máxima del dedo a la pared.',
+      ],
+      ca: [
+        'Col·loca el peu amb el taló recolzat i el segon dit alineat.',
+        'Porta el genoll a tocar la paret sense aixecar el taló.',
+        'Registra la distància màxima del dit a la paret.',
+      ],
+      en: [
+        'Place the foot with the heel down and the second toe aligned.',
+        'Drive the knee to touch the wall without lifting the heel.',
+        'Record the maximum toe-to-wall distance.',
       ],
     },
     evidence: [{ level: 'moderate' }],
@@ -39,6 +51,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Observación cualitativa de la sentadilla profunda. Sin puntuación diagnóstica.',
+      ca: "Observació qualitativa de l'esquat profund. Sense puntuació diagnòstica.",
+      en: 'Qualitative observation of the deep squat. No diagnostic score.',
     },
     unit: 'score',
     sides: 'none',
@@ -47,6 +61,16 @@ export const assessments: AssessmentProtocol[] = [
         'Graba una sentadilla profunda relajada desde el frente y de lado.',
         'Guarda el vídeo localmente para comparar tendencias.',
         'No interpretes el resultado como déficit articular concreto.',
+      ],
+      ca: [
+        'Enregistra un esquat profund relaxat des del davant i de costat.',
+        'Desa el vídeo localment per comparar tendències.',
+        'No interpretis el resultat com un dèficit articular concret.',
+      ],
+      en: [
+        'Record a relaxed deep squat from the front and the side.',
+        'Save the video locally to compare trends.',
+        'Do not read the result as a specific joint deficit.',
       ],
     },
     evidence: [{ level: 'low' }],
@@ -62,6 +86,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Rango activo de rotación de cadera sentado en 90/90.',
+      ca: 'Rang actiu de rotació de maluc assegut en 90/90.',
+      en: 'Active hip rotation range seated in 90/90.',
     },
     unit: 'degrees',
     sides: 'both',
@@ -70,6 +96,16 @@ export const assessments: AssessmentProtocol[] = [
         'Siéntate en posición 90/90 sin apoyo de manos.',
         'Mide el ángulo que puedes mantener activamente.',
         'Compara siempre el mismo lado y el mismo protocolo.',
+      ],
+      ca: [
+        'Seu en posició 90/90 sense suport de mans.',
+        "Mesura l'angle que pots mantenir activament.",
+        'Compara sempre el mateix costat i el mateix protocol.',
+      ],
+      en: [
+        'Sit in the 90/90 position without hand support.',
+        'Measure the angle you can actively hold.',
+        'Always compare the same side and the same protocol.',
       ],
     },
     evidence: [{ level: 'low' }],
@@ -85,6 +121,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Rango activo de flexión de cadera con rodilla extendida.',
+      ca: 'Rang actiu de flexió de maluc amb el genoll estès.',
+      en: 'Active hip flexion range with the knee straight.',
     },
     unit: 'degrees',
     sides: 'both',
@@ -92,6 +130,14 @@ export const assessments: AssessmentProtocol[] = [
       es: [
         'Tumbado boca arriba, eleva la pierna recta sin arquear la lumbar.',
         'Registra el ángulo máximo controlado.',
+      ],
+      ca: [
+        'Estirat de panxa enlaire, aixeca la cama recta sense arquejar la lumbar.',
+        "Registra l'angle màxim controlat.",
+      ],
+      en: [
+        'Lying on your back, lift the straight leg without arching the low back.',
+        'Record the maximum controlled angle.',
       ],
     },
     evidence: [{ level: 'low' }],
@@ -107,6 +153,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Flexión de hombro sin extensión lumbar compensatoria.',
+      ca: "Flexió d'espatlla sense extensió lumbar compensatòria.",
+      en: 'Shoulder flexion without compensatory low-back extension.',
     },
     unit: 'degrees',
     sides: 'both',
@@ -114,6 +162,14 @@ export const assessments: AssessmentProtocol[] = [
       es: [
         'De espaldas a la pared, sube los brazos sin despegar la lumbar.',
         'Registra el ángulo máximo sin compensar.',
+      ],
+      ca: [
+        "D'esquenes a la paret, puja els braços sense desenganxar la lumbar.",
+        "Registra l'angle màxim sense compensar.",
+      ],
+      en: [
+        'With your back to the wall, raise the arms without lifting the low back.',
+        'Record the maximum angle without compensating.',
       ],
     },
     evidence: [{ level: 'low' }],
@@ -129,6 +185,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Rotación externa de hombro si se puede estandarizar.',
+      ca: "Rotació externa d'espatlla si es pot estandarditzar.",
+      en: 'Shoulder external rotation if it can be standardised.',
     },
     unit: 'degrees',
     sides: 'both',
@@ -136,6 +194,14 @@ export const assessments: AssessmentProtocol[] = [
       es: [
         'Con el codo a 90° pegado al cuerpo, rota hacia fuera.',
         'Estandariza posición, instrumento y calentamiento.',
+      ],
+      ca: [
+        'Amb el colze a 90° enganxat al cos, rota cap enfora.',
+        'Estandarditza posició, instrument i escalfament.',
+      ],
+      en: [
+        'With the elbow at 90° tucked to the body, rotate outward.',
+        'Standardise position, tool and warm-up.',
       ],
     },
     evidence: [{ level: 'low' }],
@@ -151,6 +217,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Rotación torácica sentado con la pelvis estabilizada.',
+      ca: 'Rotació toràcica assegut amb la pelvis estabilitzada.',
+      en: 'Seated thoracic rotation with the pelvis stable.',
     },
     unit: 'degrees',
     sides: 'both',
@@ -158,6 +226,14 @@ export const assessments: AssessmentProtocol[] = [
       es: [
         'Sentado con las rodillas juntas, cruza los brazos sobre el pecho.',
         'Rota el tronco al máximo controlado y registra el ángulo.',
+      ],
+      ca: [
+        'Assegut amb els genolls junts, creua els braços sobre el pit.',
+        "Rota el tronc al màxim controlat i registra l'angle.",
+      ],
+      en: [
+        'Seated with the knees together, cross the arms over the chest.',
+        'Rotate the torso to the maximum controlled range and record the angle.',
       ],
     },
     evidence: [{ level: 'low' }],
@@ -173,6 +249,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Tolerancia de extensión de muñeca en apoyo.',
+      ca: "Tolerància d'extensió de canell en suport.",
+      en: 'Wrist extension tolerance in support.',
     },
     unit: 'degrees',
     sides: 'both',
@@ -180,6 +258,14 @@ export const assessments: AssessmentProtocol[] = [
       es: [
         'En cuadrupedia, mide la extensión de muñeca tolerable sin dolor.',
         'Registra solo si no hay dolor.',
+      ],
+      ca: [
+        "En quadrupèdia, mesura l'extensió de canell tolerable sense dolor.",
+        'Registra només si no hi ha dolor.',
+      ],
+      en: [
+        'In quadruped, measure the tolerable wrist extension without pain.',
+        'Record only if there is no pain.',
       ],
     },
     evidence: [{ level: 'expert-practice' }],
@@ -195,6 +281,8 @@ export const assessments: AssessmentProtocol[] = [
     },
     summary: {
       es: 'Observación conjunta de control en cuatro tareas representativas.',
+      ca: 'Observació conjunta de control en quatre tasques representatives.',
+      en: 'Combined observation of control across four representative tasks.',
     },
     unit: 'score',
     sides: 'none',
@@ -203,6 +291,16 @@ export const assessments: AssessmentProtocol[] = [
         'Ejecuta cada tarea con la misma carga y orden.',
         'Puntúa el control percibido de forma consistente.',
         'No lo interpretes como prueba de déficit articular.',
+      ],
+      ca: [
+        'Executa cada tasca amb la mateixa càrrega i ordre.',
+        'Puntua el control percebut de manera consistent.',
+        'No ho interpretis com una prova de dèficit articular.',
+      ],
+      en: [
+        'Perform each task with the same load and order.',
+        'Score perceived control consistently.',
+        'Do not read it as a test of a joint deficit.',
       ],
     },
     evidence: [{ level: 'expert-practice' }],

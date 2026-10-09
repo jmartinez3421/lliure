@@ -16,7 +16,7 @@ export function ErrorState({ title, description, onRetry }: ErrorStateProps) {
         {title ?? t('common.error')}
       </h2>
       {description ? (
-        <p className="max-w-md text-sm text-foreground/70">{description}</p>
+        <p className="max-w-md text-sm text-muted">{description}</p>
       ) : null}
       {onRetry ? (
         <Button variant="secondary" onPress={onRetry}>

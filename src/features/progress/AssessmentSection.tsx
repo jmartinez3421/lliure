@@ -1,0 +1,205 @@
+import { Button, Card } from '@heroui/react'
+import { SectionTitle } from '@/components/ui/SectionTitle'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { assessments as protocolList } from '@/content'
+import type { AssessmentResult } from '@/domain/assessment/types'
+import { assessmentTrends } from '@/domain/progress/metrics'
+import type { SupportedLocale } from '@/domain/shared/locales'
+import { localize } from '@/domain/shared/localized'
+import { newId } from '@/lib/id'
+
+type AssessmentSectionProps = {
+  results: AssessmentResult[]
+  onChanged: () => void
+}
+
+export function AssessmentSection({
+  results,
+  onChanged,
+}: AssessmentSectionProps) {
+  const { t, i18n } = useTranslation()
+  const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
+  const repositories = useRepositoriesOrNull()
+
+  const [showForm, setShowForm] = useState(false)
+  const [protocolId, setProtocolId] = useState(protocolList[0]?.id ?? '')
+  const [side, setSide] = useState<'left' | 'right'>('left')
+  const [value, setValue] = useState(0)
+  const [pain, setPain] = useState(0)
+
+  const protocol = protocolList.find((item) => item.id === protocolId)
+  const trends = assessmentTrends(results)
+  const sorted = [...results].sort((a, b) =>
+    b.performedAt.localeCompare(a.performedAt),
+  )
+
+  async function save() {
+    if (!repositories || !protocol) return
+    const result: AssessmentResult = {
+      id: newId(),
+      protocolId: protocol.id,
+      protocolVersion: protocol.version,
+      performedAt: new Date().toISOString(),
+      side: protocol.sides === 'both' ? side : undefined,
+      value,
+      unit: protocol.unit,
+      pain,
+      warmedUp: false,
+    }
+    await repositories.assessments.save(result).catch(() => undefined)
+    setShowForm(false)
+    setValue(0)
+    setPain(0)
+    onChanged()
+  }
+
+  async function remove(id: string) {
+    if (!repositories) return
+    await repositories.assessments.remove(id).catch(() => undefined)
+    onChanged()
+  }
+
+  function protocolName(id: string): string {
+    const found = protocolList.find((item) => item.id === id)
+    return found ? localize(found.name, locale) : id
+  }
+
+  return (
+    <Card>
+      <Card.Header>
+        <div className="flex w-full items-center justify-between gap-2">
+          <SectionTitle>{t('progress.assessments.title')}</SectionTitle>
+          <Button
+            size="sm"
+            variant="secondary"
+            onPress={() => setShowForm((current) => !current)}
+          >
+            {t('progress.assessments.add')}
+          </Button>
+        </div>
+      </Card.Header>
+      <Card.Content>
+        <div className="flex flex-col gap-3">
+          {showForm ? (
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              <label className="col-span-2 flex flex-col gap-1">
+                <span>{t('progress.assessments.protocol')}</span>
+                <select
+                  value={protocolId}
+                  onChange={(event) => setProtocolId(event.target.value)}
+                  className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                >
+                  {protocolList.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {localize(item.name, locale)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              {protocol?.sides === 'both' ? (
+                <label className="flex flex-col gap-1">
+                  <span>{t('progress.assessments.side')}</span>
+                  <select
+                    value={side}
+                    onChange={(event) =>
+                      setSide(event.target.value as 'left' | 'right')
+                    }
+                    className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                  >
+                    <option value="left">
+                      {t('progress.assessments.left')}
+                    </option>
+                    <option value="right">
+                      {t('progress.assessments.right')}
+                    </option>
+                  </select>
+                </label>
+              ) : null}
+
+              <label className="flex flex-col gap-1">
+                <span>
+                  {t('progress.assessments.value')}
+                  {protocol ? ` (${protocol.unit})` : ''}
+                </span>
+                <input
+                  type="number"
+                  value={value}
+                  onChange={(event) => setValue(Number(event.target.value))}
+                  className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1">
+                <span>{t('progress.assessments.pain')}</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={10}
+                  value={pain}
+                  onChange={(event) => setPain(Number(event.target.value))}
+                  className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                />
+              </label>
+
+              <div className="col-span-2">
+                <Button variant="primary" onPress={() => void save()}>
+                  {t('progress.assessments.save')}
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
+          {trends.length > 0 ? (
+            <ul className="flex flex-col gap-1 text-sm">
+              {trends.map((trend) => (
+                <li key={trend.key} className="flex justify-between gap-3">
+                  <span>
+                    {protocolName(trend.protocolId)}
+                    {trend.side
+                      ? ` (${t(`progress.assessments.${trend.side}`)})`
+                      : ''}
+                  </span>
+                  <span className="text-muted">
+                    {trend.points.map((point) => point.value).join(' → ')}{' '}
+                    {trend.points[0]?.unit}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-muted">
+              {t('progress.assessments.empty')}
+            </p>
+          )}
+
+          {sorted.length > 0 ? (
+            <ul className="flex flex-col gap-1 border-t border-border pt-2 text-xs text-muted">
+              {sorted.map((result) => (
+                <li
+                  key={result.id}
+                  className="flex items-center justify-between gap-2"
+                >
+                  <span>
+                    {protocolName(result.protocolId)} · {result.value}{' '}
+                    {result.unit} ·{' '}
+                    {new Date(result.performedAt).toLocaleDateString()}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void remove(result.id)}
+                    className="rounded border border-field-border px-2 py-0.5"
+                  >
+                    {t('progress.assessments.delete')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </Card.Content>
+    </Card>
+  )
+}

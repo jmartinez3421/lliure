@@ -2,6 +2,8 @@ import type { RecommendationReason } from '@/domain/recommendation/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import type { ActivityKind } from '@/domain/session/types'
 import type { Sport } from '@/domain/shared/taxonomy'
+import { DEFAULT_SET_REST_SECONDS } from '@/domain/profile/types'
+import { activeActivities, emptyWeekSchedule } from '@/domain/profile/schedule'
 import type {
   AppSettings,
   UserProfile,
@@ -28,12 +30,12 @@ export type OnboardingDraft = {
   purposeAccepted: boolean
   sports: Sport[]
   weeklySessions: Record<Sport, number>
-  trainingDays: Weekday[]
-  doubleDays: Weekday[]
+  weeklySchedule: Record<Weekday, ActivityKind[]>
   goals: UserProfile['goals']
   equipment: UserProfile['equipment']
   sensitiveRegions: UserProfile['sensitiveRegions']
   preferredSessionMinutes: number
+  setRestSeconds: number
   reminderEnabled: boolean
   reminderTime: string
   assessmentChoice: 'skip' | 'later'
@@ -59,12 +61,12 @@ export function createDraft(locale: SupportedLocale): OnboardingDraft {
     purposeAccepted: false,
     sports: [],
     weeklySessions: { crossfit: 0, kickboxing: 0, mma: 0, hiking: 0 },
-    trainingDays: [],
-    doubleDays: [],
+    weeklySchedule: emptyWeekSchedule(),
     goals: [],
     equipment: [],
     sensitiveRegions: [],
     preferredSessionMinutes: 20,
+    setRestSeconds: DEFAULT_SET_REST_SECONDS,
     reminderEnabled: false,
     reminderTime: '20:00',
     assessmentChoice: 'skip',
@@ -78,12 +80,12 @@ export function draftFromProfile(profile: UserProfile): OnboardingDraft {
     purposeAccepted: true,
     sports: [...profile.sports],
     weeklySessions: { ...profile.weeklySessions },
-    trainingDays: [...profile.trainingDays],
-    doubleDays: [...profile.doubleDays],
+    weeklySchedule: scheduleFromProfile(profile),
     goals: [...profile.goals],
     equipment: [...profile.equipment],
     sensitiveRegions: [...profile.sensitiveRegions],
     preferredSessionMinutes: profile.preferredSessionMinutes,
+    setRestSeconds: profile.setRestSeconds ?? DEFAULT_SET_REST_SECONDS,
   }
 }
 
@@ -100,7 +102,9 @@ export function isStepValid(
         draft.sports.every((sport) => draft.weeklySessions[sport] >= 1)
       )
     case 'schedule':
-      return draft.trainingDays.length > 0
+      return WEEKDAYS.some(
+        (day) => activeActivities(draft.weeklySchedule[day] ?? []).length > 0,
+      )
     case 'goals':
       return draft.goals.length > 0
     case 'preferences':
@@ -143,21 +147,48 @@ export function setSportEnabled(
   }
 }
 
+/** Horario semanal por defecto a partir del perfil (o su horario guardado). */
+function scheduleFromProfile(
+  profile: UserProfile,
+): Record<Weekday, ActivityKind[]> {
+  const schedule = emptyWeekSchedule()
+  if (profile.weeklySchedule) {
+    for (const day of WEEKDAYS) {
+      schedule[day] = [...(profile.weeklySchedule[day] ?? [])]
+    }
+    return schedule
+  }
+  for (const day of profile.trainingDays) {
+    const count = profile.doubleDays.includes(day)
+      ? Math.min(2, profile.sports.length)
+      : 1
+    schedule[day] = profile.sports.slice(0, Math.max(1, count))
+  }
+  return schedule
+}
+
 export function buildProfile(
   draft: OnboardingDraft,
   id: string,
   completedAt: string,
 ): UserProfile {
+  const schedule = draft.weeklySchedule
   return {
     id,
     sports: draft.sports,
     weeklySessions: draft.weeklySessions,
-    trainingDays: draft.trainingDays,
-    doubleDays: draft.doubleDays,
+    trainingDays: WEEKDAYS.filter(
+      (day) => activeActivities(schedule[day] ?? []).length > 0,
+    ),
+    doubleDays: WEEKDAYS.filter(
+      (day) => activeActivities(schedule[day] ?? []).length > 1,
+    ),
+    weeklySchedule: schedule,
     goals: draft.goals,
     equipment: draft.equipment.length > 0 ? draft.equipment : ['none'],
     sensitiveRegions: draft.sensitiveRegions,
     preferredSessionMinutes: draft.preferredSessionMinutes,
+    setRestSeconds: draft.setRestSeconds,
     locale: draft.locale,
     onboardingCompletedAt: completedAt,
   }
@@ -178,40 +209,29 @@ export function buildInitialPlan(
   weekStart: string,
 ): WeeklyPlan {
   const days: WeeklyPlanDay[] = WEEKDAYS.map((day) => {
-    const isTraining = profile.trainingDays.includes(day)
-    const isDouble = profile.doubleDays.includes(day)
-    const activities: ActivityKind[] = isTraining ? [...profile.sports] : []
-    const routineIds: string[] = []
-
-    if (isTraining) {
-      if (profile.sports.includes('crossfit')) routineIds.push('pre-crossfit-8')
-      if (
-        profile.sports.includes('kickboxing') ||
-        profile.sports.includes('mma')
-      ) {
-        routineIds.push('pre-combat-10')
-      }
-      if (profile.sensitiveRegions.length > 0) {
-        routineIds.push('recovery-soft-15')
-      }
-    } else {
-      routineIds.push('morning-7')
-    }
-
-    if (isDouble) routineIds.push('night-10')
-
-    return { day, activities, routineIds }
+    const scheduled = profile.weeklySchedule?.[day]
+    const activities = scheduled
+      ? activeActivities(scheduled)
+      : activeActivities(
+          profile.trainingDays.includes(day) ? profile.sports : [],
+        )
+    // Las rutinas del día las calcula el planificador a partir del horario y
+    // del historial; el plan semanal solo guarda qué entreno toca cada día.
+    return { day, activities, routineIds: [] }
   })
 
   return { id: `plan-${weekStart}`, weekStart, days }
 }
 
 export function planReasons(draft: OnboardingDraft): RecommendationReason[] {
+  const trainingDays = WEEKDAYS.filter(
+    (day) => activeActivities(draft.weeklySchedule[day] ?? []).length > 0,
+  ).length
   const reasons: RecommendationReason[] = [
     { key: 'onboarding.plan.reasons.sports' },
     {
       key: 'onboarding.plan.reasons.days',
-      params: { count: draft.trainingDays.length },
+      params: { count: trainingDays },
     },
     {
       key: 'onboarding.plan.reasons.minutes',

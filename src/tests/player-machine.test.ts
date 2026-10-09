@@ -62,6 +62,100 @@ describe('player machine', () => {
     expect(steps[0]?.durationMs).toBe(10_000)
   })
 
+  it('builds one work-only step per set and side, without rest', () => {
+    const multi: RoutineItem[] = [
+      {
+        kind: 'exercise',
+        exerciseId: 'x',
+        prescription: {
+          mode: 'duration',
+          sets: 3,
+          value: 20,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 30,
+        },
+      },
+    ]
+    const setSteps = buildSteps(multi)
+    expect(setSteps).toHaveLength(6)
+    expect(setSteps.map((step) => step.side)).toEqual([
+      'left',
+      'right',
+      'left',
+      'right',
+      'left',
+      'right',
+    ])
+    // El contador dura los segundos prescritos (20 s), sin sumar el descanso.
+    expect(setSteps.every((step) => step.durationMs === 20_000)).toBe(true)
+  })
+
+  it('inserts a configurable rest step between sets (not after the last)', () => {
+    const multi: RoutineItem[] = [
+      {
+        kind: 'exercise',
+        exerciseId: 'x',
+        prescription: {
+          mode: 'duration',
+          sets: 3,
+          value: 20,
+          unit: 'seconds',
+          perSide: false,
+        },
+      },
+    ]
+    const withRest = buildSteps(multi, 10)
+    // 3 series de trabajo + 2 descansos intermedios.
+    expect(withRest.map((step) => step.isRest ?? false)).toEqual([
+      false,
+      true,
+      false,
+      true,
+      false,
+    ])
+    expect(
+      withRest
+        .filter((step) => step.isRest)
+        .every((step) => step.durationMs === 10_000),
+    ).toBe(true)
+  })
+
+  it('inserts rest between exercises too', () => {
+    const two: RoutineItem[] = [
+      {
+        kind: 'exercise',
+        exerciseId: 'a',
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 10,
+          unit: 'seconds',
+          perSide: false,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'b',
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 10,
+          unit: 'seconds',
+          perSide: false,
+        },
+      },
+    ]
+    const restSteps = buildSteps(two, 5)
+    // trabajo, descanso, trabajo
+    expect(restSteps.map((step) => step.isRest ?? false)).toEqual([
+      false,
+      true,
+      false,
+    ])
+    expect(restSteps[1]?.durationMs).toBe(5_000)
+  })
+
   it('computes remaining from timestamps, not cumulative decrements', () => {
     const state = begin(plan, 1_000)
     expect(remainingMs(state, steps, 1_000)).toBe(10_000)

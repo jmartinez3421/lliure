@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -56,9 +56,9 @@ describe('onboarding flow', () => {
     await userEvent.click(screen.getByLabelText('CrossFit'))
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
 
-    // Paso 3: semana (el primer "Lunes" es el de entrenamiento).
-    const mondays = screen.getAllByRole('button', { name: 'Lunes' })
-    await userEvent.click(mondays[0]!)
+    // Paso 3: semana (asigna CrossFit al primer día, lunes).
+    const sportChips = screen.getAllByRole('button', { name: 'CrossFit' })
+    await userEvent.click(sportChips[0]!)
 
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
 
@@ -101,7 +101,9 @@ describe('onboarding flow', () => {
 
     // El paso de límites ya está aceptado: se puede continuar.
     const next = await screen.findByRole('button', { name: 'Siguiente' })
-    expect(next).toBeEnabled()
+    await waitFor(() => {
+      expect(next).toBeEnabled()
+    })
     await userEvent.click(next)
 
     const crossfit = await screen.findByRole('checkbox', { name: 'CrossFit' })

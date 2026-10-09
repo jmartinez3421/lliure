@@ -10,6 +10,7 @@ import type {
   SettingsRepository,
 } from '@/application/ports/repositories'
 import type { ActiveSessionStore } from '@/application/ports/active-session'
+import type { ReminderRepository } from '@/application/ports/reminders'
 import type { PersistedPlayer } from '@/domain/session/player'
 import { exercises, exercisesById, routines } from '@/content'
 import type { AppSettings } from '@/domain/profile/types'
@@ -164,6 +165,20 @@ export function createActiveSessionStore(
     },
     clear: async () => {
       await db.activeSessions.delete('active')
+    },
+  }
+}
+
+export function createReminderRepository(
+  db: LliureDatabase,
+): ReminderRepository {
+  return {
+    list: () => db.reminders.toArray(),
+    save: async (reminder) => {
+      await db.reminders.put(reminder)
+    },
+    remove: async (id) => {
+      await db.reminders.delete(id)
     },
   }
 }

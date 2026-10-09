@@ -13,6 +13,8 @@ export const hipExercises: Exercise[] = [
     aliases: ['90/90 switches', 'noventa noventa'],
     summary: {
       es: 'Rotación interna y externa de cadera de forma dinámica y controlada.',
+      ca: 'Rotació interna i externa de maluc de manera dinàmica i controlada.',
+      en: 'Controlled dynamic hip internal and external rotation.',
     },
     regions: ['hip-adductors'],
     movements: ['rotation'],
@@ -27,17 +29,33 @@ export const hipExercises: Exercise[] = [
         'Cambia de lado sin usar las manos si puedes.',
         'Mantén el tronco alto y el movimiento lento.',
       ],
+      ca: [
+        "Seu amb una cama al davant a 90° i l'altra al costat a 90°.",
+        'Canvia de costat sense fer servir les mans si pots.',
+        'Mantén el tronc alt i el moviment lent.',
+      ],
+      en: [
+        'Sit with one leg forward at 90° and the other to the side at 90°.',
+        'Switch sides without using your hands if you can.',
+        'Keep the torso tall and the movement slow.',
+      ],
     },
     cues: {
       es: ['Tronco erguido.', 'Rodillas y pies alineados.'],
+      ca: ['Tronc dret.', 'Genolls i peus alineats.'],
+      en: ['Torso upright.', 'Knees and feet aligned.'],
     },
     commonMistakes: {
       es: ['Impulsarse con las manos.', 'Colapsar la espalda.'],
+      ca: ['Impulsar-se amb les mans.', "Col·lapsar l'esquena."],
+      en: ['Pushing off with the hands.', 'Collapsing the back.'],
     },
     regressions: [],
     progressions: ['hip-90-90-lift-off'],
     stopSignals: {
       es: ['Pinzamiento doloroso en la cadera.'],
+      ca: ['Impingement dolorós al maluc.'],
+      en: ['Painful hip pinching.'],
     },
     contraindicationTags: ['acute-hip-pain'],
     defaultPrescription: {
@@ -50,6 +68,17 @@ export const hipExercises: Exercise[] = [
       targetRpe: [2, 4],
     },
     evidence: [{ level: 'low' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=m51AZSXMvEA',
+        source: 'The Active Life',
+        type: 'video',
+        status: 'validated',
+        note: {
+          es: 'Demostración directa del 90/90 switch con torso alto y ángulo de 90° en ambas piernas.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -64,6 +93,8 @@ export const hipExercises: Exercise[] = [
     aliases: ['90/90 lift-off', '90/90 hold'],
     summary: {
       es: 'Isométrico de final de rango para ganar control en rotación de cadera.',
+      ca: 'Isomètric de final de rang per guanyar control en la rotació de maluc.',
+      en: 'End-range isometric to gain control in hip rotation.',
     },
     regions: ['hip-adductors'],
     movements: ['rotation', 'anti-rotation'],
@@ -78,17 +109,36 @@ export const hipExercises: Exercise[] = [
         'Mantén la posición sin apoyar la mano.',
         'Baja de forma controlada.',
       ],
+      ca: [
+        'Des de la posició 90/90, aixeca el genoll del terra uns centímetres.',
+        'Mantén la posició sense recolzar la mà.',
+        'Baixa de manera controlada.',
+      ],
+      en: [
+        'From the 90/90 position, lift the knee a few centimetres off the floor.',
+        'Hold without resting a hand.',
+        'Lower under control.',
+      ],
     },
     cues: {
       es: ['Sin dolor de pinzamiento.', 'Respira durante la contracción.'],
+      ca: ["Sense dolor d'impingement.", 'Respira durant la contracció.'],
+      en: ['No pinching pain.', 'Breathe during the contraction.'],
     },
     commonMistakes: {
       es: ['Compensar con el tronco.', 'Buscar altura a costa de control.'],
+      ca: ['Compensar amb el tronc.', 'Buscar alçada a costa del control.'],
+      en: [
+        'Compensating with the torso.',
+        'Chasing height at the cost of control.',
+      ],
     },
     regressions: ['hip-90-90-switch'],
     progressions: [],
     stopSignals: {
       es: ['Pinzamiento o dolor agudo en la cadera.'],
+      ca: ['Impingement o dolor agut al maluc.'],
+      en: ['Pinching or sharp hip pain.'],
     },
     contraindicationTags: ['acute-hip-pain'],
     defaultPrescription: {
@@ -101,6 +151,17 @@ export const hipExercises: Exercise[] = [
       targetRpe: [4, 6],
     },
     evidence: [{ level: 'expert-practice' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=pdSKeez7KIU',
+        source: 'Alejandro Matias',
+        type: 'video',
+        status: 'validated',
+        note: {
+          es: 'Incluye progresiones y la variante avanzada de lift-off desde la posición base.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -115,6 +176,8 @@ export const hipExercises: Exercise[] = [
     aliases: ['adductor rock back'],
     summary: {
       es: 'Estiramiento dinámico de aductores en cuadrupedia.',
+      ca: "Estirament dinàmic d'adductors en quadrupèdia.",
+      en: 'Dynamic adductor stretch in quadruped.',
     },
     regions: ['hip-adductors'],
     movements: ['rotation'],
@@ -129,17 +192,33 @@ export const hipExercises: Exercise[] = [
         'Lleva la cadera hacia atrás buscando la tensión del aductor.',
         'Vuelve al centro de forma controlada.',
       ],
+      ca: [
+        'En quadrupèdia, estén una cama cap al costat amb el genoll estès.',
+        "Porta el maluc enrere buscant la tensió de l'adductor.",
+        'Torna al centre de manera controlada.',
+      ],
+      en: [
+        'In quadruped, extend one leg to the side with the knee straight.',
+        'Push the hips back to feel the adductor tension.',
+        'Return to the centre under control.',
+      ],
     },
     cues: {
       es: ['Rodilla del lado estirada.', 'Movimiento desde la cadera.'],
+      ca: ['Genoll del costat estès.', 'Moviment des del maluc.'],
+      en: ['Knee on that side straight.', 'Move from the hip.'],
     },
     commonMistakes: {
       es: ['Redondear la espalda.', 'Rebotar en el final del rango.'],
+      ca: ["Arrodonir l'esquena.", 'Rebotar al final del rang.'],
+      en: ['Rounding the back.', 'Bouncing at end range.'],
     },
     regressions: [],
     progressions: ['cossack-squat'],
     stopSignals: {
       es: ['Dolor en el aductor que aumenta al insistir.'],
+      ca: ["Dolor a l'adductor que augmenta en insistir."],
+      en: ['Adductor pain that worsens with repetition.'],
     },
     contraindicationTags: ['acute-adductor-pain'],
     defaultPrescription: {
@@ -152,6 +231,17 @@ export const hipExercises: Exercise[] = [
       targetRpe: [2, 4],
     },
     evidence: [{ level: 'low' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/playlist?list=PL4hqONZuOBMXtmPwS9kdYjEk6f-R0uLIJ',
+        source: 'Mobility playlist',
+        type: 'playlist',
+        status: 'candidate',
+        note: {
+          es: 'La playlist lista “Adductor Rocks”; conviene fijar el clip exacto.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -166,6 +256,8 @@ export const hipExercises: Exercise[] = [
     aliases: ['cossack asistido'],
     summary: {
       es: 'Fuerza de aductores y rango de cadera con carga y control.',
+      ca: "Força d'adductors i rang de maluc amb càrrega i control.",
+      en: 'Adductor strength and hip range with load and control.',
     },
     regions: ['hip-adductors', 'ankle-foot'],
     movements: ['squat'],
@@ -180,17 +272,33 @@ export const hipExercises: Exercise[] = [
         'Flexiona esa rodilla mientras la otra pierna queda extendida.',
         'Usa apoyo si necesitas controlar el rango.',
       ],
+      ca: [
+        'Separa molt els peus i desplaça el pes cap a un costat.',
+        "Flexiona aquell genoll mentre l'altra cama queda estesa.",
+        'Fes servir un suport si necessites controlar el rang.',
+      ],
+      en: [
+        'Take a wide stance and shift the weight to one side.',
+        'Bend that knee while the other leg stays straight.',
+        'Use support if you need to control the range.',
+      ],
     },
     cues: {
       es: ['Talón del lado cargado en el suelo.', 'Rodilla sigue al pie.'],
+      ca: ['Taló del costat carregat a terra.', 'El genoll segueix el peu.'],
+      en: ['Loaded-side heel on the floor.', 'Knee tracks over the foot.'],
     },
     commonMistakes: {
       es: ['Colapsar la rodilla hacia dentro.', 'Levantar el talón.'],
+      ca: ['Col·lapsar el genoll cap endins.', 'Aixecar el taló.'],
+      en: ['Letting the knee cave in.', 'Lifting the heel.'],
     },
     regressions: ['adductor-rock-back'],
     progressions: [],
     stopSignals: {
       es: ['Dolor agudo en rodilla o aductor.'],
+      ca: ["Dolor agut al genoll o a l'adductor."],
+      en: ['Sharp knee or adductor pain.'],
     },
     contraindicationTags: ['acute-knee-pain', 'acute-adductor-pain'],
     defaultPrescription: {
@@ -203,6 +311,17 @@ export const hipExercises: Exercise[] = [
       targetRpe: [4, 7],
     },
     evidence: [{ level: 'moderate' }],
+    externalResources: [
+      {
+        url: 'https://www.youtube.com/watch?v=gfod3jiMgl4&vl=es',
+        source: 'Strength Side',
+        type: 'video',
+        status: 'validated',
+        note: {
+          es: 'Tutorial y progresiones de sentadilla cosaca de principiante a avanzada.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -217,6 +336,8 @@ export const hipExercises: Exercise[] = [
     aliases: ['estiramiento de psoas'],
     summary: {
       es: 'Estiramiento de cuádriceps y flexor de cadera.',
+      ca: 'Estirament de quàdriceps i flexor de maluc.',
+      en: 'Quadriceps and hip flexor stretch.',
     },
     regions: ['hip-adductors', 'knee'],
     movements: ['hinge'],
@@ -231,17 +352,33 @@ export const hipExercises: Exercise[] = [
         'Sube el tronco manteniendo la pelvis neutra.',
         'Sostén hasta notar tensión, sin dolor.',
       ],
+      ca: [
+        "Recolza el peu del darrere amb l'empenya a terra a prop d'una paret.",
+        'Puja el tronc mantenint la pelvis neutra.',
+        'Aguanta fins a notar tensió, sense dolor.',
+      ],
+      en: [
+        'Rest the back foot with the top of the foot on the floor near a wall.',
+        'Raise the torso keeping the pelvis neutral.',
+        'Hold until you feel tension, not pain.',
+      ],
     },
     cues: {
       es: ['Pelvis neutra.', 'Glúteo activo para no arquear la lumbar.'],
+      ca: ['Pelvis neutra.', 'Gluti actiu per no arquejar la lumbar.'],
+      en: ['Pelvis neutral.', 'Glute active to avoid arching the low back.'],
     },
     commonMistakes: {
       es: ['Arquear la lumbar.', 'Buscar dolor en la rodilla.'],
+      ca: ['Arquejar la lumbar.', 'Buscar dolor al genoll.'],
+      en: ['Arching the low back.', 'Chasing knee pain.'],
     },
     regressions: [],
     progressions: [],
     stopSignals: {
       es: ['Dolor en la rodilla o en la parte baja de la espalda.'],
+      ca: ["Dolor al genoll o a la part baixa de l'esquena."],
+      en: ['Knee or lower-back pain.'],
     },
     contraindicationTags: ['acute-knee-pain', 'acute-low-back-pain'],
     defaultPrescription: {
@@ -254,6 +391,17 @@ export const hipExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'low' }],
+    externalResources: [
+      {
+        url: 'https://www.physio-pedia.com/Gluteus_Maximus',
+        source: 'Physiopedia',
+        type: 'article',
+        status: 'needs-review',
+        note: {
+          es: 'Referencia textual del kneeling hip flexor stretch; falta un vídeo específico de couch stretch.',
+        },
+      },
+    ],
     media: [],
   },
   {
@@ -268,6 +416,8 @@ export const hipExercises: Exercise[] = [
     aliases: ['avión de cadera'],
     summary: {
       es: 'Control rotacional de cadera sobre una pierna.',
+      ca: 'Control rotacional de maluc sobre una cama.',
+      en: 'Rotational hip control on one leg.',
     },
     regions: ['hip-adductors', 'knee'],
     movements: ['rotation', 'anti-rotation'],
@@ -282,17 +432,36 @@ export const hipExercises: Exercise[] = [
         'Abre la cadera hacia fuera y hacia dentro de forma lenta.',
         'Mantén la rodilla de apoyo estable.',
       ],
+      ca: [
+        "Recolza't en una cama amb el maluc en frontissa.",
+        'Obre el maluc cap enfora i cap endins de manera lenta.',
+        'Mantén el genoll de suport estable.',
+      ],
+      en: [
+        'Stand on one leg with the hips hinged.',
+        'Open and close the hip slowly.',
+        'Keep the support knee stable.',
+      ],
     },
     cues: {
       es: ['Rodilla de apoyo sin colapsar.', 'Movimiento lento y sin prisa.'],
+      ca: [
+        'Genoll de suport sense col·lapsar.',
+        'Moviment lent i sense pressa.',
+      ],
+      en: ['Support knee not collapsing.', 'Slow, unrushed movement.'],
     },
     commonMistakes: {
       es: ['Girar todo el cuerpo.', 'Perder el equilibrio por ir rápido.'],
+      ca: ['Girar tot el cos.', "Perdre l'equilibri per anar de pressa."],
+      en: ['Rotating the whole body.', 'Losing balance by rushing.'],
     },
     regressions: [],
     progressions: [],
     stopSignals: {
       es: ['Dolor agudo en rodilla o cadera.'],
+      ca: ['Dolor agut al genoll o al maluc.'],
+      en: ['Sharp knee or hip pain.'],
     },
     contraindicationTags: ['acute-knee-pain', 'acute-hip-pain'],
     defaultPrescription: {
@@ -305,6 +474,221 @@ export const hipExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'expert-practice' }],
+    externalResources: [
+      {
+        url: 'https://www.rehabhero.ca/exercise/hip-airplane',
+        source: 'Rehab Hero',
+        type: 'exercise-page',
+        status: 'validated',
+        note: {
+          es: 'Página específica con foco en estabilidad y fuerza de final de rango de cadera.',
+        },
+      },
+    ],
+    media: [],
+  },
+  {
+    id: 'piriformis-stretch',
+    slug: 'piriformis-stretch',
+    version: 1,
+    name: {
+      es: 'Estiramiento de glúteo profundo',
+      ca: 'Estirament de glutis profund',
+      en: 'Deep glute stretch',
+    },
+    aliases: ['figure four', 'piriformis stretch'],
+    summary: {
+      es: 'Estiramiento cómodo de glúteo y rotadores de cadera.',
+      ca: 'Estirament còmode de glutis i rotadors de maluc.',
+      en: 'Comfortable stretch of the glute and hip rotators.',
+    },
+    regions: ['hip-adductors'],
+    movements: ['rotation'],
+    methods: ['static'],
+    goals: ['hip-rotation', 'general-mobility'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['post-workout', 'dedicated', 'night'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'Túmbate boca arriba con las rodillas flexionadas.',
+        'Cruza un tobillo sobre la otra rodilla formando un 4.',
+        'Lleva la pierna de apoyo hacia ti hasta notar tirantez cómoda.',
+      ],
+      ca: [
+        'Estira’t de panxa enlaire amb els genolls flexionats.',
+        'Creua un turmell sobre l’altre genoll formant un 4.',
+        'Porta la cama de suport cap a tu fins a notar una tibantor còmoda.',
+      ],
+      en: [
+        'Lie on your back with knees bent.',
+        'Cross one ankle over the other knee to make a figure four.',
+        'Pull the supporting leg toward you until you feel a comfortable stretch.',
+      ],
+    },
+    cues: {
+      es: ['Relaja el glúteo.', 'Sin dolor en la cadera.'],
+      ca: ['Relaxa el glutis.', 'Sense dolor al maluc.'],
+      en: ['Relax the glute.', 'No hip pain.'],
+    },
+    commonMistakes: {
+      es: ['Tirar con fuerza.', 'Levantar la cabeza del suelo.'],
+      ca: ['Estirar amb força.', 'Aixecar el cap del terra.'],
+      en: ['Pulling hard.', 'Lifting the head off the floor.'],
+    },
+    regressions: ['hip-90-90-switch'],
+    progressions: [],
+    stopSignals: {
+      es: ['Pinzamiento o dolor en la cadera.'],
+      ca: ['Pinçament o dolor al maluc.'],
+      en: ['Hip pinching or pain.'],
+    },
+    contraindicationTags: ['acute-hip-pain'],
+    defaultPrescription: {
+      mode: 'duration',
+      sets: 2,
+      value: 30,
+      unit: 'seconds',
+      perSide: true,
+      restSeconds: 15,
+    },
+    evidence: [{ level: 'low' }],
+    media: [],
+  },
+  {
+    id: 'hamstring-hinge-stretch',
+    slug: 'hamstring-hinge-stretch',
+    version: 1,
+    name: {
+      es: 'Estiramiento de isquios de pie',
+      ca: 'Estirament d’isquiotibials dempeus',
+      en: 'Standing hamstring stretch',
+    },
+    aliases: ['hamstring stretch'],
+    summary: {
+      es: 'Estiramiento de la parte posterior del muslo con bisagra de cadera.',
+      ca: 'Estirament de la part posterior de la cuixa amb frontissa de maluc.',
+      en: 'Back-of-thigh stretch using a hip hinge.',
+    },
+    regions: ['hip-adductors'],
+    movements: ['hinge'],
+    methods: ['static'],
+    goals: ['general-mobility'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    timing: ['post-workout', 'dedicated'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'De pie con un pie algo adelantado y la rodilla casi recta.',
+        'Haz bisagra de cadera llevando el pecho hacia la rodilla.',
+        'Mantén con la espalda recta y cambia de lado.',
+      ],
+      ca: [
+        'Dempeus amb un peu una mica endavant i el genoll gairebé recte.',
+        'Fes frontissa de maluc portant el pit cap al genoll.',
+        'Mantén amb l’esquena recta i canvia de costat.',
+      ],
+      en: [
+        'Stand with one foot slightly forward and the knee almost straight.',
+        'Hinge at the hip, bringing the chest toward the knee.',
+        'Hold with a flat back and switch sides.',
+      ],
+    },
+    cues: {
+      es: ['Bisagra de cadera, no flexión de columna.', 'Respira.'],
+      ca: ['Frontissa de maluc, no flexió de columna.', 'Respira.'],
+      en: ['Hinge at the hip, do not round the spine.', 'Breathe.'],
+    },
+    commonMistakes: {
+      es: ['Redondear la espalda.', 'Bloquear la rodilla con fuerza.'],
+      ca: ['Arrodonir l’esquena.', 'Bloquejar el genoll amb força.'],
+      en: ['Rounding the back.', 'Locking the knee hard.'],
+    },
+    regressions: ['couch-stretch'],
+    progressions: [],
+    stopSignals: {
+      es: ['Dolor agudo detrás del muslo o en la lumbar.'],
+      ca: ['Dolor agut darrere de la cuixa o a la lumbar.'],
+      en: ['Sharp pain behind the thigh or in the low back.'],
+    },
+    contraindicationTags: ['acute-back-pain'],
+    defaultPrescription: {
+      mode: 'duration',
+      sets: 2,
+      value: 30,
+      unit: 'seconds',
+      perSide: true,
+      restSeconds: 15,
+    },
+    evidence: [{ level: 'low' }],
+    media: [],
+  },
+  {
+    id: 'adductor-sumo-stretch',
+    slug: 'adductor-sumo-stretch',
+    version: 1,
+    name: {
+      es: 'Estiramiento de aductores sumo',
+      ca: 'Estirament d’adductors sumo',
+      en: 'Sumo adductor stretch',
+    },
+    aliases: ['sumo squat stretch'],
+    summary: {
+      es: 'Estiramiento de aductores con apoyo, sin carga.',
+      ca: 'Estirament d’adductors amb suport, sense càrrega.',
+      en: 'Supported adductor stretch, no load.',
+    },
+    regions: ['hip-adductors'],
+    movements: ['squat'],
+    methods: ['static'],
+    goals: ['adductor-length', 'hip-rotation'],
+    sports: ['kickboxing', 'mma', 'crossfit'],
+    timing: ['post-workout', 'dedicated'],
+    equipment: ['none'],
+    instructions: {
+      es: [
+        'De pie con los pies anchos y las puntas ligeramente hacia fuera.',
+        'Baja llevando las caderas hacia atrás manteniendo la espalda recta.',
+        'Apoya las manos en los muslos y busca una tirantez cómoda.',
+      ],
+      ca: [
+        'Dempeus amb els peus amples i les puntes lleugerament cap enfora.',
+        'Baixa portant els malucs cap enrere mantenint l’esquena recta.',
+        'Recolza les mans a les cuixes i busca una tibantor còmoda.',
+      ],
+      en: [
+        'Stand with a wide stance and toes slightly out.',
+        'Lower by sending the hips back with a flat back.',
+        'Rest your hands on the thighs and find a comfortable stretch.',
+      ],
+    },
+    cues: {
+      es: ['Rodillas en línea con los pies.', 'Sin forzar hacia abajo.'],
+      ca: ['Genolls en línia amb els peus.', 'Sense forçar cap avall.'],
+      en: ['Knees in line with the feet.', 'Do not force downward.'],
+    },
+    commonMistakes: {
+      es: ['Redondear la espalda.', 'Dejar caer las rodillas hacia dentro.'],
+      ca: ['Arrodonir l’esquena.', 'Deixar caure els genolls cap endins.'],
+      en: ['Rounding the back.', 'Letting the knees cave in.'],
+    },
+    regressions: ['adductor-rock-back'],
+    progressions: ['cossack-squat'],
+    stopSignals: {
+      es: ['Dolor en la ingle o en la rodilla.'],
+      ca: ['Dolor a l’engonal o al genoll.'],
+      en: ['Groin or knee pain.'],
+    },
+    contraindicationTags: ['acute-hip-pain', 'acute-knee-pain'],
+    defaultPrescription: {
+      mode: 'duration',
+      sets: 2,
+      value: 30,
+      unit: 'seconds',
+      perSide: false,
+      restSeconds: 15,
+    },
+    evidence: [{ level: 'low' }],
     media: [],
   },
 ]

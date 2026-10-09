@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { es } from '@/app/i18n/locales/es'
 import { contentManifest } from '@/content/content-manifest'
+import { estimatePrescriptionSeconds } from '@/domain/exercise/prescription'
 import { generateRecommendation } from '@/domain/recommendation/engine'
 import type { Recommendation } from '@/domain/recommendation/types'
+import type { RoutineExerciseItem } from '@/domain/routine/types'
 import type { Exercise } from '@/domain/exercise/types'
 import type { UserProfile } from '@/domain/profile/types'
 import type { DailyCheckIn } from '@/domain/session/types'
@@ -219,6 +222,141 @@ describe('recommendation engine', () => {
       'eccentric',
     )
     expect(methodsOf(result)).not.toContain('eccentric')
+  })
+
+  it('moderates when pain is persistently high over recent days', () => {
+    const recentCheckIns: DailyCheckIn[] = [
+      makeCheckIn({ id: 'p1', createdAt: '2026-10-06T09:00:00.000Z', pain: 4 }),
+      makeCheckIn({ id: 'p2', createdAt: '2026-10-07T09:00:00.000Z', pain: 4 }),
+      makeCheckIn({ id: 'p3', createdAt: '2026-10-08T09:00:00.000Z', pain: 4 }),
+    ]
+    const result = generateRecommendation(
+      {
+        checkIn: makeCheckIn({ id: 'today', pain: 0 }),
+        profile: makeProfile(),
+        recentCheckIns,
+        now: NOON,
+      },
+      catalog,
+    )
+    expect(result.status).toBe('modify')
+    expect(result.excludedMethods.map((entry) => entry.method)).toContain(
+      'eccentric',
+    )
+    expect(result.reasons.map((reason) => reason.key)).toContain(
+      'recommendation.reason.persistentPain',
+    )
+  })
+
+  it('ignores the trend with too few samples', () => {
+    const result = generateRecommendation(
+      {
+        checkIn: makeCheckIn({ id: 'today', pain: 0 }),
+        profile: makeProfile(),
+        recentCheckIns: [
+          makeCheckIn({
+            id: 'p1',
+            createdAt: '2026-10-08T09:00:00.000Z',
+            pain: 6,
+          }),
+        ],
+        now: NOON,
+      },
+      catalog,
+    )
+    expect(result.status).toBe('ready')
+    expect(result.reasons.map((reason) => reason.key)).not.toContain(
+      'recommendation.reason.persistentPain',
+    )
+  })
+
+  it('emits excluded-reason keys that exist in the locales', () => {
+    const result = generateRecommendation(
+      {
+        checkIn: makeCheckIn({ domsRegions: ['ankle-foot'] }),
+        profile: makeProfile(),
+        now: NOON,
+      },
+      catalog,
+    )
+    expect(result.excludedMethods.length).toBeGreaterThan(0)
+
+    const resolve = (key: string): unknown =>
+      key
+        .split('.')
+        .reduce<unknown>(
+          (node, part) =>
+            node && typeof node === 'object'
+              ? (node as Record<string, unknown>)[part]
+              : undefined,
+          es,
+        )
+
+    for (const entry of result.excludedMethods) {
+      expect(entry.reasonKey.startsWith('recommendation.excludedReason.')).toBe(
+        true,
+      )
+      expect(resolve(entry.reasonKey)).toBeTypeOf('string')
+    }
+  })
+
+  it('builds complete routines with balanced time', () => {
+    const result = generateRecommendation(
+      {
+        checkIn: makeCheckIn({ availableMinutes: 20 }),
+        profile: makeProfile(),
+        now: NOON,
+      },
+      catalog,
+    )
+
+    const routines = [result.primary, ...result.alternatives].filter(
+      (routine) => routine !== undefined,
+    )
+    expect(routines.length).toBeGreaterThan(1)
+
+    for (const routine of routines) {
+      const items = routine.items.filter(
+        (item): item is RoutineExerciseItem => item.kind === 'exercise',
+      )
+      // Rutinas completas: nunca un único ejercicio.
+      expect(items.length).toBeGreaterThanOrEqual(3)
+      const durations = items.map((item) =>
+        estimatePrescriptionSeconds(item.prescription),
+      )
+      const total = durations.reduce((sum, value) => sum + value, 0)
+      // Ningún ejercicio acapara la sesión.
+      for (const seconds of durations) {
+        expect(seconds).toBeLessThanOrEqual(Math.max(120, total * 0.6))
+      }
+    }
+  })
+
+  it('labels alternatives by their real relation to the primary', () => {
+    const result = generateRecommendation(
+      {
+        checkIn: makeCheckIn({ availableMinutes: 20 }),
+        profile: makeProfile(),
+        now: NOON,
+      },
+      catalog,
+    )
+    const allowed = new Set([
+      'recommendation.routine.alternative',
+      'recommendation.routine.alternativeShorter',
+      'recommendation.routine.alternativeDifferent',
+      'recommendation.routine.alternativeShorterDifferent',
+    ])
+    expect(result.alternatives.length).toBeGreaterThan(0)
+    for (const alternative of result.alternatives) {
+      expect(allowed.has(alternative.titleKey)).toBe(true)
+    }
+    expect(
+      result.alternatives.some(
+        (alternative) =>
+          alternative.titleKey !== 'recommendation.routine.alternative',
+      ),
+    ).toBe(true)
   })
 
   it('is deterministic for identical inputs', () => {

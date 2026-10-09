@@ -144,6 +144,45 @@ pura con pasos por lado, tiempo por timestamps, auto-avance, pausa/salto/sustitu
 sesión activa persistida en `activeSessions` (esquema v2) restaurable tras cierre o
 background, y resumen que guarda un `SessionLog`.
 
+## Biblioteca y rutinas
+
+- Biblioteca (`/exercises`, `/exercises/:slug`) con búsqueda/filtros y detalle; favoritos
+  vía `FavoriteRepository` (`useFavorites`).
+- Rutinas (`/routines`, `/routines/:id`) = plantillas (contenido) + propias
+  (`CustomRoutine` en Dexie). Constructor en `/routines/new` y `/routines/:id/edit`.
+- La ejecución de cualquier fuente (Hoy, ejercicio, rutina) pasa por
+  `useStartSession()`/`buildPlayerPlan`; la duración, por `estimateRoutineMinutes`; y el
+  formato de dosis, por `formatPrescription`. No dupliques esa lógica (ADR 0014).
+
+## Progreso
+
+- Métricas **puras y derivadas** en `src/domain/progress/metrics.ts` (adherencia semanal,
+  minutos por región/método, tendencias de evaluaciones, seguimiento 24 h, medias post).
+- **No se persisten métricas derivadas**: se calculan en render desde los datos crudos, de
+  modo que editar/borrar recalcula (ADR 0015).
+- La UI (`src/features/progress`) carga/registra/borra evaluaciones, borra sesiones y
+  guarda `followUp24h` en el `SessionLog`. `nowIso()` (`src/lib/time.ts`) evita llamar a
+  `Date` en render.
+
+## Recordatorios
+
+- Puerto `NotificationScheduler` + adaptador `@capacitor/local-notifications` (nativo);
+  en web, no-op seguro (ADR 0016).
+- Planificación pura en `src/domain/profile/reminders.ts`; `reconcileReminders` cancela y
+  reprograma, y **nunca lanza** (rechazar permiso no rompe). El permiso se pide solo al
+  activar, nunca al arrancar.
+- Persistencia en la tabla `reminders` (esquema **v3**, migración `003_reminders`).
+
+## Nativo (Android, ADR 0017)
+
+- `NativeShell` (en `src/app/providers`) fija al arrancar: oculta splash, barra de estado
+  oscura (`Style.Dark`, fondo `#0b0d12`) y botón atrás (`@capacitor/app`). Solo actúa en
+  nativo.
+- Háptica con `@capacitor/haptics` en nativo y `navigator.vibrate` en web.
+- `minSdk 24`, `targetSdk`/`compileSdk 36`; offline por diseño (bundle + IndexedDB).
+- **Gradle exige JDK 21** (toolchain de Capacitor 8): ver `docs/RELEASE_ANDROID.md`.
+- Icono/splash personalizados y keystore de release: pendientes.
+
 ## Contenido
 
 Pipeline `validate → build`. El contenido declarativo vive en `src/content/**` y se

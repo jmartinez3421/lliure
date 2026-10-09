@@ -1,26 +1,19 @@
 import { Button, Card } from '@heroui/react'
+import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
+import { pageVariants } from '@/components/motion/variants'
 import { exercisesById } from '@/content'
-import type { Prescription } from '@/domain/exercise/types'
 import type { RoutineItem } from '@/domain/routine/types'
 import type { PlayerPlan } from '@/domain/session/player'
 import type { SupportedLocale } from '@/domain/shared/locales'
-import { localize } from '@/domain/shared/localized'
+import { localize, localizeList } from '@/domain/shared/localized'
+import { formatPrescription } from '@/lib/prescription'
 import { PlayerControls } from './PlayerControls'
 import { PlayerTimer } from './PlayerTimer'
 import { SessionSummary } from './SessionSummary'
 import { usePlayer } from './usePlayer'
-
-function formatPrescription(
-  prescription: Prescription,
-  perSideLabel: string,
-  unit: string,
-): string {
-  const base = `${prescription.sets} × ${prescription.value} ${unit}`
-  return prescription.perSide ? `${base} (${perSideLabel})` : base
-}
 
 export function PlayerPage() {
   const { t, i18n } = useTranslation()
@@ -43,9 +36,47 @@ export function PlayerPage() {
   }, [location.state, player])
 
   const { state, currentItem, currentStep } = player
+  const currentExercise =
+    currentItem && currentItem.kind === 'exercise'
+      ? exercisesById.get(currentItem.exerciseId)
+      : undefined
+  const [expandedId, setExpandedId] = useState<string | null>(null)
+  const instructions = currentExercise
+    ? localizeList(currentExercise.instructions, locale)
+    : []
+  const showAllInstructions = currentExercise
+    ? expandedId === currentExercise.id
+    : false
+  const visibleInstructions = showAllInstructions
+    ? instructions
+    : instructions.slice(0, 2)
+  const itemDescription = currentExercise
+    ? localize(currentExercise.summary, locale)
+    : currentItem && currentItem.kind === 'label' && currentItem.note
+      ? localize(currentItem.note, locale)
+      : ''
   const running = state.status === 'running' || state.status === 'paused'
   const isPaused = state.status === 'paused'
-
+  const progressPercent =
+    player.progress.total > 0
+      ? (player.progress.index / player.progress.total) * 100
+      : 0
+  const contentKey =
+    state.status === 'running' || state.status === 'paused'
+      ? String(state.stepIndex)
+      : state.status
+  const planTitleKey = player.plan?.titleKey
+  const planTitle =
+    planTitleKey && i18n.exists(planTitleKey)
+      ? t(planTitleKey)
+      : t('player.title')
+  const nextStep =
+    state.status === 'running' || state.status === 'paused'
+      ? player.steps[state.stepIndex + 1]
+      : undefined
+  const nextName = nextStep
+    ? itemName(player.plan?.items[nextStep.itemIndex])
+    : ''
   function goToday() {
     player.reset()
     void navigate('/today')
@@ -64,8 +95,11 @@ export function PlayerPage() {
   }
 
   return (
-    <div
-      className="mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-4 bg-background p-4 text-foreground"
+    <motion.div
+      variants={pageVariants}
+      initial="hidden"
+      animate="show"
+      className="mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-4 p-4 text-foreground"
       style={{
         paddingTop: 'calc(var(--app-safe-top) + 1rem)',
         paddingBottom: 'calc(var(--app-safe-bottom) + 1rem)',
@@ -73,7 +107,7 @@ export function PlayerPage() {
     >
       {state.status === 'idle' ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-          <p className="text-sm text-foreground/60">{t('player.noSession')}</p>
+          <p className="text-sm text-muted">{t('player.noSession')}</p>
           <Button variant="primary" onPress={goToday}>
             {t('player.goToday')}
           </Button>
@@ -82,13 +116,9 @@ export function PlayerPage() {
 
       {running && currentItem ? (
         <>
-          <header className="flex items-center justify-between text-xs text-foreground/60">
-            <span>
-              {player.plan?.titleKey
-                ? t(player.plan.titleKey)
-                : t('player.title')}
-            </span>
-            <span>
+          <header className="flex items-center justify-between text-xs text-muted">
+            <span>{planTitle}</span>
+            <span className="tabular-nums">
               {t('player.progress', {
                 current: player.progress.index,
                 total: player.progress.total,
@@ -96,53 +126,138 @@ export function PlayerPage() {
             </span>
           </header>
 
-          <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-            {currentStep?.side ? (
-              <span className="rounded-full bg-accent/10 px-3 py-1 text-sm text-accent">
-                {t(`player.side.${currentStep.side}`)}
-              </span>
-            ) : null}
-            <h1 className="text-2xl font-semibold">{itemName(currentItem)}</h1>
-            {currentItem.kind === 'exercise' ? (
-              <p className="text-sm text-foreground/60">
-                {formatPrescription(
-                  currentItem.prescription,
-                  t('recommendation.perSide'),
-                  t(`units.${currentItem.prescription.unit}`),
-                )}
-              </p>
-            ) : null}
-            <PlayerTimer
-              remainingMs={player.currentRemainingMs}
-              durationMs={player.currentDurationMs}
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-secondary">
+            <div
+              className="bg-gradient-accent h-full rounded-full transition-[width] duration-300"
+              style={{ width: `${progressPercent}%` }}
             />
           </div>
 
+          <motion.div
+            key={contentKey}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="flex flex-1 flex-col items-center justify-center gap-5 text-center"
+          >
+            {currentStep?.isRest ? (
+              <>
+                <span className="rounded-full bg-surface-secondary px-3 py-1 text-sm text-muted">
+                  {t('player.rest')}
+                </span>
+
+                <PlayerTimer
+                  remainingMs={player.currentRemainingMs}
+                  durationMs={player.currentDurationMs}
+                />
+
+                {nextName ? (
+                  <p className="text-sm text-muted">
+                    {t('player.nextUp', { name: nextName })}
+                  </p>
+                ) : null}
+
+                <Button variant="secondary" size="sm" onPress={player.skip}>
+                  {t('player.skipRest')}
+                </Button>
+              </>
+            ) : (
+              <>
+                {currentStep?.side ? (
+                  <span className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent">
+                    {t(`player.side.${currentStep.side}`)}
+                  </span>
+                ) : null}
+
+                <h1 className="text-3xl font-semibold tracking-tight">
+                  {itemName(currentItem)}
+                </h1>
+
+                {currentItem.kind === 'exercise' ? (
+                  <span className="rounded-full bg-surface-tertiary px-3 py-1 text-sm tabular-nums text-foreground">
+                    {formatPrescription(currentItem.prescription, t)}
+                  </span>
+                ) : null}
+
+                <PlayerTimer
+                  remainingMs={player.currentRemainingMs}
+                  durationMs={player.currentDurationMs}
+                />
+
+                {itemDescription ? (
+                  <p className="max-w-sm text-sm text-muted">
+                    {itemDescription}
+                  </p>
+                ) : null}
+
+                {instructions.length > 0 ? (
+                  <div className="max-w-sm text-left">
+                    <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
+                      {visibleInstructions.map((step) => (
+                        <motion.li
+                          key={step}
+                          initial={{ opacity: 0, x: -4 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.18, ease: 'easeOut' }}
+                        >
+                          {step}
+                        </motion.li>
+                      ))}
+                    </ol>
+                    {instructions.length > 2 ? (
+                      <button
+                        type="button"
+                        className="mt-2 text-sm font-medium text-accent"
+                        onClick={() =>
+                          setExpandedId(
+                            showAllInstructions
+                              ? null
+                              : (currentExercise?.id ?? null),
+                          )
+                        }
+                      >
+                        {showAllInstructions
+                          ? t('player.showLess')
+                          : t('player.showMore')}
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </>
+            )}
+          </motion.div>
+
           {confirmingAbandon ? (
-            <Card>
-              <Card.Content>
-                <p className="text-sm">{t('player.abandonConfirm')}</p>
-                <div className="mt-3 flex gap-2">
-                  <Button variant="danger" onPress={confirmAbandon}>
-                    {t('player.abandonYes')}
-                  </Button>
-                  <Button
-                    variant="tertiary"
-                    onPress={() => setConfirmingAbandon(false)}
-                  >
-                    {t('player.abandonNo')}
-                  </Button>
-                </div>
-              </Card.Content>
-            </Card>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
+              <Card>
+                <Card.Content>
+                  <p className="text-sm">{t('player.abandonConfirm')}</p>
+                  <div className="mt-3 flex gap-2">
+                    <Button variant="danger" onPress={confirmAbandon}>
+                      {t('player.abandonYes')}
+                    </Button>
+                    <Button
+                      variant="tertiary"
+                      onPress={() => setConfirmingAbandon(false)}
+                    >
+                      {t('player.abandonNo')}
+                    </Button>
+                  </div>
+                </Card.Content>
+              </Card>
+            </motion.div>
           ) : (
             <PlayerControls
               isPaused={isPaused}
-              canSubstitute={player.canSubstitute}
+              canPrevious={player.canGoPrevious}
               onPlay={player.play}
               onPause={player.pause}
+              onPrevious={player.previous}
               onSkip={player.skip}
-              onSubstitute={player.substitute}
               onFinish={player.complete}
               onAbandon={() => setConfirmingAbandon(true)}
             />
@@ -151,20 +266,30 @@ export function PlayerPage() {
       ) : null}
 
       {state.status === 'completed' ? (
-        <div className="flex flex-1 flex-col gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="flex flex-1 flex-col gap-4"
+        >
           <h1 className="text-xl font-semibold">{t('player.completed')}</h1>
           <SessionSummary onSave={player.savePostRatings} onDone={goToday} />
-        </div>
+        </motion.div>
       ) : null}
 
       {state.status === 'abandoned' ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-          <p className="text-sm text-foreground/60">{t('player.abandoned')}</p>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="flex flex-1 flex-col items-center justify-center gap-3 text-center"
+        >
+          <p className="text-sm text-muted">{t('player.abandoned')}</p>
           <Button variant="primary" onPress={goToday}>
             {t('player.goToday')}
           </Button>
-        </div>
+        </motion.div>
       ) : null}
-    </div>
+    </motion.div>
   )
 }

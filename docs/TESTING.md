@@ -6,6 +6,7 @@ código en `src/**/*.{test,spec}.{ts,tsx}`.
 ```bash
 bun run test         # una pasada (vitest run)
 bun run test:watch   # modo watch
+bun run test:coverage # cobertura de dominio/aplicación (V8)
 ```
 
 ## Configuración
@@ -18,7 +19,7 @@ bun run test:watch   # modo watch
 - `css: false`: las hojas (Tailwind/HeroUI) no se procesan en tests; los componentes usan
   clases, no CSS importado directamente.
 
-## Estado actual (Fases 1–6)
+## Estado actual (Fases 1–11 · 1.0.0)
 
 - `src/tests/locales.test.ts` — paridad de claves entre `en` (base), `es` y `ca`.
 - `src/tests/shell.test.tsx` — render de la shell, navegación inferior y cambio de idioma.
@@ -33,6 +34,28 @@ bun run test:watch   # modo watch
 - `src/tests/today.test.tsx` — check-in verde → recomendación lista; bandera roja → parada con mensaje de seguridad.
 - `src/tests/player-machine.test.ts` — pasos por lado, tiempo por timestamps, pausa/reanudación, avance a completado y restauración con tiempo transcurrido.
 - `src/tests/active-session.test.ts` — guardar/cargar/limpiar la sesión activa y sobrevivir a una reapertura.
+- `src/tests/routine-duration.test.ts` — suma de segundos de una rutina e ignorar labels sin dosis.
+- `src/tests/routine-builder.test.tsx` — crear una rutina propia en el constructor y comprobar que se guarda.
+- `src/tests/progress-metrics.test.ts` — agregados puros: minutos, regiones, tendencias, seguimiento 24 h, semanas y medias.
+- `src/tests/progress.test.tsx` — registrar/borrar una evaluación y borrar una sesión, comprobando que recalcula.
+- `src/tests/reminders.test.ts` — planificación pura (días/ids/tiempo inválido), reconciliación con scheduler falso (concedido/denegado/no soportado) y persistencia de recordatorios.
+- `src/tests/profile-reminders.test.tsx` — añadir un recordatorio desde Perfil sin permiso no rompe y queda guardado.
+- `src/tests/export-import.test.ts` — normalización de exports antiguos (rellena arrays), rechazo de app/versión ajena e import con backup.
+- `src/tests/a11y.test.tsx` — axe sin violaciones en las pantallas clave (color-contrast desactivado en happy-dom).
+- `src/tests/content.test.ts` — incluye que el contenido vigente no tiene lenguaje prohibido y que se detecta.
+
+## Cobertura
+
+`bun run test:coverage` (V8) sobre `src/domain` y `src/application`; en 1.0.0 ~86 % sentencias
+/~90 % líneas /~76 % ramas. Sin umbrales bloqueantes.
+
+## Nativo (Android)
+
+- Requisitos y comandos en `docs/RELEASE_ANDROID.md` (**Gradle requiere JDK 21**).
+- Verificado en este entorno: `assembleDebug` → `Lliure_v0.apk` (4.3 MB) y `bundleRelease`
+  → `app-release.aab` (3.2 MB), con `minSdk 24` y `compileSdk/targetSdk 36`.
+- Pendiente: prueba en emulador (API 24 y actual) y dispositivo físico; icono/splash
+  personalizados; keystore de release.
 
 ## Pendiente
 

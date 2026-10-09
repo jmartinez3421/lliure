@@ -2,7 +2,6 @@ import type { Exercise } from '../exercise/types'
 import type { RoutineItem, RoutineTemplate } from '../routine/types'
 import type { Restriction, UserProfile } from '../profile/types'
 import type { DailyCheckIn, SessionLog } from '../session/types'
-import type { LocalizedText } from '../shared/localized'
 import type { Method } from '../shared/taxonomy'
 
 export type RecommendationStatus = 'ready' | 'modify' | 'stop'
@@ -46,9 +45,7 @@ export type RecommendationInput = {
   checkIn: DailyCheckIn
   profile: UserProfile
   recentSessions?: SessionLog[]
+  recentCheckIns?: DailyCheckIn[]
   restrictions?: Restriction[]
   now: Date
 }
-
-/** Nombre localizado de un ejercicio, útil para previsualizaciones. */
-export type ExerciseName = LocalizedText

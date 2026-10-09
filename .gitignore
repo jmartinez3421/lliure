@@ -24,3 +24,12 @@ dist-ssr
 *.sw?
 
 context/*
+
+# Galería de revisión (regenerable con scripts/generate-gallery.ts)
+gallery.html
+
+# Android release signing — NUNCA commitear
+android/lliure-release.jks
+android/keystore.properties
+*.jks
+*.keystore

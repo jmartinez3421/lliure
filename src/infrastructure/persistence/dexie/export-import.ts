@@ -6,6 +6,7 @@ import {
   type ImportOptions,
   type ImportResult,
 } from '@/application/ports/export-import'
+import { normalizeImportBundle } from '@/application/services/export-import'
 import type { AppSettings } from '@/domain/profile/types'
 import {
   CONTENT_VERSION_KEY,
@@ -56,15 +57,7 @@ export function createExportImportService(
       bundle: ExportBundle,
       options?: ImportOptions,
     ): Promise<ImportResult> => {
-      if (bundle.app !== 'lliure') {
-        throw new Error('El archivo no es un export de Lliure')
-      }
-      if (bundle.schemaVersion > EXPORT_SCHEMA_VERSION) {
-        throw new Error(
-          `schemaVersion ${bundle.schemaVersion} no soportado (máximo ${EXPORT_SCHEMA_VERSION})`,
-        )
-      }
-
+      const normalized = normalizeImportBundle(bundle)
       const backup = options?.createBackup ? await buildBundle() : undefined
 
       await db.transaction(
@@ -93,22 +86,22 @@ export function createExportImportService(
             db.settings.clear(),
           ])
 
-          await db.sessions.bulkPut(bundle.data.sessions)
-          await db.checkIns.bulkPut(bundle.data.checkIns)
-          await db.assessments.bulkPut(bundle.data.assessments)
-          await db.profiles.bulkPut(bundle.data.profiles)
-          await db.weeklyPlans.bulkPut(bundle.data.weeklyPlans)
-          await db.customRoutines.bulkPut(bundle.data.customRoutines)
-          await db.favorites.bulkPut(bundle.data.favorites)
-          await db.restrictions.bulkPut(bundle.data.restrictions)
-          const storedSettings: StoredSettings[] = bundle.data.settings.map(
+          await db.sessions.bulkPut(normalized.data.sessions)
+          await db.checkIns.bulkPut(normalized.data.checkIns)
+          await db.assessments.bulkPut(normalized.data.assessments)
+          await db.profiles.bulkPut(normalized.data.profiles)
+          await db.weeklyPlans.bulkPut(normalized.data.weeklyPlans)
+          await db.customRoutines.bulkPut(normalized.data.customRoutines)
+          await db.favorites.bulkPut(normalized.data.favorites)
+          await db.restrictions.bulkPut(normalized.data.restrictions)
+          const storedSettings: StoredSettings[] = normalized.data.settings.map(
             (settings) => ({ id: 'app', ...settings }),
           )
           await db.settings.bulkPut(storedSettings)
         },
       )
 
-      const imported = Object.values(bundle.data).reduce(
+      const imported = Object.values(normalized.data).reduce(
         (total, rows) => total + rows.length,
         0,
       )

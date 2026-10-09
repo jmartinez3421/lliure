@@ -1,0 +1,122 @@
+# Brand — Lliure
+
+Guía de aplicación de la identidad. **Dark-only** por ahora: no se anuncia tema claro
+hasta definirlo y probarlo.
+
+## Concepto
+
+Lliure es movilidad, control corporal y hábitos para quien combina CrossFit, kickboxing,
+MMA y montaña. Tono deportivo, sereno y preciso. Sin clínica, sin neones, sin agresividad.
+
+## Tokens (HeroUI v3)
+
+Se sobrescriben los tokens semánticos de HeroUI **después** de importar Tailwind y
+`@heroui/styles` (`src/styles/globals.css`). Las reglas están sin capa, así que ganan a
+`@layer theme` de HeroUI. Los tokens derivados (`--accent-hover`, `--accent-soft`,
+`--surface-hover`, `--*-soft`…) se recalculan solos con las fórmulas `color-mix()` de HeroUI
+a partir de los base, por lo que **no** se redefinen.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `background` | `#0B1416` | Fondo de la app |
+| `surface` | `#132125` | Tarjetas / contenido |
+| `surface-secondary` | `#1B2D32` | Sobres / fondos secundarios |
+| `surface-tertiary` | `#243B42` | Controles neutros / segmentos |
+| `foreground` | `#F1F7F6` | Texto principal |
+| `muted` | `#A7BCBC` | Texto secundario |
+| `accent` | `#65DEC8` | Marca, CTA, navegación activa, foco |
+| `accent-foreground` | `#082721` | Texto sobre menta |
+| `brand-secondary` | `#B9ADFA` | Acento editorial secundario (movilidad/recorridos/evaluaciones) |
+| `success` | `#91D6A3` | Completado |
+| `warning` | `#F3C77B` | Modificar / revisar |
+| `danger` | `#FF979B` | Detener / destructivo |
+| `border` | `#385158` | Separador decorativo |
+| `field-border` | `#648087` | Límite visible de controles |
+
+`brand-secondary` se expone además como utilidad con `@theme inline`:
+`--color-brand-secondary` → `bg-brand-secondary`, `text-brand-secondary`,
+`border-brand-secondary`.
+
+## Uso en clases semánticas
+
+```tsx
+<div className="min-h-dvh bg-background text-foreground">
+  <header className="bg-surface border-b border-border">
+    <h1 className="text-foreground">Hoy</h1>
+    <p className="text-muted">Check-in, recomendación y plan</p>
+  </header>
+
+  {/* CTA principal: menta sólida + texto oscuro */}
+  <button className="bg-accent text-accent-foreground rounded-xl px-4 py-3">
+    Iniciar rutina
+  </button>
+
+  {/* Acción secundaria: superficie neutra */}
+  <button className="bg-surface-tertiary text-foreground rounded-xl px-4 py-3">
+    Alternativas
+  </button>
+
+  {/* Acento editorial secundario (solo movilidad/recorridos/evaluaciones) */}
+  <span className="bg-brand-secondary/15 text-brand-secondary rounded-full px-2">
+    Movilidad
+  </span>
+</div>
+```
+
+Reglas:
+
+- **85–90 % superficies neutras.** El color se reserva para jerarquía.
+- Nada de degradados tras párrafos, glow permanente, sombras coloreadas ni animación
+  infinita del logo.
+- Estados de seguridad con **texto + icono**, nunca solo color (`SafetyBanner`).
+- `border` es separador decorativo; para el límite de un control usa `field-border`.
+- Gráficas: combinar color con etiquetas cuando haya varias series.
+
+## Componentes
+
+- `SafetyBanner`: `ready` (accent), `modify` (warning), `stop` (danger) — con etiqueta.
+- Los visuales de ejercicio son **recursos externos enlazados** (vídeo/artículo): se abren
+  fuera de la app y no se redistribuyen imágenes de terceros.
+- CTA de inicio de rutina: `Button variant="primary"` (usa `--accent`).
+- Navegación inferior activa: icono y etiqueta en `text-accent`.
+- Cuadrícula de pestañas (región/método/equipo): región neutra; método en lavanda.
+- Reproductor: numerales tabulares (`tabular-nums`), controles estables.
+
+## Tipografía y forma
+
+- `system-ui` (fuente sans existente); base móvil **16 px**; pesos 400/500/600/700.
+- «Lliure» sin mayúsculas forzadas.
+- Radios: tarjetas **20 px** (`.card`), controles **12 px** (`--radius: 0.5rem` → field ×1.5),
+  chips **redondos**. Safe areas y objetivos ≥44 px; `prefers-reduced-motion` respetado.
+
+## Contraste
+
+Pares sólidos de referencia (sRGB, no certifican la UI completa): texto principal 17.21:1,
+secundario 8.3:1, CTA 9.71:1, lavanda sobre tarjeta 8.19:1, éxito 9.71:1, aviso 10.43:1,
+peligro 7.98:1, límite de control 1.95:1. El límite de control no es suficiente por sí solo
+como frontera accesible: por eso `field-border` es más claro que `border`.
+
+## Assets
+
+Aportados/derivados (no se redibujó el símbolo):
+
+- `public/lliure-icon.svg` — icono de marca (512×512, fondo `#0B1416`, esquinas redondeadas).
+  Es el **favicon** (`index.html`).
+- `public/lliure-symbol.svg` — símbolo **transparente** derivado (sin la capa de fondo), usado
+  por `BrandMark` en la cabecera.
+- `public/lliure-icon-square.svg` — derivado **cuadrado a sangre** (fondo opaco sin esquinas),
+  fuente rasterizable.
+- `assets/logo.svg` + `assets/logo-dark.svg` — marca encuadrada al símbolo para el pipeline.
+
+Recursos Android generados con **`@capacitor/assets` (modo fácil, fuente SVG)**:
+
+```bash
+bunx capacitor-assets generate --android \
+  --iconBackgroundColor '#0B1416' --iconBackgroundColorDark '#0B1416' \
+  --splashBackgroundColor '#0B1416' --splashBackgroundColorDark '#0B1416'
+```
+
+Produce iconos adaptativos (`mipmap-anydpi-v26/ic_launcher.xml` con `foreground`/`background`
+e `inset` 16.7 %), `ic_launcher_round` y splash por densidad (portrait/landscape/night). El
+fondo nativo es `#0B1416`, opaco y sin esquinas. Para regenerar tras cambiar el arte:
+edita `public/lliure-icon.svg`, recalcula los derivados y repite el comando.

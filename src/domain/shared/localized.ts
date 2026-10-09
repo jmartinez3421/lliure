@@ -1,8 +1,9 @@
 import type { SupportedLocale } from './locales'
 
 /**
- * Texto con una versión por idioma. El español es la fuente de verdad del
- * contenido; catalán e inglés pueden rellenarse de forma progresiva.
+ * Texto con una versión por idioma. El contenido exige las tres lenguas (el
+ * validador de contenido lo comprueba); `localize` cae a `es` como red de
+ * seguridad.
  */
 export type LocalizedText = {
   es: string

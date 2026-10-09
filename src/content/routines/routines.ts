@@ -12,6 +12,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Quitar rigidez y recuperar movimiento al empezar el día.',
+      ca: 'Treure rigidesa i recuperar moviment en començar el dia.',
+      en: 'Remove stiffness and regain movement at the start of the day.',
     },
     kind: 'morning',
     regions: ['full-body', 'thoracic-spine', 'hip-adductors', 'ankle-foot'],
@@ -25,6 +27,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Respiración 360°',
           ca: 'Respiració 360°',
           en: '360° breathing',
+        },
+        note: {
+          es: 'Respiración 360°',
+          ca: 'Respiració diafragmàtica lenta, expandint les costelles.',
+          en: 'Slow diaphragmatic breathing, expanding the ribs.',
         },
         prescription: {
           mode: 'breaths',
@@ -40,6 +47,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Cat–camel segmentado',
           ca: 'Cat–camel segmentat',
           en: 'Segmented cat–camel',
+        },
+        note: {
+          es: 'Cat–camel segmentado',
+          ca: 'Mobilitza la columna segment a segment, alternant flexió i extensió.',
+          en: 'Mobilise the spine segment by segment, alternating flexion and extension.',
         },
         prescription: {
           mode: 'reps',
@@ -89,6 +101,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Deep squat pry assistit',
           en: 'Assisted deep squat pry',
         },
+        note: {
+          es: 'Deep squat pry asistido',
+          ca: 'En esquat profund, obre els genolls amb els colzes i busca rang còmode.',
+          en: 'In a deep squat, open the knees with your elbows and find comfortable range.',
+        },
         prescription: {
           mode: 'duration',
           sets: 1,
@@ -123,6 +140,10 @@ export const routines: RoutineTemplate[] = [
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['No persigas máximos nada más levantarte; busca movimiento cómodo.'],
+      ca: ['No busquis màxims just en llevar-te; busca moviment còmode.'],
+      en: [
+        'Do not chase maximums right after waking; look for comfortable movement.',
+      ],
     },
   },
   {
@@ -136,6 +157,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Relajación y hábito con movimiento lento y respiración.',
+      ca: 'Relaxació i hàbit amb moviment lent i respiració.',
+      en: 'Relaxation and habit with slow movement and breathing.',
     },
     kind: 'night',
     regions: ['full-body', 'hip-adductors', 'thoracic-spine', 'ankle-foot'],
@@ -149,6 +172,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Respiración lenta',
           ca: 'Respiració lenta',
           en: 'Slow breathing',
+        },
+        note: {
+          es: 'Respiración lenta',
+          ca: "Respiració lenta i allargada per baixar l'activació.",
+          en: 'Slow, lengthened breathing to lower arousal.',
         },
         prescription: {
           mode: 'duration',
@@ -175,6 +203,11 @@ export const routines: RoutineTemplate[] = [
           es: "Child's pose lateral",
           ca: "Child's pose lateral",
           en: "Side child's pose",
+        },
+        note: {
+          es: 'Postura del niño desplazada a un costado para estirar el costado y el dorsal.',
+          ca: 'Postura del nen desplaçada a un costat per estirar el costat i el dorsal.',
+          en: "Child's pose shifted to one side to stretch the flank and lats.",
         },
         prescription: {
           mode: 'duration',
@@ -213,6 +246,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Sosteniment 90/90',
           en: '90/90 hold',
         },
+        note: {
+          es: 'Sostén 90/90',
+          ca: 'Mantén la posició 90/90 de manera relaxada, sense forçar.',
+          en: 'Hold the 90/90 position relaxed, without forcing.',
+        },
         prescription: {
           mode: 'duration',
           sets: 1,
@@ -239,6 +277,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Supine twist còmode',
           en: 'Comfortable supine twist',
         },
+        note: {
+          es: 'Supine twist cómodo',
+          ca: 'Estirat, deixa caure els genolls a un costat amb un gir suau.',
+          en: 'Lying down, let the knees fall to one side in a gentle twist.',
+        },
         prescription: {
           mode: 'duration',
           sets: 1,
@@ -251,6 +294,8 @@ export const routines: RoutineTemplate[] = [
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Evita explosivos, dolor y alta activación antes de dormir.'],
+      ca: ['Evita explosius, dolor i alta activació abans de dormir.'],
+      en: ['Avoid explosive work, pain and high arousal before sleep.'],
     },
   },
   {
@@ -264,6 +309,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Preparar el WOD con un bloque extra de 5–8 minutos para limitaciones personales.',
+      ca: 'Preparar el WOD amb un bloc extra de 5–8 minuts per a limitacions personals.',
+      en: 'Prepare for the WOD with an extra 5–8 minute block for personal limitations.',
     },
     kind: 'pre-crossfit',
     regions: [
@@ -282,6 +329,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Raise (remo, bici, cuerda o desplazamientos)',
           ca: 'Raise (remo, bici, corda o desplaçaments)',
           en: 'Raise (row, bike, rope or locomotion)',
+        },
+        note: {
+          es: 'Raise (remo, bici, cuerda o desplazamientos)',
+          ca: 'Eleva la temperatura i el pols 2–4 min amb activitat general.',
+          en: 'Raise temperature and pulse for 2–4 min with general activity.',
         },
         prescription: {
           mode: 'duration',
@@ -342,6 +394,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Goblet squat pausat lleuger',
           en: 'Light paused goblet squat',
         },
+        note: {
+          es: 'Goblet squat pausada ligera',
+          ca: 'Esquat lleuger amb pausa per escalfar el patró.',
+          en: 'Light squat with a pause to warm up the pattern.',
+        },
         prescription: {
           mode: 'reps',
           sets: 2,
@@ -357,6 +414,11 @@ export const routines: RoutineTemplate[] = [
           ca: "Dues sèries específiques d'aproximació",
           en: 'Two specific ramp-up sets',
         },
+        note: {
+          es: 'Dos series específicas de aproximación',
+          ca: "Sèries d'aproximació del gest principal, pujant càrrega.",
+          en: 'Ramp-up sets of the main movement, increasing load.',
+        },
       },
     ],
     evidence: [{ level: 'moderate' }],
@@ -364,6 +426,14 @@ export const routines: RoutineTemplate[] = [
       es: [
         'Adapta el bloque al tipo de sesión: squat, hinge, halterofilia, overhead, gimnasia o conditioning.',
         'No dupliques el calentamiento del coach.',
+      ],
+      ca: [
+        'Adapta el bloc al tipus de sessió: squat, hinge, halterofília, overhead, gimnàstica o conditioning.',
+        "No dupliquis l'escalfament de l'entrenador.",
+      ],
+      en: [
+        'Adapt the block to the session type: squat, hinge, weightlifting, overhead, gymnastics or conditioning.',
+        "Do not duplicate the coach's warm-up.",
       ],
     },
   },
@@ -378,6 +448,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Calentamiento activo, específico y progresivo para combate.',
+      ca: 'Escalfament actiu, específic i progressiu per al combat.',
+      en: 'Active, specific, progressive warm-up for combat.',
     },
     kind: 'pre-combat',
     regions: [
@@ -397,6 +469,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Desplaçaments i shadowboxing',
           en: 'Locomotion and shadowboxing',
         },
+        note: {
+          es: 'Desplazamientos y shadowboxing',
+          ca: "Mou-te i llança cops a l'aire per activar patrons de combat.",
+          en: 'Move and throw air strikes to activate combat patterns.',
+        },
         prescription: {
           mode: 'duration',
           sets: 1,
@@ -411,6 +488,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Pogo suave y pivotes',
           ca: 'Pogo suau i pivots',
           en: 'Light pogo and pivots',
+        },
+        note: {
+          es: 'Pogo suave y pivotes',
+          ca: 'Salts petits i girs de peu per a turmell i maluc.',
+          en: 'Small hops and foot pivots for ankle and hip.',
         },
         prescription: {
           mode: 'duration',
@@ -449,6 +531,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Leg swings controlats',
           en: 'Controlled leg swings',
         },
+        note: {
+          es: 'Leg swings controlados',
+          ca: 'Balancejos de cama controlats en flexió i extensió.',
+          en: 'Controlled leg swings in flexion and extension.',
+        },
         prescription: {
           mode: 'reps',
           sets: 1,
@@ -475,6 +562,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Rotació toràcica i cops progressius',
           en: 'Thoracic rotation and progressive strikes',
         },
+        note: {
+          es: 'Rotación torácica y golpes progresivos',
+          ca: 'Rota el tronc i colpeja augmentant la intensitat progressivament.',
+          en: 'Rotate the torso and strike, increasing intensity progressively.',
+        },
         prescription: {
           mode: 'reps',
           sets: 1,
@@ -490,6 +582,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Puntades tècniques al 40 %, 60 % i 80 %',
           en: 'Technical kicks at 40%, 60% and 80%',
         },
+        note: {
+          es: 'Patadas técnicas al 40 %, 60 % y 80 %',
+          ca: 'Puntades tècniques pujant intensitat per preparar maluc i adductors.',
+          en: 'Technical kicks ramping intensity to prepare hip and adductors.',
+        },
       },
       {
         kind: 'label',
@@ -498,11 +595,18 @@ export const routines: RoutineTemplate[] = [
           ca: 'Sprawls / canvis de nivell (si escau)',
           en: 'Sprawls / level changes (if applicable)',
         },
+        note: {
+          es: 'Sprawls / cambios de nivel (si corresponde)',
+          ca: 'Canvis de nivell i sprawls progressius si la sessió ho requereix.',
+          en: 'Level changes and progressive sprawls if the session requires it.',
+        },
       },
     ],
     evidence: [{ level: 'moderate' }],
     safetyNotes: {
       es: ['Evita patadas máximas en frío y PNF intenso antes de combatir.'],
+      ca: ['Evita puntades màximes en fred i PNF intens abans de combatre.'],
+      en: ['Avoid maximal kicks cold and intense PNF before fighting.'],
     },
   },
   {
@@ -516,6 +620,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Sesión específica de dorsiflexión y fuerza de tobillo y pie.',
+      ca: 'Sessió específica de dorsiflexió i força de turmell i peu.',
+      en: 'Specific session for ankle and foot dorsiflexion and strength.',
     },
     kind: 'focus',
     regions: ['ankle-foot'],
@@ -529,6 +635,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Foam rolling opcional',
           ca: 'Foam rolling opcional',
           en: 'Optional foam rolling',
+        },
+        note: {
+          es: 'Foam rolling opcional',
+          ca: 'Rulo 30–60 s per zona a pressió tolerable, opcional.',
+          en: 'Foam roll 30–60 s per area at tolerable pressure, optional.',
         },
         prescription: {
           mode: 'duration',
@@ -567,6 +678,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Split squat amb avanç de genoll',
           en: 'Split squat with knee forward',
         },
+        note: {
+          es: 'Split squat con avance de rodilla',
+          ca: 'Esquat búlgar portant el genoll endavant per al turmell.',
+          en: 'Split squat driving the knee forward for ankle range.',
+        },
         prescription: {
           mode: 'reps',
           sets: 2,
@@ -581,6 +697,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Calf raise desde déficit (excéntrica 3 s)',
           ca: 'Calf raise des de dèficit (excèntrica 3 s)',
           en: 'Deficit calf raise (3 s eccentric)',
+        },
+        note: {
+          es: 'Calf raise desde déficit (excéntrica 3 s)',
+          ca: 'Elevació de taló amb excèntrica lenta per a bessó i tendó.',
+          en: 'Heel raise with slow eccentric for calf and tendon.',
         },
         prescription: {
           mode: 'reps',
@@ -598,6 +719,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Tibialis raise',
           en: 'Tibialis raise',
         },
+        note: {
+          es: 'Tibialis raise',
+          ca: 'Eleva la punta del peu per enfortir el tibial anterior.',
+          en: 'Lift the toes to strengthen the tibialis anterior.',
+        },
         prescription: {
           mode: 'reps',
           sets: 2,
@@ -612,6 +738,10 @@ export const routines: RoutineTemplate[] = [
       es: [
         'Progresa el trabajo excéntrico de forma lenta para controlar las agujetas.',
       ],
+      ca: [
+        'Progressa el treball excèntric de manera lenta per controlar les agulletes.',
+      ],
+      en: ['Progress the eccentric work slowly to manage soreness.'],
     },
   },
   {
@@ -625,6 +755,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Rango y fuerza de cadera y aductores orientados a patadas.',
+      ca: 'Rang i força de maluc i adductors orientats a puntades.',
+      en: 'Hip and adductor range and strength oriented to kicks.',
     },
     kind: 'focus',
     regions: ['hip-adductors', 'ankle-foot'],
@@ -672,6 +804,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Split squat profund',
           en: 'Deep split squat',
         },
+        note: {
+          es: 'Split squat profundo',
+          ca: 'Esquat búlgar profund per a rang i control de maluc.',
+          en: 'Deep split squat for hip range and control.',
+        },
         prescription: {
           mode: 'reps',
           sets: 3,
@@ -698,6 +835,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Elevació activa de cama',
           en: 'Active straight leg raise',
         },
+        note: {
+          es: 'Elevación activa de pierna',
+          ca: 'Eleva la cama recta de manera activa i controlada.',
+          en: 'Lift the straight leg actively and under control.',
+        },
         prescription: {
           mode: 'reps',
           sets: 3,
@@ -721,6 +863,8 @@ export const routines: RoutineTemplate[] = [
     evidence: [{ level: 'moderate' }],
     safetyNotes: {
       es: ['No acumules gran volumen excéntrico antes de una sesión clave.'],
+      ca: ["No acumulis gran volum excèntric abans d'una sessió clau."],
+      en: ['Do not stack high eccentric volume before a key session.'],
     },
   },
   {
@@ -734,6 +878,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Torácica, escápula y rotación externa para overhead y front rack.',
+      ca: 'Toràcica, escàpula i rotació externa per a overhead i front rack.',
+      en: 'Thoracic, scapular and external rotation work for overhead and front rack.',
     },
     kind: 'focus',
     regions: ['thoracic-spine', 'shoulder-scapula', 'wrist-elbow'],
@@ -803,6 +949,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Front-rack stretch suau',
           en: 'Gentle front-rack stretch',
         },
+        note: {
+          es: 'Front-rack stretch suave',
+          ca: 'Estirament suau de canell i espatlla en posició de front rack.',
+          en: 'Gentle wrist and shoulder stretch in the front-rack position.',
+        },
         prescription: {
           mode: 'duration',
           sets: 2,
@@ -818,6 +969,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Overhead carry lleuger',
           en: 'Light overhead carry',
         },
+        note: {
+          es: 'Overhead carry ligero',
+          ca: 'Camina amb càrrega lleugera per sobre del cap, costelles avall.',
+          en: 'Walk with a light load overhead, ribs down.',
+        },
         prescription: {
           mode: 'distance',
           sets: 3,
@@ -830,6 +986,8 @@ export const routines: RoutineTemplate[] = [
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Mantén las costillas abajo y evita compensar con la lumbar.'],
+      ca: ['Mantén les costelles avall i evita compensar amb la lumbar.'],
+      en: ['Keep the ribs down and avoid compensating with the low back.'],
     },
   },
   {
@@ -843,6 +1001,8 @@ export const routines: RoutineTemplate[] = [
     },
     summary: {
       es: 'Movimiento relajante, no reparación acelerada.',
+      ca: 'Moviment relaxant, no reparació accelerada.',
+      en: 'Relaxing movement, not accelerated recovery.',
     },
     kind: 'recovery',
     regions: ['full-body'],
@@ -856,6 +1016,11 @@ export const routines: RoutineTemplate[] = [
           es: 'Caminata o bici suave',
           ca: 'Caminada o bici suau',
           en: 'Walk or easy bike',
+        },
+        note: {
+          es: 'Caminata o bici suave',
+          ca: 'Moviment suau per baixar pulsacions i relaxar.',
+          en: 'Gentle movement to lower the pulse and relax.',
         },
         prescription: {
           mode: 'duration',
@@ -916,6 +1081,11 @@ export const routines: RoutineTemplate[] = [
           ca: 'Respiració lenta',
           en: 'Slow breathing',
         },
+        note: {
+          es: 'Respiración lenta',
+          ca: "Respiració lenta i allargada per baixar l'activació.",
+          en: 'Slow, lengthened breathing to lower arousal.',
+        },
         prescription: {
           mode: 'duration',
           sets: 1,
@@ -930,6 +1100,512 @@ export const routines: RoutineTemplate[] = [
       es: [
         'Etiquétalo como movimiento relajante; no promete recuperación acelerada.',
       ],
+      ca: [
+        "Etiqueta'l com a moviment relaxant; no promet recuperació accelerada.",
+      ],
+      en: [
+        'Label it as relaxing movement; it does not promise accelerated recovery.',
+      ],
+    },
+  },
+  {
+    id: 'wrist-forearm-6',
+    slug: 'wrist-forearm-6',
+    version: 1,
+    name: {
+      es: 'Muñeca y antebrazo 6 min',
+      ca: 'Canell i avantbraç 6 min',
+      en: 'Wrist and forearm 6 min',
+    },
+    summary: {
+      es: 'Movilidad y estiramientos suaves para muñeca y antebrazo.',
+      ca: 'Mobilitat i estiraments suaus per a canell i avantbraç.',
+      en: 'Gentle mobility and stretching for the wrist and forearm.',
+    },
+    kind: 'focus',
+    regions: ['wrist-elbow'],
+    timing: ['dedicated', 'morning', 'post-workout'],
+    estimatedMinutes: 6,
+    equipment: ['none'],
+    items: [
+      {
+        kind: 'exercise',
+        exerciseId: 'wrist-car',
+        prescription: {
+          mode: 'reps',
+          sets: 1,
+          value: 6,
+          unit: 'reps',
+          perSide: true,
+          restSeconds: 10,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'forearm-pronation-supination',
+        prescription: {
+          mode: 'reps',
+          sets: 2,
+          value: 8,
+          unit: 'reps',
+          perSide: true,
+          restSeconds: 10,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'wrist-flexor-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 30,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 10,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'wrist-extensor-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 30,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 10,
+        },
+      },
+      {
+        kind: 'label',
+        label: {
+          es: 'Extensión de muñeca sobre la pared',
+          ca: 'Extensió de canell sobre la paret',
+          en: 'Wrist extension against the wall',
+        },
+        note: {
+          es: 'Apoya la palma en la pared y lleva el peso suavemente hacia la extensión de muñeca.',
+          ca: 'Recolza el palmell a la paret i porta el pes suaument cap a l’extensió de canell.',
+          en: 'Place the palm on the wall and gently shift weight into wrist extension.',
+        },
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 30,
+          unit: 'seconds',
+          perSide: false,
+        },
+      },
+    ],
+    evidence: [{ level: 'low' }],
+    safetyNotes: {
+      es: ['Sin dolor en la muñeca; progresa despacio el rango.'],
+      ca: ['Sense dolor al canell; progressa a poc a poc el rang.'],
+      en: ['No wrist pain; progress the range slowly.'],
+    },
+  },
+  {
+    id: 'neck-desk-7',
+    slug: 'neck-desk-7',
+    version: 1,
+    name: {
+      es: 'Cuello y espalda alta 7 min',
+      ca: 'Coll i esquena alta 7 min',
+      en: 'Neck and upper back 7 min',
+    },
+    summary: {
+      es: 'Rutina suave para cuello y espalda alta, útil tras horas sentado.',
+      ca: "Rutina suau per a coll i esquena alta, útil després d'hores assegut.",
+      en: 'Gentle neck and upper-back routine, useful after hours seated.',
+    },
+    kind: 'focus',
+    regions: ['neck', 'thoracic-spine', 'shoulder-scapula'],
+    timing: ['morning', 'dedicated', 'post-workout'],
+    estimatedMinutes: 7,
+    equipment: ['chair'],
+    items: [
+      {
+        kind: 'label',
+        label: {
+          es: 'Respiración y barbilla al pecho',
+          ca: 'Respiració i barbeta al pit',
+          en: 'Breathing and chin to chest',
+        },
+        note: {
+          es: 'Respira despacio y baja la barbilla al pecho con suavidad para relajar la nuca.',
+          ca: 'Respira a poc a poc i baixa la barbeta al pit amb suavitat per relaxar el clatell.',
+          en: 'Breathe slowly and bring the chin to the chest gently to relax the neck.',
+        },
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 30,
+          unit: 'seconds',
+          perSide: false,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'chin-tuck',
+        prescription: {
+          mode: 'breaths',
+          sets: 2,
+          value: 6,
+          unit: 'breaths',
+          perSide: false,
+          restSeconds: 20,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'cervical-rotation',
+        prescription: {
+          mode: 'reps',
+          sets: 2,
+          value: 6,
+          unit: 'reps',
+          perSide: true,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'upper-trap-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 2,
+          value: 25,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'label',
+        label: {
+          es: 'Extensión torácica en la silla',
+          ca: 'Extensió toràcica a la cadira',
+          en: 'Thoracic extension on the chair',
+        },
+        note: {
+          es: 'Con las manos en la nuca, extiende la espalda alta sobre el respaldo sin arquear la lumbar.',
+          ca: 'Amb les mans al clatell, estén l’esquena alta sobre el respatller sense arquejar la lumbar.',
+          en: 'With hands behind the head, extend the upper back over the chair without arching the low back.',
+        },
+        prescription: {
+          mode: 'reps',
+          sets: 1,
+          value: 8,
+          unit: 'reps',
+          perSide: false,
+          restSeconds: 15,
+        },
+      },
+    ],
+    evidence: [{ level: 'low' }],
+    safetyNotes: {
+      es: [
+        'Ante mareo, hormigueo o dolor irradiado, detente y consulta a un profesional.',
+      ],
+      ca: [
+        'Davant mareig, formigueig o dolor irradiat, atura’t i consulta un professional.',
+      ],
+      en: [
+        'With dizziness, numbness or radiating pain, stop and consult a professional.',
+      ],
+    },
+  },
+  {
+    id: 'shoulder-posterior-12',
+    slug: 'shoulder-posterior-12',
+    version: 1,
+    name: {
+      es: 'Hombro posterior y escápula 12 min',
+      ca: 'Espatlla posterior i escàpula 12 min',
+      en: 'Posterior shoulder and scapula 12 min',
+    },
+    summary: {
+      es: 'Control escapular y rotación externa para hombros cargados.',
+      ca: 'Control escapular i rotació externa per a espatlles carregades.',
+      en: 'Scapular control and external rotation for loaded shoulders.',
+    },
+    kind: 'focus',
+    regions: ['shoulder-scapula', 'thoracic-spine'],
+    timing: ['dedicated', 'post-workout'],
+    estimatedMinutes: 12,
+    equipment: ['none', 'wall', 'band'],
+    items: [
+      {
+        kind: 'exercise',
+        exerciseId: 'shoulder-car',
+        prescription: {
+          mode: 'reps',
+          sets: 1,
+          value: 3,
+          unit: 'reps',
+          perSide: true,
+          restSeconds: 10,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'wall-slide-liftoff',
+        prescription: {
+          mode: 'reps',
+          sets: 2,
+          value: 8,
+          unit: 'reps',
+          perSide: false,
+          restSeconds: 30,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'prone-y-raise',
+        prescription: {
+          mode: 'reps',
+          sets: 2,
+          value: 8,
+          unit: 'reps',
+          perSide: false,
+          restSeconds: 40,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'band-external-rotation',
+        prescription: {
+          mode: 'reps',
+          sets: 2,
+          value: 12,
+          unit: 'reps',
+          perSide: true,
+          restSeconds: 30,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'sleeper-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 2,
+          value: 25,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 15,
+        },
+      },
+    ],
+    evidence: [{ level: 'low' }],
+    safetyNotes: {
+      es: ['Trabaja sin dolor; evita forzar el rango posterior del hombro.'],
+      ca: [
+        "Treballa sense dolor; evita forçar el rang posterior de l'espatlla.",
+      ],
+      en: ['Work pain-free; avoid forcing posterior shoulder range.'],
+    },
+  },
+  {
+    id: 'posterior-chain-13',
+    slug: 'posterior-chain-13',
+    version: 1,
+    name: {
+      es: 'Cadena posterior 13 min',
+      ca: 'Cadena posterior 13 min',
+      en: 'Posterior chain 13 min',
+    },
+    summary: {
+      es: 'Movilidad de cadera, isquios y glúteo con movimiento suave.',
+      ca: 'Mobilitat de maluc, isquiotibials i glutis amb moviment suau.',
+      en: 'Hip, hamstring and glute mobility with gentle movement.',
+    },
+    kind: 'focus',
+    regions: ['hip-adductors', 'full-body'],
+    timing: ['post-workout', 'dedicated'],
+    estimatedMinutes: 13,
+    equipment: ['none'],
+    items: [
+      {
+        kind: 'exercise',
+        exerciseId: 'cat-camel',
+        prescription: {
+          mode: 'reps',
+          sets: 2,
+          value: 8,
+          unit: 'reps',
+          perSide: false,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'piriformis-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 2,
+          value: 30,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'hamstring-hinge-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 2,
+          value: 30,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'adductor-sumo-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 2,
+          value: 30,
+          unit: 'seconds',
+          perSide: false,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'couch-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 2,
+          value: 40,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'label',
+        label: {
+          es: 'Bisagra de cadera con banda',
+          ca: 'Frontissa de maluc amb banda',
+          en: 'Hip hinge with band',
+        },
+        note: {
+          es: 'Practica la bisagra de cadera con una banda para sentir el patrón sin cargar la espalda.',
+          ca: 'Practica la frontissa de maluc amb una banda per sentir el patró sense carregar l’esquena.',
+          en: 'Practise the hip hinge with a band to feel the pattern without loading the back.',
+        },
+        prescription: {
+          mode: 'reps',
+          sets: 2,
+          value: 8,
+          unit: 'reps',
+          perSide: false,
+          restSeconds: 30,
+        },
+      },
+    ],
+    evidence: [{ level: 'low' }],
+    safetyNotes: {
+      es: ['Busca tirantez cómoda, nunca dolor en la parte posterior.'],
+      ca: ['Busca tibantor còmoda, mai dolor a la part posterior.'],
+      en: ['Look for a comfortable stretch, never pain at the back.'],
+    },
+  },
+  {
+    id: 'breathing-reset-6',
+    slug: 'breathing-reset-6',
+    version: 1,
+    name: {
+      es: 'Reinicio con respiración 6 min',
+      ca: 'Reinici amb respiració 6 min',
+      en: 'Breathing reset 6 min',
+    },
+    summary: {
+      es: 'Respiración pausada y movilidad relajante para bajar el ritmo.',
+      ca: 'Respiració pausada i mobilitat relaxant per baixar el ritme.',
+      en: 'Paced breathing and relaxing mobility to slow down.',
+    },
+    kind: 'recovery',
+    regions: ['full-body', 'thoracic-spine'],
+    timing: ['night', 'post-workout'],
+    estimatedMinutes: 6,
+    equipment: ['none'],
+    items: [
+      {
+        kind: 'exercise',
+        exerciseId: 'crocodile-breathing',
+        prescription: {
+          mode: 'breaths',
+          sets: 2,
+          value: 6,
+          unit: 'breaths',
+          perSide: false,
+          restSeconds: 10,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'breathing-360',
+        prescription: {
+          mode: 'breaths',
+          sets: 1,
+          value: 5,
+          unit: 'breaths',
+          perSide: false,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'piriformis-stretch',
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 30,
+          unit: 'seconds',
+          perSide: true,
+          restSeconds: 15,
+        },
+      },
+      {
+        kind: 'exercise',
+        exerciseId: 'box-breathing',
+        prescription: {
+          mode: 'breaths',
+          sets: 1,
+          value: 6,
+          unit: 'breaths',
+          perSide: false,
+        },
+      },
+      {
+        kind: 'label',
+        label: {
+          es: 'Supine twist cómodo',
+          ca: 'Supine twist còmode',
+          en: 'Comfortable supine twist',
+        },
+        note: {
+          es: 'Estirado, deja caer las rodillas a un costado con un giro suave y respira.',
+          ca: 'Estirat, deixa caure els genolls a un costat amb un gir suau i respira.',
+          en: 'Lying down, let the knees fall to one side in a gentle twist and breathe.',
+        },
+        prescription: {
+          mode: 'duration',
+          sets: 1,
+          value: 30,
+          unit: 'seconds',
+          perSide: true,
+        },
+      },
+    ],
+    evidence: [{ level: 'low' }],
+    safetyNotes: {
+      es: ['Movimiento relajante; no promete recuperación acelerada.'],
+      ca: ['Moviment relaxant; no promet recuperació accelerada.'],
+      en: ['Relaxing movement; it does not promise accelerated recovery.'],
     },
   },
 ]

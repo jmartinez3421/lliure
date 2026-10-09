@@ -1,9 +1,61 @@
-import type { Prescription } from '../domain/exercise/types'
+import type {
+  ExternalResourceStatus,
+  ExternalResourceType,
+  Prescription,
+} from '../domain/exercise/types'
 import {
   estimatePrescriptionSeconds,
   prescriptionMatchesMode,
 } from '../domain/exercise/prescription'
+import type { LocalizedList, LocalizedText } from '../domain/shared/localized'
 import type { ContentManifest } from './content-manifest'
+
+/** Tipos y estados válidos de un recurso externo. */
+export const RESOURCE_TYPES: ExternalResourceType[] = [
+  'video',
+  'playlist',
+  'article',
+  'exercise-page',
+  'exercise-category',
+  'hospital-patient-info',
+  'pdf-handout',
+]
+
+export const RESOURCE_STATUSES: ExternalResourceStatus[] = [
+  'validated',
+  'candidate',
+  'needs-review',
+]
+
+/** Términos que la revisión editorial prohíbe (claims no respaldados). */
+export const BANNED_PHRASES = [
+  'desbloquear',
+  'realinear',
+  'detox',
+  'desintoxicar',
+  'eliminar lactato',
+  'romper fascia',
+  'previene lesiones',
+  'previene lesion',
+  'prevents injury',
+  'prevents injuries',
+  'garantiza',
+  'guaranteed',
+] as const
+
+function collectText(text?: LocalizedText): string[] {
+  if (!text) return []
+  return [text.es, text.ca, text.en].filter((value): value is string =>
+    Boolean(value),
+  )
+}
+
+function collectList(list?: LocalizedList): string[] {
+  if (!list) return []
+  return [list.es, list.ca, list.en]
+    .flat()
+    .filter((value): value is string => Boolean(value))
+}
 
 export type ContentIssueLevel = 'error' | 'warning'
 
@@ -83,6 +135,52 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
 
   const exerciseIds = new Set<string>()
 
+  const requireText = (
+    text: LocalizedText | undefined,
+    ref: string,
+    field: string,
+  ) => {
+    if (!text?.ca?.trim()) {
+      add(
+        'error',
+        'missing-translation',
+        `Falta traducción (ca) en ${field}`,
+        ref,
+      )
+    }
+    if (!text?.en?.trim()) {
+      add(
+        'error',
+        'missing-translation',
+        `Falta traducción (en) en ${field}`,
+        ref,
+      )
+    }
+  }
+
+  const requireList = (
+    list: LocalizedList | undefined,
+    ref: string,
+    field: string,
+  ) => {
+    if (!list?.ca || list.ca.length === 0) {
+      add(
+        'error',
+        'missing-translation',
+        `Falta traducción (ca) en ${field}`,
+        ref,
+      )
+    }
+    if (!list?.en || list.en.length === 0) {
+      add(
+        'error',
+        'missing-translation',
+        `Falta traducción (en) en ${field}`,
+        ref,
+      )
+    }
+  }
+
   for (const exercise of manifest.exercises) {
     const ref = `exercise:${exercise.id}`
     if (exerciseIds.has(exercise.id)) {
@@ -117,7 +215,47 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
     if (exercise.stopSignals.es.length === 0) {
       add('warning', 'missing-stop-signals', 'Sin señales de parada', ref)
     }
+    requireText(exercise.summary, ref, 'summary')
+    requireList(exercise.instructions, ref, 'instructions')
+    requireList(exercise.cues, ref, 'cues')
+    requireList(exercise.commonMistakes, ref, 'commonMistakes')
+    requireList(exercise.stopSignals, ref, 'stopSignals')
     validatePrescription(exercise.defaultPrescription, ref)
+
+    for (const resource of exercise.externalResources ?? []) {
+      if (!/^https?:\/\//.test(resource.url)) {
+        add(
+          'error',
+          'invalid-resource-url',
+          `URL de recurso inválida: ${resource.url}`,
+          ref,
+        )
+      }
+      if (!resource.source.trim()) {
+        add(
+          'error',
+          'missing-resource-source',
+          'Recurso externo sin fuente',
+          ref,
+        )
+      }
+      if (!RESOURCE_TYPES.includes(resource.type)) {
+        add(
+          'error',
+          'invalid-resource-type',
+          `Tipo de recurso inválido: ${resource.type}`,
+          ref,
+        )
+      }
+      if (!RESOURCE_STATUSES.includes(resource.status)) {
+        add(
+          'error',
+          'invalid-resource-status',
+          `Estado de recurso inválido: ${resource.status}`,
+          ref,
+        )
+      }
+    }
   }
 
   for (const exercise of manifest.exercises) {
@@ -171,6 +309,9 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
       )
     }
 
+    requireText(routine.summary, ref, 'summary')
+    requireList(routine.safetyNotes, ref, 'safetyNotes')
+
     let estimatedSeconds = 0
     for (const item of routine.items) {
       if (item.kind === 'exercise') {
@@ -187,6 +328,12 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
       } else {
         if (!item.label.es.trim()) {
           add('error', 'missing-label', 'Elemento sin etiqueta', ref)
+        }
+        requireText(item.label, ref, 'label')
+        if (!item.note) {
+          add('error', 'missing-label-note', 'Bloque sin descripción', ref)
+        } else {
+          requireText(item.note, ref, 'labelNote')
         }
         if (item.prescription) {
           validatePrescription(item.prescription, ref)
@@ -227,6 +374,57 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
     if (assessment.instructions.es.length === 0) {
       add('error', 'missing-instructions', 'Sin instrucciones en español', ref)
     }
+    requireText(assessment.summary, ref, 'summary')
+    requireList(assessment.instructions, ref, 'instructions')
+  }
+
+  // Revisión editorial: lenguaje seguro (sin claims no respaldados).
+  const allText: string[] = []
+  for (const exercise of manifest.exercises) {
+    allText.push(
+      ...collectText(exercise.name),
+      ...collectText(exercise.summary),
+      ...collectList(exercise.instructions),
+      ...collectList(exercise.cues),
+      ...collectList(exercise.commonMistakes),
+      ...collectList(exercise.stopSignals),
+    )
+  }
+  for (const routine of manifest.routines) {
+    allText.push(
+      ...collectText(routine.name),
+      ...collectText(routine.summary),
+      ...collectList(routine.safetyNotes),
+    )
+    for (const item of routine.items) {
+      if (item.kind === 'exercise') {
+        if (item.note) allText.push(...collectText(item.note))
+      } else {
+        allText.push(...collectText(item.label))
+      }
+    }
+  }
+  for (const assessment of manifest.assessments) {
+    allText.push(
+      ...collectText(assessment.name),
+      ...collectText(assessment.summary),
+      ...collectList(assessment.instructions),
+    )
+  }
+  for (const source of manifest.sources) {
+    allText.push(...collectText(source.label))
+  }
+  for (const text of allText) {
+    const lower = text.toLowerCase()
+    for (const phrase of BANNED_PHRASES) {
+      if (lower.includes(phrase)) {
+        add(
+          'error',
+          'banned-language',
+          `Frase no permitida («${phrase}»): ${text}`,
+        )
+      }
+    }
   }
 
   if (manifest.exercises.length < 15) {
@@ -237,11 +435,11 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
     )
   }
 
-  if (manifest.routines.length !== 8) {
+  if (manifest.routines.length < 8) {
     add(
       'warning',
       'routine-count',
-      `Se esperaban 8 rutinas, hay ${manifest.routines.length}`,
+      `Se esperaban al menos 8 rutinas, hay ${manifest.routines.length}`,
     )
   }
 

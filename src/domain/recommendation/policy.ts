@@ -14,6 +14,20 @@ export type RecommendationPolicy = {
   minRoutineMinutes: number
   maxAlternatives: number
   combatKinds: ActivityKind[]
+  /** Fracción máxima del tiempo objetivo que puede ocupar un solo ejercicio. */
+  maxExerciseShare: number
+  /** Número mínimo de ejercicios por rutina generada. */
+  minExercises: number
+  /** Número máximo de ejercicios por rutina generada. */
+  maxExercises: number
+  /** Ventana (días) de check-ins para detectar tendencias. */
+  trendDays: number
+  /** Muestras mínimas en la ventana para considerar una tendencia. */
+  trendMinSamples: number
+  /** Dolor medio (0–10) a partir del cual la tendencia es persistente. */
+  trendPainThreshold: number
+  /** Fatiga media (0–10) a partir de la cual la tendencia es persistente. */
+  trendFatigueThreshold: number
 }
 
 /**
@@ -21,7 +35,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '1.0.0',
+  version: '1.2.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -30,4 +44,11 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   minRoutineMinutes: 4,
   maxAlternatives: 2,
   combatKinds: ['kickboxing', 'mma'],
+  maxExerciseShare: 0.4,
+  minExercises: 3,
+  maxExercises: 8,
+  trendDays: 7,
+  trendMinSamples: 3,
+  trendPainThreshold: 3,
+  trendFatigueThreshold: 6,
 }
