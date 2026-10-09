@@ -1,6 +1,7 @@
 import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { NumberInput } from '@/components/ui/NumberInput'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { pendingFollowUps } from '@/domain/progress/metrics'
 import type { SessionLog } from '@/domain/session/types'
@@ -41,12 +42,7 @@ export function FollowUpSection({
   }
 
   if (pending.length === 0) {
-    return (
-      <div>
-        <h2 className="text-lg font-medium">{t('progress.followUps.title')}</h2>
-        <p className="text-sm text-muted">{t('progress.followUps.empty')}</p>
-      </div>
-    )
+    return null
   }
 
   return (
@@ -67,17 +63,16 @@ export function FollowUpSection({
               </span>
               <label className="flex flex-col gap-1">
                 <span className="text-xs">{t('progress.followUps.pain')}</span>
-                <input
-                  type="number"
+                <NumberInput
                   min={0}
                   max={10}
                   value={draft.pain}
-                  onChange={(event) =>
+                  onChange={(value) =>
                     setDrafts((current) => ({
                       ...current,
                       [session.id]: {
                         ...draft,
-                        pain: Number(event.target.value),
+                        pain: value,
                       },
                     }))
                   }
@@ -88,17 +83,16 @@ export function FollowUpSection({
                 <span className="text-xs">
                   {t('progress.followUps.stiffness')}
                 </span>
-                <input
-                  type="number"
+                <NumberInput
                   min={0}
                   max={10}
                   value={draft.stiffness}
-                  onChange={(event) =>
+                  onChange={(value) =>
                     setDrafts((current) => ({
                       ...current,
                       [session.id]: {
                         ...draft,
-                        stiffness: Number(event.target.value),
+                        stiffness: value,
                       },
                     }))
                   }

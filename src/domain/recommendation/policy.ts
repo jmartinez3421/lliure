@@ -1,5 +1,3 @@
-import type { ActivityKind } from '../session/types'
-
 export type RecommendationPolicy = {
   version: string
   /** Minutos por debajo de los cuales una actividad se considera inminente. */
@@ -13,7 +11,6 @@ export type RecommendationPolicy = {
   /** Duración mínima de una rutina generada. */
   minRoutineMinutes: number
   maxAlternatives: number
-  combatKinds: ActivityKind[]
   /** Fracción máxima del tiempo objetivo que puede ocupar un solo ejercicio. */
   maxExerciseShare: number
   /** Número mínimo de ejercicios por rutina generada. */
@@ -35,7 +32,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '1.2.0',
+  version: '2.0.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -43,7 +40,6 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   nightHourEnd: 6,
   minRoutineMinutes: 4,
   maxAlternatives: 2,
-  combatKinds: ['kickboxing', 'mma'],
   maxExerciseShare: 0.4,
   minExercises: 3,
   maxExercises: 8,

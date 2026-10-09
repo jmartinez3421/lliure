@@ -1,5 +1,7 @@
 import { Button, Card } from '@heroui/react'
+import { NumberInput } from '@/components/ui/NumberInput'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { Select } from '@/components/ui/Select'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
@@ -13,11 +15,14 @@ import { newId } from '@/lib/id'
 type AssessmentSectionProps = {
   results: AssessmentResult[]
   onChanged: () => void
+  /** Ids de protocolos sugeridos según los deportes del usuario. */
+  suggestedIds?: string[]
 }
 
 export function AssessmentSection({
   results,
   onChanged,
+  suggestedIds = [],
 }: AssessmentSectionProps) {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
@@ -82,32 +87,53 @@ export function AssessmentSection({
       </Card.Header>
       <Card.Content>
         <div className="flex flex-col gap-3">
+          {suggestedIds.length > 0 ? (
+            <div className="flex flex-col gap-1">
+              <span className="text-xs text-muted">
+                {t('progress.assessments.suggested')}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {suggestedIds.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      setProtocolId(id)
+                      setShowForm(true)
+                    }}
+                    className="min-h-9 rounded-full border border-field-border px-3 text-xs text-muted transition-colors hover:text-foreground"
+                  >
+                    {protocolName(id)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           {showForm ? (
             <div className="grid grid-cols-2 gap-2 text-sm">
               <label className="col-span-2 flex flex-col gap-1">
                 <span>{t('progress.assessments.protocol')}</span>
-                <select
+                <Select
                   value={protocolId}
                   onChange={(event) => setProtocolId(event.target.value)}
-                  className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
                 >
                   {protocolList.map((item) => (
                     <option key={item.id} value={item.id}>
                       {localize(item.name, locale)}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
 
               {protocol?.sides === 'both' ? (
                 <label className="flex flex-col gap-1">
                   <span>{t('progress.assessments.side')}</span>
-                  <select
+                  <Select
                     value={side}
                     onChange={(event) =>
                       setSide(event.target.value as 'left' | 'right')
                     }
-                    className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
                   >
                     <option value="left">
                       {t('progress.assessments.left')}
@@ -115,7 +141,7 @@ export function AssessmentSection({
                     <option value="right">
                       {t('progress.assessments.right')}
                     </option>
-                  </select>
+                  </Select>
                 </label>
               ) : null}
 
@@ -124,22 +150,20 @@ export function AssessmentSection({
                   {t('progress.assessments.value')}
                   {protocol ? ` (${protocol.unit})` : ''}
                 </span>
-                <input
-                  type="number"
+                <NumberInput
                   value={value}
-                  onChange={(event) => setValue(Number(event.target.value))}
+                  onChange={setValue}
                   className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
                 <span>{t('progress.assessments.pain')}</span>
-                <input
-                  type="number"
+                <NumberInput
                   min={0}
                   max={10}
                   value={pain}
-                  onChange={(event) => setPain(Number(event.target.value))}
+                  onChange={setPain}
                   className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
                 />
               </label>

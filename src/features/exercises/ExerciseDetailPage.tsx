@@ -192,6 +192,11 @@ export function ExerciseDetailPage() {
         ids={exercise.progressions}
         locale={locale}
       />
+      <RelatedLinks
+        title={t('exercises.detail.alternatives')}
+        ids={exercise.alternatives ?? []}
+        locale={locale}
+      />
 
       {exercise.externalResources && exercise.externalResources.length > 0 ? (
         <section className="flex flex-col gap-2">

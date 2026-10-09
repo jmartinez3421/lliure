@@ -1,8 +1,12 @@
 import type { Prescription } from '../exercise/types'
-import type { BodyRegion } from '../shared/taxonomy'
+import type { BodyRegion, SportId } from '../shared/taxonomy'
 
-export type ActivityKind =
-  'crossfit' | 'kickboxing' | 'mma' | 'hiking' | 'rest' | 'other'
+/**
+ * Actividad del día: cualquier deporte del catálogo más el descanso.
+ * `SportId` ya incluye `general` y `other` para actividad general y
+ * personalizada, de modo que ampliar el catálogo no cambia este tipo.
+ */
+export type ActivityKind = SportId | 'rest'
 
 export type ActivityContext = {
   kind: ActivityKind
@@ -20,6 +24,14 @@ export type DailyCheckIn = {
   redFlags: string[]
   nextActivity?: ActivityContext
   availableMinutes: number
+  /** Energía percibida (1–5). Opcional (contexto enriquecido). */
+  energy?: number
+  /** Recuperación percibida (1–5). Opcional. */
+  recovery?: number
+  /** Rigidez por región (0–5). Opcional. */
+  stiffnessByRegion?: Partial<Record<BodyRegion, number>>
+  /** Agujetas/dolor muscular por región (0–5). Opcional. */
+  sorenessByRegion?: Partial<Record<BodyRegion, number>>
 }
 
 export type SessionItem = {

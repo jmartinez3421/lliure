@@ -4,7 +4,16 @@ import type { LocalizedList, LocalizedText } from '../shared/localized'
 import type { BodyRegion, Equipment, Timing } from '../shared/taxonomy'
 
 export type RoutineKind =
-  'morning' | 'night' | 'pre-crossfit' | 'pre-combat' | 'focus' | 'recovery'
+  | 'morning'
+  | 'night'
+  | 'pre-workout'
+  | 'pre-crossfit'
+  | 'pre-combat'
+  | 'post-workout'
+  | 'focus'
+  | 'recovery'
+  | 'mobility'
+  | 'universal'
 
 export type RoutineExerciseItem = {
   kind: 'exercise'

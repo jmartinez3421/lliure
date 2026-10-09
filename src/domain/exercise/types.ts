@@ -9,6 +9,11 @@ import type {
   Sport,
   Timing,
 } from '../shared/taxonomy'
+import type {
+  MovementAction,
+  MovementCapacity,
+  SessionPhase,
+} from '../sports/types'
 
 export type PrescriptionMode = 'reps' | 'duration' | 'breaths' | 'distance'
 
@@ -65,6 +70,20 @@ export type Exercise = {
   sports: Sport[]
   timing: Timing[]
   equipment: Equipment[]
+  /** Capacidades de movimiento que trabaja (modelo V2, opcional). */
+  capacities?: MovementCapacity[]
+  /** Acciones dominantes implicadas (modelo V2, opcional). */
+  actions?: MovementAction[]
+  /** Fases de sesión en las que encaja (RAMP, principal, vuelta a la calma). */
+  phases?: SessionPhase[]
+  /** Se ejecuta por lado de forma natural. */
+  unilateral?: boolean
+  /** Impacto articular/balístico (0 = ninguno). */
+  impact?: 'none' | 'low' | 'moderate' | 'high'
+  /** Complejidad coordinativa (1 sencillo – 5 avanzado). */
+  complexity?: 1 | 2 | 3 | 4 | 5
+  /** Ids de ejercicios alternativos equivalentes. */
+  alternatives?: string[]
   instructions: LocalizedList
   cues: LocalizedList
   commonMistakes: LocalizedList

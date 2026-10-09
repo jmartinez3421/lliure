@@ -42,7 +42,7 @@ describe('daily plan', () => {
       now,
     })
     expect(plan.routines).toHaveLength(1)
-    expect(plan.routines[0]?.titleKey).toBe('plan.routine.preCrossfit')
+    expect(plan.routines[0]?.titleKey).toBe('plan.routine.preSport')
     expect(plan.routines[0]?.items.length).toBeGreaterThanOrEqual(3)
   })
 
@@ -67,8 +67,8 @@ describe('daily plan', () => {
       now,
     })
     expect(plan.routines.map((routine) => routine.titleKey)).toEqual([
-      'plan.routine.preCrossfit',
-      'plan.routine.preCombat',
+      'plan.routine.preSport',
+      'plan.routine.preSport',
     ])
   })
 

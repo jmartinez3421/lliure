@@ -25,6 +25,7 @@ function toAppSettings(stored: StoredSettings): AppSettings {
     haptics: stored.haptics,
     sound: stored.sound,
     voice: stored.voice,
+    analyticsConsent: stored.analyticsConsent ?? false,
   }
 }
 

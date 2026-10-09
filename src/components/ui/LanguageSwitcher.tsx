@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { supportedLanguages, type SupportedLanguage } from '@/app/i18n'
+import { Select } from '@/components/ui/Select'
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation()
@@ -11,8 +12,9 @@ export function LanguageSwitcher() {
   return (
     <label className="text-sm">
       <span className="sr-only">{t('language.label')}</span>
-      <select
-        className="rounded-md border border-field-border bg-surface px-2 py-1 text-foreground"
+      <Select
+        controlSize="sm"
+        fullWidth={false}
         value={value}
         aria-label={t('language.label')}
         onChange={(event) => {
@@ -24,7 +26,7 @@ export function LanguageSwitcher() {
             {t(`language.${language}`)}
           </option>
         ))}
-      </select>
+      </Select>
     </label>
   )
 }

@@ -40,10 +40,12 @@ describe('routine builder', () => {
     await userEvent.type(screen.getByLabelText('Nombre'), 'Mi rutina')
     await userEvent.type(
       screen.getByLabelText('Buscar ejercicio para añadir'),
-      'Rodilla',
+      'carga',
     )
     await userEvent.click(
-      await screen.findByRole('button', { name: /Rodilla a la pared/ }),
+      await screen.findByRole('button', {
+        name: /Rodilla a la pared en carga/,
+      }),
     )
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
 

@@ -2,6 +2,7 @@ import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useAnalytics } from '@/hooks/useAnalytics'
 import type { PostRatings } from './usePlayer'
 
 type SessionSummaryProps = {
@@ -41,6 +42,7 @@ function Rating({
 
 export function SessionSummary({ onSave, onDone }: SessionSummaryProps) {
   const { t } = useTranslation()
+  const track = useAnalytics()
   const [stiffness, setStiffness] = useState(0)
   const [pain, setPain] = useState(0)
   const [usefulness, setUsefulness] = useState(5)
@@ -74,6 +76,7 @@ export function SessionSummary({ onSave, onDone }: SessionSummaryProps) {
             <Button
               variant="primary"
               onPress={() => {
+                track({ name: 'usefulness_rated', value: usefulness })
                 void Promise.resolve(
                   onSave({
                     postStiffness: stiffness,

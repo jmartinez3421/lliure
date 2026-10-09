@@ -1,5 +1,6 @@
 import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { Select } from '@/components/ui/Select'
 import { useTranslation } from 'react-i18next'
 import type { Reminder, ReminderKind, Weekday } from '@/domain/profile/types'
 import { useReminders } from '@/hooks/useReminders'
@@ -63,7 +64,9 @@ export function RemindersSection() {
                   className="flex flex-col gap-2 rounded border border-border p-3"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <select
+                    <Select
+                      controlSize="sm"
+                      fullWidth={false}
                       value={reminder.kind}
                       aria-label={t('reminders.kind')}
                       onChange={(event) =>
@@ -71,14 +74,13 @@ export function RemindersSection() {
                           kind: event.target.value as ReminderKind,
                         })
                       }
-                      className="rounded border border-field-border bg-surface px-2 py-1 text-sm text-foreground"
                     >
                       {KINDS.map((kind) => (
                         <option key={kind} value={kind}>
                           {t(`reminders.kinds.${kind}`)}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                     <input
                       type="time"
                       value={reminder.time}

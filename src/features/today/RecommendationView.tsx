@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { useState } from 'react'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useTranslation } from 'react-i18next'
@@ -10,6 +11,7 @@ import type {
 } from '@/domain/recommendation/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
+import { useAnalytics } from '@/hooks/useAnalytics'
 import { formatPrescription } from '@/lib/prescription'
 
 type RecommendationViewProps = {
@@ -22,6 +24,8 @@ export function RecommendationView({
   onStart,
 }: RecommendationViewProps) {
   const { t, i18n } = useTranslation()
+  const track = useAnalytics()
+  const [showReasons, setShowReasons] = useState(false)
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const primary = recommendation.primary
 
@@ -121,12 +125,23 @@ export function RecommendationView({
 
       {recommendation.reasons.length > 0 ? (
         <div>
-          <p className="text-sm font-medium">{t('recommendation.reasons')}</p>
-          <ul className="mt-1 list-disc pl-5 text-xs text-muted">
-            {recommendation.reasons.map((reason) => (
-              <li key={reason.key}>{t(reason.key, reason.params)}</li>
-            ))}
-          </ul>
+          <Button
+            size="sm"
+            variant="tertiary"
+            onPress={() => {
+              if (!showReasons) track({ name: 'reason_opened' })
+              setShowReasons((current) => !current)
+            }}
+          >
+            {t('recommendation.why')}
+          </Button>
+          {showReasons ? (
+            <ul className="mt-1 list-disc pl-5 text-xs text-muted">
+              {recommendation.reasons.map((reason) => (
+                <li key={reason.key}>{t(reason.key, reason.params)}</li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       ) : null}
 

@@ -5,8 +5,9 @@ hasta definirlo y probarlo.
 
 ## Concepto
 
-Lliure es movilidad, control corporal y hábitos para quien combina CrossFit, kickboxing,
-MMA y montaña. Tono deportivo, sereno y preciso. Sin clínica, sin neones, sin agresividad.
+Lliure es movilidad, control corporal y hábitos para quien practica cualquier deporte y
+quiere prepararse mejor. Tono deportivo, sereno y preciso. Sin clínica, sin neones, sin
+agresividad.
 
 ## Tokens (HeroUI v3)
 

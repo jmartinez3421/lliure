@@ -4,13 +4,28 @@ import type { UserProfile, Weekday } from '../profile/types'
 import type { RoutineItem } from '../routine/types'
 import { DEFAULT_SAFETY_POLICY, type SafetyPolicy } from '../safety/types'
 import { computeReadiness } from '../safety/readiness'
+import { hasBlockingPainFlag } from '../safety/pain'
 import { dailyCheckIns, dayKey } from '../session/checkin'
-import type { ActivityKind, DailyCheckIn, SessionLog } from '../session/types'
+import type { DailyCheckIn, SessionLog } from '../session/types'
 import type { BodyRegion, Goal, Method, Timing } from '../shared/taxonomy'
+import {
+  buildRecommendationContext,
+  type RecommendationContext,
+} from './context'
+import {
+  combineSportDemands,
+  deriveUserSportProfiles,
+  sportCatalog as defaultSportCatalog,
+  sportForActivity,
+  topRegions,
+  type SportCatalog,
+  type SportProfile,
+} from '../sports'
 import {
   DEFAULT_RECOMMENDATION_POLICY,
   type RecommendationPolicy,
 } from './policy'
+import { DEFAULT_SCORING_WEIGHTS, type ScoringWeights } from './weights'
 import type {
   ExcludedMethod,
   GeneratedRoutine,
@@ -47,24 +62,20 @@ const GOAL_REGIONS: Record<Goal, BodyRegion[]> = {
   'general-mobility': ['full-body'],
 }
 
-const ACTIVITY_REGIONS: Partial<Record<ActivityKind, BodyRegion[]>> = {
-  kickboxing: ['hip-adductors', 'ankle-foot', 'thoracic-spine'],
-  mma: ['hip-adductors', 'ankle-foot', 'thoracic-spine', 'neck'],
-  crossfit: [
-    'shoulder-scapula',
-    'thoracic-spine',
-    'ankle-foot',
-    'hip-adductors',
-  ],
-  hiking: ['ankle-foot', 'hip-adductors', 'knee'],
-}
-
-const ACTIVITY_TIMING: Partial<Record<ActivityKind, Timing>> = {
-  kickboxing: 'pre-combat',
-  mma: 'pre-combat',
-  crossfit: 'pre-crossfit',
-  hiking: 'morning',
-}
+/**
+ * Traduce una región demandada a un objetivo declarado. Permite elegir el
+ * objetivo primario a partir del catálogo sin enumerar deportes.
+ */
+const REGION_GOALS: [BodyRegion, Goal][] = [
+  ['hip-adductors', 'adductor-length'],
+  ['thoracic-spine', 'thoracic-extension'],
+  ['shoulder-scapula', 'shoulder-flexion'],
+  ['ankle-foot', 'ankle-dorsiflexion'],
+  ['knee', 'knee-control'],
+  ['neck', 'neck-control'],
+  ['wrist-elbow', 'wrist-extension'],
+  ['full-body', 'general-mobility'],
+]
 
 const NIGHT_METHODS: Method[] = ['static', 'breathing', 'car']
 const DYNAMIC_METHODS: Method[] = ['dynamic', 'car']
@@ -86,6 +97,25 @@ function scalePrescription(
     ...prescription,
     sets: Math.max(1, Math.round(prescription.sets * multiplier)),
   }
+}
+
+function topRegionsOfProfile(profile: SportProfile, limit = 4): BodyRegion[] {
+  return topRegions(
+    {
+      regions: profile.regionDemands,
+      capacities: {},
+      actions: {},
+      sessionTypes: profile.sessionTypes,
+      loadSignals: profile.loadSignals,
+    },
+    limit,
+    0.4,
+  )
+}
+
+/** ¿La actividad se comporta como combate (para reglas inmediatas)? */
+function isCombatSport(profile: SportProfile | undefined): boolean {
+  return profile?.family === 'combat'
 }
 
 function collectRecentLoad(
@@ -282,15 +312,155 @@ function alternativeTitleKey(
   return 'recommendation.routine.alternative'
 }
 
+function pickPrimaryGoal(
+  profile: UserProfile,
+  activityRegions: BodyRegion[],
+  isNight: boolean,
+): Goal {
+  if (activityRegions.length > 0) {
+    for (const region of activityRegions) {
+      const goal = REGION_GOALS.find(([candidate]) => candidate === region)?.[1]
+      if (goal && profile.goals.includes(goal)) return goal
+    }
+  }
+  if (isNight) {
+    if (profile.goals.includes('recovery')) return 'recovery'
+    if (profile.goals.includes('general-mobility')) return 'general-mobility'
+  }
+  return profile.goals[0] ?? (isNight ? 'recovery' : 'general-mobility')
+}
+
+type ScoreContext = {
+  weights: ScoringWeights
+  primaryGoal: Goal
+  secondaryGoal?: Goal
+  targetMethods: Method[]
+  targetTiming: Timing
+  activityRegions: Set<BodyRegion>
+  combinedRegions: Partial<Record<BodyRegion, number>>
+  userNeedRegions: Set<BodyRegion>
+  regionalStiffness: Partial<Record<BodyRegion, number>>
+  regionalSoreness: Partial<Record<BodyRegion, number>>
+  recentLoad: { regions: Set<BodyRegion>; methods: Set<Method> }
+}
+
+/** Métodos que cargan de forma intensa una región (a dosificar con agujetas). */
+const HEAVY_LOCAL_METHODS: Method[] = [
+  'eccentric',
+  'loaded-rom',
+  'loaded-stretch',
+]
+
+function maxRegionValue(
+  regions: readonly BodyRegion[],
+  values: Partial<Record<BodyRegion, number>>,
+): number {
+  let max = 0
+  for (const region of regions) max = Math.max(max, values[region] ?? 0)
+  return max
+}
+
+/** Normaliza un mapa regional 0–5 a 0–1. */
+function normalizeRegional(
+  values: Partial<Record<BodyRegion, number>>,
+): Partial<Record<BodyRegion, number>> {
+  const normalized: Partial<Record<BodyRegion, number>> = {}
+  for (const [region, value] of Object.entries(values)) {
+    normalized[region as BodyRegion] = (value ?? 0) / 5
+  }
+  return normalized
+}
+
 /**
- * Motor de recomendación determinista y explicable. Es una función pura: no
- * conoce React, almacenamiento ni el contenido (se inyecta como catálogo).
+ * Puntúa un ejercicio como combinación ponderada de coincidencias. Todos los
+ * términos son 0–1 y los pesos viven en `weights.ts`. El resultado solo se usa
+ * para ordenar: ante empate se ordena por id (determinista).
+ */
+function scoreExercise(exercise: Exercise, context: ScoreContext): number {
+  const {
+    weights,
+    primaryGoal,
+    secondaryGoal,
+    targetMethods,
+    targetTiming,
+    activityRegions,
+    combinedRegions,
+    userNeedRegions,
+    regionalStiffness,
+    regionalSoreness,
+    recentLoad,
+  } = context
+
+  const goalMatch = exercise.goals.includes(primaryGoal)
+    ? 1
+    : secondaryGoal && exercise.goals.includes(secondaryGoal)
+      ? 0.5
+      : 0
+
+  const nextSessionMatch = intersects(activityRegions, exercise.regions) ? 1 : 0
+
+  let sportDemandMatch = 0
+  for (const region of exercise.regions) {
+    sportDemandMatch = Math.max(sportDemandMatch, combinedRegions[region] ?? 0)
+  }
+
+  const phaseFit =
+    exercise.methods.some((method) => targetMethods.includes(method)) ||
+    exercise.timing.includes(targetTiming)
+      ? 1
+      : 0
+
+  const userNeedMatch = intersects(userNeedRegions, exercise.regions) ? 1 : 0
+
+  const isRecent =
+    intersects(recentLoad.regions, exercise.regions) ||
+    exercise.methods.some((method) => recentLoad.methods.has(method))
+  const noveltyWithoutRandomness = isRecent ? 0.3 : 1
+
+  const preferenceAndAdherence = 1
+  const requiredEquipment = exercise.equipment.filter((item) => item !== 'none')
+  const equipmentAndEnvironmentFit = requiredEquipment.length === 0 ? 1 : 0.8
+
+  // Readiness regional: prioriza rigidez y evita carga intensa con agujetas.
+  const stiffness = maxRegionValue(exercise.regions, regionalStiffness)
+  const soreness = maxRegionValue(exercise.regions, regionalSoreness)
+  const sorenessPenalty =
+    soreness >= 0.8 &&
+    exercise.methods.some((method) => HEAVY_LOCAL_METHODS.includes(method))
+      ? 0.4
+      : 0
+
+  const base =
+    weights.sportDemandMatch * sportDemandMatch +
+    weights.nextSessionMatch * nextSessionMatch +
+    weights.userNeedMatch * userNeedMatch +
+    weights.goalMatch * goalMatch +
+    weights.phaseFit * phaseFit +
+    weights.preferenceAndAdherence * preferenceAndAdherence +
+    weights.noveltyWithoutRandomness * noveltyWithoutRandomness +
+    weights.equipmentAndEnvironmentFit * equipmentAndEnvironmentFit
+
+  return (
+    base +
+    weights.userNeedMatch * 0.4 * stiffness -
+    weights.userNeedMatch * 0.6 * soreness -
+    sorenessPenalty
+  )
+}
+
+/**
+ * Motor de recomendación determinista, multideporte y explicable. Es una
+ * función pura: no conoce React, almacenamiento ni el contenido (se inyecta
+ * como catálogo). El catálogo deportivo también se inyecta, de modo que
+ * **añadir un deporte no requiere tocar este archivo**.
  */
 export function generateRecommendation(
   input: RecommendationInput,
   catalog: RecommendationCatalog,
   policy: RecommendationPolicy = DEFAULT_RECOMMENDATION_POLICY,
   safetyPolicy: SafetyPolicy = DEFAULT_SAFETY_POLICY,
+  sports: SportCatalog = defaultSportCatalog,
+  weights: ScoringWeights = DEFAULT_SCORING_WEIGHTS,
 ): Recommendation {
   const {
     checkIn,
@@ -301,8 +471,24 @@ export function generateRecommendation(
     now,
   } = input
 
-  // 1. Banderas rojas: nunca se prescribe rutina.
-  if (checkIn.redFlags.length > 0) {
+  const hour = now.getHours()
+  const isNight = hour >= policy.nightHourStart || hour < policy.nightHourEnd
+  const activity = checkIn.nextActivity
+  const imminent =
+    activity !== undefined &&
+    activity.startsInMinutes <= policy.imminentActivityMinutes
+
+  // 1. Banderas rojas estructuradas: nunca se prescribe rutina.
+  const context: RecommendationContext = buildRecommendationContext(
+    checkIn,
+    now,
+    {
+      imminent,
+      nightHourStart: policy.nightHourStart,
+      nightHourEnd: policy.nightHourEnd,
+    },
+  )
+  if (hasBlockingPainFlag(context.painFlags)) {
     return {
       status: 'stop',
       alternatives: [],
@@ -332,13 +518,11 @@ export function generateRecommendation(
   const cautious =
     readiness === 'amber' || trend.persistentPain || trend.persistentFatigue
 
-  const hour = now.getHours()
-  const isNight = hour >= policy.nightHourStart || hour < policy.nightHourEnd
-  const activity = checkIn.nextActivity
-  const imminent =
-    activity !== undefined &&
-    activity.startsInMinutes <= policy.imminentActivityMinutes
-  const isCombat = activity ? policy.combatKinds.includes(activity.kind) : false
+  const activitySport = sportForActivity(sports, activity?.kind)
+  const isCombat = isCombatSport(activitySport)
+  const activityRegions = activitySport
+    ? topRegionsOfProfile(activitySport)
+    : []
   const weekday = weekdayOf(now)
   const isDoubleDay = profile.doubleDays.includes(weekday)
 
@@ -346,17 +530,20 @@ export function generateRecommendation(
   const excluded = new Map<Method, string>()
 
   // 3-5. Demanda inmediata y exclusión de fatiga contraproducente.
-  if (imminent && isCombat) {
-    excluded.set('pnf', 'recommendation.excludedReason.combatSoon')
-    excluded.set('eccentric', 'recommendation.excludedReason.combatSoon')
-    reasons.push({ key: 'recommendation.reason.imminentActivity' })
+  for (const rule of activitySport?.preSessionRules ?? []) {
+    if (rule.when === 'imminent' && !imminent) continue
+    for (const method of rule.excludeMethods) {
+      excluded.set(method as Method, rule.reasonKey)
+    }
   }
-  if (activity?.kind === 'hiking') {
-    excluded.set('eccentric', 'recommendation.excludedReason.hiking')
+  if (imminent) {
+    reasons.push({ key: 'recommendation.reason.imminentActivity' })
   }
   if (
     checkIn.domsRegions.includes('ankle-foot') &&
-    activity?.kind === 'hiking'
+    activitySport?.preSessionRules?.some((rule) =>
+      rule.excludeMethods.includes('eccentric'),
+    )
   ) {
     excluded.set('eccentric', 'recommendation.excludedReason.calfDomsHiking')
   }
@@ -396,21 +583,31 @@ export function generateRecommendation(
   if (isDoubleDay) reasons.push({ key: 'recommendation.reason.doubleDay' })
 
   // 6. Un objetivo primario y, como mucho, uno secundario.
-  const primaryGoal = pickPrimaryGoal(profile, activity, isNight)
+  const primaryGoal = pickPrimaryGoal(profile, activityRegions, isNight)
   const secondaryGoal = profile.goals.find((goal) => goal !== primaryGoal)
 
+  // Demanda combinada de los deportes seleccionados (no-secuencia).
+  const userSports = deriveUserSportProfiles(profile, sports)
+  const combined = combineSportDemands(userSports, sports)
+  const nightWithoutActivity = isNight && !activity
+  const combinedRegions = nightWithoutActivity ? {} : combined.regions
+  const sportRegions = nightWithoutActivity ? [] : topRegions(combined)
+
   const targetRegions = new Set<BodyRegion>([
-    ...(activity ? (ACTIVITY_REGIONS[activity.kind] ?? []) : []),
+    ...activityRegions,
+    ...sportRegions,
     ...GOAL_REGIONS[primaryGoal],
     ...(secondaryGoal ? GOAL_REGIONS[secondaryGoal] : []),
   ])
-  const targetTiming: Timing = activity
-    ? (ACTIVITY_TIMING[activity.kind] ?? 'dedicated')
-    : isNight
-      ? 'night'
-      : hour < 11
-        ? 'morning'
-        : 'dedicated'
+  const targetTiming: Timing = activitySport?.preferredTiming
+    ? activitySport.preferredTiming
+    : activity
+      ? 'dedicated'
+      : isNight
+        ? 'night'
+        : hour < 11
+          ? 'morning'
+          : 'dedicated'
   const targetMethods: Method[] = isNight
     ? NIGHT_METHODS
     : imminent && isCombat
@@ -447,24 +644,33 @@ export function generateRecommendation(
     return true
   }
 
-  const score = (exercise: Exercise): number => {
-    let total = 0
-    if (exercise.goals.includes(primaryGoal)) total += 4
-    if (secondaryGoal && exercise.goals.includes(secondaryGoal)) total += 2
-    if (intersects(targetRegions, exercise.regions)) total += 2
-    if (exercise.timing.includes(targetTiming)) total += 2
-    if (exercise.methods.some((method) => targetMethods.includes(method))) {
-      total += 2
-    }
-    if (intersects(new Set(profile.sensitiveRegions), exercise.regions)) {
-      total += 1
-    }
-    return total
+  const userNeedRegions = new Set<BodyRegion>([
+    ...profile.sensitiveRegions,
+    ...checkIn.painRegions,
+    ...checkIn.domsRegions,
+    ...(Object.keys(context.readiness.regional.stiffness) as BodyRegion[]),
+  ])
+
+  const scoreContext: ScoreContext = {
+    weights,
+    primaryGoal,
+    secondaryGoal,
+    targetMethods,
+    targetTiming,
+    activityRegions: new Set(activityRegions),
+    combinedRegions,
+    userNeedRegions,
+    regionalStiffness: normalizeRegional(context.readiness.regional.stiffness),
+    regionalSoreness: normalizeRegional(context.readiness.regional.soreness),
+    recentLoad,
   }
 
   const pool = catalog.exercises
     .filter(isAllowed)
-    .map((exercise) => ({ exercise, score: score(exercise) }))
+    .map((exercise) => ({
+      exercise,
+      score: scoreExercise(exercise, scoreContext),
+    }))
     .filter((entry) => entry.score > 0)
     .sort(
       (a, b) => b.score - a.score || a.exercise.id.localeCompare(b.exercise.id),
@@ -488,7 +694,8 @@ export function generateRecommendation(
     checkIn.availableMinutes,
     profile.preferredSessionMinutes,
   )
-  if (imminent && (isCombat || activity?.kind === 'crossfit')) {
+  const highIntensityStrength = activitySport?.family === 'strength'
+  if (imminent && (isCombat || highIntensityStrength)) {
     targetMinutes = Math.min(targetMinutes, 10)
   }
   if (isDoubleDay) targetMinutes = Math.min(targetMinutes, 8)
@@ -564,25 +771,4 @@ function toExcludedMethods(excluded: Map<Method, string>): ExcludedMethod[] {
     method,
     reasonKey,
   }))
-}
-
-function pickPrimaryGoal(
-  profile: UserProfile,
-  activity: NonNullable<DailyCheckIn['nextActivity']> | undefined,
-  isNight: boolean,
-): Goal {
-  const preferred: Goal[] = activity
-    ? activity.kind === 'kickboxing' || activity.kind === 'mma'
-      ? ['adductor-length', 'hip-rotation', 'ankle-dorsiflexion']
-      : activity.kind === 'crossfit'
-        ? ['thoracic-extension', 'shoulder-flexion', 'scapular-control']
-        : ['ankle-dorsiflexion', 'hip-rotation', 'knee-control']
-    : isNight
-      ? ['recovery', 'general-mobility']
-      : []
-
-  for (const goal of preferred) {
-    if (profile.goals.includes(goal)) return goal
-  }
-  return profile.goals[0] ?? (isNight ? 'recovery' : 'general-mobility')
 }

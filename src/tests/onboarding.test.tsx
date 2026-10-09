@@ -53,11 +53,11 @@ describe('onboarding flow', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
 
     // Paso 2: deportes.
-    await userEvent.click(screen.getByLabelText('CrossFit'))
+    await userEvent.click(screen.getByLabelText(/CrossFit/))
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
 
     // Paso 3: semana (asigna CrossFit al primer día, lunes).
-    const sportChips = screen.getAllByRole('button', { name: 'CrossFit' })
+    const sportChips = screen.getAllByRole('button', { name: /CrossFit/ })
     await userEvent.click(sportChips[0]!)
 
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
@@ -106,7 +106,7 @@ describe('onboarding flow', () => {
     })
     await userEvent.click(next)
 
-    const crossfit = await screen.findByRole('checkbox', { name: 'CrossFit' })
+    const crossfit = await screen.findByRole('checkbox', { name: /CrossFit/ })
     expect(crossfit).toBeChecked()
   })
 })

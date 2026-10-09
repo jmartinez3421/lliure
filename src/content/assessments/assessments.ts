@@ -305,4 +305,74 @@ export const assessments: AssessmentProtocol[] = [
     },
     evidence: [{ level: 'expert-practice' }],
   },
+  {
+    id: 'single-leg-balance',
+    slug: 'single-leg-balance',
+    version: 1,
+    name: {
+      es: 'Equilibrio a una pierna',
+      ca: 'Equilibri a una cama',
+      en: 'Single-leg balance',
+    },
+    summary: {
+      es: 'Segundos de equilibrio estable sobre una pierna con los ojos abiertos.',
+      ca: 'Segons d’equilibri estable sobre una cama amb els ulls oberts.',
+      en: 'Seconds of stable single-leg balance with eyes open.',
+    },
+    unit: 'seconds',
+    sides: 'both',
+    instructions: {
+      es: [
+        'Apoya una pierna con la rodilla ligeramente doblada.',
+        'Cuenta los segundos hasta perder el equilibrio o mover el pie.',
+        'Compara siempre en el mismo suelo y calzado.',
+      ],
+      ca: [
+        'Recolza una cama amb el genoll lleugerament doblegat.',
+        'Compta els segons fins a perdre l’equilibri o moure el peu.',
+        'Compara sempre al mateix terra i calçat.',
+      ],
+      en: [
+        'Stand on one leg with the knee slightly bent.',
+        'Count the seconds until you lose balance or the foot moves.',
+        'Compare always on the same floor and footwear.',
+      ],
+    },
+    evidence: [{ level: 'moderate' }],
+  },
+  {
+    id: 'adductor-squeeze',
+    slug: 'adductor-squeeze',
+    version: 1,
+    name: {
+      es: 'Squeeze de aductores',
+      ca: 'Squeeze d’adductors',
+      en: 'Adductor squeeze',
+    },
+    summary: {
+      es: 'Fuerza de aducción percibida contra un objeto, sin valor diagnóstico.',
+      ca: 'Força d’adducció percebuda contra un objecte, sense valor diagnòstic.',
+      en: 'Perceived adduction strength against an object, not diagnostic.',
+    },
+    unit: 'score',
+    sides: 'none',
+    instructions: {
+      es: [
+        'Con las rodillas dobladas, aprieta un objeto entre ellas.',
+        'Puntúa la fuerza e intensidad percibida de forma consistente.',
+        'No lo interpretes como un diagnóstico de la ingle.',
+      ],
+      ca: [
+        'Amb els genolls doblegats, apreta un objecte entre ells.',
+        'Puntua la força i intensitat percebudes de manera consistent.',
+        'No ho interpretis com un diagnòstic de l’engonal.',
+      ],
+      en: [
+        'With the knees bent, squeeze an object between them.',
+        'Score perceived strength and intensity consistently.',
+        'Do not read it as a groin diagnosis.',
+      ],
+    },
+    evidence: [{ level: 'moderate' }],
+  },
 ]

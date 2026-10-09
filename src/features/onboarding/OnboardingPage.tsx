@@ -5,15 +5,19 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { pageVariants } from '@/components/motion/variants'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { NumberInput } from '@/components/ui/NumberInput'
+import { Select } from '@/components/ui/Select'
 import { SET_REST_OPTIONS } from '@/domain/profile/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
-import type {
-  BodyRegion,
-  Equipment,
-  Goal,
-  Sport,
-} from '@/domain/shared/taxonomy'
+import type { BodyRegion, Equipment, Goal } from '@/domain/shared/taxonomy'
+import {
+  getSport,
+  sportCatalog,
+  type SportFamily,
+  type SportProfile,
+} from '@/domain/sports'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { useAnalytics } from '@/hooks/useAnalytics'
 import {
   buildInitialPlan,
   buildProfile,
@@ -26,13 +30,36 @@ import {
   newId,
   ONBOARDING_STEPS,
   planReasons,
+  setSportDetail,
   setSportEnabled,
   WEEKDAYS,
   weekStartOf,
   type OnboardingDraft,
 } from './model'
 
-const SPORTS: Sport[] = ['crossfit', 'kickboxing', 'mma', 'hiking']
+const SPORTS: SportProfile[] = sportCatalog.sports
+
+const FAMILY_ORDER: SportFamily[] = [
+  'strength',
+  'endurance',
+  'mountain',
+  'team',
+  'racket',
+  'combat',
+  'precision',
+  'climbing',
+  'gymnastics',
+  'water',
+  'snow',
+  'general',
+]
+
+function sportsByFamily(): [SportFamily, SportProfile[]][] {
+  return FAMILY_ORDER.map((family) => [
+    family,
+    SPORTS.filter((sport) => sport.family === family),
+  ]).filter(([, list]) => list.length > 0) as [SportFamily, SportProfile[]][]
+}
 
 const GOALS: Goal[] = [
   'ankle-dorsiflexion',
@@ -164,11 +191,13 @@ export function OnboardingPage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const repositories = useRepositoriesOrNull()
+  const track = useAnalytics()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
 
   const [draft, setDraft] = useState<OnboardingDraft>(() => createDraft(locale))
   const [stepIndex, setStepIndex] = useState(0)
   const [saving, setSaving] = useState(false)
+  const [sportQuery, setSportQuery] = useState('')
 
   useEffect(() => {
     if (!repositories) return
@@ -211,6 +240,19 @@ export function OnboardingPage() {
       await repositories.settings.save(settings)
     }
 
+    const families = [
+      ...new Set(
+        draft.sports
+          .map((sport) => getSport(sportCatalog, sport)?.family)
+          .filter((family): family is SportFamily => Boolean(family)),
+      ),
+    ]
+    track({
+      name: 'onboarding_completed',
+      sports: draft.sports.length,
+      families,
+    })
+
     setSaving(false)
     void navigate('/today')
   }
@@ -234,73 +276,274 @@ export function OnboardingPage() {
           </div>
         )
 
-      case 'sports':
+      case 'sports': {
+        const query = sportQuery.trim().toLowerCase()
+        const families = sportsByFamily()
+          .map(
+            ([family, list]) =>
+              [
+                family,
+                query
+                  ? list.filter(
+                      (sport) =>
+                        t(sport.nameKey).toLowerCase().includes(query) ||
+                        sport.id.includes(query),
+                    )
+                  : list,
+              ] as [SportFamily, SportProfile[]],
+          )
+          .filter(([, list]) => list.length > 0)
         return (
           <div className="flex flex-col gap-3">
             <SectionHeader
               title={t('onboarding.sports.title')}
               help={t('onboarding.sports.help')}
             />
-            {SPORTS.map((sport) => (
-              <CheckRow
-                key={sport}
-                id={`sport-${sport}`}
-                label={t(`enums.sports.${sport}`)}
-                checked={draft.sports.includes(sport)}
-                onChange={(checked) =>
-                  setDraft((current) =>
-                    setSportEnabled(current, sport, checked),
+            <input
+              type="search"
+              value={sportQuery}
+              onChange={(event) => setSportQuery(event.target.value)}
+              placeholder={t('onboarding.sports.search')}
+              aria-label={t('onboarding.sports.search')}
+              className="rounded border border-field-border bg-surface px-3 py-2 text-sm text-foreground"
+            />
+            {families.map(([family, list]) => (
+              <div key={family} className="flex flex-col gap-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  {t(`sports.families.${family}.name`)}
+                </h3>
+                {list.map((sport) => {
+                  const selected = draft.sports.includes(sport.id)
+                  const frequency = draft.weeklySessions[sport.id] ?? 0
+                  const detail = draft.sportDetails[sport.id] ?? {
+                    priority: 'secondary' as const,
+                    level: 'intermediate' as const,
+                  }
+                  const sideRelevant =
+                    sport.family === 'racket' || sport.family === 'combat'
+                  return (
+                    <div key={sport.id} className="flex flex-col gap-2">
+                      <CheckRow
+                        id={`sport-${sport.id}`}
+                        label={t(sport.nameKey)}
+                        checked={selected}
+                        onChange={(checked) =>
+                          setDraft((current) =>
+                            setSportEnabled(current, sport.id, checked),
+                          )
+                        }
+                      >
+                        {selected ? (
+                          <span className="flex items-center gap-2 text-muted">
+                            <button
+                              type="button"
+                              aria-label={`${t('onboarding.decrease')} ${t(sport.nameKey)}`}
+                              onClick={() =>
+                                setDraft((current) => ({
+                                  ...current,
+                                  weeklySessions: {
+                                    ...current.weeklySessions,
+                                    [sport.id]: Math.max(
+                                      1,
+                                      (current.weeklySessions[sport.id] ?? 0) -
+                                        1,
+                                    ),
+                                  },
+                                }))
+                              }
+                              className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
+                            >
+                              −
+                            </button>
+                            <span className="w-20 text-center text-sm tabular-nums text-foreground">
+                              {t('onboarding.perWeek', { count: frequency })}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`${t('onboarding.increase')} ${t(sport.nameKey)}`}
+                              onClick={() =>
+                                setDraft((current) => ({
+                                  ...current,
+                                  weeklySessions: {
+                                    ...current.weeklySessions,
+                                    [sport.id]:
+                                      (current.weeklySessions[sport.id] ?? 0) +
+                                      1,
+                                  },
+                                }))
+                              }
+                              className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
+                            >
+                              +
+                            </button>
+                          </span>
+                        ) : null}
+                      </CheckRow>
+
+                      {selected ? (
+                        <div className="ml-8 flex flex-col gap-2 rounded-md border border-border p-3 text-xs">
+                          <label
+                            className="flex items-center justify-between gap-3"
+                            htmlFor={`priority-${sport.id}`}
+                          >
+                            <span className="text-muted">
+                              {t('onboarding.sports.priority')}
+                            </span>
+                            <Select
+                              id={`priority-${sport.id}`}
+                              value={detail.priority}
+                              onChange={(event) =>
+                                setDraft((current) =>
+                                  setSportDetail(current, sport.id, {
+                                    priority: event.target
+                                      .value as typeof detail.priority,
+                                  }),
+                                )
+                              }
+                            >
+                              <option value="primary">
+                                {t('enums.priorities.primary')}
+                              </option>
+                              <option value="secondary">
+                                {t('enums.priorities.secondary')}
+                              </option>
+                            </Select>
+                          </label>
+                          <label
+                            className="flex items-center justify-between gap-3"
+                            htmlFor={`level-${sport.id}`}
+                          >
+                            <span className="text-muted">
+                              {t('onboarding.sports.level')}
+                            </span>
+                            <Select
+                              id={`level-${sport.id}`}
+                              value={detail.level}
+                              onChange={(event) =>
+                                setDraft((current) =>
+                                  setSportDetail(current, sport.id, {
+                                    level: event.target
+                                      .value as typeof detail.level,
+                                  }),
+                                )
+                              }
+                            >
+                              <option value="beginner">
+                                {t('enums.levels.beginner')}
+                              </option>
+                              <option value="intermediate">
+                                {t('enums.levels.intermediate')}
+                              </option>
+                              <option value="advanced">
+                                {t('enums.levels.advanced')}
+                              </option>
+                            </Select>
+                          </label>
+                          <label
+                            className="flex items-center justify-between gap-3"
+                            htmlFor={`season-${sport.id}`}
+                          >
+                            <span className="text-muted">
+                              {t('onboarding.sports.season')}
+                            </span>
+                            <Select
+                              id={`season-${sport.id}`}
+                              value={detail.seasonPhase ?? ''}
+                              onChange={(event) =>
+                                setDraft((current) =>
+                                  setSportDetail(current, sport.id, {
+                                    seasonPhase: event.target.value
+                                      ? (event.target.value as NonNullable<
+                                          typeof detail.seasonPhase
+                                        >)
+                                      : undefined,
+                                  }),
+                                )
+                              }
+                            >
+                              <option value="">
+                                {t('onboarding.sports.seasonNone')}
+                              </option>
+                              <option value="off">
+                                {t('enums.seasonPhases.off')}
+                              </option>
+                              <option value="pre-season">
+                                {t('enums.seasonPhases.pre-season')}
+                              </option>
+                              <option value="in-season">
+                                {t('enums.seasonPhases.in-season')}
+                              </option>
+                              <option value="recovery">
+                                {t('enums.seasonPhases.recovery')}
+                              </option>
+                            </Select>
+                          </label>
+                          {sideRelevant ? (
+                            <label
+                              className="flex items-center justify-between gap-3"
+                              htmlFor={`side-${sport.id}`}
+                            >
+                              <span className="text-muted">
+                                {t('onboarding.sports.side')}
+                              </span>
+                              <Select
+                                id={`side-${sport.id}`}
+                                value={detail.dominantSide ?? 'none'}
+                                onChange={(event) =>
+                                  setDraft((current) =>
+                                    setSportDetail(current, sport.id, {
+                                      dominantSide: event.target
+                                        .value as NonNullable<
+                                        typeof detail.dominantSide
+                                      >,
+                                    }),
+                                  )
+                                }
+                              >
+                                <option value="none">
+                                  {t('enums.sides.none')}
+                                </option>
+                                <option value="left">
+                                  {t('enums.sides.left')}
+                                </option>
+                                <option value="right">
+                                  {t('enums.sides.right')}
+                                </option>
+                              </Select>
+                            </label>
+                          ) : null}
+                          <label
+                            className="flex items-center justify-between gap-3"
+                            htmlFor={`next-${sport.id}`}
+                          >
+                            <span className="text-muted">
+                              {t('onboarding.sports.nextSession')}
+                            </span>
+                            <input
+                              id={`next-${sport.id}`}
+                              type="datetime-local"
+                              value={detail.nextSessionAt ?? ''}
+                              onChange={(event) =>
+                                setDraft((current) =>
+                                  setSportDetail(current, sport.id, {
+                                    nextSessionAt:
+                                      event.target.value || undefined,
+                                  }),
+                                )
+                              }
+                              className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                            />
+                          </label>
+                        </div>
+                      ) : null}
+                    </div>
                   )
-                }
-              >
-                {draft.sports.includes(sport) ? (
-                  <span className="flex items-center gap-2 text-muted">
-                    <button
-                      type="button"
-                      aria-label={`${t('onboarding.decrease')} ${t(`enums.sports.${sport}`)}`}
-                      onClick={() =>
-                        setDraft((current) => ({
-                          ...current,
-                          weeklySessions: {
-                            ...current.weeklySessions,
-                            [sport]: Math.max(
-                              1,
-                              current.weeklySessions[sport] - 1,
-                            ),
-                          },
-                        }))
-                      }
-                      className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
-                    >
-                      −
-                    </button>
-                    <span className="w-20 text-center text-sm tabular-nums text-foreground">
-                      {t('onboarding.perWeek', {
-                        count: draft.weeklySessions[sport],
-                      })}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={`${t('onboarding.increase')} ${t(`enums.sports.${sport}`)}`}
-                      onClick={() =>
-                        setDraft((current) => ({
-                          ...current,
-                          weeklySessions: {
-                            ...current.weeklySessions,
-                            [sport]: current.weeklySessions[sport] + 1,
-                          },
-                        }))
-                      }
-                      className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
-                    >
-                      +
-                    </button>
-                  </span>
-                ) : null}
-              </CheckRow>
+                })}
+              </div>
             ))}
           </div>
         )
+      }
 
       case 'schedule':
         return (
@@ -324,7 +567,10 @@ export function OnboardingPage() {
                       <DayToggle
                         key={sport}
                         day={`${day}-${sport}`}
-                        label={t(`enums.sports.${sport}`)}
+                        label={t(
+                          SPORTS.find((item) => item.id === sport)?.nameKey ??
+                            `sports.names.${sport}`,
+                        )}
                         selected={dayActivities.includes(sport)}
                         onToggle={(selected) =>
                           update({
@@ -428,17 +674,16 @@ export function OnboardingPage() {
             />
             <label className="flex flex-col gap-1 text-sm" htmlFor="minutes">
               <span>{t('onboarding.preferences.minutes')}</span>
-              <input
+              <NumberInput
                 id="minutes"
-                type="number"
                 min={MIN_SESSION_MINUTES}
                 max={MAX_SESSION_MINUTES}
                 step={5}
                 value={draft.preferredSessionMinutes}
-                onChange={(event) =>
+                onChange={(value) =>
                   update({
                     preferredSessionMinutes: clamp(
-                      Number(event.target.value),
+                      value,
                       MIN_SESSION_MINUTES,
                       MAX_SESSION_MINUTES,
                     ),
@@ -540,7 +785,12 @@ export function OnboardingPage() {
                     {day.activities.length === 0
                       ? t('onboarding.schedule.rest')
                       : day.activities
-                          .map((activity) => t(`enums.activities.${activity}`))
+                          .map((activity) =>
+                            t(
+                              SPORTS.find((item) => item.id === activity)
+                                ?.nameKey ?? `sports.names.${activity}`,
+                            ),
+                          )
                           .join(' · ')}
                   </span>
                 </li>

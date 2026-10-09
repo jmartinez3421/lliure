@@ -73,7 +73,7 @@ async function renderProgress() {
 describe('progress', () => {
   it('renders the check-in chart with accessible day data', async () => {
     await renderProgress()
-    expect(await screen.findByText('Check-ins')).toBeInTheDocument()
+    expect(await screen.findByText('Tendencias')).toBeInTheDocument()
     // Cada día del gráfico expone sus valores (dolor 4/10 → nivel 3/5).
     expect(screen.getByLabelText(/Dolor 3\/5/)).toBeInTheDocument()
   })

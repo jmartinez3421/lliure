@@ -1,0 +1,276 @@
+import { defineExercise, hold, reps } from './defineExercise'
+
+/** Muñeca, antebrazo, mano y cuello (Fase 5). */
+export const multisportWristExercises = [
+  defineExercise({
+    id: 'wrist-extension-rock',
+    name: {
+      es: 'Balanceo de extensión de muñeca',
+      ca: 'Balanceig d’extensió de canell',
+      en: 'Wrist extension rock',
+    },
+    summary: {
+      es: 'Movilidad de muñeca en extensión con las manos en el suelo.',
+      ca: 'Mobilitat de canell en extensió amb les mans a terra.',
+      en: 'Wrist extension mobility with the hands on the floor.',
+    },
+    instructions: {
+      es: [
+        'Ponte a cuatro apoyos con las palmas en el suelo.',
+        'Balancea el cuerpo hacia delante y hacia atrás.',
+        'Ajusta la carga según lo que toleres.',
+      ],
+      ca: [
+        'Posa’t a quatre suports amb els palmells a terra.',
+        'Balanceja el cos endavant i enrere.',
+        'Ajusta la càrrega segons el que toleris.',
+      ],
+      en: [
+        'Come onto all fours with the palms on the floor.',
+        'Rock the body forward and back.',
+        'Adjust the load to what you tolerate.',
+      ],
+    },
+    cues: {
+      es: ['Empieza con poco peso.', 'Dedos abiertos.'],
+      ca: 'Comença amb poc pes.',
+      en: ['Start with little load.', 'Fingers spread.'],
+    },
+    mistakes: {
+      es: ['Cargar demasiado rápido.', 'Bloquear los codos.'],
+      ca: ['Carregar massa de pressa.', 'Bloquejar els colzes.'],
+      en: ['Loading too quickly.', 'Locking the elbows.'],
+    },
+    stopSignals: { es: 'Dolor o hormigueo en la muñeca o la mano.' },
+    regions: ['wrist-elbow'],
+    methods: ['dynamic'],
+    goals: ['wrist-extension'],
+    sports: ['crossfit', 'gymnastics', 'climbing', 'general'],
+    timing: ['morning', 'pre-workout'],
+    equipment: ['none'],
+    movements: ['push'],
+    capacities: ['wrist-hand'],
+    actions: ['push'],
+    phases: ['mobilise'],
+    prescription: reps(2, 8, false, 20),
+    evidenceLevel: 'limited',
+  }),
+
+  defineExercise({
+    id: 'wrist-flexion-rock',
+    name: {
+      es: 'Balanceo de flexión de muñeca',
+      ca: 'Balanceig de flexió de canell',
+      en: 'Wrist flexion rock',
+    },
+    summary: {
+      es: 'Movilidad de muñeca en flexión con el dorso de la mano en el suelo.',
+      ca: 'Mobilitat de canell en flexió amb el dors de la mà a terra.',
+      en: 'Wrist flexion mobility with the back of the hand on the floor.',
+    },
+    instructions: {
+      es: [
+        'Ponte a cuatro apoyos con el dorso de las manos en el suelo.',
+        'Balancea el cuerpo suavemente hacia atrás.',
+        'Vuelve sin forzar.',
+      ],
+      ca: [
+        'Posa’t a quatre suports amb el dors de les mans a terra.',
+        'Balanceja el cos suaument enrere.',
+        'Torna sense forçar.',
+      ],
+      en: [
+        'Come onto all fours with the backs of the hands on the floor.',
+        'Gently rock the body backward.',
+        'Return without forcing.',
+      ],
+    },
+    cues: {
+      es: ['Movimiento pequeño.', 'Sin dolor.'],
+      ca: 'Moviment petit.',
+      en: ['Small movement.', 'No pain.'],
+    },
+    mistakes: {
+      es: ['Forzar el rango.', 'Bloquear los codos.'],
+      ca: ['Forçar el rang.', 'Bloquejar els colzes.'],
+      en: ['Forcing the range.', 'Locking the elbows.'],
+    },
+    stopSignals: { es: 'Dolor en la muñeca.' },
+    regions: ['wrist-elbow'],
+    methods: ['dynamic'],
+    goals: ['wrist-extension', 'general-mobility'],
+    sports: ['crossfit', 'gymnastics', 'climbing', 'general'],
+    timing: ['morning', 'dedicated'],
+    equipment: ['none'],
+    movements: ['push'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['push'],
+    phases: ['mobilise'],
+    prescription: reps(2, 8, false, 20),
+    evidenceLevel: 'limited',
+  }),
+
+  defineExercise({
+    id: 'finger-tendon-glides',
+    name: {
+      es: 'Deslizamientos de tendones de los dedos',
+      ca: 'Lliscaments de tendons dels dits',
+      en: 'Finger tendon glides',
+    },
+    summary: {
+      es: 'Movilidad controlada de los dedos y el antebrazo.',
+      ca: 'Mobilitat controlada dels dits i l’avantbraç.',
+      en: 'Controlled finger and forearm mobility.',
+    },
+    instructions: {
+      es: [
+        'Abre la mano al máximo, con los dedos estirados.',
+        'Forma un gancho doblando solo las puntas.',
+        'Cierra el puño completo y vuelve a abrir.',
+      ],
+      ca: [
+        'Obre la mà al màxim, amb els dits estirats.',
+        'Forma un ganxo doblegant només les puntes.',
+        'Tanca el puny complet i torna a obrir.',
+      ],
+      en: [
+        'Open the hand fully with the fingers straight.',
+        'Make a hook by bending only the fingertips.',
+        'Make a full fist and open again.',
+      ],
+    },
+    cues: {
+      es: ['Ir despacio por cada posición.', 'Sin dolor en los dedos.'],
+      ca: 'Anar a poc a poc per cada posició.',
+      en: ['Move slowly through each position.', 'No finger pain.'],
+    },
+    mistakes: {
+      es: ['Ir rápido.', 'Forzar la flexión.'],
+      ca: ['Anar de pressa.', 'Forçar la flexió.'],
+      en: ['Rushing.', 'Forcing the bend.'],
+    },
+    stopSignals: { es: 'Dolor o bloqueo en un dedo.' },
+    regions: ['wrist-elbow'],
+    methods: ['car'],
+    goals: ['general-mobility'],
+    sports: ['climbing', 'general'],
+    timing: ['morning', 'dedicated'],
+    equipment: ['none'],
+    movements: ['rotation'],
+    capacities: ['finger-tendon', 'wrist-hand'],
+    actions: ['grab'],
+    phases: ['activate'],
+    complexity: 1,
+    prescription: reps(3, 8, false, 15, [1, 3]),
+    evidenceLevel: 'limited',
+  }),
+
+  defineExercise({
+    id: 'neck-controlled-rotation',
+    name: {
+      es: 'Rotación cervical controlada',
+      ca: 'Rotació cervical controlada',
+      en: 'Controlled neck rotation',
+    },
+    summary: {
+      es: 'Movilidad cervical lenta y controlada en todo el rango cómodo.',
+      ca: 'Mobilitat cervical lenta i controlada en tot el rang còmode.',
+      en: 'Slow, controlled neck mobility through a comfortable range.',
+    },
+    instructions: {
+      es: [
+        'Sentado o de pie, con los hombros relajados.',
+        'Gira la cabeza a un lado muy despacio.',
+        'Vuelve al centro y repite hacia el otro lado.',
+      ],
+      ca: [
+        'Assegut o dempeus, amb les espatlles relaxades.',
+        'Gira el cap a un costat molt a poc a poc.',
+        'Torna al centre i repeteix cap a l’altre costat.',
+      ],
+      en: [
+        'Sitting or standing with the shoulders relaxed.',
+        'Turn the head to one side very slowly.',
+        'Return to centre and repeat the other way.',
+      ],
+    },
+    cues: {
+      es: ['Sin dolor y sin mareo.', 'Hombros abajo.'],
+      ca: 'Sense dolor i sense mareig.',
+      en: ['No pain and no dizziness.', 'Shoulders down.'],
+    },
+    mistakes: {
+      es: ['Girar muy lejos con prisa.', 'Encoger los hombros.'],
+      ca: ['Girar massa lluny amb pressa.', 'Encollir les espatlles.'],
+      en: ['Turning too far too fast.', 'Shrugging the shoulders.'],
+    },
+    stopSignals: { es: 'Mareo, hormigueo o dolor cervical.' },
+    regions: ['neck'],
+    methods: ['car'],
+    goals: ['neck-control', 'general-mobility'],
+    sports: ['general', 'road-cycling', 'boxing', 'mma'],
+    timing: ['morning', 'dedicated'],
+    equipment: ['none'],
+    movements: ['rotation'],
+    capacities: ['neck-control'],
+    actions: ['rotation'],
+    phases: ['raise', 'mobilise'],
+    prescription: reps(2, 6, true, 10, [1, 2]),
+    evidenceLevel: 'limited',
+  }),
+
+  defineExercise({
+    id: 'neck-isometric-four-way',
+    name: {
+      es: 'Isométricos cervicales en cuatro direcciones',
+      ca: 'Isomètrics cervicals en quatre direccions',
+      en: 'Four-way neck isometrics',
+    },
+    summary: {
+      es: 'Fuerza isométrica suave del cuello en cuatro direcciones.',
+      ca: 'Força isomètrica suau del coll en quatre direccions.',
+      en: 'Gentle isometric neck strength in four directions.',
+    },
+    instructions: {
+      es: [
+        'Coloca la palma contra la frente, el costado, la nuca y el otro costado.',
+        'Empuja suavemente sin mover la cabeza.',
+        'Mantén unos segundos y cambia de dirección.',
+      ],
+      ca: [
+        'Col·loca el palmell contra el front, el costat, la nuca i l’altre costat.',
+        'Empeny suaument sense moure el cap.',
+        'Mantén uns segons i canvia de direcció.',
+      ],
+      en: [
+        'Place your palm against the forehead, side, back and other side.',
+        'Push gently without moving the head.',
+        'Hold a few seconds and change direction.',
+      ],
+    },
+    cues: {
+      es: ['Intensidad suave.', 'Respira durante la contracción.'],
+      ca: 'Intensitat suau.',
+      en: ['Gentle effort.', 'Breathe during the contraction.'],
+    },
+    mistakes: {
+      es: ['Empujar al máximo.', 'Aguantar la respiración.'],
+      ca: ['Empènyer al màxim.', 'Aguantar la respiració.'],
+      en: ['Pushing maximally.', 'Holding your breath.'],
+    },
+    stopSignals: { es: 'Dolor, mareo u hormigueo.' },
+    regions: ['neck'],
+    methods: ['isometric'],
+    goals: ['neck-control', 'end-range-strength'],
+    sports: ['boxing', 'mma', 'rugby', 'general'],
+    timing: ['dedicated'],
+    equipment: ['none'],
+    movements: ['anti-rotation'],
+    capacities: ['neck-control'],
+    actions: ['anti-rotation'],
+    phases: ['activate', 'main'],
+    complexity: 1,
+    prescription: hold(2, 8, false, 15, [2, 4]),
+    evidenceLevel: 'expert-practice',
+  }),
+]

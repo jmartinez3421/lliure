@@ -2,6 +2,8 @@ import { Button } from '@heroui/react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
+import { NumberInput } from '@/components/ui/NumberInput'
+import { Select } from '@/components/ui/Select'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { exercises, exercisesById } from '@/content'
 import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
@@ -228,14 +230,13 @@ export function RoutineBuilderPage() {
                   <div className="flex flex-wrap items-end gap-3 text-xs">
                     <label className="flex flex-col gap-1">
                       <span>{t('builder.sets')}</span>
-                      <input
-                        type="number"
+                      <NumberInput
                         min={1}
                         max={10}
                         value={item.prescription.sets}
-                        onChange={(event) =>
+                        onChange={(value) =>
                           patchItem(index, {
-                            sets: Math.max(1, Number(event.target.value)),
+                            sets: Math.max(1, value),
                           })
                         }
                         className="w-16 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
@@ -243,13 +244,12 @@ export function RoutineBuilderPage() {
                     </label>
                     <label className="flex flex-col gap-1">
                       <span>{t('builder.value')}</span>
-                      <input
-                        type="number"
+                      <NumberInput
                         min={1}
                         value={item.prescription.value}
-                        onChange={(event) =>
+                        onChange={(value) =>
                           patchItem(index, {
-                            value: Math.max(1, Number(event.target.value)),
+                            value: Math.max(1, value),
                           })
                         }
                         className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
@@ -257,21 +257,20 @@ export function RoutineBuilderPage() {
                     </label>
                     <label className="flex flex-col gap-1">
                       <span>{t('builder.unit')}</span>
-                      <select
+                      <Select
                         value={item.prescription.unit}
                         onChange={(event) =>
                           patchItem(index, {
                             unit: event.target.value as PrescriptionUnit,
                           })
                         }
-                        className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
                       >
                         {UNITS.map((unit) => (
                           <option key={unit} value={unit}>
                             {t(`units.${unit}`)}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </label>
                     <label className="flex items-center gap-2">
                       <input

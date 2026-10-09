@@ -3,6 +3,12 @@ import { ankleExercises } from './ankle'
 import { breathingExercises } from './breathing'
 import { hipExercises } from './hip'
 import { kneeExercises } from './knee'
+import { multisportAnkleExercises } from './multisport-ankle'
+import { multisportDynamicExercises } from './multisport-dynamic'
+import { multisportHipExercises } from './multisport-hip'
+import { multisportShoulderExercises } from './multisport-shoulder'
+import { multisportSpineExercises } from './multisport-spine'
+import { multisportWristExercises } from './multisport-wrist'
 import { neckExercises } from './neck'
 import { shoulderExercises } from './shoulder'
 import { thoracicExercises } from './thoracic'
@@ -17,8 +23,22 @@ export const exercises: Exercise[] = [
   ...neckExercises,
   ...kneeExercises,
   ...breathingExercises,
+  ...multisportAnkleExercises,
+  ...multisportHipExercises,
+  ...multisportSpineExercises,
+  ...multisportShoulderExercises,
+  ...multisportWristExercises,
+  ...multisportDynamicExercises,
 ]
 
 export const exercisesById: Map<string, Exercise> = new Map(
   exercises.map((exercise) => [exercise.id, exercise]),
 )
+
+/**
+ * Slugs sin recurso visual (imagen/vídeo). Se exponen para saber qué assets
+ * faltan sin recorrer el contenido entero (Fase 5).
+ */
+export const missingExerciseMedia: string[] = exercises
+  .filter((exercise) => exercise.media.length === 0)
+  .map((exercise) => exercise.slug)

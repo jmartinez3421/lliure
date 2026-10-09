@@ -17,6 +17,9 @@ artefactos compilables (APK/AAB).
 - **Botón atrás**: `@capacitor/app` (`backButton`) recula en el historial si puede y, si no,
   sale de la app. `NativeShell` lo registra solo en nativo.
 - **Háptica**: `@capacitor/haptics` en nativo, con `navigator.vibrate` como respaldo web.
+- **Pantalla encendida**: `@capacitor-community/keep-awake` evita que la pantalla se apague
+  durante el entreno (nativo `FLAG_KEEP_SCREEN_ON`; web Screen Wake Lock API). Se activa con
+  sesión en curso o en pausa (`useKeepAwake`) y se libera al terminar/abandonar.
 - **Niveles**: `minSdk 24`, `targetSdk`/`compileSdk 36`.
 - **JDK 21** es requisito del toolchain de Gradle de Capacitor 8 y sus plugins; se documenta
   en `docs/RELEASE_ANDROID.md` (con solo JDK 17 el build falla).

@@ -8,6 +8,7 @@ import type {
 } from '../recommendation/types'
 import type { RoutineItem } from '../routine/types'
 import type { ActivityKind, DailyCheckIn, SessionLog } from '../session/types'
+import { getSport, sportCatalog } from '../sports'
 
 export type PlannedRoutine = {
   id: string
@@ -17,6 +18,8 @@ export type PlannedRoutine = {
   estimatedMinutes: number
   /** Actividad a la que responde la rutina (o `undefined` en descanso). */
   activity?: ActivityKind
+  /** Clave i18n del deporte de la actividad, si aplica. */
+  activityNameKey?: string
 }
 
 export type DailyPlan = {
@@ -26,18 +29,9 @@ export type DailyPlan = {
   reasons: RecommendationReason[]
 }
 
+/** Título genérico según el momento; nunca enumera deportes concretos. */
 function routineTitleKey(activity: ActivityKind | undefined): string {
-  switch (activity) {
-    case 'crossfit':
-      return 'plan.routine.preCrossfit'
-    case 'kickboxing':
-    case 'mma':
-      return 'plan.routine.preCombat'
-    case 'hiking':
-      return 'plan.routine.preHike'
-    default:
-      return 'plan.routine.recovery'
-  }
+  return activity ? 'plan.routine.preSport' : 'plan.routine.recovery'
 }
 
 function toPlannedRoutine(
@@ -53,6 +47,10 @@ function toPlannedRoutine(
     items: primary.items,
     estimatedMinutes: primary.estimatedMinutes,
     activity,
+    activityNameKey:
+      activity && activity !== 'rest'
+        ? getSport(sportCatalog, activity)?.nameKey
+        : undefined,
   }
 }
 

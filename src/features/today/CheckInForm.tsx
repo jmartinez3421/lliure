@@ -1,20 +1,20 @@
 import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { NumberInput } from '@/components/ui/NumberInput'
+import { Select } from '@/components/ui/Select'
 import { RED_FLAGS, type RedFlagId } from '@/domain/safety/types'
+import { sportCatalog } from '@/domain/sports'
 import { levelToScore, scoreToLevel } from '@/domain/session/checkin'
 import type { ActivityKind, DailyCheckIn } from '@/domain/session/types'
 import type { BodyRegion } from '@/domain/shared/taxonomy'
+import { useAnalytics } from '@/hooks/useAnalytics'
 import { newId } from '@/lib/id'
 import { nowIso } from '@/lib/time'
 
 const ACTIVITY_KINDS: ActivityKind[] = [
-  'crossfit',
-  'kickboxing',
-  'mma',
-  'hiking',
+  ...sportCatalog.sports.map((sport) => sport.id),
   'rest',
-  'other',
 ]
 
 const REGIONS: BodyRegion[] = [
@@ -59,18 +59,31 @@ function NumberField({
       htmlFor={id}
     >
       <span>{label}</span>
-      <input
+      <NumberInput
         id={id}
-        type="number"
         min={min}
         max={max}
         step={step}
         value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
+        onChange={onChange}
         className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-right text-foreground"
       />
     </label>
   )
+}
+
+type LevelTone = 'danger' | 'warning' | 'accent'
+
+const TONE_COLOR: Record<LevelTone, string> = {
+  danger: 'var(--danger)',
+  warning: 'var(--warning)',
+  accent: 'var(--accent)',
+}
+
+const TONE_FILL: Record<LevelTone, string> = {
+  danger: 'bg-danger',
+  warning: 'bg-warning',
+  accent: 'bg-accent',
 }
 
 function LevelSlider({
@@ -78,14 +91,16 @@ function LevelSlider({
   label,
   value,
   onChange,
+  tone,
 }: {
   id: string
   label: string
   value: number
   onChange: (value: number) => void
+  tone: LevelTone
 }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between text-sm">
         <label htmlFor={id}>{label}</label>
         <span className="tabular-nums text-muted">{value}/5</span>
@@ -99,8 +114,19 @@ function LevelSlider({
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
         className="w-full"
-        style={{ accentColor: 'var(--accent)' }}
+        style={{ accentColor: TONE_COLOR[tone] }}
       />
+      <div className="flex gap-1" aria-hidden>
+        {[1, 2, 3, 4, 5].map((step) => (
+          <span
+            key={step}
+            className={[
+              'h-1.5 flex-1 rounded-full transition-colors',
+              step <= value ? TONE_FILL[tone] : 'bg-surface-secondary',
+            ].join(' ')}
+          />
+        ))}
+      </div>
     </div>
   )
 }
@@ -149,6 +175,7 @@ export function CheckInForm({
   onCancel,
 }: CheckInFormProps) {
   const { t } = useTranslation()
+  const track = useAnalytics()
   const [pain, setPain] = useState(initial ? scoreToLevel(initial.pain) : 1)
   const [fatigue, setFatigue] = useState(
     initial ? scoreToLevel(initial.fatigue) : 2,
@@ -176,6 +203,11 @@ export function CheckInForm({
   )
 
   function submit() {
+    const availableMinutes = Math.min(
+      Math.max(minutes, MIN_MINUTES),
+      MAX_MINUTES,
+    )
+    track({ name: 'duration_chosen', minutes: availableMinutes })
     onSubmit({
       id: initial?.id ?? newId(),
       createdAt: initial?.createdAt ?? nowIso(),
@@ -189,7 +221,7 @@ export function CheckInForm({
         activityKind === 'none'
           ? undefined
           : { kind: activityKind, startsInMinutes: startsIn },
-      availableMinutes: Math.min(Math.max(minutes, MIN_MINUTES), MAX_MINUTES),
+      availableMinutes,
     })
   }
 
@@ -205,51 +237,57 @@ export function CheckInForm({
         label={t('checkIn.pain')}
         value={pain}
         onChange={setPain}
+        tone="danger"
       />
       <LevelSlider
         id="fatigue"
         label={t('checkIn.fatigue')}
         value={fatigue}
         onChange={setFatigue}
+        tone="warning"
       />
       <LevelSlider
         id="stiffness"
         label={t('checkIn.stiffness')}
         value={stiffness}
         onChange={setStiffness}
+        tone="accent"
       />
 
       <label className="flex flex-col gap-1 text-sm" htmlFor="minutes">
         <span>{t('checkIn.availableMinutes')}</span>
-        <input
+        <NumberInput
           id="minutes"
-          type="number"
           min={MIN_MINUTES}
           max={MAX_MINUTES}
           step={5}
           value={minutes}
-          onChange={(event) => setMinutes(Number(event.target.value))}
+          onChange={setMinutes}
           className="w-32 rounded border border-field-border bg-surface px-2 py-1 tabular-nums text-foreground"
         />
       </label>
 
       <label className="flex flex-col gap-1 text-sm" htmlFor="activity">
         <span>{t('checkIn.nextActivity')}</span>
-        <select
+        <Select
           id="activity"
           value={activityKind}
           onChange={(event) =>
             setActivityKind(event.target.value as ActivityKind | 'none')
           }
-          className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
         >
           <option value="none">—</option>
           {ACTIVITY_KINDS.map((kind) => (
             <option key={kind} value={kind}>
-              {t(`enums.activities.${kind}`)}
+              {kind === 'rest'
+                ? t('enums.activities.rest')
+                : t(
+                    sportCatalog.sports.find((sport) => sport.id === kind)
+                      ?.nameKey ?? `sports.names.${kind}`,
+                  )}
             </option>
           ))}
-        </select>
+        </Select>
       </label>
 
       {activityKind !== 'none' ? (

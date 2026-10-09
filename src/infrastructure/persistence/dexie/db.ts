@@ -11,8 +11,9 @@ import type {
 } from '@/domain/profile/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import type { PersistedPlayer } from '@/domain/session/player'
+import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 3
+export const SCHEMA_VERSION = 4
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -22,6 +23,7 @@ export const MIGRATIONS = [
   '001_initial',
   '002_active_session',
   '003_reminders',
+  '004_multisport_profile',
 ] as const
 
 export type SyncMeta = {
@@ -73,5 +75,18 @@ export class LliureDatabase extends Dexie {
     this.version(3).stores({
       reminders: 'id',
     })
+
+    // 004_multisport_profile: mapea el perfil V1 al modelo multideporte.
+    // Idempotente: si ya hay `sportProfiles`, la migración no hace nada.
+    this.version(4)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('profiles')
+          .toCollection()
+          .modify((profile: UserProfile) => {
+            Object.assign(profile, migrateProfileToMultisport(profile))
+          }),
+      )
   }
 }

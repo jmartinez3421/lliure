@@ -2,6 +2,14 @@ import type { RecommendationReason } from '@/domain/recommendation/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import type { ActivityKind } from '@/domain/session/types'
 import type { Sport } from '@/domain/shared/taxonomy'
+import type { UserSportProfile } from '@/domain/sports'
+import {
+  getSport,
+  sportCatalog,
+  type SeasonPhase,
+  type SportLevel,
+  type SportPriority,
+} from '@/domain/sports'
 import { DEFAULT_SET_REST_SECONDS } from '@/domain/profile/types'
 import { activeActivities, emptyWeekSchedule } from '@/domain/profile/schedule'
 import type {
@@ -26,10 +34,20 @@ export const ONBOARDING_STEPS = [
 
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
 
+/** Detalle editable de un deporte seleccionado. */
+export type SportDetail = {
+  priority: SportPriority
+  level: SportLevel
+  seasonPhase?: SeasonPhase
+  dominantSide?: 'left' | 'right' | 'none'
+  nextSessionAt?: string
+}
+
 export type OnboardingDraft = {
   purposeAccepted: boolean
   sports: Sport[]
-  weeklySessions: Record<Sport, number>
+  weeklySessions: Partial<Record<Sport, number>>
+  sportDetails: Partial<Record<Sport, SportDetail>>
   weeklySchedule: Record<Weekday, ActivityKind[]>
   goals: UserProfile['goals']
   equipment: UserProfile['equipment']
@@ -60,7 +78,8 @@ export function createDraft(locale: SupportedLocale): OnboardingDraft {
   return {
     purposeAccepted: false,
     sports: [],
-    weeklySessions: { crossfit: 0, kickboxing: 0, mma: 0, hiking: 0 },
+    weeklySessions: {},
+    sportDetails: {},
     weeklySchedule: emptyWeekSchedule(),
     goals: [],
     equipment: [],
@@ -75,11 +94,25 @@ export function createDraft(locale: SupportedLocale): OnboardingDraft {
 }
 
 export function draftFromProfile(profile: UserProfile): OnboardingDraft {
+  const details: Partial<Record<Sport, SportDetail>> = {}
+  for (const sport of profile.sports) {
+    const fromProfile = profile.sportProfiles?.find(
+      (candidate) => candidate.sportId === sport,
+    )
+    details[sport] = {
+      priority: fromProfile?.priority ?? 'secondary',
+      level: fromProfile?.level ?? 'intermediate',
+      seasonPhase: fromProfile?.seasonPhase,
+      dominantSide: fromProfile?.dominantSide,
+      nextSessionAt: fromProfile?.nextSessionAt,
+    }
+  }
   return {
     ...createDraft(profile.locale),
     purposeAccepted: true,
     sports: [...profile.sports],
     weeklySessions: { ...profile.weeklySessions },
+    sportDetails: details,
     weeklySchedule: scheduleFromProfile(profile),
     goals: [...profile.goals],
     equipment: [...profile.equipment],
@@ -99,7 +132,7 @@ export function isStepValid(
     case 'sports':
       return (
         draft.sports.length > 0 &&
-        draft.sports.every((sport) => draft.weeklySessions[sport] >= 1)
+        draft.sports.every((sport) => (draft.weeklySessions[sport] ?? 0) >= 1)
       )
     case 'schedule':
       return WEEKDAYS.some(
@@ -126,6 +159,7 @@ export function setSportEnabled(
   enabled: boolean,
 ): OnboardingDraft {
   if (enabled) {
+    const isFirst = draft.sports.length === 0
     return {
       ...draft,
       sports: draft.sports.includes(sport)
@@ -134,17 +168,71 @@ export function setSportEnabled(
       weeklySessions: {
         ...draft.weeklySessions,
         [sport]:
-          draft.weeklySessions[sport] > 0
+          (draft.weeklySessions[sport] ?? 0) > 0
             ? draft.weeklySessions[sport]
             : DEFAULT_WEEKLY_SESSIONS,
       },
+      sportDetails: {
+        ...draft.sportDetails,
+        [sport]: draft.sportDetails[sport] ?? {
+          priority: isFirst ? 'primary' : 'secondary',
+          level: 'intermediate',
+        },
+      },
     }
   }
+  const nextDetails = { ...draft.sportDetails }
+  delete nextDetails[sport]
   return {
     ...draft,
     sports: draft.sports.filter((item) => item !== sport),
     weeklySessions: { ...draft.weeklySessions, [sport]: 0 },
+    sportDetails: nextDetails,
   }
+}
+
+/** Actualiza el detalle editable de un deporte (nivel, prioridad, etc.). */
+export function setSportDetail(
+  draft: OnboardingDraft,
+  sport: Sport,
+  patch: Partial<SportDetail>,
+): OnboardingDraft {
+  const current = draft.sportDetails[sport] ?? {
+    priority: 'secondary' as const,
+    level: 'intermediate' as const,
+  }
+  return {
+    ...draft,
+    sportDetails: { ...draft.sportDetails, [sport]: { ...current, ...patch } },
+  }
+}
+
+/**
+ * Construye la selección multideporte a partir del borrador. El primer deporte
+ * elegido es el principal; el resto, secundarios.
+ */
+export function buildUserSportProfiles(
+  draft: OnboardingDraft,
+): UserSportProfile[] {
+  return draft.sports.map((sportId, index) => {
+    const detail = draft.sportDetails[sportId]
+    return {
+      sportId,
+      priority: detail?.priority ?? (index === 0 ? 'primary' : 'secondary'),
+      level: detail?.level ?? 'intermediate',
+      weeklyFrequency: draft.weeklySessions[sportId] ?? DEFAULT_WEEKLY_SESSIONS,
+      sessionMinutes: draft.preferredSessionMinutes,
+      days: WEEKDAYS.filter((day) =>
+        (draft.weeklySchedule[day] ?? []).includes(sportId),
+      ),
+      sessionTypes: getSport(sportCatalog, sportId)?.sessionTypes ?? [
+        'general',
+      ],
+      seasonPhase: detail?.seasonPhase,
+      dominantSide: detail?.dominantSide,
+      nextSessionAt: detail?.nextSessionAt,
+    }
+  })
 }
 
 /** Horario semanal por defecto a partir del perfil (o su horario guardado). */
@@ -176,6 +264,7 @@ export function buildProfile(
   return {
     id,
     sports: draft.sports,
+    sportProfiles: buildUserSportProfiles(draft),
     weeklySessions: draft.weeklySessions,
     trainingDays: WEEKDAYS.filter(
       (day) => activeActivities(schedule[day] ?? []).length > 0,
@@ -201,6 +290,7 @@ export function buildSettings(draft: OnboardingDraft): AppSettings {
     haptics: true,
     sound: true,
     voice: false,
+    analyticsConsent: false,
   }
 }
 

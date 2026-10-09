@@ -5,12 +5,14 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { sportCatalog, sportNameKey } from '@/domain/sports'
 import {
   DEFAULT_SET_REST_SECONDS,
   SET_REST_OPTIONS,
   type AppSettings,
 } from '@/domain/profile/types'
 import { useProfile } from '@/hooks/useProfile'
+import { setAnalyticsConsent } from '@/hooks/useAnalytics'
 import { RemindersSection } from './RemindersSection'
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -19,6 +21,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   haptics: true,
   sound: true,
   voice: false,
+  analyticsConsent: false,
 }
 
 function Row({ label, value }: { label: string; value: ReactNode }) {
@@ -63,7 +66,9 @@ function SettingsSection() {
     repositories.settings
       .get()
       .then((value) => {
-        setSettings(value ?? DEFAULT_SETTINGS)
+        const resolved = value ?? DEFAULT_SETTINGS
+        setSettings(resolved)
+        setAnalyticsConsent(resolved.analyticsConsent ?? false)
         setLoaded(true)
       })
       .catch(() => setLoaded(true))
@@ -104,6 +109,15 @@ function SettingsSection() {
             checked={current.voice}
             onChange={(value) => void update({ voice: value })}
           />
+          <CheckRow
+            label={t('settings.analytics')}
+            checked={current.analyticsConsent ?? false}
+            onChange={(value) => {
+              setAnalyticsConsent(value)
+              void update({ analyticsConsent: value })
+            }}
+          />
+          <p className="text-xs text-muted">{t('settings.analyticsHelp')}</p>
         </div>
       </Card.Content>
     </Card>
@@ -189,7 +203,21 @@ export function ProfilePage() {
               <Row
                 label={t('profileDetails.sports')}
                 value={profile.sports
-                  .map((sport) => t(`enums.sports.${sport}`))
+                  .map((sport) => {
+                    const name = t(sportNameKey(sportCatalog, sport))
+                    const detail = profile.sportProfiles?.find(
+                      (candidate) => candidate.sportId === sport,
+                    )
+                    if (!detail) return name
+                    const parts = [
+                      t(`enums.priorities.${detail.priority}`),
+                      t(`enums.levels.${detail.level}`),
+                    ]
+                    if (detail.seasonPhase) {
+                      parts.push(t(`enums.seasonPhases.${detail.seasonPhase}`))
+                    }
+                    return `${name} (${parts.join(' · ')})`
+                  })
                   .join(', ')}
               />
               <Row

@@ -1,6 +1,6 @@
 # Ejercicios
 
-Catálogo de Lliure (40 ejercicios), en español/catalán/inglés.
+Catálogo de Lliure (94 ejercicios), en español/catalán/inglés.
 Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-doc.ts`.
 
 ## Índice
@@ -47,6 +47,60 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 | 38 | **Respiración 360°** | `breathing-360` | Cuerpo completo | Respiración | 1 × 5 respiraciones |
 | 39 | **Respiración cuadrada** | `box-breathing` | Cuerpo completo, Columna torácica | Respiración | 1 × 6 respiraciones |
 | 40 | **Respiración del cocodrilo** | `crocodile-breathing` | Cuerpo completo, Columna torácica | Respiración | 2 × 6 respiraciones, descanso 10s |
+| 41 | **Rodilla a la pared en carga** | `ankle-knee-to-wall` | Tobillo y pie | Dinámico | 2 × 10 reps por lado, descanso 15s |
+| 42 | **Movilización de sóleo con rodilla flexionada** | `bent-knee-soleus-mobilization` | Tobillo y pie | Dinámico | 2 × 10 reps por lado, descanso 15s |
+| 43 | **Movilización de gemelo con rodilla extendida** | `straight-knee-calf-mobilization` | Tobillo y pie | Dinámico | 2 × 10 reps por lado, descanso 15s |
+| 44 | **Elevaciones de tibial anterior** | `tibialis-raises` | Tobillo y pie | Rango con carga, Excéntrico | 3 × 12 reps por lado, descanso 30s |
+| 45 | **Sostén de pie corto** | `short-foot-hold` | Tobillo y pie | Isométrico | 3 × 20 s por lado, descanso 20s |
+| 46 | **Toe yoga** | `toe-yoga` | Tobillo y pie | CAR | 2 × 8 reps por lado, descanso 10s |
+| 47 | **Equilibrio a una pierna con alcance** | `single-leg-balance-reach` | Tobillo y pie, Rodilla | Dinámico | 2 × 6 reps por lado, descanso 20s |
+| 48 | **Elevación de talones controlada** | `controlled-calf-raise` | Tobillo y pie | Excéntrico, Rango con carga | 3 × 12 reps, descanso 45s |
+| 49 | **Deep squat pry** | `deep-squat-pry` | Cadera y aductores, Tobillo y pie | Dinámico | 2 × 30 s, descanso 15s |
+| 50 | **Sentadilla profunda asistida** | `assisted-deep-squat-hold` | Cadera y aductores, Tobillo y pie | Estático | 2 × 40 s, descanso 20s |
+| 51 | **Cambio de cadera 90/90** | `ninety-ninety-hip-switch` | Cadera y aductores | Dinámico | 2 × 8 reps, descanso 20s |
+| 52 | **Elevación 90/90** | `ninety-ninety-hip-lift-off` | Cadera y aductores | Rango con carga, Isométrico | 3 × 6 reps, descanso 30s |
+| 53 | **CAR de cadera** | `hip-cars` | Cadera y aductores | CAR | 2 × 4 reps por lado, descanso 15s |
+| 54 | **Flexor de cadera en medio arrodillado** | `half-kneeling-hip-flexor-glute-squeeze` | Cadera y aductores | Estático, Isométrico | 2 × 30 s por lado, descanso 15s |
+| 55 | **Barrido dinámico de isquios** | `dynamic-hamstring-sweep` | Cadera y aductores | Dinámico | 2 × 10 reps por lado, descanso 15s |
+| 56 | **Peso muerto a una pierna con alcance** | `single-leg-rdl-reach` | Cadera y aductores, Rodilla | Excéntrico, Rango con carga | 3 × 8 reps por lado, descanso 30s |
+| 57 | **Isométrico en zancada** | `split-squat-isometric` | Rodilla, Cadera y aductores | Isométrico | 3 × 20 s por lado, descanso 30s |
+| 58 | **Zancada lateral con cambio de peso** | `lateral-lunge-shift` | Cadera y aductores, Rodilla | Dinámico, Rango con carga | 2 × 8 reps por lado, descanso 20s |
+| 59 | **Puente de glúteo con marcha** | `glute-bridge-march` | Cadera y aductores, Rodilla | Isométrico, Rango con carga | 3 × 8 reps por lado, descanso 20s |
+| 60 | **Plancha Copenhague con palanca corta** | `copenhagen-plank-short-lever` | Cadera y aductores | Isométrico | 2 × 15 s por lado, descanso 30s |
+| 61 | **Caminata de isquios** | `hamstring-walkout` | Cadera y aductores, Rodilla | Excéntrico | 2 × 6 reps, descanso 45s |
+| 62 | **Gato–camello** | `cat-cow` | Columna torácica | Dinámico | 2 × 8 reps, descanso 10s |
+| 63 | **Rotación torácica a cuatro apoyos** | `quadruped-thoracic-rotation` | Columna torácica | Dinámico | 2 × 6 reps por lado, descanso 15s |
+| 64 | **Rotación “libro abierto”** | `open-book-rotation` | Columna torácica, Hombro y escápula | Dinámico | 2 × 8 reps por lado, descanso 15s |
+| 65 | **Rotación torácica en medio arrodillado** | `half-kneeling-thoracic-rotation` | Columna torácica | Dinámico | 2 × 8 reps por lado, descanso 15s |
+| 66 | **Extensión torácica en pared** | `wall-thoracic-extension` | Columna torácica | Estático, Rango con carga | 2 × 30 s, descanso 15s |
+| 67 | **Rodillo segmentario hacia abajo** | `segmental-roll-down` | Columna torácica | Dinámico | 2 × 6 reps, descanso 15s |
+| 68 | **Dead bug con respiración** | `dead-bug-breathing` | Cuerpo completo, Columna torácica | Respiración, Isométrico | 2 × 5 respiraciones |
+| 69 | **Bird dog con alcance** | `bird-dog-reach` | Cuerpo completo, Columna torácica | Isométrico, Rango con carga | 3 × 6 reps por lado, descanso 20s |
+| 70 | **Press Pallof con sostenimiento** | `pallof-press-hold` | Cuerpo completo, Columna torácica | Isométrico | 3 × 20 s por lado, descanso 30s |
+| 71 | **Deslizamiento en pared** | `wall-slide` | Hombro y escápula, Columna torácica | Dinámico | 2 × 10 reps, descanso 15s |
+| 72 | **Flexión escapular** | `scapular-push-up` | Hombro y escápula | Rango con carga, Dinámico | 3 × 10 reps, descanso 30s |
+| 73 | **Deslizamiento de serrato en pared** | `serratus-wall-slide` | Hombro y escápula | Rango con carga | 2 × 8 reps, descanso 30s |
+| 74 | **Apertura con banda** | `band-pull-apart` | Hombro y escápula | Rango con carga | 3 × 15 reps, descanso 30s |
+| 75 | **Y-T-W en prono** | `prone-y-t-w` | Hombro y escápula, Columna torácica | Isométrico, Rango con carga | 2 × 8 reps, descanso 30s |
+| 76 | **CAR de hombro** | `shoulder-cars` | Hombro y escápula, Columna torácica | CAR | 2 × 4 reps por lado, descanso 15s |
+| 77 | **Flexión de hombro con despegue en pared** | `wall-shoulder-flexion-lift-off` | Hombro y escápula | Isométrico, Rango con carga | 3 × 6 reps por lado, descanso 30s |
+| 78 | **Estiramiento posterior de hombro cruzado** | `cross-body-posterior-shoulder-stretch` | Hombro y escápula | Estático | 2 × 30 s por lado, descanso 15s |
+| 79 | **Paseo con pesa invertida** | `bottoms-up-carry` | Hombro y escápula, Muñeca y codo | Rango con carga, Isométrico | 3 × 20 s por lado, descanso 45s |
+| 80 | **Paseo sobre la cabeza** | `overhead-carry` | Hombro y escápula, Columna torácica | Rango con carga | 3 × 25 s por lado, descanso 45s |
+| 81 | **Balanceo de extensión de muñeca** | `wrist-extension-rock` | Muñeca y codo | Dinámico | 2 × 8 reps, descanso 20s |
+| 82 | **Balanceo de flexión de muñeca** | `wrist-flexion-rock` | Muñeca y codo | Dinámico | 2 × 8 reps, descanso 20s |
+| 83 | **Deslizamientos de tendones de los dedos** | `finger-tendon-glides` | Muñeca y codo | CAR | 3 × 8 reps, descanso 15s |
+| 84 | **Rotación cervical controlada** | `neck-controlled-rotation` | Cuello | CAR | 2 × 6 reps por lado, descanso 10s |
+| 85 | **Isométricos cervicales en cuatro direcciones** | `neck-isometric-four-way` | Cuello | Isométrico | 2 × 8 s, descanso 15s |
+| 86 | **Snap down y frenar** | `snap-down-to-stick` | Rodilla, Tobillo y pie | Dinámico | 3 × 6 reps, descanso 30s |
+| 87 | **Pogo saltos bajos** | `pogo-hop-low` | Tobillo y pie, Rodilla | Dinámico | 3 × 12 reps, descanso 30s |
+| 88 | **Salto lateral y fijar** | `lateral-bound-stick` | Rodilla, Tobillo y pie | Dinámico | 3 × 6 reps por lado, descanso 30s |
+| 89 | **Desaceleración bajando de un escalón** | `deceleration-step-down` | Rodilla, Cadera y aductores | Excéntrico | 3 × 8 reps por lado, descanso 30s |
+| 90 | **Aterrizaje desde cajón** | `drop-landing-stick` | Rodilla, Tobillo y pie | Dinámico | 3 × 5 reps, descanso 45s |
+| 91 | **Paso de frenado en cambio de dirección** | `change-of-direction-brake-step` | Rodilla, Tobillo y pie | Dinámico | 3 × 5 reps por lado, descanso 45s |
+| 92 | **Progresión de swing en sombra** | `shadow-swing-progression` | Hombro y escápula, Columna torácica | Dinámico | 3 × 6 reps por lado, descanso 30s |
+| 93 | **Progresión de patada en sombra** | `shadow-kick-progression` | Cadera y aductores, Tobillo y pie | Dinámico | 3 × 6 reps por lado, descanso 30s |
+| 94 | **Progresión de swing específico** | `practice-swing-progression` | Columna torácica, Cadera y aductores, Hombro y escápula | Dinámico | 3 × 8 reps, descanso 30s |
 
 ## Detalle
 
@@ -55,7 +109,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Tobillo y pie
 - **Métodos:** Dinámico
 - **Objetivos:** Dorsiflexión de tobillo
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, pre-crossfit, pre-combat
 - **Equipo:** Pared
 - **Dosis por defecto:** 2 × 10 reps por lado, descanso 15s
@@ -69,7 +123,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Tobillo y pie
 - **Métodos:** Estático
 - **Objetivos:** Dorsiflexión de tobillo
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** night, dedicated, post-workout
 - **Equipo:** Pared
 - **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
@@ -83,7 +137,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Tobillo y pie
 - **Métodos:** Estático
 - **Objetivos:** Dorsiflexión de tobillo
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** night, dedicated, post-workout
 - **Equipo:** Pared
 - **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
@@ -97,7 +151,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Tobillo y pie
 - **Métodos:** Isométrico
 - **Objetivos:** Fuerza de final de rango, Dorsiflexión de tobillo
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** dedicated
 - **Equipo:** Pared
 - **Dosis por defecto:** 3 × 20 s por lado, descanso 30s
@@ -111,7 +165,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Tobillo y pie
 - **Métodos:** Dinámico
 - **Objetivos:** Dorsiflexión de tobillo
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, pre-crossfit, dedicated
 - **Equipo:** Pared
 - **Dosis por defecto:** 2 × 12 reps por lado, descanso 15s
@@ -124,7 +178,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Tobillo y pie
 - **Métodos:** CAR
 - **Objetivos:** Dorsiflexión de tobillo, Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, pre-crossfit, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 6 reps por lado, descanso 10s
@@ -137,7 +191,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores
 - **Métodos:** Dinámico
 - **Objetivos:** Rotación de cadera, Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** morning, pre-crossfit, pre-combat
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps por lado, descanso 20s
@@ -151,7 +205,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores
 - **Métodos:** Isométrico
 - **Objetivos:** Fuerza de final de rango, Rotación de cadera
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 3 × 5 reps por lado, descanso 30s
@@ -165,7 +219,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores
 - **Métodos:** Dinámico
 - **Objetivos:** Longitud de aductores
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, pre-combat, pre-crossfit
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps por lado, descanso 20s
@@ -179,7 +233,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores, Tobillo y pie
 - **Métodos:** Rango con carga
 - **Objetivos:** Longitud de aductores, Fuerza de final de rango
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** dedicated, pre-crossfit
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 3 × 6 reps por lado, descanso 45s
@@ -193,7 +247,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores, Rodilla
 - **Métodos:** Estático
 - **Objetivos:** Rotación de cadera, Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** night, dedicated, post-workout
 - **Equipo:** Pared
 - **Dosis por defecto:** 2 × 40 s por lado, descanso 20s
@@ -206,7 +260,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores, Rodilla
 - **Métodos:** Dinámico
 - **Objetivos:** Rotación de cadera, Control de rodilla
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** pre-combat, pre-crossfit
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 5 reps por lado, descanso 30s
@@ -219,7 +273,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores
 - **Métodos:** Estático
 - **Objetivos:** Rotación de cadera, Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** post-workout, dedicated, night
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
@@ -232,7 +286,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores
 - **Métodos:** Estático
 - **Objetivos:** Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** post-workout, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
@@ -245,7 +299,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cadera y aductores
 - **Métodos:** Estático
 - **Objetivos:** Longitud de aductores, Rotación de cadera
-- **Deportes:** Kickboxing, MMA, CrossFit
+- **Deportes:** Kickboxing / Muay Thai, MMA, CrossFit / functional fitness
 - **Momento:** post-workout, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 30 s, descanso 15s
@@ -258,7 +312,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Columna torácica
 - **Métodos:** Dinámico
 - **Objetivos:** Rotación torácica
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, night, pre-combat
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps por lado, descanso 15s
@@ -272,7 +326,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Columna torácica, Hombro y escápula
 - **Métodos:** Dinámico
 - **Objetivos:** Rotación torácica
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** morning, pre-crossfit, pre-combat
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps por lado, descanso 15s
@@ -286,7 +340,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Columna torácica
 - **Métodos:** Estático
 - **Objetivos:** Extensión torácica, Flexión de hombro
-- **Deportes:** CrossFit, Kickboxing
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai
 - **Momento:** dedicated, pre-crossfit
 - **Equipo:** Banco
 - **Dosis por defecto:** 2 × 6 reps, descanso 30s
@@ -299,7 +353,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Columna torácica, Cuerpo completo
 - **Métodos:** Dinámico
 - **Objetivos:** Movilidad general, Extensión torácica
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, dedicated, post-workout
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps, descanso 15s
@@ -312,7 +366,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Columna torácica, Hombro y escápula
 - **Métodos:** Dinámico
 - **Objetivos:** Rotación torácica, Flexión de hombro
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, pre-crossfit, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps por lado, descanso 15s
@@ -325,7 +379,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Columna torácica
 - **Métodos:** Foam rolling
 - **Objetivos:** Extensión torácica
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** morning, dedicated
 - **Equipo:** Foam roller
 - **Dosis por defecto:** 1 × 60 s, descanso 20s
@@ -338,7 +392,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Hombro y escápula
 - **Métodos:** CAR
 - **Objetivos:** Flexión de hombro, Rotación externa de hombro
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** morning, pre-crossfit, pre-combat
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 3 reps por lado, descanso 20s
@@ -352,7 +406,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Hombro y escápula
 - **Métodos:** Rango con carga
 - **Objetivos:** Control escapular, Flexión de hombro
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** pre-crossfit, dedicated
 - **Equipo:** Pared
 - **Dosis por defecto:** 2 × 8 reps, descanso 30s
@@ -366,7 +420,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Hombro y escápula
 - **Métodos:** Rango con carga
 - **Objetivos:** Rotación externa de hombro, Control escapular
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** pre-crossfit, dedicated
 - **Equipo:** Banda
 - **Dosis por defecto:** 2 × 12 reps por lado, descanso 30s
@@ -379,7 +433,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Hombro y escápula
 - **Métodos:** Rango con carga
 - **Objetivos:** Control escapular
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** pre-crossfit, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps, descanso 45s
@@ -393,7 +447,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Hombro y escápula, Columna torácica
 - **Métodos:** Isométrico
 - **Objetivos:** Control escapular, Flexión de hombro, Fuerza de final de rango
-- **Deportes:** CrossFit, MMA
+- **Deportes:** CrossFit / functional fitness, MMA
 - **Momento:** dedicated, morning
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps, descanso 40s
@@ -406,7 +460,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Hombro y escápula
 - **Métodos:** Estático
 - **Objetivos:** Rotación externa de hombro
-- **Deportes:** CrossFit, MMA, Kickboxing
+- **Deportes:** CrossFit / functional fitness, MMA, Kickboxing / Muay Thai
 - **Momento:** post-workout, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 25 s por lado, descanso 15s
@@ -419,7 +473,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Muñeca y codo
 - **Métodos:** CAR
 - **Objetivos:** Extensión de muñeca
-- **Deportes:** CrossFit, MMA
+- **Deportes:** CrossFit / functional fitness, MMA
 - **Momento:** morning, pre-crossfit
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 6 reps por lado, descanso 15s
@@ -432,7 +486,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Muñeca y codo
 - **Métodos:** Estático
 - **Objetivos:** Extensión de muñeca
-- **Deportes:** CrossFit, MMA
+- **Deportes:** CrossFit / functional fitness, MMA
 - **Momento:** dedicated, post-workout
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
@@ -445,7 +499,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Muñeca y codo
 - **Métodos:** Estático
 - **Objetivos:** Extensión de muñeca
-- **Deportes:** CrossFit, MMA
+- **Deportes:** CrossFit / functional fitness, MMA
 - **Momento:** dedicated, post-workout
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
@@ -458,7 +512,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Muñeca y codo
 - **Métodos:** CAR
 - **Objetivos:** Extensión de muñeca, Movilidad general
-- **Deportes:** CrossFit, MMA, Kickboxing
+- **Deportes:** CrossFit / functional fitness, MMA, Kickboxing / Muay Thai
 - **Momento:** morning, pre-crossfit
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 8 reps por lado, descanso 15s
@@ -471,7 +525,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cuello
 - **Métodos:** Isométrico
 - **Objetivos:** Control cervical
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** morning, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 6 respiraciones, descanso 20s
@@ -484,7 +538,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cuello
 - **Métodos:** Dinámico
 - **Objetivos:** Control cervical, Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** morning, pre-combat, dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 6 reps por lado, descanso 15s
@@ -497,7 +551,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cuello, Hombro y escápula
 - **Métodos:** Estático
 - **Objetivos:** Control cervical
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** morning, post-workout, dedicated
 - **Equipo:** Silla
 - **Dosis por defecto:** 2 × 25 s por lado, descanso 15s
@@ -510,7 +564,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Rodilla
 - **Métodos:** Excéntrico
 - **Objetivos:** Control de rodilla, Fuerza de final de rango
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** dedicated
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 6 reps, descanso 60s, tempo 3-1-1
@@ -523,7 +577,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Rodilla
 - **Métodos:** Isométrico
 - **Objetivos:** Control de rodilla, Fuerza de final de rango
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** dedicated, morning
 - **Equipo:** Banda
 - **Dosis por defecto:** 3 × 20 s por lado, descanso 30s
@@ -536,7 +590,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Rodilla
 - **Métodos:** Excéntrico
 - **Objetivos:** Control de rodilla, Fuerza de final de rango
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** dedicated
 - **Equipo:** Cajón
 - **Dosis por defecto:** 3 × 6 reps por lado, descanso 60s, tempo 3-1-1
@@ -549,7 +603,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cuerpo completo
 - **Métodos:** Respiración
 - **Objetivos:** Recuperación, Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA, Senderismo
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA, Senderismo / trekking
 - **Momento:** morning, night, post-workout
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 1 × 5 respiraciones
@@ -562,7 +616,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cuerpo completo, Columna torácica
 - **Métodos:** Respiración
 - **Objetivos:** Recuperación, Movilidad general
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** night, post-workout, dedicated
 - **Equipo:** Silla
 - **Dosis por defecto:** 1 × 6 respiraciones
@@ -575,10 +629,658 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Regiones:** Cuerpo completo, Columna torácica
 - **Métodos:** Respiración
 - **Objetivos:** Recuperación, Extensión torácica
-- **Deportes:** CrossFit, Kickboxing, MMA
+- **Deportes:** CrossFit / functional fitness, Kickboxing / Muay Thai, MMA
 - **Momento:** night, post-workout, dedicated, morning
 - **Equipo:** Ninguno
 - **Dosis por defecto:** 2 × 6 respiraciones, descanso 10s
 - **Resumen:** Respiración diafragmática boca abajo, sintiendo el abdomen.
 - **Regresión / progresión:** — / box-breathing
 - **Evidencia:** low
+
+### 41. Rodilla a la pared en carga  `ankle-knee-to-wall`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Dorsiflexión de tobillo
+- **Deportes:** Running, CrossFit / functional fitness, Baloncesto, Fútbol, Senderismo / trekking, Halterofilia
+- **Momento:** morning, pre-workout, pre-crossfit
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 10 reps por lado, descanso 15s
+- **Resumen:** Test y movilidad de dorsiflexión en carga con talón apoyado.
+- **Evidencia:** moderate
+
+### 42. Movilización de sóleo con rodilla flexionada  `bent-knee-soleus-mobilization`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Dorsiflexión de tobillo
+- **Deportes:** Running, Senderismo / trekking, Trail running, Baloncesto, Fútbol
+- **Momento:** morning, pre-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 10 reps por lado, descanso 15s
+- **Resumen:** Movilidad dinámica del sóleo en carga con la rodilla doblada.
+- **Evidencia:** moderate
+
+### 43. Movilización de gemelo con rodilla extendida  `straight-knee-calf-mobilization`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Dorsiflexión de tobillo
+- **Deportes:** Running, Senderismo / trekking, Fútbol, Baloncesto
+- **Momento:** morning, pre-workout
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 10 reps por lado, descanso 15s
+- **Resumen:** Movilidad dinámica del gemelo con la rodilla extendida.
+- **Evidencia:** moderate
+
+### 44. Elevaciones de tibial anterior  `tibialis-raises`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Rango con carga, Excéntrico
+- **Objetivos:** Dorsiflexión de tobillo, Fuerza de final de rango
+- **Deportes:** Running, Trail running, Senderismo / trekking, Baloncesto, Fútbol, Esquí / snowboard
+- **Momento:** dedicated, post-workout
+- **Equipo:** Pared
+- **Dosis por defecto:** 3 × 12 reps por lado, descanso 30s
+- **Resumen:** Fuerza del tibial anterior para la fase de frenado y control del pie.
+- **Evidencia:** moderate
+
+### 45. Sostén de pie corto  `short-foot-hold`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Isométrico
+- **Objetivos:** Fuerza de final de rango
+- **Deportes:** Running, Senderismo / trekking, Baloncesto, Gimnasia
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 20 s por lado, descanso 20s
+- **Resumen:** Control intrínseco del pie sin usar los dedos para agarrar.
+- **Evidencia:** limited
+
+### 46. Toe yoga  `toe-yoga`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** CAR
+- **Objetivos:** Fuerza de final de rango, Movilidad general
+- **Deportes:** Running, Senderismo / trekking, Escalada / boulder, Actividad general
+- **Momento:** morning, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps por lado, descanso 10s
+- **Resumen:** Control independiente del dedo gordo y del resto de los dedos.
+- **Evidencia:** limited
+
+### 47. Equilibrio a una pierna con alcance  `single-leg-balance-reach`
+
+- **Regiones:** Tobillo y pie, Rodilla
+- **Métodos:** Dinámico
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Baloncesto, Fútbol, Senderismo / trekking, Esquí / snowboard, Voleibol
+- **Momento:** morning, pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 6 reps por lado, descanso 20s
+- **Resumen:** Equilibrio y propiocepción alcanzando en varias direcciones.
+- **Evidencia:** moderate
+
+### 48. Elevación de talones controlada  `controlled-calf-raise`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Excéntrico, Rango con carga
+- **Objetivos:** Fuerza de final de rango
+- **Deportes:** Running, Senderismo / trekking, Baloncesto, Fútbol, Voleibol
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 12 reps, descanso 45s
+- **Resumen:** Fuerza de gemelo y sóleo con bajada lenta y rango completo.
+- **Evidencia:** moderate
+
+### 49. Deep squat pry  `deep-squat-pry`
+
+- **Regiones:** Cadera y aductores, Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Rotación de cadera, Dorsiflexión de tobillo, Movilidad general
+- **Deportes:** CrossFit / functional fitness, Halterofilia, Running, Senderismo / trekking, Actividad general
+- **Momento:** morning, pre-workout, pre-crossfit
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s, descanso 15s
+- **Resumen:** Exploración activa del rango de cadera y tobillo en sentadilla profunda.
+- **Evidencia:** limited
+
+### 50. Sentadilla profunda asistida  `assisted-deep-squat-hold`
+
+- **Regiones:** Cadera y aductores, Tobillo y pie
+- **Métodos:** Estático
+- **Objetivos:** Rotación de cadera, Movilidad general
+- **Deportes:** Actividad general, Running, CrossFit / functional fitness
+- **Momento:** night, dedicated, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s, descanso 20s
+- **Resumen:** Sostén cómodo en sentadilla profunda con apoyo para tolerar el rango.
+- **Evidencia:** limited
+
+### 51. Cambio de cadera 90/90  `ninety-ninety-hip-switch`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Dinámico
+- **Objetivos:** Rotación de cadera
+- **Deportes:** CrossFit / functional fitness, BJJ / grappling, Kickboxing / Muay Thai, MMA, Hockey
+- **Momento:** morning, pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps, descanso 20s
+- **Resumen:** Rotación interna y externa de cadera alternando posiciones en el suelo.
+- **Evidencia:** limited
+
+### 52. Elevación 90/90  `ninety-ninety-hip-lift-off`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Rango con carga, Isométrico
+- **Objetivos:** Rotación de cadera, Fuerza de final de rango
+- **Deportes:** CrossFit / functional fitness, BJJ / grappling, Hockey, MMA
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 6 reps, descanso 30s
+- **Resumen:** Fuerza activa al final de la rotación de cadera para ganar control.
+- **Evidencia:** limited
+
+### 53. CAR de cadera  `hip-cars`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** CAR
+- **Objetivos:** Rotación de cadera, Movilidad general
+- **Deportes:** Actividad general, CrossFit / functional fitness, BJJ / grappling, Fútbol
+- **Momento:** morning, pre-workout
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 4 reps por lado, descanso 15s
+- **Resumen:** Rotación activa controlada de cadera a través del rango disponible.
+- **Evidencia:** expert-practice
+
+### 54. Flexor de cadera en medio arrodillado  `half-kneeling-hip-flexor-glute-squeeze`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático, Isométrico
+- **Objetivos:** Rotación de cadera, Movilidad general
+- **Deportes:** Running, CrossFit / functional fitness, Fútbol, Actividad general
+- **Momento:** night, dedicated, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
+- **Resumen:** Movilidad del flexor de cadera con activación del glúteo.
+- **Evidencia:** limited
+
+### 55. Barrido dinámico de isquios  `dynamic-hamstring-sweep`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Dinámico
+- **Objetivos:** Movilidad general
+- **Deportes:** Running, Fútbol, Baloncesto, Senderismo / trekking, Actividad general
+- **Momento:** morning, pre-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 10 reps por lado, descanso 15s
+- **Resumen:** Movilidad dinámica de isquios con la pierna en el aire.
+- **Evidencia:** limited
+
+### 56. Peso muerto a una pierna con alcance  `single-leg-rdl-reach`
+
+- **Regiones:** Cadera y aductores, Rodilla
+- **Métodos:** Excéntrico, Rango con carga
+- **Objetivos:** Fuerza de final de rango, Control de rodilla
+- **Deportes:** Running, Fútbol, Baloncesto, Esquí / snowboard, Halterofilia
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 8 reps por lado, descanso 30s
+- **Resumen:** Control excéntrico de isquios y cadera en apoyo unilateral.
+- **Evidencia:** moderate
+
+### 57. Isométrico en zancada  `split-squat-isometric`
+
+- **Regiones:** Rodilla, Cadera y aductores
+- **Métodos:** Isométrico
+- **Objetivos:** Fuerza de final de rango, Control de rodilla
+- **Deportes:** Running, Esquí / snowboard, Baloncesto, CrossFit / functional fitness, Halterofilia
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 20 s por lado, descanso 30s
+- **Resumen:** Fuerza isométrica de piernas en posición de zancada.
+- **Evidencia:** limited
+
+### 58. Zancada lateral con cambio de peso  `lateral-lunge-shift`
+
+- **Regiones:** Cadera y aductores, Rodilla
+- **Métodos:** Dinámico, Rango con carga
+- **Objetivos:** Longitud de aductores, Rotación de cadera
+- **Deportes:** Fútbol, Hockey, Esquí / snowboard, Baloncesto, Actividad general
+- **Momento:** morning, pre-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps por lado, descanso 20s
+- **Resumen:** Movilidad y fuerza lateral de cadera con desplazamiento de peso.
+- **Evidencia:** limited
+
+### 59. Puente de glúteo con marcha  `glute-bridge-march`
+
+- **Regiones:** Cadera y aductores, Rodilla
+- **Métodos:** Isométrico, Rango con carga
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Running, Actividad general, Fútbol, Baloncesto
+- **Momento:** dedicated, morning
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 8 reps por lado, descanso 20s
+- **Resumen:** Control lumbopélvico manteniendo la pelvis estable al mover las piernas.
+- **Evidencia:** limited
+
+### 60. Plancha Copenhague con palanca corta  `copenhagen-plank-short-lever`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Isométrico
+- **Objetivos:** Fuerza de final de rango
+- **Deportes:** Fútbol, Hockey, Running, Baloncesto
+- **Momento:** dedicated
+- **Equipo:** Banco
+- **Dosis por defecto:** 2 × 15 s por lado, descanso 30s
+- **Resumen:** Fuerza isométrica de aductores con palanca corta y control.
+- **Evidencia:** moderate
+
+### 61. Caminata de isquios  `hamstring-walkout`
+
+- **Regiones:** Cadera y aductores, Rodilla
+- **Métodos:** Excéntrico
+- **Objetivos:** Fuerza de final de rango, Control de rodilla
+- **Deportes:** Running, Fútbol, Baloncesto, Esquí / snowboard
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 6 reps, descanso 45s
+- **Resumen:** Fuerza excéntrica de isquios avanzando los pies desde un puente.
+- **Evidencia:** moderate
+
+### 62. Gato–camello  `cat-cow`
+
+- **Regiones:** Columna torácica
+- **Métodos:** Dinámico
+- **Objetivos:** Extensión torácica, Movilidad general
+- **Deportes:** Actividad general, CrossFit / functional fitness, Running, Golf, Ciclismo de carretera
+- **Momento:** morning, pre-workout, night
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps, descanso 10s
+- **Resumen:** Movilidad global de la columna alternando flexión y extensión.
+- **Evidencia:** expert-practice
+
+### 63. Rotación torácica a cuatro apoyos  `quadruped-thoracic-rotation`
+
+- **Regiones:** Columna torácica
+- **Métodos:** Dinámico
+- **Objetivos:** Rotación torácica
+- **Deportes:** CrossFit / functional fitness, Golf, Natación, Kickboxing / Muay Thai, Actividad general
+- **Momento:** morning, pre-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 6 reps por lado, descanso 15s
+- **Resumen:** Rotación torácica activa abriendo el brazo desde cuadrupedia.
+- **Evidencia:** moderate
+
+### 64. Rotación “libro abierto”  `open-book-rotation`
+
+- **Regiones:** Columna torácica, Hombro y escápula
+- **Métodos:** Dinámico
+- **Objetivos:** Rotación torácica
+- **Deportes:** Natación, Golf, Kickboxing / Muay Thai, Tenis, Actividad general
+- **Momento:** morning, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps por lado, descanso 15s
+- **Resumen:** Rotación torácica tumbado de lado con las rodillas dobladas.
+- **Evidencia:** moderate
+
+### 65. Rotación torácica en medio arrodillado  `half-kneeling-thoracic-rotation`
+
+- **Regiones:** Columna torácica
+- **Métodos:** Dinámico
+- **Objetivos:** Rotación torácica
+- **Deportes:** Golf, Tenis, Natación, CrossFit / functional fitness, Actividad general
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps por lado, descanso 15s
+- **Resumen:** Rotación torácica de pie con bloqueo de la pelvis.
+- **Evidencia:** moderate
+
+### 66. Extensión torácica en pared  `wall-thoracic-extension`
+
+- **Regiones:** Columna torácica
+- **Métodos:** Estático, Rango con carga
+- **Objetivos:** Extensión torácica
+- **Deportes:** Natación, CrossFit / functional fitness, Halterofilia, Golf, Actividad general
+- **Momento:** morning, pre-workout, night
+- **Equipo:** Pared, Foam roller
+- **Dosis por defecto:** 2 × 30 s, descanso 15s
+- **Resumen:** Extensión torácica con soporte de la pared y sin cargar la lumbar.
+- **Evidencia:** moderate
+
+### 67. Rodillo segmentario hacia abajo  `segmental-roll-down`
+
+- **Regiones:** Columna torácica
+- **Métodos:** Dinámico
+- **Objetivos:** Movilidad general
+- **Deportes:** Actividad general, CrossFit / functional fitness
+- **Momento:** morning, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 6 reps, descanso 15s
+- **Resumen:** Control segmentario de la columna al flexionar y desenrollar.
+- **Evidencia:** limited
+
+### 68. Dead bug con respiración  `dead-bug-breathing`
+
+- **Regiones:** Cuerpo completo, Columna torácica
+- **Métodos:** Respiración, Isométrico
+- **Objetivos:** Movilidad general, Recuperación
+- **Deportes:** Actividad general, Running, Halterofilia
+- **Momento:** night, dedicated, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 5 respiraciones
+- **Resumen:** Control lumbopélvico coordinado con respiración baja.
+- **Evidencia:** limited
+
+### 69. Bird dog con alcance  `bird-dog-reach`
+
+- **Regiones:** Cuerpo completo, Columna torácica
+- **Métodos:** Isométrico, Rango con carga
+- **Objetivos:** Movilidad general, Fuerza de final de rango
+- **Deportes:** Running, Actividad general, Fútbol
+- **Momento:** morning, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 6 reps por lado, descanso 20s
+- **Resumen:** Estabilidad del tronco extendiendo brazo y pierna opuestos.
+- **Evidencia:** limited
+
+### 70. Press Pallof con sostenimiento  `pallof-press-hold`
+
+- **Regiones:** Cuerpo completo, Columna torácica
+- **Métodos:** Isométrico
+- **Objetivos:** Fuerza de final de rango
+- **Deportes:** Running, Fútbol, CrossFit / functional fitness, Actividad general
+- **Momento:** dedicated
+- **Equipo:** Banda
+- **Dosis por defecto:** 3 × 20 s por lado, descanso 30s
+- **Resumen:** Antirrotación isométrica resistiendo la tracción de una banda.
+- **Evidencia:** moderate
+
+### 71. Deslizamiento en pared  `wall-slide`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** Dinámico
+- **Objetivos:** Flexión de hombro, Control escapular
+- **Deportes:** Natación, Voleibol, CrossFit / functional fitness, Halterofilia, Actividad general
+- **Momento:** morning, pre-workout, dedicated
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 10 reps, descanso 15s
+- **Resumen:** Movilidad de hombro en flexión manteniendo el contacto con la pared.
+- **Evidencia:** moderate
+
+### 72. Flexión escapular  `scapular-push-up`
+
+- **Regiones:** Hombro y escápula
+- **Métodos:** Rango con carga, Dinámico
+- **Objetivos:** Control escapular
+- **Deportes:** CrossFit / functional fitness, Calistenia, Natación, Gimnasia
+- **Momento:** dedicated, pre-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 10 reps, descanso 30s
+- **Resumen:** Control del serrato juntando y separando los omóplatos.
+- **Evidencia:** moderate
+
+### 73. Deslizamiento de serrato en pared  `serratus-wall-slide`
+
+- **Regiones:** Hombro y escápula
+- **Métodos:** Rango con carga
+- **Objetivos:** Control escapular, Flexión de hombro
+- **Deportes:** Natación, Voleibol, CrossFit / functional fitness, Actividad general
+- **Momento:** dedicated, pre-workout
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 8 reps, descanso 30s
+- **Resumen:** Activación del serrato con los antebrazos en la pared.
+- **Evidencia:** limited
+
+### 74. Apertura con banda  `band-pull-apart`
+
+- **Regiones:** Hombro y escápula
+- **Métodos:** Rango con carga
+- **Objetivos:** Control escapular, Rotación externa de hombro
+- **Deportes:** Natación, Remo, Tenis, Actividad general
+- **Momento:** dedicated, pre-workout
+- **Equipo:** Banda
+- **Dosis por defecto:** 3 × 15 reps, descanso 30s
+- **Resumen:** Resistencia posterior de hombro con apertura escapular.
+- **Evidencia:** moderate
+
+### 75. Y-T-W en prono  `prone-y-t-w`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** Isométrico, Rango con carga
+- **Objetivos:** Control escapular, Rotación externa de hombro
+- **Deportes:** Natación, Remo, Voleibol, Actividad general
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps, descanso 30s
+- **Resumen:** Resistencia de la cadena posterior del hombro en tres posiciones.
+- **Evidencia:** moderate
+
+### 76. CAR de hombro  `shoulder-cars`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** CAR
+- **Objetivos:** Flexión de hombro, Movilidad general
+- **Deportes:** Actividad general, Natación, CrossFit / functional fitness, Voleibol
+- **Momento:** morning, pre-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 4 reps por lado, descanso 15s
+- **Resumen:** Rotación activa controlada del hombro en todo el rango disponible.
+- **Evidencia:** expert-practice
+
+### 77. Flexión de hombro con despegue en pared  `wall-shoulder-flexion-lift-off`
+
+- **Regiones:** Hombro y escápula
+- **Métodos:** Isométrico, Rango con carga
+- **Objetivos:** Flexión de hombro, Fuerza de final de rango
+- **Deportes:** Natación, Gimnasia, CrossFit / functional fitness, Voleibol
+- **Momento:** dedicated
+- **Equipo:** Pared
+- **Dosis por defecto:** 3 × 6 reps por lado, descanso 30s
+- **Resumen:** Fuerza activa al final de la flexión de hombro.
+- **Evidencia:** limited
+
+### 78. Estiramiento posterior de hombro cruzado  `cross-body-posterior-shoulder-stretch`
+
+- **Regiones:** Hombro y escápula
+- **Métodos:** Estático
+- **Objetivos:** Movilidad general, Recuperación
+- **Deportes:** Natación, Actividad general, CrossFit / functional fitness
+- **Momento:** night, post-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
+- **Resumen:** Estiramiento cómodo de la parte posterior del hombro.
+- **Evidencia:** limited
+
+### 79. Paseo con pesa invertida  `bottoms-up-carry`
+
+- **Regiones:** Hombro y escápula, Muñeca y codo
+- **Métodos:** Rango con carga, Isométrico
+- **Objetivos:** Control escapular, Fuerza de final de rango
+- **Deportes:** CrossFit / functional fitness, Halterofilia, Actividad general
+- **Momento:** dedicated
+- **Equipo:** Pesa rusa, Mancuerna
+- **Dosis por defecto:** 3 × 20 s por lado, descanso 45s
+- **Resumen:** Estabilidad de hombro y control del manguito con carga invertida.
+- **Evidencia:** limited
+
+### 80. Paseo sobre la cabeza  `overhead-carry`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** Rango con carga
+- **Objetivos:** Flexión de hombro, Fuerza de final de rango
+- **Deportes:** CrossFit / functional fitness, Halterofilia, Actividad general
+- **Momento:** dedicated
+- **Equipo:** Mancuerna, Pesa rusa
+- **Dosis por defecto:** 3 × 25 s por lado, descanso 45s
+- **Resumen:** Fuerza en rango amplio de hombro con carga sobre la cabeza.
+- **Evidencia:** limited
+
+### 81. Balanceo de extensión de muñeca  `wrist-extension-rock`
+
+- **Regiones:** Muñeca y codo
+- **Métodos:** Dinámico
+- **Objetivos:** Extensión de muñeca
+- **Deportes:** CrossFit / functional fitness, Gimnasia, Escalada / boulder, Actividad general
+- **Momento:** morning, pre-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps, descanso 20s
+- **Resumen:** Movilidad de muñeca en extensión con las manos en el suelo.
+- **Evidencia:** limited
+
+### 82. Balanceo de flexión de muñeca  `wrist-flexion-rock`
+
+- **Regiones:** Muñeca y codo
+- **Métodos:** Dinámico
+- **Objetivos:** Extensión de muñeca, Movilidad general
+- **Deportes:** CrossFit / functional fitness, Gimnasia, Escalada / boulder, Actividad general
+- **Momento:** morning, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 reps, descanso 20s
+- **Resumen:** Movilidad de muñeca en flexión con el dorso de la mano en el suelo.
+- **Evidencia:** limited
+
+### 83. Deslizamientos de tendones de los dedos  `finger-tendon-glides`
+
+- **Regiones:** Muñeca y codo
+- **Métodos:** CAR
+- **Objetivos:** Movilidad general
+- **Deportes:** Escalada / boulder, Actividad general
+- **Momento:** morning, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 8 reps, descanso 15s
+- **Resumen:** Movilidad controlada de los dedos y el antebrazo.
+- **Evidencia:** limited
+
+### 84. Rotación cervical controlada  `neck-controlled-rotation`
+
+- **Regiones:** Cuello
+- **Métodos:** CAR
+- **Objetivos:** Control cervical, Movilidad general
+- **Deportes:** Actividad general, Ciclismo de carretera, Boxeo, MMA
+- **Momento:** morning, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 6 reps por lado, descanso 10s
+- **Resumen:** Movilidad cervical lenta y controlada en todo el rango cómodo.
+- **Evidencia:** limited
+
+### 85. Isométricos cervicales en cuatro direcciones  `neck-isometric-four-way`
+
+- **Regiones:** Cuello
+- **Métodos:** Isométrico
+- **Objetivos:** Control cervical, Fuerza de final de rango
+- **Deportes:** Boxeo, MMA, Rugby, Actividad general
+- **Momento:** dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 8 s, descanso 15s
+- **Resumen:** Fuerza isométrica suave del cuello en cuatro direcciones.
+- **Evidencia:** expert-practice
+
+### 86. Snap down y frenar  `snap-down-to-stick`
+
+- **Regiones:** Rodilla, Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Control de rodilla
+- **Deportes:** Baloncesto, Fútbol, Voleibol, Esquí / snowboard, Balonmano
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 6 reps, descanso 30s
+- **Resumen:** Aprender a frenar y fijar la posición tras un pequeño descenso rápido.
+- **Evidencia:** moderate
+
+### 87. Pogo saltos bajos  `pogo-hop-low`
+
+- **Regiones:** Tobillo y pie, Rodilla
+- **Métodos:** Dinámico
+- **Objetivos:** Fuerza de final de rango
+- **Deportes:** Running, Baloncesto, Voleibol, Fútbol, Esquí / snowboard
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 12 reps, descanso 30s
+- **Resumen:** Contactos rápidos y rítmicos con el suelo y poca altura.
+- **Evidencia:** moderate
+
+### 88. Salto lateral y fijar  `lateral-bound-stick`
+
+- **Regiones:** Rodilla, Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Baloncesto, Fútbol, Voleibol, Esquí / snowboard
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 6 reps por lado, descanso 30s
+- **Resumen:** Frenado y estabilización en dirección lateral sobre una pierna.
+- **Evidencia:** moderate
+
+### 89. Desaceleración bajando de un escalón  `deceleration-step-down`
+
+- **Regiones:** Rodilla, Cadera y aductores
+- **Métodos:** Excéntrico
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Running, Baloncesto, Fútbol, Esquí / snowboard
+- **Momento:** dedicated
+- **Equipo:** Escalón / cajón
+- **Dosis por defecto:** 3 × 8 reps por lado, descanso 30s
+- **Resumen:** Control excéntrico de rodilla y cadera al bajar de un escalón.
+- **Evidencia:** moderate
+
+### 90. Aterrizaje desde cajón  `drop-landing-stick`
+
+- **Regiones:** Rodilla, Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Control de rodilla
+- **Deportes:** Baloncesto, Voleibol, Fútbol, Esquí / snowboard
+- **Momento:** dedicated
+- **Equipo:** Cajón
+- **Dosis por defecto:** 3 × 5 reps, descanso 45s
+- **Resumen:** Aprender a absorber y fijar un aterrizaje desde poca altura.
+- **Evidencia:** moderate
+
+### 91. Paso de frenado en cambio de dirección  `change-of-direction-brake-step`
+
+- **Regiones:** Rodilla, Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Control de rodilla
+- **Deportes:** Fútbol, Baloncesto, Tenis, Balonmano, Rugby
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 5 reps por lado, descanso 45s
+- **Resumen:** Frenada y reorientación controlada del cuerpo en poco espacio.
+- **Evidencia:** moderate
+
+### 92. Progresión de swing en sombra  `shadow-swing-progression`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** Dinámico
+- **Objetivos:** Movilidad general
+- **Deportes:** Boxeo, Kickboxing / Muay Thai, MMA, Tenis
+- **Momento:** pre-combat, pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 6 reps por lado, descanso 30s
+- **Resumen:** Gesto de golpeo progresivo al aire, de suave a específico.
+- **Evidencia:** expert-practice
+
+### 93. Progresión de patada en sombra  `shadow-kick-progression`
+
+- **Regiones:** Cadera y aductores, Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Longitud de aductores, Rotación de cadera
+- **Deportes:** Kickboxing / Muay Thai, MMA, Boxeo
+- **Momento:** pre-combat, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 6 reps por lado, descanso 30s
+- **Resumen:** Gesto de patada progresivo, de bajo a alto y de suave a específico.
+- **Evidencia:** expert-practice
+
+### 94. Progresión de swing específico  `practice-swing-progression`
+
+- **Regiones:** Columna torácica, Cadera y aductores, Hombro y escápula
+- **Métodos:** Dinámico
+- **Objetivos:** Rotación torácica, Rotación de cadera
+- **Deportes:** Golf, Tenis, Pádel
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 8 reps, descanso 30s
+- **Resumen:** Swing progresivo de golf o raqueta, de medio a completo.
+- **Evidencia:** moderate

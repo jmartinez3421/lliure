@@ -15,19 +15,78 @@ export type Method =
   | 'pnf'
   | 'isometric'
   | 'loaded-rom'
+  | 'loaded-stretch'
   | 'eccentric'
   | 'foam-rolling'
   | 'breathing'
 
-export type EvidenceLevel = 'high' | 'moderate' | 'low' | 'expert-practice'
+export type EvidenceLevel =
+  | 'high'
+  | 'moderate'
+  | 'limited'
+  | 'low'
+  | 'expert-practice'
+  | 'expert-consensus'
 
-export type Sport = 'crossfit' | 'kickboxing' | 'mma' | 'hiking'
+/**
+ * Catálogo de deportes. Los cuatro originales (crossfit, kickboxing, mma,
+ * hiking) se conservan con el mismo id para no invalidar datos persistidos.
+ * El motor de recomendación no enumera deportes: los resuelve por catálogo.
+ */
+export type SportId =
+  // Fuerza
+  | 'strength-training'
+  | 'powerlifting'
+  | 'weightlifting'
+  | 'crossfit'
+  | 'calisthenics'
+  | 'bodybuilding'
+  // Resistencia y montaña
+  | 'running'
+  | 'trail-running'
+  | 'road-cycling'
+  | 'mtb'
+  | 'swimming'
+  | 'triathlon'
+  | 'hiking'
+  // Equipo y cancha
+  | 'football'
+  | 'futsal'
+  | 'basketball'
+  | 'volleyball'
+  | 'handball'
+  | 'rugby'
+  | 'hockey'
+  // Raqueta y precisión
+  | 'tennis'
+  | 'padel'
+  | 'badminton'
+  | 'golf'
+  // Combate
+  | 'boxing'
+  | 'kickboxing'
+  | 'mma'
+  | 'bjj'
+  | 'judo'
+  | 'wrestling'
+  // Otros
+  | 'climbing'
+  | 'gymnastics'
+  | 'rowing'
+  | 'skiing'
+  // General y personalizado
+  | 'general'
+  | 'other'
+
+export type Sport = SportId
 
 export type Timing =
   | 'morning'
+  | 'pre-workout'
   | 'pre-crossfit'
   | 'pre-combat'
   | 'post-workout'
+  | 'evening'
   | 'dedicated'
   | 'night'
 
@@ -45,6 +104,9 @@ export type Equipment =
   | 'chair'
   | 'towel'
   | 'slider'
+  | 'mat'
+  | 'pull-up-bar'
+  | 'steps'
 
 export type Movement =
   | 'squat'
@@ -54,8 +116,11 @@ export type Movement =
   | 'rotation'
   | 'anti-rotation'
   | 'gait'
+  | 'jump'
   | 'landing'
   | 'kick'
+  | 'strike'
+  | 'carry'
   | 'overhead'
   | 'breathing'
 

@@ -33,7 +33,7 @@ const details = contentManifest.exercises
     const equipment = ex.equipment
       .map((item) => es.enums.equipment[item])
       .join(', ')
-    const sports = ex.sports.map((s) => es.enums.sports[s]).join(', ')
+    const sports = ex.sports.map((s) => es.sports.names[s]).join(', ')
     const lines = [
       `### ${index + 1}. ${ex.name.es}  \`${ex.slug}\``,
       '',

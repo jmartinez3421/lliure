@@ -19,9 +19,9 @@ La dirección de dependencias es `domain ← application ← {infrastructure, fe
 ```text
 src/
   app/{providers,router,layout,config}/
-  domain/{exercise,routine,session,assessment,recommendation,safety,profile,shared}/
+  domain/{sports,exercise,routine,session,assessment,recommendation,safety,profile,shared}/
   application/{use-cases,ports,services}/
-  infrastructure/{persistence,notifications,haptics,media,export-import,platform}/
+  infrastructure/{persistence,notifications,haptics,keep-awake,media,export-import,platform}/
   features/{onboarding,today,routines,exercises,player,progress,profile}/
   components/{ui,feedback,charts}/
   content/{exercises,routines,assessments,sources}/
@@ -122,8 +122,22 @@ excéntricos).
 Implementado en `src/domain/recommendation/engine.ts` (ADR 0012): función pura con
 catálogo inyectado, políticas versionadas (`DEFAULT_RECOMMENDATION_POLICY` +
 `DEFAULT_SAFETY_POLICY`), motivos/exclusiones como claves i18n y salida determinista.
-Cubierto por `src/tests/recommendation.test.ts`. La UI de Hoy (`features/today`) recoge el
-check-in y pinta el resultado; el reproductor consumirá los items en la Fase 6.
+Cubierto por `src/tests/recommendation.test.ts`. La UI de Hoy (`features/today`) recoge
+el check-in y pinta el resultado; el reproductor consume los items.
+
+## Multideporte (ADR 0020)
+
+- **Catálogo dirigido por datos** en `src/domain/sports`: `SportProfile` con demandas por
+  región/capacidad, acciones, tipos de sesión, señales de carga y reglas previas. Añadir un
+  deporte es añadir una entrada a `catalog.ts`; el motor no enumera ids.
+- La selección del usuario (`UserSportProfile[]`) combina prioridad, frecuencia, días,
+  nivel y tipos de sesión. `combineSportDemands` **fusiona** demandas ponderadas (no
+  concatena rutinas) y `sportForActivity` resuelve la próxima sesión por catálogo.
+- Las **exclusiones de seguridad** siguen siendo filtros duros; el scoring es una suma
+  ponderada configurable (`src/domain/recommendation/weights.ts`).
+- **Migración idempotente**: `migrateProfileToMultisport` (esquema **v4**,
+  `004_multisport_profile`) conserva `sports`/`weeklySessions` y añade `sportProfiles`.
+- Detalle de taxonomía, demandas y planes en [`docs/SPORTS.md`](SPORTS.md).
 
 ## Reproductor
 
@@ -142,7 +156,16 @@ idle → preparing → running ⇄ paused → completed | abandoned
 Implementado en `src/domain/session/player.ts` + `src/features/player` (ADR 0013): máquina
 pura con pasos por lado, tiempo por timestamps, auto-avance, pausa/salto/sustitución,
 sesión activa persistida en `activeSessions` (esquema v2) restaurable tras cierre o
-background, y resumen que guarda un `SessionLog`.
+background, y resumen que guarda un `SessionLog`. Mientras hay sesión activa (en curso o en
+pausa) mantiene la pantalla encendida (`useKeepAwake` + `@capacitor-community/keep-awake`).
+
+## UI reutilizable
+
+- `src/components/ui` alberga componentes sin lógica de dominio. `NumberInput` es el
+  `<input type="number">` controlado de la app: permite **vaciar** el campo para teclear un
+  valor nuevo (un `value={numero}` crudo no deja borrar porque `Number('') === 0`) y
+  sincroniza el borrador con el valor externo al salir del campo. No crees inputs numéricos
+  a mano.
 
 ## Biblioteca y rutinas
 
@@ -179,6 +202,8 @@ background, y resumen que guarda un `SessionLog`.
   oscura (`Style.Dark`, fondo `#0b0d12`) y botón atrás (`@capacitor/app`). Solo actúa en
   nativo.
 - Háptica con `@capacitor/haptics` en nativo y `navigator.vibrate` en web.
+- **Pantalla encendida** durante el entreno con `@capacitor-community/keep-awake`
+  (`FLAG_KEEP_SCREEN_ON` en Android, Screen Wake Lock API en web), liberada al terminar.
 - `minSdk 24`, `targetSdk`/`compileSdk 36`; offline por diseño (bundle + IndexedDB).
 - **Gradle exige JDK 21** (toolchain de Capacitor 8): ver `docs/RELEASE_ANDROID.md`.
 - Icono/splash personalizados y keystore de release: pendientes.

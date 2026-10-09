@@ -27,6 +27,7 @@
     "android:clean": "tsx scripts/android.ts clean"
   },
   "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.1",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8",
     "@capacitor/haptics": "^8.0.2",

@@ -1,28 +1,37 @@
 import { Button, Card } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
+import { LevelMeter } from '@/components/charts/LevelMeter'
+import { Sparkline } from '@/components/charts/Sparkline'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { checkInTrend, checkInsWithin } from '@/domain/progress/metrics'
 import { scoreToLevel } from '@/domain/session/checkin'
 import type { DailyCheckIn } from '@/domain/session/types'
+import { sportCatalog, sportNameKey } from '@/domain/sports'
 
 type CheckInSummaryProps = {
   checkIn: DailyCheckIn
   onEdit: () => void
+  /** Historial de check-ins para dibujar la tendencia de 7 días. */
+  history?: DailyCheckIn[]
 }
 
-function LevelValue({ label, score }: { label: string; score: number }) {
-  return (
-    <div>
-      <dt className="text-xs text-muted">{label}</dt>
-      <dd className="text-lg font-semibold tabular-nums">
-        {scoreToLevel(score)}/5
-      </dd>
-    </div>
-  )
-}
+const LEGEND = [
+  { key: 'checkIn.pain', dot: 'bg-danger' },
+  { key: 'checkIn.fatigue', dot: 'bg-warning' },
+  { key: 'checkIn.stiffness', dot: 'bg-accent' },
+] as const
 
-export function CheckInSummary({ checkIn, onEdit }: CheckInSummaryProps) {
+export function CheckInSummary({
+  checkIn,
+  onEdit,
+  history = [],
+}: CheckInSummaryProps) {
   const { t } = useTranslation()
-  const regions = [...checkIn.painRegions, ...checkIn.domsRegions]
+  const regions = [...new Set([...checkIn.painRegions, ...checkIn.domsRegions])]
+  const trend =
+    history.length > 0
+      ? checkInsWithin(checkInTrend(history), new Date(checkIn.createdAt), 7)
+      : []
 
   return (
     <Card>
@@ -31,14 +40,65 @@ export function CheckInSummary({ checkIn, onEdit }: CheckInSummaryProps) {
         <Card.Description>{t('today.checkIn.body')}</Card.Description>
       </Card.Header>
       <Card.Content>
-        <dl className="grid grid-cols-3 gap-2 text-center">
-          <LevelValue label={t('checkIn.pain')} score={checkIn.pain} />
-          <LevelValue label={t('checkIn.fatigue')} score={checkIn.fatigue} />
-          <LevelValue
-            label={t('checkIn.stiffness')}
-            score={checkIn.stiffness}
+        <div className="flex flex-col gap-3">
+          <LevelMeter
+            label={t('checkIn.pain')}
+            level={scoreToLevel(checkIn.pain)}
+            tone="danger"
           />
-        </dl>
+          <LevelMeter
+            label={t('checkIn.fatigue')}
+            level={scoreToLevel(checkIn.fatigue)}
+            tone="warning"
+          />
+          <LevelMeter
+            label={t('checkIn.stiffness')}
+            level={scoreToLevel(checkIn.stiffness)}
+            tone="accent"
+          />
+        </div>
+
+        {trend.length >= 2 ? (
+          <div className="mt-4 rounded-lg border border-border p-3">
+            <p className="text-xs text-muted">{t('today.trend.title')}</p>
+            <div className="mt-1">
+              <Sparkline
+                ariaLabel={t('today.trend.title')}
+                series={[
+                  {
+                    values: trend.map((point) => point.pain),
+                    tone: 'text-danger',
+                    label: t('checkIn.pain'),
+                  },
+                  {
+                    values: trend.map((point) => point.fatigue),
+                    tone: 'text-warning',
+                    label: t('checkIn.fatigue'),
+                  },
+                  {
+                    values: trend.map((point) => point.stiffness),
+                    tone: 'text-accent',
+                    label: t('checkIn.stiffness'),
+                  },
+                ]}
+              />
+            </div>
+            <ul className="mt-2 flex flex-wrap gap-3">
+              {LEGEND.map((item) => (
+                <li
+                  key={item.key}
+                  className="flex items-center gap-1.5 text-[11px] text-muted"
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${item.dot}`}
+                    aria-hidden
+                  />
+                  {t(item.key)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
         {regions.length > 0 ? (
           <div className="mt-3 flex flex-wrap gap-1">
@@ -56,7 +116,9 @@ export function CheckInSummary({ checkIn, onEdit }: CheckInSummaryProps) {
         {checkIn.nextActivity ? (
           <p className="mt-3 text-xs text-muted">
             {t('checkIn.nextActivity')}:{' '}
-            {t(`enums.activities.${checkIn.nextActivity.kind}`)}
+            {checkIn.nextActivity.kind === 'rest'
+              ? t('enums.activities.rest')
+              : t(sportNameKey(sportCatalog, checkIn.nextActivity.kind))}
           </p>
         ) : null}
 

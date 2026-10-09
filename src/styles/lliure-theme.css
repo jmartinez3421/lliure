@@ -56,6 +56,9 @@
 
 @theme inline {
   --color-brand-secondary: var(--brand-secondary);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
 }
 
 body {

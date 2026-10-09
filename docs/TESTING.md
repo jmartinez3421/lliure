@@ -43,6 +43,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/export-import.test.ts` — normalización de exports antiguos (rellena arrays), rechazo de app/versión ajena e import con backup.
 - `src/tests/a11y.test.tsx` — axe sin violaciones en las pantallas clave (color-contrast desactivado en happy-dom).
 - `src/tests/content.test.ts` — incluye que el contenido vigente no tiene lenguaje prohibido y que se detecta.
+- `src/tests/number-input.test.tsx` — el input numérico deja vaciar el campo y escribir otro valor, y restaura el último válido al salir vacío.
+- `src/tests/keep-awake.test.tsx` — la pantalla se mantiene encendida con sesión activa y se libera al parar (plugin mockeado).
 
 ## Cobertura
 

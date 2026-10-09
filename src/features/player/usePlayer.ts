@@ -22,6 +22,9 @@ import {
 import type { SessionLog } from '@/domain/session/types'
 import { vibrate } from '@/infrastructure/haptics'
 import { beep } from '@/infrastructure/media/beep'
+import { estimateRoutineMinutes } from '@/domain/routine/duration'
+import { useAnalytics } from '@/hooks/useAnalytics'
+import { useKeepAwake } from './useKeepAwake'
 
 const TICK_MS = 200
 
@@ -79,12 +82,16 @@ function buildLog(plan: PlayerPlan): SessionLog {
 
 export function usePlayer(): PlayerController {
   const repositories = useRepositoriesOrNull()
+  const track = useAnalytics()
   const [plan, setPlan] = useState<PlayerPlan | undefined>(undefined)
   const [state, setState] = useState<PlayerState>({ status: 'idle' })
   const [now, setNow] = useState(() =>
     typeof performance === 'undefined' ? 0 : performance.now(),
   )
   const [lastLog, setLastLog] = useState<SessionLog | undefined>(undefined)
+
+  // Evita que la pantalla se apague mientras dura el entreno.
+  useKeepAwake(state.status === 'running' || state.status === 'paused')
 
   const steps = useMemo(
     () => (plan ? buildSteps(plan.items, plan.restSeconds) : []),
@@ -96,6 +103,7 @@ export function usePlayer(): PlayerController {
   const stepsRef = useRef(steps)
   const settingsRef = useRef<AppSettings | undefined>(undefined)
   const feedbackStepRef = useRef(-1)
+  const startedAtRef = useRef(0)
 
   useEffect(() => {
     planRef.current = plan
@@ -184,7 +192,7 @@ export function usePlayer(): PlayerController {
       document.removeEventListener('visibilitychange', handleVisibility)
   }, [persist])
 
-  // Al completar: guardar SessionLog y limpiar la sesión activa.
+  // Al completar: guardar SessionLog, registrar analítica y limpiar la sesión.
   useEffect(() => {
     if (state.status !== 'completed') return
     const currentPlan = planRef.current
@@ -195,17 +203,27 @@ export function usePlayer(): PlayerController {
       void repositories.sessions.save(log).catch(() => undefined)
       void repositories.activeSession.clear().catch(() => undefined)
     }
-  }, [state.status, repositories])
+    track({
+      name: 'routine_completed',
+      minutes: estimateRoutineMinutes(currentPlan.items),
+    })
+  }, [state.status, repositories, track])
 
   const start = useCallback(
     (nextPlan: PlayerPlan) => {
       feedbackStepRef.current = -1
+      startedAtRef.current = Date.now()
       setLastLog(undefined)
       setPlan(nextPlan)
       setNow(clock())
       setState(begin(nextPlan, clock()))
+      track({
+        name: 'routine_started',
+        source: nextPlan.templateId ? 'routine' : 'today',
+        minutes: estimateRoutineMinutes(nextPlan.items),
+      })
     },
-    [clock],
+    [clock, track],
   )
 
   const restore = useCallback(async (): Promise<boolean> => {
@@ -261,10 +279,15 @@ export function usePlayer(): PlayerController {
 
   const abandon = useCallback(
     (reason?: string) => {
+      const currentPlan = planRef.current
       setState((current) => abandonState(current, reason))
       void repositories?.activeSession.clear().catch(() => undefined)
+      track({
+        name: 'routine_abandoned',
+        minutes: currentPlan ? estimateRoutineMinutes(currentPlan.items) : 0,
+      })
     },
-    [repositories],
+    [repositories, track],
   )
 
   const reset = useCallback(() => {
@@ -312,7 +335,8 @@ export function usePlayer(): PlayerController {
       stepIndex: Math.max(0, firstStep),
       stepStartedAtMs: clock(),
     })
-  }, [clock])
+    track({ name: 'exercise_substituted' })
+  }, [clock, track])
 
   const savePostRatings = useCallback(
     async (ratings: PostRatings) => {

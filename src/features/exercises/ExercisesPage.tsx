@@ -1,14 +1,29 @@
 import { Card } from '@heroui/react'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { Select } from '@/components/ui/Select'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { exercises } from '@/content'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
-import type { BodyRegion, Equipment, Method } from '@/domain/shared/taxonomy'
+import type {
+  BodyRegion,
+  Equipment,
+  Method,
+  Sport,
+} from '@/domain/shared/taxonomy'
+import type {
+  MovementAction,
+  MovementCapacity,
+  SessionPhase,
+} from '@/domain/sports'
+import { sportCatalog, sportNameKey } from '@/domain/sports'
 import { useFavorites } from '@/hooks/useFavorites'
+
+type Impact = 'none' | 'low' | 'moderate' | 'high'
+type AnyFilter<T extends string> = 'all' | T
 
 const REGIONS: BodyRegion[] = [
   'ankle-foot',
@@ -28,6 +43,7 @@ const METHODS: Method[] = [
   'pnf',
   'isometric',
   'loaded-rom',
+  'loaded-stretch',
   'eccentric',
   'foam-rolling',
   'breathing',
@@ -47,7 +63,50 @@ const EQUIPMENT: Equipment[] = [
   'chair',
   'towel',
   'slider',
+  'mat',
+  'pull-up-bar',
+  'steps',
 ]
+
+const IMPACTS: Impact[] = ['none', 'low', 'moderate', 'high']
+
+function unique<T extends string>(values: T[]): T[] {
+  return [...new Set(values)].sort()
+}
+
+function FilterSelect<T extends string>({
+  id,
+  label,
+  value,
+  options,
+  allLabel,
+  labelFor,
+  onChange,
+}: {
+  id: string
+  label: string
+  value: AnyFilter<T>
+  options: T[]
+  allLabel: string
+  labelFor: (value: T) => string
+  onChange: (value: AnyFilter<T>) => void
+}) {
+  return (
+    <Select
+      id={id}
+      value={value}
+      aria-label={label}
+      onChange={(event) => onChange(event.target.value as AnyFilter<T>)}
+    >
+      <option value="all">{allLabel}</option>
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {labelFor(option)}
+        </option>
+      ))}
+    </Select>
+  )
+}
 
 export function ExercisesPage() {
   const { t, i18n } = useTranslation()
@@ -55,9 +114,52 @@ export function ExercisesPage() {
   const { isFavorite, toggle } = useFavorites()
 
   const [query, setQuery] = useState('')
-  const [region, setRegion] = useState<'all' | BodyRegion>('all')
-  const [method, setMethod] = useState<'all' | Method>('all')
-  const [equipment, setEquipment] = useState<'all' | Equipment>('all')
+  const [region, setRegion] = useState<AnyFilter<BodyRegion>>('all')
+  const [method, setMethod] = useState<AnyFilter<Method>>('all')
+  const [equipment, setEquipment] = useState<AnyFilter<Equipment>>('all')
+  const [sport, setSport] = useState<AnyFilter<Sport>>('all')
+  const [capacity, setCapacity] = useState<AnyFilter<MovementCapacity>>('all')
+  const [action, setAction] = useState<AnyFilter<MovementAction>>('all')
+  const [phase, setPhase] = useState<AnyFilter<SessionPhase>>('all')
+  const [impact, setImpact] = useState<AnyFilter<Impact>>('all')
+
+  const sportOptions = useMemo(
+    () => unique(exercises.flatMap((exercise) => exercise.sports)),
+    [],
+  )
+  const capacityOptions = useMemo(
+    () => unique(exercises.flatMap((exercise) => exercise.capacities ?? [])),
+    [],
+  )
+  const actionOptions = useMemo(
+    () => unique(exercises.flatMap((exercise) => exercise.actions ?? [])),
+    [],
+  )
+  const phaseOptions = useMemo(
+    () => unique(exercises.flatMap((exercise) => exercise.phases ?? [])),
+    [],
+  )
+
+  const hasActiveFilter =
+    region !== 'all' ||
+    method !== 'all' ||
+    equipment !== 'all' ||
+    sport !== 'all' ||
+    capacity !== 'all' ||
+    action !== 'all' ||
+    phase !== 'all' ||
+    impact !== 'all'
+
+  function clearFilters() {
+    setRegion('all')
+    setMethod('all')
+    setEquipment('all')
+    setSport('all')
+    setCapacity('all')
+    setAction('all')
+    setPhase('all')
+    setImpact('all')
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -67,6 +169,20 @@ export function ExercisesPage() {
       if (equipment !== 'all' && !exercise.equipment.includes(equipment)) {
         return false
       }
+      if (sport !== 'all' && !exercise.sports.includes(sport)) return false
+      if (
+        capacity !== 'all' &&
+        !(exercise.capacities ?? []).includes(capacity)
+      ) {
+        return false
+      }
+      if (action !== 'all' && !(exercise.actions ?? []).includes(action)) {
+        return false
+      }
+      if (phase !== 'all' && !(exercise.phases ?? []).includes(phase)) {
+        return false
+      }
+      if (impact !== 'all' && exercise.impact !== impact) return false
       if (q) {
         const name = localize(exercise.name, locale).toLowerCase()
         const aliasMatch = exercise.aliases.some((alias) =>
@@ -76,7 +192,18 @@ export function ExercisesPage() {
       }
       return true
     })
-  }, [query, region, method, equipment, locale])
+  }, [
+    query,
+    region,
+    method,
+    equipment,
+    sport,
+    capacity,
+    action,
+    phase,
+    impact,
+    locale,
+  ])
 
   return (
     <section className="flex flex-col gap-4">
@@ -96,52 +223,88 @@ export function ExercisesPage() {
         className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
       />
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <select
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <FilterSelect
+          id="filter-region"
+          label={t('exercises.filters.region')}
           value={region}
-          aria-label={t('exercises.filters.region')}
-          onChange={(event) =>
-            setRegion(event.target.value as 'all' | BodyRegion)
-          }
-          className="rounded-md border border-field-border bg-surface px-2 py-2 text-sm text-foreground"
-        >
-          <option value="all">{t('exercises.filters.allRegions')}</option>
-          {REGIONS.map((item) => (
-            <option key={item} value={item}>
-              {t(`enums.regions.${item}`)}
-            </option>
-          ))}
-        </select>
-
-        <select
+          options={REGIONS}
+          allLabel={t('exercises.filters.allRegions')}
+          labelFor={(value) => t(`enums.regions.${value}`)}
+          onChange={setRegion}
+        />
+        <FilterSelect
+          id="filter-sport"
+          label={t('exercises.filters.sport')}
+          value={sport}
+          options={sportOptions}
+          allLabel={t('exercises.filters.allSports')}
+          labelFor={(value) => t(sportNameKey(sportCatalog, value))}
+          onChange={setSport}
+        />
+        <FilterSelect
+          id="filter-method"
+          label={t('exercises.filters.method')}
           value={method}
-          aria-label={t('exercises.filters.method')}
-          onChange={(event) => setMethod(event.target.value as 'all' | Method)}
-          className="rounded-md border border-field-border bg-surface px-2 py-2 text-sm text-foreground"
-        >
-          <option value="all">{t('exercises.filters.allMethods')}</option>
-          {METHODS.map((item) => (
-            <option key={item} value={item}>
-              {t(`enums.methods.${item}`)}
-            </option>
-          ))}
-        </select>
-
-        <select
+          options={METHODS}
+          allLabel={t('exercises.filters.allMethods')}
+          labelFor={(value) => t(`enums.methods.${value}`)}
+          onChange={setMethod}
+        />
+        <FilterSelect
+          id="filter-capacity"
+          label={t('exercises.filters.capacity')}
+          value={capacity}
+          options={capacityOptions}
+          allLabel={t('exercises.filters.allCapacities')}
+          labelFor={(value) => t(`enums.capacities.${value}`)}
+          onChange={setCapacity}
+        />
+        <FilterSelect
+          id="filter-action"
+          label={t('exercises.filters.action')}
+          value={action}
+          options={actionOptions}
+          allLabel={t('exercises.filters.allActions')}
+          labelFor={(value) => t(`enums.actions.${value}`)}
+          onChange={setAction}
+        />
+        <FilterSelect
+          id="filter-phase"
+          label={t('exercises.filters.phase')}
+          value={phase}
+          options={phaseOptions}
+          allLabel={t('exercises.filters.allPhases')}
+          labelFor={(value) => t(`enums.phases.${value}`)}
+          onChange={setPhase}
+        />
+        <FilterSelect
+          id="filter-impact"
+          label={t('exercises.filters.impact')}
+          value={impact}
+          options={IMPACTS}
+          allLabel={t('exercises.filters.allImpacts')}
+          labelFor={(value) => t(`enums.impacts.${value}`)}
+          onChange={setImpact}
+        />
+        <FilterSelect
+          id="filter-equipment"
+          label={t('exercises.filters.equipment')}
           value={equipment}
-          aria-label={t('exercises.filters.equipment')}
-          onChange={(event) =>
-            setEquipment(event.target.value as 'all' | Equipment)
-          }
-          className="rounded-md border border-field-border bg-surface px-2 py-2 text-sm text-foreground"
-        >
-          <option value="all">{t('exercises.filters.allEquipment')}</option>
-          {EQUIPMENT.map((item) => (
-            <option key={item} value={item}>
-              {t(`enums.equipment.${item}`)}
-            </option>
-          ))}
-        </select>
+          options={EQUIPMENT}
+          allLabel={t('exercises.filters.allEquipment')}
+          labelFor={(value) => t(`enums.equipment.${value}`)}
+          onChange={setEquipment}
+        />
+        {hasActiveFilter ? (
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="rounded-md border border-field-border px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+          >
+            {t('exercises.filters.clear')}
+          </button>
+        ) : null}
       </div>
 
       <p className="text-xs text-muted">{t('library.disclaimer')}</p>

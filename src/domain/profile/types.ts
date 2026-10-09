@@ -1,6 +1,7 @@
 import type { Prescription } from '../exercise/types'
 import type { RoutineItem } from '../routine/types'
 import type { ActivityKind } from '../session/types'
+import type { UserSportProfile } from '../sports/types'
 import type { LocalizedText } from '../shared/localized'
 import type { SupportedLocale } from '../shared/locales'
 import type { BodyRegion, Equipment, Goal, Sport } from '../shared/taxonomy'
@@ -14,8 +15,18 @@ export const DEFAULT_SET_REST_SECONDS = 5
 export type UserProfile = {
   id: string
   name?: string
+  /**
+   * Deportes seleccionados. Se conserva por compatibilidad con la V1 y para
+   * perfiles migrados; el motor prioriza `sportProfiles` cuando existe.
+   */
   sports: Sport[]
-  weeklySessions: Record<Sport, number>
+  /** Frecuencia semanal por deporte (legado). Ahora parcial: solo los elegidos. */
+  weeklySessions: Partial<Record<Sport, number>>
+  /**
+   * Selección multideporte con prioridad, nivel, frecuencia y contexto.
+   * Fuente principal del recomendador a partir de la V2.
+   */
+  sportProfiles?: UserSportProfile[]
   trainingDays: Weekday[]
   doubleDays: Weekday[]
   /** Entrenos programados por día de la semana (vacío = descanso). */
@@ -85,6 +96,8 @@ export type AppSettings = {
   haptics: boolean
   sound: boolean
   voice: boolean
+  /** Consentimiento de analítica local (por defecto desactivado). */
+  analyticsConsent?: boolean
 }
 
 export type ContentVersionInfo = {
