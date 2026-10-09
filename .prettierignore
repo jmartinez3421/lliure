@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+android
+ios
+.idea
+.codegraph
+bun.lock
+*.md
