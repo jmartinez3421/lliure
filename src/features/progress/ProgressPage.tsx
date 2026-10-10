@@ -1,4 +1,4 @@
-import { Card } from '@heroui/react'
+import { Button, Card } from '@heroui/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
@@ -9,6 +9,7 @@ import type { AssessmentResult } from '@/domain/assessment/types'
 import type { BreathingSessionLog } from '@/domain/breathing/types'
 import {
   postSessionAverages,
+  progressInsights,
   sessionCompletionSummary,
   sessionMinutes,
   totalMinutes,
@@ -44,6 +45,7 @@ export function ProgressPage() {
   const [checkIns, setCheckIns] = useState<DailyCheckIn[]>([])
   const [nowMs, setNowMs] = useState(0)
   const [loaded, setLoaded] = useState(repositories === undefined)
+  const [historyLimit, setHistoryLimit] = useState(10)
 
   const refresh = useCallback(() => {
     if (!repositories) return
@@ -79,6 +81,11 @@ export function ProgressPage() {
   )
   const averages = useMemo(() => postSessionAverages(sessions), [sessions])
   const total = useMemo(() => totalMinutes(sessions), [sessions])
+
+  const insights = useMemo(
+    () => progressInsights(sessions, new Date(nowMs)),
+    [sessions, nowMs],
+  )
 
   const thisWeek = weeks[weeks.length - 1]
   const planned = profile?.trainingDays.length ?? 0
@@ -127,6 +134,21 @@ export function ProgressPage() {
 
       <p className="text-xs text-muted">{t('progress.disclaimer')}</p>
 
+      {insights.length > 0 ? (
+        <Card>
+          <Card.Header>
+            <SectionTitle>{t('progress.insights.title')}</SectionTitle>
+          </Card.Header>
+          <Card.Content>
+            <ul className="flex flex-col gap-1 text-sm text-muted">
+              {insights.map((insight) => (
+                <li key={insight.key}>· {t(insight.key, insight.params)}</li>
+              ))}
+            </ul>
+          </Card.Content>
+        </Card>
+      ) : null}
+
       <TrendsSection sessions={sessions} checkIns={checkIns} nowMs={nowMs} />
 
       <BreathingEvolution sessions={breathingSessions} nowMs={nowMs} />
@@ -161,7 +183,7 @@ export function ProgressPage() {
             <p className="text-sm text-muted">{t('progress.sessions.empty')}</p>
           ) : (
             <ul className="flex flex-col gap-1 text-sm">
-              {sessions.map((session) => {
+              {sessions.slice(0, historyLimit).map((session) => {
                 const summary = sessionCompletionSummary(session)
                 const incomplete =
                   summary.partial + summary.skipped + summary.substituted > 0
@@ -199,6 +221,18 @@ export function ProgressPage() {
               })}
             </ul>
           )}
+          {sessions.length > historyLimit ? (
+            <Button
+              size="sm"
+              variant="tertiary"
+              className="mt-2"
+              onPress={() => setHistoryLimit((current) => current + 10)}
+            >
+              {t('progress.sessions.showMore', {
+                count: sessions.length - historyLimit,
+              })}
+            </Button>
+          ) : null}
         </Card.Content>
       </Card>
     </section>

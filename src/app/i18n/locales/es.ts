@@ -812,6 +812,9 @@ export const es: Translations = {
       pain: 'Dolor',
       save: 'Guardar',
       empty: 'Todavía no hay evaluaciones.',
+      baseline:
+        'Registra una evaluación inicial para poder comparar tendencias.',
+      baselineCta: 'Evaluación inicial',
       delete: 'Eliminar',
     },
     followUps: {
@@ -826,7 +829,23 @@ export const es: Translations = {
       empty: 'Todavía no hay sesiones.',
       minutes: '{{count}} min',
       partial: 'Parcial {{completed}}/{{total}}',
+      showMore: 'Ver más ({{count}})',
       delete: 'Eliminar',
+    },
+    range: {
+      label: 'Periodo',
+      '7': '7 días',
+      '30': '30 días',
+      '90': '90 días',
+      all: 'Todo',
+    },
+    insights: {
+      title: 'Observaciones',
+      durationBand:
+        'Completas más sesiones de {{min}}–{{max}} min ({{count}}).',
+      highSkips:
+        'Saltas cerca del {{percent}}% de los ejercicios; prueba sesiones más cortas.',
+      weekSessions: 'Esta semana: {{count}} sesiones.',
     },
     progression: {
       title: 'Progresión sugerida',

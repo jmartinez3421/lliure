@@ -4,7 +4,7 @@ import type { AssessmentProtocol } from '../../domain/assessment/types'
  * Protocolos de evaluación de la guía. No son pruebas diagnósticas: sirven para
  * observar tendencias comparando siempre las mismas condiciones.
  */
-export const assessments: AssessmentProtocol[] = [
+const baseAssessments: AssessmentProtocol[] = [
   {
     id: 'knee-to-wall',
     slug: 'knee-to-wall',
@@ -376,3 +376,77 @@ export const assessments: AssessmentProtocol[] = [
     evidence: [{ level: 'moderate' }],
   },
 ]
+
+/** Clasificación por región/capacidad/deporte (para agrupar y sugerir). */
+const classification: Partial<
+  Record<string, Pick<AssessmentProtocol, 'regions' | 'capacities' | 'sports'>>
+> = {
+  'knee-to-wall': {
+    regions: ['ankle-foot'],
+    capacities: ['foot-ankle-dorsiflexion'],
+    sports: ['running', 'hiking', 'basketball', 'football', 'weightlifting'],
+  },
+  'deep-squat-video': {
+    regions: ['ankle-foot', 'hip-adductors', 'knee', 'thoracic-spine'],
+    capacities: ['end-range-strength'],
+    sports: ['weightlifting', 'crossfit', 'basketball'],
+  },
+  'hip-90-90-active-rotation': {
+    regions: ['hip-adductors'],
+    capacities: ['hip-rotation'],
+    sports: ['football', 'hockey', 'mma', 'bjj', 'kickboxing'],
+  },
+  'straight-leg-raise': {
+    regions: ['hip-adductors'],
+    capacities: ['hamstring-length'],
+    sports: ['running', 'football', 'hiking'],
+  },
+  'shoulder-flexion-wall': {
+    regions: ['shoulder-scapula', 'thoracic-spine'],
+    capacities: ['shoulder-flexion', 'thoracic-extension'],
+    sports: [
+      'swimming',
+      'volleyball',
+      'weightlifting',
+      'crossfit',
+      'gymnastics',
+    ],
+  },
+  'shoulder-external-rotation': {
+    regions: ['shoulder-scapula'],
+    capacities: ['shoulder-rotation', 'rotator-cuff'],
+    sports: ['swimming', 'tennis', 'padel', 'handball', 'volleyball'],
+  },
+  'thoracic-rotation': {
+    regions: ['thoracic-spine'],
+    capacities: ['thoracic-rotation'],
+    sports: ['golf', 'tennis', 'swimming', 'rowing', 'hockey'],
+  },
+  'wrist-extension-support': {
+    regions: ['wrist-elbow'],
+    capacities: ['wrist-hand'],
+    sports: ['gymnastics', 'climbing', 'crossfit', 'calisthenics'],
+  },
+  'control-composite': {
+    regions: ['ankle-foot', 'hip-adductors', 'knee', 'shoulder-scapula'],
+    capacities: ['end-range-strength', 'knee-alignment', 'scapular-control'],
+    sports: ['crossfit', 'weightlifting', 'basketball'],
+  },
+  'single-leg-balance': {
+    regions: ['ankle-foot', 'knee'],
+    capacities: ['unilateral-balance', 'proprioception'],
+    sports: ['running', 'basketball', 'volleyball', 'skiing', 'hiking'],
+  },
+  'adductor-squeeze': {
+    regions: ['hip-adductors'],
+    capacities: ['adductor-length'],
+    sports: ['football', 'hockey', 'mma', 'rugby'],
+  },
+}
+
+export const assessments: AssessmentProtocol[] = baseAssessments.map(
+  (assessment) => ({
+    ...assessment,
+    ...(classification[assessment.id] ?? {}),
+  }),
+)

@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   averageCheckIns,
@@ -7,7 +7,7 @@ import {
   checkInTrend,
   type CheckInPoint,
 } from '@/domain/progress/metrics'
-import { scoreToLevelDecimal } from '@/domain/session/checkin'
+import { dayKey, scoreToLevelDecimal } from '@/domain/session/checkin'
 import type { DailyCheckIn } from '@/domain/session/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 
@@ -37,6 +37,44 @@ function movingAverage(values: number[], window = TREND_WINDOW): number[] {
     const slice = values.slice(from, index + 1)
     return slice.reduce((total, value) => total + value, 0) / slice.length
   })
+}
+
+type CheckInRange = '7' | '30' | '90' | 'all'
+const RANGES: CheckInRange[] = ['7', '30', '90', 'all']
+/** Máximo de barras diarias antes de agregar por semana. */
+const MAX_DAILY_BARS = 30
+
+/** Agrega la serie diaria en medias semanales (para ventanas largas). */
+function bucketWeekly(points: CheckInPoint[]): CheckInPoint[] {
+  const byWeek = new Map<
+    string,
+    { pain: number; fatigue: number; stiffness: number; count: number }
+  >()
+  for (const point of points) {
+    const date = new Date(point.date)
+    const sinceMonday = (date.getDay() + 6) % 7
+    date.setDate(date.getDate() - sinceMonday)
+    const key = dayKey(date)
+    const entry = byWeek.get(key) ?? {
+      pain: 0,
+      fatigue: 0,
+      stiffness: 0,
+      count: 0,
+    }
+    entry.pain += point.pain
+    entry.fatigue += point.fatigue
+    entry.stiffness += point.stiffness
+    entry.count += 1
+    byWeek.set(key, entry)
+  }
+  return [...byWeek.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, entry]) => ({
+      date,
+      pain: entry.pain / entry.count,
+      fatigue: entry.fatigue / entry.count,
+      stiffness: entry.stiffness / entry.count,
+    }))
 }
 
 function formatDate(date: string, locale: SupportedLocale): string {
@@ -123,12 +161,21 @@ export function CheckInTrendContent({
 }: CheckInTrendContentProps) {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
+  const [range, setRange] = useState<CheckInRange>('30')
   const points = useMemo(() => checkInTrend(checkIns), [checkIns])
-  const recent = useMemo(
-    () => checkInsWithin(points, new Date(nowMs), 14),
-    [points, nowMs],
+  const filtered = useMemo(
+    () =>
+      range === 'all'
+        ? points
+        : checkInsWithin(points, new Date(nowMs), Number(range)),
+    [points, nowMs, range],
   )
-  const days = useMemo(() => recent.map(toLevels), [recent])
+  const display = useMemo(
+    () =>
+      filtered.length > MAX_DAILY_BARS ? bucketWeekly(filtered) : filtered,
+    [filtered],
+  )
+  const days = useMemo(() => display.map(toLevels), [display])
   const averages = useMemo(
     () => averageCheckIns(checkInsWithin(points, new Date(nowMs), 7)),
     [points, nowMs],
@@ -167,6 +214,29 @@ export function CheckInTrendContent({
           score={averages.avgStiffness}
         />
       </dl>
+
+      <div
+        role="group"
+        aria-label={t('progress.range.label')}
+        className="flex flex-wrap gap-2"
+      >
+        {RANGES.map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={range === option}
+            onClick={() => setRange(option)}
+            className={[
+              'min-h-9 rounded-full border px-3 text-xs transition-colors',
+              range === option
+                ? 'border-accent bg-accent-soft text-accent'
+                : 'border-field-border text-muted',
+            ].join(' ')}
+          >
+            {t(`progress.range.${option}`)}
+          </button>
+        ))}
+      </div>
 
       {days.length > 0 ? (
         <div>
@@ -221,17 +291,26 @@ export function CheckInTrendContent({
             </div>
           </div>
 
-          {/* Eje X (día + mes) */}
-          <div className="mt-1 flex gap-1 pl-5">
-            {days.map((day) => (
-              <span
-                key={day.date}
-                className="flex-1 whitespace-nowrap text-center text-[8px] leading-tight text-muted"
-              >
-                {formatDate(day.date, locale)}
+          {/* Eje X (día + mes); se omite si hay demasiadas barras. */}
+          {days.length <= 20 ? (
+            <div className="mt-1 flex gap-1 pl-5">
+              {days.map((day) => (
+                <span
+                  key={day.date}
+                  className="flex-1 whitespace-nowrap text-center text-[8px] leading-tight text-muted"
+                >
+                  {formatDate(day.date, locale)}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-1 flex justify-between pl-5 text-[8px] text-muted">
+              <span>{formatDate(days[0]?.date ?? '', locale)}</span>
+              <span>
+                {formatDate(days[days.length - 1]?.date ?? '', locale)}
               </span>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
       ) : null}
 

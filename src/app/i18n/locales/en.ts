@@ -806,6 +806,8 @@ export const en = {
       pain: 'Pain',
       save: 'Save',
       empty: 'No assessments yet.',
+      baseline: 'Record a baseline assessment so you can compare trends.',
+      baselineCta: 'Baseline assessment',
       delete: 'Delete',
     },
     followUps: {
@@ -820,7 +822,23 @@ export const en = {
       empty: 'No sessions yet.',
       minutes: '{{count}} min',
       partial: 'Partial {{completed}}/{{total}}',
+      showMore: 'Show more ({{count}})',
       delete: 'Delete',
+    },
+    range: {
+      label: 'Period',
+      '7': '7 days',
+      '30': '30 days',
+      '90': '90 days',
+      all: 'All',
+    },
+    insights: {
+      title: 'Observations',
+      durationBand:
+        'You complete more {{min}}–{{max}} min sessions ({{count}}).',
+      highSkips:
+        'You skip about {{percent}}% of exercises; try shorter sessions.',
+      weekSessions: 'This week: {{count}} sessions.',
     },
     progression: {
       title: 'Suggested progression',

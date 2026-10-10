@@ -1,4 +1,5 @@
 import type { AssessmentResult } from '../assessment/types'
+import { estimatePrescriptionSeconds } from '../exercise/prescription'
 import type { Exercise } from '../exercise/types'
 import { dailyCheckIns, dayKey } from '../session/checkin'
 import { completedItemSeconds } from '../session/log'
@@ -28,6 +29,8 @@ export type AssessmentPoint = {
 export type AssessmentTrend = {
   key: string
   protocolId: string
+  /** La versión del protocolo forma parte de la clave: no se mezclan versiones. */
+  protocolVersion: number
   side?: AssessmentResult['side']
   points: AssessmentPoint[]
 }
@@ -46,6 +49,131 @@ export function sessionMinutes(session: SessionLog): number {
 
 export function totalMinutes(sessions: SessionLog[]): number {
   return sessions.reduce((total, session) => total + sessionMinutes(session), 0)
+}
+
+/** Minutos planificados (volumen planificado, no ejecutado). */
+export function plannedSessionMinutes(session: SessionLog): number {
+  const seconds = session.plannedItems.reduce(
+    (total, item) => total + estimatePrescriptionSeconds(item.prescription),
+    0,
+  )
+  return Math.round(seconds / 60)
+}
+
+export function totalPlannedMinutes(sessions: SessionLog[]): number {
+  return sessions.reduce(
+    (total, session) => total + plannedSessionMinutes(session),
+    0,
+  )
+}
+
+export type ToleranceSummary = {
+  plannedItems: number
+  completedItems: number
+  skippedItems: number
+  /** Proporción de items saltados (0–1). */
+  skipRate: number
+}
+
+/** Tolerancia: cuánto de lo planificado se completa (items saltados). */
+export function sessionTolerance(sessions: SessionLog[]): ToleranceSummary {
+  let plannedItems = 0
+  let completedItems = 0
+  let skippedItems = 0
+  for (const session of sessions) {
+    for (const item of session.completedItems) {
+      plannedItems += 1
+      if (item.skipped || item.completedSets <= 0) skippedItems += 1
+      else completedItems += 1
+    }
+  }
+  return {
+    plannedItems,
+    completedItems,
+    skippedItems,
+    skipRate: plannedItems > 0 ? skippedItems / plannedItems : 0,
+  }
+}
+
+export type ProgressInsight = {
+  /** Clave i18n (el dominio nunca devuelve texto traducido). */
+  key: string
+  params?: Record<string, string | number>
+  /** Datos que justifican el insight (trazabilidad). */
+  data: Record<string, number>
+}
+
+const DURATION_BANDS: [number, number][] = [
+  [0, 8],
+  [8, 12],
+  [12, 20],
+  [20, Number.POSITIVE_INFINITY],
+]
+
+/**
+ * Insights **descriptivos** (no causales) derivados de las sesiones. Cada uno
+ * incluye los datos que lo justifican.
+ */
+export function progressInsights(
+  sessions: SessionLog[],
+  now: Date,
+): ProgressInsight[] {
+  const insights: ProgressInsight[] = []
+  if (sessions.length === 0) return insights
+
+  const counts = new Map<string, number>()
+  for (const session of sessions) {
+    const minutes = sessionMinutes(session)
+    const band = DURATION_BANDS.findIndex(
+      ([min, max]) => minutes >= min && minutes < max,
+    )
+    if (band < 0) continue
+    const key = String(band)
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  let bestBand = -1
+  let bestCount = 0
+  for (const [key, count] of counts) {
+    if (count > bestCount) {
+      bestCount = count
+      bestBand = Number(key)
+    }
+  }
+  const chosenBand = DURATION_BANDS[bestBand]
+  if (chosenBand && bestCount >= 2) {
+    insights.push({
+      key: 'progress.insights.durationBand',
+      params: {
+        min: chosenBand[0],
+        max: Number.isFinite(chosenBand[1]) ? chosenBand[1] : '∞',
+        count: bestCount,
+      },
+      data: { sessions: bestCount, total: sessions.length },
+    })
+  }
+
+  const tolerance = sessionTolerance(sessions)
+  if (tolerance.plannedItems >= 5 && tolerance.skipRate >= 0.25) {
+    insights.push({
+      key: 'progress.insights.highSkips',
+      params: { percent: Math.round(tolerance.skipRate * 100) },
+      data: {
+        skipped: tolerance.skippedItems,
+        planned: tolerance.plannedItems,
+      },
+    })
+  }
+
+  const week = weeklyAdherence(sessions, now, 1)[0]
+  if (week) {
+    insights.push({
+      key: 'progress.insights.weekSessions',
+      params: { count: week.sessions },
+      data: { sessions: week.sessions, minutes: week.minutes },
+    })
+  }
+
+  return insights
 }
 
 /** Estado de ejecución de un item, derivado para logs legacy. */
@@ -177,10 +305,11 @@ export function assessmentTrends(
 ): AssessmentTrend[] {
   const groups = new Map<string, AssessmentTrend>()
   for (const result of results) {
-    const key = `${result.protocolId}:${result.side ?? 'none'}`
+    const key = `${result.protocolId}:${result.side ?? 'none'}:v${result.protocolVersion}`
     const trend = groups.get(key) ?? {
       key,
       protocolId: result.protocolId,
+      protocolVersion: result.protocolVersion,
       side: result.side,
       points: [],
     }

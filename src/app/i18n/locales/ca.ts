@@ -812,6 +812,8 @@ export const ca: Translations = {
       pain: 'Dolor',
       save: 'Desa',
       empty: 'Encara no hi ha avaluacions.',
+      baseline: 'Registra una avaluació inicial per poder comparar tendències.',
+      baselineCta: 'Avaluació inicial',
       delete: 'Eliminar',
     },
     followUps: {
@@ -826,7 +828,23 @@ export const ca: Translations = {
       empty: 'Encara no hi ha sessions.',
       minutes: '{{count}} min',
       partial: 'Parcial {{completed}}/{{total}}',
+      showMore: 'Veure més ({{count}})',
       delete: 'Eliminar',
+    },
+    range: {
+      label: 'Període',
+      '7': '7 dies',
+      '30': '30 dies',
+      '90': '90 dies',
+      all: 'Tot',
+    },
+    insights: {
+      title: 'Observacions',
+      durationBand:
+        'Completes més sessions de {{min}}–{{max}} min ({{count}}).',
+      highSkips:
+        'Salts prop del {{percent}}% dels exercicis; prova sessions més curtes.',
+      weekSessions: 'Aquesta setmana: {{count}} sessions.',
     },
     progression: {
       title: 'Progressió suggerida',

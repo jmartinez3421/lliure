@@ -71,6 +71,10 @@ export function AssessmentSection({
     return found ? localize(found.name, locale) : id
   }
 
+  function regionsOf(id: string): string[] {
+    return protocolList.find((item) => item.id === id)?.regions ?? []
+  }
+
   return (
     <Card>
       <Card.Header>
@@ -179,24 +183,49 @@ export function AssessmentSection({
           {trends.length > 0 ? (
             <ul className="flex flex-col gap-1 text-sm">
               {trends.map((trend) => (
-                <li key={trend.key} className="flex justify-between gap-3">
-                  <span>
-                    {protocolName(trend.protocolId)}
-                    {trend.side
-                      ? ` (${t(`progress.assessments.${trend.side}`)})`
-                      : ''}
+                <li key={trend.key} className="flex flex-col gap-0.5">
+                  <span className="flex justify-between gap-3">
+                    <span>
+                      {protocolName(trend.protocolId)}
+                      {trend.side
+                        ? ` (${t(`progress.assessments.${trend.side}`)})`
+                        : ''}
+                    </span>
+                    <span className="text-muted">
+                      {trend.points.map((point) => point.value).join(' → ')}{' '}
+                      {trend.points[0]?.unit}
+                    </span>
                   </span>
-                  <span className="text-muted">
-                    {trend.points.map((point) => point.value).join(' → ')}{' '}
-                    {trend.points[0]?.unit}
-                  </span>
+                  {regionsOf(trend.protocolId).length > 0 ? (
+                    <span className="text-xs text-muted">
+                      {regionsOf(trend.protocolId)
+                        .map((region) => t(`enums.regions.${region}`))
+                        .join(' · ')}
+                    </span>
+                  ) : null}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted">
-              {t('progress.assessments.empty')}
-            </p>
+            <div className="flex flex-col gap-2">
+              <p className="text-sm text-muted">
+                {t('progress.assessments.empty')}
+              </p>
+              <p className="text-xs text-muted">
+                {t('progress.assessments.baseline')}
+              </p>
+              <Button
+                size="sm"
+                variant="secondary"
+                className="self-start"
+                onPress={() => {
+                  if (suggestedIds[0]) setProtocolId(suggestedIds[0])
+                  setShowForm(true)
+                }}
+              >
+                {t('progress.assessments.baselineCta')}
+              </Button>
+            </div>
           )}
 
           {sorted.length > 0 ? (
