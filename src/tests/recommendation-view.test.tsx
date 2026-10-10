@@ -36,7 +36,7 @@ const recommendation: Recommendation = {
 }
 
 describe('RecommendationView', () => {
-  it('lets you start the primary routine and every alternative', async () => {
+  it('starts the primary routine and reveals alternatives on demand', async () => {
     await i18n.changeLanguage('es')
     const onStart = vi.fn()
     render(
@@ -45,6 +45,15 @@ describe('RecommendationView', () => {
       </I18nextProvider>,
     )
 
+    // Una sola acción primaria: solo la rutina principal.
+    expect(
+      screen.getAllByRole('button', { name: 'Iniciar rutina' }),
+    ).toHaveLength(1)
+
+    // Las alternativas se muestran al pedirlas.
+    await userEvent.click(
+      screen.getByRole('button', { name: /Otras opciones/ }),
+    )
     const buttons = screen.getAllByRole('button', { name: 'Iniciar rutina' })
     expect(buttons).toHaveLength(3)
 
