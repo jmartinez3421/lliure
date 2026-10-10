@@ -132,6 +132,10 @@ export const es: Translations = {
       title: 'Perfil',
       subtitle: 'Deportes, plan, equipo, recordatorios y datos.',
     },
+    programs: {
+      title: 'Programas',
+      subtitle: 'Planes de varias semanas por objetivo.',
+    },
     player: {
       title: 'Sesión',
       exit: 'Salir de la sesión',
@@ -729,6 +733,39 @@ export const es: Translations = {
     perSide: 'Por lado',
     estimated: 'Estimado: {{count}} min',
     errors: 'Hacen falta un nombre y al menos un ejercicio.',
+  },
+  programs: {
+    title: 'Programas',
+    available: 'Disponibles',
+    empty: 'No hay programas para tu perfil.',
+    start: 'Empezar',
+    enrolled: 'Ya inscrito',
+    meta: '{{weeks}} semanas · {{perWeek}}/semana',
+    week: 'Semana {{current}}/{{total}}',
+    sessions: 'Sesiones',
+    nextStep: 'Siguiente',
+    startNext: 'Hacer la sesión',
+    pause: 'Pausar',
+    resume: 'Reanudar',
+    leave: 'Salir del programa',
+    leaveHint: 'Salir no borra tus rutinas ni tu historial.',
+    focus: {
+      ankleBase: 'Base de tobillo',
+      ankleStrength: 'Tobillo con fuerza',
+      overheadBase: 'Base overhead y escápula',
+      overheadStrength: 'Overhead con fuerza',
+      hipBase: 'Base de cadera',
+      hipStrength: 'Cadera con fuerza',
+      maintenance: 'Mantenimiento',
+    },
+    step: {
+      done: 'Programa completado.',
+      deload: 'Semana de descarga: sesión suave.',
+    },
+    progression: {
+      volume: 'Puedes subir un poco el volumen si todo va bien.',
+      range: 'Puedes ampliar un poco el rango si es cómodo.',
+    },
   },
   progress: {
     disclaimer:

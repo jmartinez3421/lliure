@@ -2,7 +2,7 @@
 
 > Generado automáticamente desde `src/content` con `bun run content:docs`. No editar a mano.
 
-Contenido v1.2.0 (2026-10-09).
+Contenido v1.3.0 (2026-10-10).
 
 ## Ejercicios (94)
 
@@ -163,6 +163,16 @@ Contenido v1.2.0 (2026-10-09).
 | `control-composite` | Control en Cossack, hip airplane, wall slide y overhead squat | score | none |
 | `single-leg-balance` | Equilibrio a una pierna | seconds | both |
 | `adductor-squeeze` | Squeeze de aductores | score | none |
+
+## Programas (5)
+
+| id | nombre (es) | semanas | sesiones/semana | bloques |
+| --- | --- | --- | --- | --- |
+| `program-ankle-squat` | Tobillo y sentadilla | 6 | 3 | 2 |
+| `program-overhead-scapula` | Overhead y escápula | 6 | 3 | 2 |
+| `program-hip-rotation` | Cadera y rotación | 6 | 3 | 2 |
+| `program-morning-sleep` | Mañana y antes de dormir | 4 | 4 | 1 |
+| `program-travel` | Viaje sin material | 4 | 3 | 1 |
 
 ## Cobertura de metadatos (ejercicios)
 

@@ -91,6 +91,17 @@ export function buildCatalogMarkdown(manifest: ContentManifest): string {
   }
   lines.push('')
 
+  lines.push(`## Programas (${manifest.programs.length})`)
+  lines.push('')
+  lines.push('| id | nombre (es) | semanas | sesiones/semana | bloques |')
+  lines.push('| --- | --- | --- | --- | --- |')
+  for (const program of manifest.programs) {
+    lines.push(
+      `| \`${program.id}\` | ${program.title.es} | ${program.durationWeeks} | ${program.sessionsPerWeek} | ${program.blocks.length} |`,
+    )
+  }
+  lines.push('')
+
   lines.push('## Cobertura de metadatos (ejercicios)')
   lines.push('')
   lines.push(coverage(manifest))

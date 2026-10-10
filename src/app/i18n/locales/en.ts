@@ -130,6 +130,10 @@ export const en = {
       title: 'Profile',
       subtitle: 'Sports, plan, equipment, reminders and data.',
     },
+    programs: {
+      title: 'Programs',
+      subtitle: 'Multi-week plans by goal.',
+    },
     player: {
       title: 'Session',
       exit: 'Exit session',
@@ -723,6 +727,39 @@ export const en = {
     perSide: 'Per side',
     estimated: 'Estimated: {{count}} min',
     errors: 'A name and at least one exercise are required.',
+  },
+  programs: {
+    title: 'Programs',
+    available: 'Available',
+    empty: 'No programs for your profile.',
+    start: 'Start',
+    enrolled: 'Enrolled',
+    meta: '{{weeks}} weeks · {{perWeek}}/week',
+    week: 'Week {{current}}/{{total}}',
+    sessions: 'Sessions',
+    nextStep: 'Next',
+    startNext: 'Do the session',
+    pause: 'Pause',
+    resume: 'Resume',
+    leave: 'Leave the program',
+    leaveHint: 'Leaving does not delete your routines or history.',
+    focus: {
+      ankleBase: 'Ankle base',
+      ankleStrength: 'Ankle with strength',
+      overheadBase: 'Overhead and scapula base',
+      overheadStrength: 'Overhead with strength',
+      hipBase: 'Hip base',
+      hipStrength: 'Hip with strength',
+      maintenance: 'Maintenance',
+    },
+    step: {
+      done: 'Program completed.',
+      deload: 'Deload week: gentle session.',
+    },
+    progression: {
+      volume: 'You can nudge the volume up if all goes well.',
+      range: 'You can widen the range a little if comfortable.',
+    },
   },
   progress: {
     disclaimer:

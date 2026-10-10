@@ -4,6 +4,7 @@ import type {
   ExerciseRepository,
   FavoriteRepository,
   ProfileRepository,
+  ProgramRepository,
   RestrictionRepository,
   RoutineRepository,
   SessionRepository,
@@ -181,6 +182,18 @@ export function createReminderRepository(
     },
     remove: async (id) => {
       await db.reminders.delete(id)
+    },
+  }
+}
+
+export function createProgramRepository(db: LliureDatabase): ProgramRepository {
+  return {
+    get: () => db.programs.toCollection().first(),
+    save: async (enrollment) => {
+      await db.programs.put(enrollment)
+    },
+    clear: async () => {
+      await db.programs.clear()
     },
   }
 }

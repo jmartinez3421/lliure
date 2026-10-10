@@ -9,6 +9,7 @@ import type {
   UserProfile,
   WeeklyPlan,
 } from '@/domain/profile/types'
+import type { ProgramEnrollment } from '@/domain/program/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import type { PersistedPlayer } from '@/domain/session/player'
 import type {
@@ -17,7 +18,7 @@ import type {
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 7
+export const SCHEMA_VERSION = 8
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -31,6 +32,7 @@ export const MIGRATIONS = [
   '005_breathing',
   '006_session_integrity',
   '007_restriction_strategy',
+  '008_program_enrollment',
 ] as const
 
 export type SyncMeta = {
@@ -56,6 +58,7 @@ export class LliureDatabase extends Dexie {
   reminders!: Table<Reminder, string>
   breathingPresets!: Table<CustomBreathingPreset, string>
   breathingSessions!: Table<BreathingSessionLog, string>
+  programs!: Table<ProgramEnrollment, string>
   meta!: Table<SyncMeta, string>
 
   constructor(name = 'lliure') {
@@ -131,5 +134,10 @@ export class LliureDatabase extends Dexie {
             if (!restriction.strategy) restriction.strategy = 'avoid'
           }),
       )
+
+    // 008_program_enrollment: inscripción activa en un programa de semanas.
+    this.version(8).stores({
+      programs: 'id',
+    })
   }
 }

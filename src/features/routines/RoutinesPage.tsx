@@ -79,12 +79,20 @@ export function RoutinesPage() {
     <section className="flex flex-col gap-4">
       <div className="flex items-end justify-between gap-2">
         <h1 className="text-2xl font-semibold">{t('pages.routines.title')}</h1>
-        <Link
-          to="/routines/new"
-          className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent"
-        >
-          {t('routines.new')}
-        </Link>
+        <div className="flex gap-2">
+          <Link
+            to="/programs"
+            className="rounded-md border border-field-border px-3 py-2 text-sm text-muted"
+          >
+            {t('programs.title')}
+          </Link>
+          <Link
+            to="/routines/new"
+            className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent"
+          >
+            {t('routines.new')}
+          </Link>
+        </div>
       </div>
 
       <section className="flex flex-col gap-2">

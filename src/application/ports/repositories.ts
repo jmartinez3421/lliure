@@ -1,5 +1,6 @@
 import type { AssessmentResult } from '@/domain/assessment/types'
 import type { Exercise } from '@/domain/exercise/types'
+import type { ProgramEnrollment } from '@/domain/program/types'
 import type {
   AppSettings,
   CustomRoutine,
@@ -66,4 +67,11 @@ export interface RestrictionRepository {
   list(): Promise<Restriction[]>
   save(restriction: Restriction): Promise<void>
   remove(id: string): Promise<void>
+}
+
+/** Inscripción activa en un programa (una sola). */
+export interface ProgramRepository {
+  get(): Promise<ProgramEnrollment | undefined>
+  save(enrollment: ProgramEnrollment): Promise<void>
+  clear(): Promise<void>
 }

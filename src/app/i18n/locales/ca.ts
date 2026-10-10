@@ -132,6 +132,10 @@ export const ca: Translations = {
       title: 'Perfil',
       subtitle: 'Esports, pla, equip, recordatoris i dades.',
     },
+    programs: {
+      title: 'Programes',
+      subtitle: 'Plans de diverses setmanes per objectiu.',
+    },
     player: {
       title: 'Sessió',
       exit: 'Surt de la sessió',
@@ -729,6 +733,39 @@ export const ca: Translations = {
     perSide: 'Per costat',
     estimated: 'Estimat: {{count}} min',
     errors: 'Cal un nom i almenys un exercici.',
+  },
+  programs: {
+    title: 'Programes',
+    available: 'Disponibles',
+    empty: 'No hi ha programes per al teu perfil.',
+    start: 'Comença',
+    enrolled: 'Ja inscrit',
+    meta: '{{weeks}} setmanes · {{perWeek}}/setmana',
+    week: 'Setmana {{current}}/{{total}}',
+    sessions: 'Sessions',
+    nextStep: 'Següent',
+    startNext: 'Fer la sessió',
+    pause: 'Pausar',
+    resume: 'Reprendre',
+    leave: 'Sortir del programa',
+    leaveHint: 'Sortir no esborra les teves rutines ni el teu historial.',
+    focus: {
+      ankleBase: 'Base de turmell',
+      ankleStrength: 'Turmell amb força',
+      overheadBase: 'Base overhead i escàpula',
+      overheadStrength: 'Overhead amb força',
+      hipBase: 'Base de maluc',
+      hipStrength: 'Maluc amb força',
+      maintenance: 'Manteniment',
+    },
+    step: {
+      done: 'Programa completat.',
+      deload: 'Setmana de descàrrega: sessió suau.',
+    },
+    progression: {
+      volume: 'Pots apujar una mica el volum si tot va bé.',
+      range: 'Pots ampliar una mica el rang si és còmode.',
+    },
   },
   progress: {
     disclaimer:

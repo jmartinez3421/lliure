@@ -3,6 +3,7 @@ import type {
   BreathingSessionLog,
   CustomBreathingPreset,
 } from '@/domain/breathing/types'
+import type { ProgramEnrollment } from '@/domain/program/types'
 import type {
   AppSettings,
   CustomRoutine,
@@ -27,6 +28,7 @@ export type ExportData = {
   settings: AppSettings[]
   breathingPresets: CustomBreathingPreset[]
   breathingSessions: BreathingSessionLog[]
+  programEnrollments: ProgramEnrollment[]
 }
 
 export type ExportBundle = {

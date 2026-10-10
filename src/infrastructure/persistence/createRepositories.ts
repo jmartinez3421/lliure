@@ -7,6 +7,7 @@ import type {
   ExportImportService,
   FavoriteRepository,
   ProfileRepository,
+  ProgramRepository,
   ReminderRepository,
   RestrictionRepository,
   RoutineRepository,
@@ -23,6 +24,7 @@ import {
   createContentExerciseRepository,
   createFavoriteRepository,
   createProfileRepository,
+  createProgramRepository,
   createReminderRepository,
   createRestrictionRepository,
   createRoutineRepository,
@@ -43,6 +45,7 @@ export type Repositories = {
   activeSession: ActiveSessionStore
   reminders: ReminderRepository
   breathing: BreathingRepository
+  program: ProgramRepository
   exportImport: ExportImportService
 }
 
@@ -67,6 +70,7 @@ export function createRepositories(
     activeSession: createActiveSessionStore(db),
     reminders: createReminderRepository(db),
     breathing: createBreathingRepository(db),
+    program: createProgramRepository(db),
     exportImport: createExportImportService(db),
   }
 }

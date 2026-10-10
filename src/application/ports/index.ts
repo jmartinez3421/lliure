@@ -4,6 +4,7 @@ export type {
   ExerciseRepository,
   FavoriteRepository,
   ProfileRepository,
+  ProgramRepository,
   RestrictionRepository,
   RoutineRepository,
   SessionRepository,

@@ -477,6 +477,75 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
     requireList(assessment.instructions, ref, 'instructions')
   }
 
+  // Programas de varias semanas: referencian rutinas y evaluaciones existentes.
+  const programIds = new Set<string>()
+  for (const program of manifest.programs) {
+    const ref = `program:${program.id}`
+    if (programIds.has(program.id)) {
+      add(
+        'error',
+        'duplicate-id',
+        `Id de programa duplicado: ${program.id}`,
+        ref,
+      )
+    }
+    programIds.add(program.id)
+    if (!program.title.es.trim()) {
+      add('error', 'missing-es-name', 'Falta el nombre en español', ref)
+    }
+    requireText(program.title, ref, 'title')
+    requireText(program.summary, ref, 'summary')
+    if (program.version < 1) {
+      add('error', 'invalid-version', 'version debe ser >= 1', ref)
+    }
+    if (program.durationWeeks < 1) {
+      add('error', 'invalid-weeks', 'durationWeeks debe ser >= 1', ref)
+    }
+    if (program.sessionsPerWeek < 1) {
+      add('error', 'invalid-frequency', 'sessionsPerWeek debe ser >= 1', ref)
+    }
+    if (program.blocks.length === 0) {
+      add('error', 'empty-program', 'El programa no tiene bloques', ref)
+    }
+    const blockWeeks = program.blocks.reduce(
+      (total, block) => total + block.weeks,
+      0,
+    )
+    if (blockWeeks !== program.durationWeeks) {
+      add(
+        'warning',
+        'weeks-mismatch',
+        `Los bloques suman ${blockWeeks} semanas y el programa declara ${program.durationWeeks}`,
+        ref,
+      )
+    }
+    for (const block of program.blocks) {
+      if (block.routineIds.length === 0) {
+        add('error', 'empty-block', 'Bloque sin rutinas', ref)
+      }
+      for (const routineId of block.routineIds) {
+        if (!routineIds.has(routineId)) {
+          add(
+            'error',
+            'unknown-routine-ref',
+            `El programa referencia una rutina inexistente: ${routineId}`,
+            ref,
+          )
+        }
+      }
+    }
+    for (const measure of program.outcomeMeasures) {
+      if (!assessmentIds.has(measure)) {
+        add(
+          'error',
+          'unknown-assessment-ref',
+          `El programa referencia una evaluación inexistente: ${measure}`,
+          ref,
+        )
+      }
+    }
+  }
+
   // Revisión editorial: lenguaje seguro (sin claims no respaldados).
   const allText: string[] = []
   for (const exercise of manifest.exercises) {
@@ -512,6 +581,9 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
   }
   for (const source of manifest.sources) {
     allText.push(...collectText(source.label))
+  }
+  for (const program of manifest.programs) {
+    allText.push(...collectText(program.title), ...collectText(program.summary))
   }
   for (const text of allText) {
     const lower = text.toLowerCase()
