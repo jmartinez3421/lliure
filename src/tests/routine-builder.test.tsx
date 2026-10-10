@@ -37,9 +37,9 @@ describe('routine builder', () => {
       </AppProviders>,
     )
 
-    await userEvent.type(screen.getByLabelText('Nombre'), 'Mi rutina')
+    await userEvent.type(await screen.findByLabelText('Nombre'), 'Mi rutina')
     await userEvent.type(
-      screen.getByLabelText('Buscar ejercicio para añadir'),
+      await screen.findByLabelText('Buscar ejercicio para añadir'),
       'carga',
     )
     await userEvent.click(

@@ -180,6 +180,7 @@ describe('persistence', () => {
       '009_weekly_goal',
       '010_active_breathing',
       '011_analytics',
+      '012_reduced_motion',
     ])
 
     const content = await db.meta.get('contentVersion')
@@ -290,10 +291,9 @@ describe('persistence', () => {
 
     const db = track(new LliureDatabase(name))
     await db.open()
-    expect((await db.settings.get('app'))?.weeklyGoal).toEqual({
-      kind: 'sessions',
-      target: 3,
-    })
+    const stored = await db.settings.get('app')
+    expect(stored?.weeklyGoal).toEqual({ kind: 'sessions', target: 3 })
+    expect(stored?.reducedMotion).toBe(false)
   })
 
   it('backfills the restriction strategy to avoid on upgrade', async () => {

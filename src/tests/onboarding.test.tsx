@@ -48,7 +48,7 @@ describe('onboarding flow', () => {
 
     // Paso 1: límites.
     await userEvent.click(
-      screen.getByLabelText(/Entiendo que la app es educativa/),
+      await screen.findByLabelText(/Entiendo que la app es educativa/),
     )
     await userEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
 
