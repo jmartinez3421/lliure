@@ -2,6 +2,15 @@
 
 Todas las versiones relevantes de Lliure.
 
+## No publicado
+
+- **Respiración guiada**: nueva sección con tres modos fijos (**box breathing**,
+  **4-7-8** y **respiración de relajación**) y un modo **personalizable** con
+  presets guardables. Reutiliza el reproductor (temporizador, play/pausa,
+  progreso, animación, háptica/sonido), guarda sesiones completas o parciales
+  (tipo, preset, fecha, minutos y ciclos) en el esquema Dexie **v5** y muestra
+  una gráfica de minutos por día navegable por **7/30/90 días e histórico**.
+
 ## 1.0.0 — 2026-10-09
 
 Primera versión estable (MVP): app de movilidad y estiramientos para CrossFit, kickboxing,

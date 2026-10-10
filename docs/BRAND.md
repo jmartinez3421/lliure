@@ -38,6 +38,21 @@ a partir de los base, por lo que **no** se redefinen.
 `--color-brand-secondary` → `bg-brand-secondary`, `text-brand-secondary`,
 `border-brand-secondary`.
 
+### Tono de respiración guiada
+
+La pantalla del player de respiración tiñe el orbe, el progreso y el halo según
+la fase, para seguir el ritmo sin leer. Son tres tonos derivados de la paleta de
+marca (no son tokens de estado):
+
+| Token | Valor | Fase |
+| --- | --- | --- |
+| `--breath-inhale` | `#65DEC8` | Inhalar (menta, `accent`) |
+| `--breath-hold` | `#B9ADFA` | Mantener (lavanda, `brand-secondary`) |
+| `--breath-exhale` | `#8FB8F0` | Exhalar (azul suave) |
+
+Se aplican sobre un único `--breath-tone` en el contenedor de la sesión; el texto
+de la fase (`Inhala`/`Mantén`/`Exhala`) siempre acompaña al color.
+
 ## Uso en clases semánticas
 
 ```tsx

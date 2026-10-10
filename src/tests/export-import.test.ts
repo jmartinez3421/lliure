@@ -27,6 +27,8 @@ function emptyData(): ExportData {
     favorites: [],
     restrictions: [],
     settings: [],
+    breathingPresets: [],
+    breathingSessions: [],
   }
 }
 

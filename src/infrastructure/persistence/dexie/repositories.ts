@@ -10,6 +10,7 @@ import type {
   SettingsRepository,
 } from '@/application/ports/repositories'
 import type { ActiveSessionStore } from '@/application/ports/active-session'
+import type { BreathingRepository } from '@/application/ports/breathing'
 import type { ReminderRepository } from '@/application/ports/reminders'
 import type { PersistedPlayer } from '@/domain/session/player'
 import { exercises, exercisesById, routines } from '@/content'
@@ -180,6 +181,29 @@ export function createReminderRepository(
     },
     remove: async (id) => {
       await db.reminders.delete(id)
+    },
+  }
+}
+
+export function createBreathingRepository(
+  db: LliureDatabase,
+): BreathingRepository {
+  return {
+    listPresets: () =>
+      db.breathingPresets.orderBy('updatedAt').reverse().toArray(),
+    savePreset: async (preset) => {
+      await db.breathingPresets.put(preset)
+    },
+    deletePreset: async (id) => {
+      await db.breathingPresets.delete(id)
+    },
+    listSessions: () =>
+      db.breathingSessions.orderBy('startedAt').reverse().toArray(),
+    saveSession: async (session) => {
+      await db.breathingSessions.put(session)
+    },
+    removeSession: async (id) => {
+      await db.breathingSessions.delete(id)
     },
   }
 }

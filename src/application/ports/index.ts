@@ -10,6 +10,7 @@ export type {
   SettingsRepository,
 } from './repositories'
 export type { ActiveSessionStore } from './active-session'
+export type { BreathingRepository } from './breathing'
 export type { ReminderRepository } from './reminders'
 export type {
   NotificationPermission,

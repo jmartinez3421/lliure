@@ -11,9 +11,13 @@ import type {
 } from '@/domain/profile/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import type { PersistedPlayer } from '@/domain/session/player'
+import type {
+  BreathingSessionLog,
+  CustomBreathingPreset,
+} from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 4
+export const SCHEMA_VERSION = 5
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -24,6 +28,7 @@ export const MIGRATIONS = [
   '002_active_session',
   '003_reminders',
   '004_multisport_profile',
+  '005_breathing',
 ] as const
 
 export type SyncMeta = {
@@ -47,6 +52,8 @@ export class LliureDatabase extends Dexie {
   settings!: Table<StoredSettings, string>
   activeSessions!: Table<ActiveSessionRecord, string>
   reminders!: Table<Reminder, string>
+  breathingPresets!: Table<CustomBreathingPreset, string>
+  breathingSessions!: Table<BreathingSessionLog, string>
   meta!: Table<SyncMeta, string>
 
   constructor(name = 'lliure') {
@@ -88,5 +95,11 @@ export class LliureDatabase extends Dexie {
             Object.assign(profile, migrateProfileToMultisport(profile))
           }),
       )
+
+    // 005_breathing: respiración guiada (presets propios y registro de sesiones).
+    this.version(5).stores({
+      breathingPresets: 'id, updatedAt',
+      breathingSessions: 'id, startedAt, mode',
+    })
   }
 }

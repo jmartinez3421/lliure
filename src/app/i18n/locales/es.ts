@@ -12,6 +12,7 @@ export const es: Translations = {
     today: 'Hoy',
     routines: 'Rutinas',
     exercises: 'Ejercicios',
+    breathing: 'Respirar',
     progress: 'Progreso',
     profile: 'Perfil',
   },
@@ -122,6 +123,10 @@ export const es: Translations = {
     progress: {
       title: 'Progreso',
       subtitle: 'Adherencia, volumen, evaluaciones y tendencias.',
+    },
+    breathing: {
+      title: 'Respiración guiada',
+      subtitle: 'Box, 4-7-8, relajación y tus propios patrones.',
     },
     profile: {
       title: 'Perfil',
@@ -725,6 +730,99 @@ export const es: Translations = {
         ratings: 'Sensaciones registradas',
         response: 'Respuesta al día siguiente',
       },
+    },
+  },
+  breathing: {
+    selectorLabel: 'Tipo de respiración',
+    patternLabel: 'Patrón',
+    durationLabel: 'Duración',
+    minutes: '{{count}} min',
+    start: 'Empezar respiración',
+    disclaimer:
+      'La respiración guiada puede ayudarte a relajarte. No es un tratamiento médico ni sustituye la atención profesional.',
+    presets: {
+      box: {
+        name: 'Box breathing',
+        description:
+          'Fases iguales de 4 segundos: inhalar, mantener, exhalar y mantener.',
+        uses: 'Útil para bajar la activación y mejorar el foco en momentos de estrés.',
+      },
+      '478': {
+        name: '4-7-8',
+        description: 'Inhala 4 s, mantén 7 s y exhala 8 s.',
+        uses: 'Orientada a la relajación y a facilitar la calma antes de dormir o en momentos de ansiedad leve.',
+      },
+      relax: {
+        name: 'Respiración de relajación',
+        description:
+          'Respiración diafragmática lenta, con una exhalación más larga.',
+        uses: 'Enfocada a la relajación general, a reducir tensión y a respirar de forma más eficiente.',
+      },
+      custom: {
+        name: 'Respiración personalizada',
+        description: 'Define tu propio ritmo y guárdalo como preset.',
+      },
+    },
+    phases: {
+      inhale: 'Inhala',
+      'hold-in': 'Mantén',
+      exhale: 'Exhala',
+      'hold-out': 'Mantén vacío',
+    },
+    session: {
+      noSession: 'No hay sesión de respiración.',
+      ready: 'Prepárate',
+      back: 'Volver',
+      cycle: 'Ciclo {{current}} / {{total}}',
+      elapsed: '{{count}} s',
+      abortConfirm: '¿Terminar la respiración?',
+      abortYes: 'Sí, terminar',
+      completed: 'Respiración completada',
+      cyclesDone: '{{count}} ciclos',
+      partial:
+        'Respiración finalizada antes de tiempo. Tu progreso se ha guardado.',
+    },
+    custom: {
+      title: 'Respiración personalizada',
+      inhale: 'Inhalación (s)',
+      holdIn: 'Retención tras inhalar (s)',
+      exhale: 'Exhalación (s)',
+      holdOut: 'Retención tras exhalar (s)',
+      cycles: 'Ciclos',
+      name: 'Nombre del preset',
+      namePlaceholder: 'p. ej. Calma antes de dormir',
+      patternLabel: 'Patrón {{pattern}}',
+      estimated: 'Duración estimada: {{count}} min',
+      start: 'Empezar personalizada',
+      save: 'Guardar preset',
+      saved: 'Presets guardados',
+      empty: 'Todavía no tienes presets guardados.',
+      use: 'Usar',
+      delete: 'Eliminar',
+      cyclesShort: '{{count}} ciclos',
+    },
+    evolution: {
+      title: 'Evolución',
+      help: 'Minutos respirados por día.',
+      rangeLabel: 'Rango temporal',
+      range: {
+        '7': '7 días',
+        '30': '30 días',
+        '90': '90 días',
+        all: 'Histórico',
+      },
+      previous: 'Periodo anterior',
+      next: 'Periodo siguiente',
+      empty: 'Aún no hay sesiones de respiración en este periodo.',
+      total: '{{count}} min en total',
+      summary: 'Minutos respirados: {{count}} min',
+    },
+    validation: {
+      inhaleRange: 'La inhalación debe estar entre 1 y 60 s.',
+      exhaleRange: 'La exhalación debe estar entre 1 y 60 s.',
+      holdRange: 'Las retenciones deben estar entre 0 y 60 s.',
+      cycleTooLong: 'El ciclo no puede superar los 120 s.',
+      cyclesRange: 'Los ciclos deben estar entre 1 y 120.',
     },
   },
   settings: {

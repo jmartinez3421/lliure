@@ -2,6 +2,8 @@ import { Navigate, type RouteObject } from 'react-router'
 import { AppShell } from '@/app/layout/AppShell'
 import { NotFoundPage } from '@/components/feedback/NotFoundPage'
 import { RouteErrorPage } from '@/components/feedback/RouteErrorPage'
+import { BreathingPage } from '@/features/breathing/BreathingPage'
+import { BreathingSessionPage } from '@/features/breathing/BreathingSessionPage'
 import { ExercisesPage } from '@/features/exercises/ExercisesPage'
 import { ExerciseDetailPage } from '@/features/exercises/ExerciseDetailPage'
 import { OnboardingPage } from '@/features/onboarding/OnboardingPage'
@@ -27,6 +29,7 @@ export const routes: RouteObject[] = [
       { path: 'routines/:id/edit', element: <RoutineBuilderPage /> },
       { path: 'exercises', element: <ExercisesPage /> },
       { path: 'exercises/:slug', element: <ExerciseDetailPage /> },
+      { path: 'breathe', element: <BreathingPage /> },
       { path: 'progress', element: <ProgressPage /> },
       { path: 'profile', element: <ProfilePage /> },
     ],
@@ -39,6 +42,11 @@ export const routes: RouteObject[] = [
   {
     path: '/player',
     element: <PlayerPage />,
+    errorElement: <RouteErrorPage />,
+  },
+  {
+    path: '/breathe/session',
+    element: <BreathingSessionPage />,
     errorElement: <RouteErrorPage />,
   },
   { path: '*', element: <NotFoundPage /> },

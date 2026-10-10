@@ -14,6 +14,8 @@ const EMPTY_DATA: ExportData = {
   favorites: [],
   restrictions: [],
   settings: [],
+  breathingPresets: [],
+  breathingSessions: [],
 }
 
 /**
@@ -44,6 +46,8 @@ export function normalizeImportBundle(bundle: ExportBundle): ExportBundle {
       favorites: data.favorites ?? [],
       restrictions: data.restrictions ?? [],
       settings: data.settings ?? [],
+      breathingPresets: data.breathingPresets ?? [],
+      breathingSessions: data.breathingSessions ?? [],
     },
   }
 }

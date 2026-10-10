@@ -52,6 +52,12 @@
     rgba(185, 173, 250, 0.06) 35%,
     rgba(11, 20, 22, 0) 70%
   );
+
+  /* Respiración guiada: un tono por fase (inhalar / mantener / exhalar).
+   * Se usan para teñir el orbe, el progreso y el halo de la sesión. */
+  --breath-inhale: #65dec8;
+  --breath-hold: #b9adfa;
+  --breath-exhale: #8fb8f0;
 }
 
 @theme inline {

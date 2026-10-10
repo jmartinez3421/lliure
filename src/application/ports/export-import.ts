@@ -1,5 +1,9 @@
 import type { AssessmentResult } from '@/domain/assessment/types'
 import type {
+  BreathingSessionLog,
+  CustomBreathingPreset,
+} from '@/domain/breathing/types'
+import type {
   AppSettings,
   CustomRoutine,
   Favorite,
@@ -9,7 +13,7 @@ import type {
 } from '@/domain/profile/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 
-export const EXPORT_SCHEMA_VERSION = 1
+export const EXPORT_SCHEMA_VERSION = 2
 
 export type ExportData = {
   sessions: SessionLog[]
@@ -21,6 +25,8 @@ export type ExportData = {
   favorites: Favorite[]
   restrictions: Restriction[]
   settings: AppSettings[]
+  breathingPresets: CustomBreathingPreset[]
+  breathingSessions: BreathingSessionLog[]
 }
 
 export type ExportBundle = {

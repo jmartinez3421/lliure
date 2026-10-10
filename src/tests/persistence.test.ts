@@ -138,6 +138,7 @@ describe('persistence', () => {
       '002_active_session',
       '003_reminders',
       '004_multisport_profile',
+      '005_breathing',
     ])
 
     const content = await db.meta.get('contentVersion')

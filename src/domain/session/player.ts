@@ -119,7 +119,7 @@ export function remainingMs(
   return 0
 }
 
-export function begin(plan: PlayerPlan, nowMs: number): PlayerState {
+export function begin(plan: { sessionId: string }, nowMs: number): PlayerState {
   return {
     status: 'running',
     sessionId: plan.sessionId,

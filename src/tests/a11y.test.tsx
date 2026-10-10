@@ -36,7 +36,14 @@ async function renderAt(path: string) {
   return container
 }
 
-const PATHS = ['/today', '/exercises', '/routines', '/progress', '/profile']
+const PATHS = [
+  '/today',
+  '/exercises',
+  '/routines',
+  '/breathe',
+  '/progress',
+  '/profile',
+]
 
 describe('accessibility', () => {
   for (const path of PATHS) {

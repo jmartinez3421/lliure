@@ -37,6 +37,8 @@ export function createExportImportService(
     favorites: await db.favorites.toArray(),
     restrictions: await db.restrictions.toArray(),
     settings: (await db.settings.toArray()).map(toAppSettings),
+    breathingPresets: await db.breathingPresets.toArray(),
+    breathingSessions: await db.breathingSessions.toArray(),
   })
 
   const buildBundle = async (): Promise<ExportBundle> => {
@@ -72,6 +74,8 @@ export function createExportImportService(
           db.favorites,
           db.restrictions,
           db.settings,
+          db.breathingPresets,
+          db.breathingSessions,
         ],
         async () => {
           await Promise.all([
@@ -84,6 +88,8 @@ export function createExportImportService(
             db.favorites.clear(),
             db.restrictions.clear(),
             db.settings.clear(),
+            db.breathingPresets.clear(),
+            db.breathingSessions.clear(),
           ])
 
           await db.sessions.bulkPut(normalized.data.sessions)
@@ -94,6 +100,8 @@ export function createExportImportService(
           await db.customRoutines.bulkPut(normalized.data.customRoutines)
           await db.favorites.bulkPut(normalized.data.favorites)
           await db.restrictions.bulkPut(normalized.data.restrictions)
+          await db.breathingPresets.bulkPut(normalized.data.breathingPresets)
+          await db.breathingSessions.bulkPut(normalized.data.breathingSessions)
           const storedSettings: StoredSettings[] = normalized.data.settings.map(
             (settings) => ({ id: 'app', ...settings }),
           )

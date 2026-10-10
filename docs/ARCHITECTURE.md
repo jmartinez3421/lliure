@@ -19,10 +19,10 @@ La dirección de dependencias es `domain ← application ← {infrastructure, fe
 ```text
 src/
   app/{providers,router,layout,config}/
-  domain/{sports,exercise,routine,session,assessment,recommendation,safety,profile,shared}/
+  domain/{sports,exercise,routine,session,assessment,recommendation,safety,profile,breathing,shared}/
   application/{use-cases,ports,services}/
   infrastructure/{persistence,notifications,haptics,keep-awake,media,export-import,platform}/
-  features/{onboarding,today,routines,exercises,player,progress,profile}/
+  features/{onboarding,today,routines,exercises,player,breathing,progress,profile}/
   components/{ui,feedback,charts}/
   content/{exercises,routines,assessments,sources}/
   hooks/
@@ -186,6 +186,23 @@ pausa) mantiene la pantalla encendida (`useKeepAwake` + `@capacitor-community/ke
 - La UI (`src/features/progress`) carga/registra/borra evaluaciones, borra sesiones y
   guarda `followUp24h` en el `SessionLog`. `nowIso()` (`src/lib/time.ts`) evita llamar a
   `Date` en render.
+
+## Respiración guiada (ADR 0022)
+
+- Dominio propio en `src/domain/breathing`: presets fijos (con claves i18n),
+  motor de secuencias por fases (`buildBreathingSteps`) y agregación diaria pura
+  (`breathingMinutesByDay`, `breathingSeries`, `breathingWindow`).
+- **Reutiliza el reproductor** (`session/player.ts`, tiempos por timestamps): las
+  fases son `BreathingStep`, compatible con `PlayerStep`. La UI reutiliza
+  `PlayerTimer`, `PlayerControls`, `useKeepAwake`, háptica/sonido y añade
+  `BreathingOrb` (reduced motion).
+- Persistencia en el esquema **v5** (`005_breathing`: `breathingPresets`,
+  `breathingSessions`) tras el puerto `BreathingRepository`; export **v2**
+  compatible con `normalizeImportBundle` (arrays nuevos con defaults).
+- Personalizada con límites conservadores (fases 1–60 s, retenciones 0–60 s,
+  ciclo ≤ 120 s, ciclos 1–120) y presets guardables.
+- La gráfica (`DailyBars`) permite rangos 7/30/90/histórico y navegación por
+  ventanas hacia atrás y hacia delante; empty state por ventana.
 
 ## Recordatorios
 
