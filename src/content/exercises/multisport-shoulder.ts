@@ -282,6 +282,7 @@ export const multisportShoulderExercises = [
 
   defineExercise({
     id: 'shoulder-cars',
+    duplicateOf: 'shoulder-car',
     name: {
       es: 'CAR de hombro',
       ca: 'CAR d’espatlla',

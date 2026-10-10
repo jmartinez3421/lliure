@@ -167,6 +167,7 @@ export const multisportWristExercises = [
 
   defineExercise({
     id: 'neck-controlled-rotation',
+    duplicateOf: 'cervical-rotation',
     name: {
       es: 'Rotación cervical controlada',
       ca: 'Rotació cervical controlada',

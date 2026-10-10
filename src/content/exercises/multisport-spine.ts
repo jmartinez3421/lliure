@@ -4,6 +4,7 @@ import { defineExercise, breaths, hold, reps } from './defineExercise'
 export const multisportSpineExercises = [
   defineExercise({
     id: 'cat-cow',
+    duplicateOf: 'cat-camel',
     name: { es: 'Gato–camello', ca: 'Gat–camell', en: 'Cat–cow' },
     summary: {
       es: 'Movilidad global de la columna alternando flexión y extensión.',
@@ -109,6 +110,7 @@ export const multisportSpineExercises = [
 
   defineExercise({
     id: 'open-book-rotation',
+    duplicateOf: 'open-book',
     name: {
       es: 'Rotación “libro abierto”',
       ca: 'Rotació “llibre obert”',

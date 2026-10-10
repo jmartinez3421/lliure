@@ -281,6 +281,105 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
     }
   }
 
+  // Higiene del grafo de ejercicios: duplicados documentados, alias y ciclos.
+  const exerciseById = new Map(
+    manifest.exercises.map((exercise) => [exercise.id, exercise]),
+  )
+  const exerciseSlugs = new Set(
+    manifest.exercises.map((exercise) => exercise.slug),
+  )
+
+  const normalizeName = (value: string): string =>
+    value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+
+  const byNameAndRegions = new Map<string, string[]>()
+  for (const exercise of manifest.exercises) {
+    const signature = `${normalizeName(exercise.name.es)}|${[...exercise.regions].sort().join(',')}`
+    const list = byNameAndRegions.get(signature) ?? []
+    list.push(exercise.id)
+    byNameAndRegions.set(signature, list)
+  }
+  for (const ids of byNameAndRegions.values()) {
+    if (ids.length < 2) continue
+    const canonical = ids.filter((id) => !exerciseById.get(id)?.duplicateOf)
+    if (canonical.length > 1) {
+      add(
+        'error',
+        'duplicate-exercise',
+        `Ejercicios duplicados sin marcar con duplicateOf: ${ids.join(', ')}`,
+      )
+    }
+  }
+
+  const relationGraph = new Map<string, string[]>()
+  for (const exercise of manifest.exercises) {
+    const ref = `exercise:${exercise.id}`
+    if (exercise.duplicateOf) {
+      if (exercise.duplicateOf === exercise.id) {
+        add(
+          'error',
+          'duplicate-self',
+          'duplicateOf no puede apuntar a sí mismo',
+          ref,
+        )
+      } else if (!exerciseIds.has(exercise.duplicateOf)) {
+        add(
+          'error',
+          'unknown-duplicate-ref',
+          `duplicateOf inexistente: ${exercise.duplicateOf}`,
+          ref,
+        )
+      }
+    }
+    for (const alias of exercise.aliases) {
+      if (exerciseIds.has(alias) || exerciseSlugs.has(alias)) {
+        add(
+          'error',
+          'alias-collision',
+          `Alias que colisiona con un id/slug existente: ${alias}`,
+          ref,
+        )
+      }
+    }
+    // Las progresiones forman un orden dirigido («B es más difícil que A»).
+    // Regresiones y progresiones son inversas, así que basta con una para
+    // detectar ciclos sin falsos positivos.
+    relationGraph.set(exercise.id, [...exercise.progressions])
+  }
+
+  // Ciclos en el grafo de progresión/regresión.
+  const WHITE = 0
+  const GRAY = 1
+  const BLACK = 2
+  const colors = new Map<string, number>()
+  const visit = (id: string): boolean => {
+    colors.set(id, GRAY)
+    for (const next of relationGraph.get(id) ?? []) {
+      if (!relationGraph.has(next)) continue
+      const color = colors.get(next) ?? WHITE
+      if (color === GRAY) return true
+      if (color === WHITE && visit(next)) return true
+    }
+    colors.set(id, BLACK)
+    return false
+  }
+  for (const exercise of manifest.exercises) {
+    if ((colors.get(exercise.id) ?? WHITE) === WHITE && visit(exercise.id)) {
+      add(
+        'error',
+        'relation-cycle',
+        'Ciclo en las relaciones de progresión/regresión',
+        `exercise:${exercise.id}`,
+      )
+      break
+    }
+  }
+
   const routineIds = new Set<string>()
 
   for (const routine of manifest.routines) {

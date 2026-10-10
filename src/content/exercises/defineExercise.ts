@@ -56,6 +56,7 @@ export type ExerciseSeed = {
   regressions?: string[]
   progressions?: string[]
   alternatives?: string[]
+  duplicateOf?: string
   unilateral?: boolean
   impact?: Exercise['impact']
   complexity?: Exercise['complexity']
@@ -112,6 +113,7 @@ export function defineExercise(seed: ExerciseSeed): Exercise {
     impact: seed.impact,
     complexity: seed.complexity,
     alternatives: seed.alternatives,
+    duplicateOf: seed.duplicateOf,
     instructions: {
       es: toList(seed.instructions.es),
       ca: toList(seed.instructions.ca),

@@ -84,6 +84,12 @@ export type Exercise = {
   complexity?: 1 | 2 | 3 | 4 | 5
   /** Ids de ejercicios alternativos equivalentes. */
   alternatives?: string[]
+  /**
+   * Id del ejercicio canónico del que este es una variante/duplicado
+   * documentado. Cuando existe, la biblioteca no lo muestra por separado, pero
+   * sigue resolviéndose por id/slug (rutinas y logs antiguos no se rompen).
+   */
+  duplicateOf?: string
   instructions: LocalizedList
   cues: LocalizedList
   commonMistakes: LocalizedList

@@ -116,6 +116,7 @@ export const multisportHipExercises = [
 
   defineExercise({
     id: 'ninety-ninety-hip-switch',
+    duplicateOf: 'hip-90-90-switch',
     name: {
       es: 'Cambio de cadera 90/90',
       ca: 'Canvi de maluc 90/90',
@@ -172,6 +173,7 @@ export const multisportHipExercises = [
 
   defineExercise({
     id: 'ninety-ninety-hip-lift-off',
+    duplicateOf: 'hip-90-90-lift-off',
     name: {
       es: 'Elevación 90/90',
       ca: 'Elevació 90/90',

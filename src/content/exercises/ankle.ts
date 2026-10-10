@@ -211,7 +211,7 @@ export const ankleExercises: Exercise[] = [
       en: ['Holding your breath.', 'Rounding the back.'],
     },
     regressions: [],
-    progressions: ['soleus-stretch'],
+    progressions: [],
     stopSignals: {
       es: ['Dolor agudo en el tendón de Aquiles.'],
       ca: ["Dolor agut al tendó d'Aquil·les."],

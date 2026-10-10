@@ -124,21 +124,28 @@ export function ExercisesPage() {
   const [impact, setImpact] = useState<AnyFilter<Impact>>('all')
   const [showMoreFilters, setShowMoreFilters] = useState(false)
 
-  const sportOptions = useMemo(
-    () => unique(exercises.flatMap((exercise) => exercise.sports)),
+  // La biblioteca oculta los duplicados documentados (`duplicateOf`); siguen
+  // resolviéndose por id/slug en rutinas, logs y detalle.
+  const library = useMemo(
+    () => exercises.filter((exercise) => !exercise.duplicateOf),
     [],
+  )
+
+  const sportOptions = useMemo(
+    () => unique(library.flatMap((exercise) => exercise.sports)),
+    [library],
   )
   const capacityOptions = useMemo(
-    () => unique(exercises.flatMap((exercise) => exercise.capacities ?? [])),
-    [],
+    () => unique(library.flatMap((exercise) => exercise.capacities ?? [])),
+    [library],
   )
   const actionOptions = useMemo(
-    () => unique(exercises.flatMap((exercise) => exercise.actions ?? [])),
-    [],
+    () => unique(library.flatMap((exercise) => exercise.actions ?? [])),
+    [library],
   )
   const phaseOptions = useMemo(
-    () => unique(exercises.flatMap((exercise) => exercise.phases ?? [])),
-    [],
+    () => unique(library.flatMap((exercise) => exercise.phases ?? [])),
+    [library],
   )
 
   const hasActiveFilter =
@@ -168,7 +175,7 @@ export function ExercisesPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return exercises.filter((exercise) => {
+    return library.filter((exercise) => {
       if (region !== 'all' && !exercise.regions.includes(region)) return false
       if (method !== 'all' && !exercise.methods.includes(method)) return false
       if (equipment !== 'all' && !exercise.equipment.includes(equipment)) {
@@ -198,6 +205,7 @@ export function ExercisesPage() {
       return true
     })
   }, [
+    library,
     query,
     region,
     method,
