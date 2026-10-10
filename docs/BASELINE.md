@@ -82,7 +82,7 @@ Integridad del registro de sesión (ADR 0023). La tabla de arriba es la línea b
 Fase 0; estos son los valores tras la Fase 1.
 
 - **Esquema Dexie:** v5 → **v6** (migración `006_session_integrity`, idempotente).
-- **Tests:** 39 ficheros / **226 tests** (antes 38 / 205).
+- **Tests:** 39 ficheros / **227 tests** (antes 38 / 205).
 - **Cobertura (dominio+aplicación):** 91,27 % st · 81,91 % ramas · 93,99 % fn ·
   95,05 % ln.
 - **Build:** 2427 módulos · vite 203 ms; `index-*.js` 504,91 kB (gzip 125,08).

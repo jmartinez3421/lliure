@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { RoutineItem } from '@/domain/routine/types'
 import {
+  abandon,
   advance,
   begin,
   buildSteps,
@@ -264,5 +265,13 @@ describe('player machine', () => {
     }
     const restored = restore(persisted, steps, 1_000, 1_000)
     expect(recordsOf(restored)).toHaveLength(1)
+  })
+
+  it('abandon keeps the accumulated records', () => {
+    const state = advance(begin(plan, 0), steps, 1_000)
+    const abandoned = abandon(state, 'user')
+    expect(abandoned.status).toBe('abandoned')
+    if (abandoned.status !== 'abandoned') return
+    expect(abandoned.records).toHaveLength(1)
   })
 })

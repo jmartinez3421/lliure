@@ -52,7 +52,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
 (2026-10-10, tras la Fase 1): **91,27 % sentencias / 81,91 % ramas / 93,99 % funciones /
-95,05 % líneas** (39 ficheros de test, 226 tests). Sin umbrales bloqueantes.
+95,05 % líneas** (39 ficheros de test, 227 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 
