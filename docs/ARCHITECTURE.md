@@ -206,6 +206,15 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
   `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
 
+## Analítica local (ADR 0033)
+
+- `AnalyticsProvider` (en `src/app/providers`) expone `{ consent, setConsent, track }` por
+  contexto; lee el consentimiento de los ajustes (off por defecto) y persiste eventos
+  **saneados** en `analyticsEvents` (esquema Dexie **v11**) tras `AnalyticsRepository`.
+- `useAnalytics` devuelve `track` del contexto (no-op sin proveedor). Sin estado de módulo.
+- Agregados puros (`summarizeAnalytics`) y **informe de diagnóstico** (`buildDiagnosticReport`)
+  sin datos personales; se ven/exportan/borran en `/data`.
+
 ## Gestión de datos (ADR 0032)
 
 - **Pantalla** `/data` (enlazada desde Perfil): exportar JSON/CSV, previsualizar e importar

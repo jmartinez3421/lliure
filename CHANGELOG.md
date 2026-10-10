@@ -4,6 +4,13 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Analítica local y observabilidad** (ADR 0033): `AnalyticsProvider` inyectable sin estado
+  de módulo (consentimiento **off por defecto**); eventos mínimos persistidos y **saneados**
+  en `analyticsEvents` (esquema Dexie **v11**) solo con consentimiento; **vista local** en
+  `/data` (elegidos/completados/abandonados, sustituciones, utilidad) con **exportar** y
+  **borrar**; **informe de diagnóstico** sin datos personales. Sin proveedor, la app funciona
+  igual (no-op).
+
 - **Gestión y portabilidad de datos** (ADR 0032): pantalla **Datos y privacidad** (`/data`)
   para exportar (JSON y CSV de sesiones/evaluaciones), **previsualizar e importar**
   (reemplazar o **fusionar**), **borrar por categoría**, **reset total** y ver uso/versión. El

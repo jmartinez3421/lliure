@@ -210,3 +210,15 @@ Gestión y portabilidad de datos (ADR 0032). Sin cambios de esquema (export sche
   `reminders`; se valida antes de escribir; un archivo corrupto no modifica la base; fusionar
   dos veces no duplica. `toAppSettings` conserva todos los campos.
 - **Pendiente:** fixtures de backup por versión (v1/v2) como archivos y validación por fila.
+
+## Actualización — Fase 11 (2026-10-10)
+
+Analítica local y observabilidad (ADR 0033).
+
+- **Esquema Dexie:** v10 → **v11** (migración `011_analytics`, tabla `analyticsEvents`).
+- **Tests:** 46 ficheros / **292 tests** (antes 46 / 290).
+- **Cobertura (dominio+aplicación):** 91,54 % st · 81,01 % ramas · 94,5 % fn · 95,2 % ln.
+- **Analítica:** `AnalyticsProvider` inyectable sin estado de módulo (consentimiento off por
+  defecto); eventos saneados persistidos solo con consentimiento; vista local en `/data` con
+  exportar/borrar; informe de diagnóstico sin datos personales. Sin proveedor, no-op.
+- **Pendiente:** logging técnico con niveles/redacción y vista de evolución temporal.
