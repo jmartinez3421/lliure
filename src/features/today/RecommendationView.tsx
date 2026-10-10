@@ -2,6 +2,7 @@ import { Button, Card } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SafetyBanner } from '@/components/feedback/SafetyBanner'
+import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { exercisesById } from '@/content'
 import {
@@ -44,6 +45,8 @@ export function RecommendationView({
   const [showReasons, setShowReasons] = useState(false)
   const [showAlternatives, setShowAlternatives] = useState(false)
   const [showChanges, setShowChanges] = useState(false)
+  const [showAllExercises, setShowAllExercises] = useState(false)
+  const [openExerciseId, setOpenExerciseId] = useState<string | null>(null)
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const primary = recommendation.primary
 
@@ -76,6 +79,7 @@ export function RecommendationView({
     (item) => item.kind === 'exercise',
   )
   const previewItems = exerciseItems.slice(0, PREVIEW_LIMIT)
+  const visibleItems = showAllExercises ? exerciseItems : previewItems
   const topReasons = recommendation.reasons.slice(0, 3)
 
   return (
@@ -126,21 +130,33 @@ export function RecommendationView({
               </ul>
             ) : null}
 
-            {previewItems.length > 0 ? (
+            {visibleItems.length > 0 ? (
               <ul className="flex flex-col gap-2">
-                {previewItems.map((item) => {
+                {visibleItems.map((item) => {
                   const exercise = exercisesById.get(item.exerciseId)
+                  const name = exercise
+                    ? localize(exercise.name, locale)
+                    : item.exerciseId
                   return (
                     <li
                       key={item.exerciseId}
                       className="flex items-start justify-between gap-3 text-sm"
                     >
                       <span className="min-w-0">
-                        <span className="block truncate text-foreground">
-                          {exercise
-                            ? localize(exercise.name, locale)
-                            : item.exerciseId}
-                        </span>
+                        {exercise ? (
+                          <button
+                            type="button"
+                            onClick={() => setOpenExerciseId(item.exerciseId)}
+                            aria-label={t('exercises.dialog.open', { name })}
+                            className="block max-w-full truncate rounded-sm text-left text-foreground decoration-dotted underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+                          >
+                            {name}
+                          </button>
+                        ) : (
+                          <span className="block truncate text-foreground">
+                            {name}
+                          </span>
+                        )}
                         {exercise ? (
                           <span className="block truncate text-xs text-muted">
                             {localize(exercise.summary, locale)}
@@ -154,6 +170,21 @@ export function RecommendationView({
                   )
                 })}
               </ul>
+            ) : null}
+
+            {exerciseItems.length > PREVIEW_LIMIT ? (
+              <Button
+                size="sm"
+                variant="tertiary"
+                className="self-start"
+                onPress={() => setShowAllExercises((current) => !current)}
+              >
+                {showAllExercises
+                  ? t('recommendation.showLess')
+                  : t('recommendation.showAll', {
+                      count: exerciseItems.length,
+                    })}
+              </Button>
             ) : null}
 
             {onStart ? (
@@ -316,6 +347,11 @@ export function RecommendationView({
           ))}
         </ul>
       ) : null}
+
+      <ExerciseInstructionsDialog
+        exerciseId={openExerciseId}
+        onClose={() => setOpenExerciseId(null)}
+      />
     </div>
   )
 }

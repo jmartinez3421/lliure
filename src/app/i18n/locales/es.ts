@@ -585,6 +585,8 @@ export const es: Translations = {
       excluded: 'Ahora se excluye',
     },
     exercises: '{{count}} ejercicios',
+    showAll: 'Ver todos los ejercicios ({{count}})',
+    showLess: 'Ver solo los primeros',
     trace: {
       sportDemand: 'Encaja con la demanda de tus deportes.',
       nextSession: 'Prepara la próxima sesión.',
@@ -703,6 +705,10 @@ export const es: Translations = {
       progressions: 'Más difícil',
       alternatives: 'Alternativas',
       evidence: 'Evidencia',
+    },
+    dialog: {
+      close: 'Cerrar',
+      open: 'Ver instrucciones de {{name}}',
     },
     resources: {
       title: 'Recursos',

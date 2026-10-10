@@ -128,6 +128,25 @@ describe('today check-in', () => {
     ).toBeInTheDocument()
   })
 
+  it('opens the exercise instructions from the routine summary', async () => {
+    await renderToday()
+    await screen.findByText('Check-in rápido')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Obtener recomendación' }),
+    )
+    await screen.findByRole('button', { name: 'Iniciar rutina' })
+
+    const exerciseButtons = await screen.findAllByRole('button', {
+      name: /^Ver instrucciones de /,
+    })
+    expect(exerciseButtons.length).toBeGreaterThan(0)
+    await userEvent.click(exerciseButtons[0])
+
+    // Se abre el diálogo con las instrucciones del ejercicio.
+    expect(await screen.findByText('Instrucciones')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Cerrar' })).toBeInTheDocument()
+  })
+
   it('lets you recalculate the routine with a confirmation', async () => {
     await renderToday()
     await screen.findByText('Check-in rápido')

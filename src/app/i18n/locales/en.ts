@@ -579,6 +579,8 @@ export const en = {
       excluded: 'Now excluded',
     },
     exercises: '{{count}} exercises',
+    showAll: 'Show all exercises ({{count}})',
+    showLess: 'Show first only',
     trace: {
       sportDemand: 'Fits your sports demands.',
       nextSession: 'Prepares the next session.',
@@ -697,6 +699,10 @@ export const en = {
       progressions: 'Harder',
       alternatives: 'Alternatives',
       evidence: 'Evidence',
+    },
+    dialog: {
+      close: 'Close',
+      open: 'See instructions for {{name}}',
     },
     resources: {
       title: 'Resources',

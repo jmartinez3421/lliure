@@ -1,6 +1,7 @@
 import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
+import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -27,6 +28,7 @@ export function RoutineDetailPage() {
   const needsLoad = Boolean(id && repositories)
   const [loaded, setLoaded] = useState(!needsLoad)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [openExerciseId, setOpenExerciseId] = useState<string | null>(null)
 
   useEffect(() => {
     if (!needsLoad || !repositories || !id) return
@@ -135,16 +137,26 @@ export function RoutineDetailPage() {
                 )
               }
               const exercise = exercisesById.get(item.exerciseId)
+              const name = exercise
+                ? localize(exercise.name, locale)
+                : item.exerciseId
               return (
                 <li
                   key={`${index}-${item.exerciseId}`}
                   className="flex justify-between gap-3"
                 >
-                  <span>
-                    {exercise
-                      ? localize(exercise.name, locale)
-                      : item.exerciseId}
-                  </span>
+                  {exercise ? (
+                    <button
+                      type="button"
+                      onClick={() => setOpenExerciseId(item.exerciseId)}
+                      aria-label={t('exercises.dialog.open', { name })}
+                      className="min-w-0 text-left decoration-dotted underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+                    >
+                      {name}
+                    </button>
+                  ) : (
+                    <span>{name}</span>
+                  )}
                   <span className="shrink-0 text-muted">
                     {formatPrescription(item.prescription, t)}
                   </span>
@@ -200,6 +212,11 @@ export function RoutineDetailPage() {
           </>
         ) : null}
       </div>
+
+      <ExerciseInstructionsDialog
+        exerciseId={openExerciseId}
+        onClose={() => setOpenExerciseId(null)}
+      />
     </section>
   )
 }

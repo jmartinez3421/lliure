@@ -585,6 +585,8 @@ export const ca: Translations = {
       excluded: "Ara s'exclou",
     },
     exercises: '{{count}} exercicis',
+    showAll: 'Veure tots els exercicis ({{count}})',
+    showLess: 'Veure només els primers',
     trace: {
       sportDemand: 'Encaixa amb la demanda dels teus esports.',
       nextSession: 'Prepara la propera sessió.',
@@ -703,6 +705,10 @@ export const ca: Translations = {
       progressions: 'Més difícil',
       alternatives: 'Alternatives',
       evidence: 'Evidència',
+    },
+    dialog: {
+      close: 'Tanca',
+      open: 'Veure instruccions de {{name}}',
     },
     resources: {
       title: 'Recursos',

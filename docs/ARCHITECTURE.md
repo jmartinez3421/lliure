@@ -291,6 +291,10 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - La ejecución de cualquier fuente (Hoy, ejercicio, rutina) pasa por
   `useStartSession()`/`buildPlayerPlan`; la duración, por `estimateRoutineMinutes`; y el
   formato de dosis, por `formatPrescription`. No dupliques esa lógica (ADR 0014).
+- En los **resúmenes de rutina** (Hoy y `/routines/:id`) cada ejercicio es pulsable y abre
+  `ExerciseInstructionsDialog` (HeroUI `Modal` controlado con `useOverlayState`) con las
+  instrucciones; el contenido se comparte con la ficha en `ExerciseInstructions`
+  (`components/ui/`).
 
 ## Progreso
 

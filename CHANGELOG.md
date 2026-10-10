@@ -4,6 +4,12 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Instrucciones a un toque**: en los resúmenes de rutina (**Hoy** y detalle de rutina) cada
+  ejercicio es **pulsable** y abre un **diálogo** con sus instrucciones, claves, errores
+  frecuentes y señales de parada sin salir de la pantalla; en Hoy, además, **«Ver todos»**
+  despliega la rutina completa. Componente reutilizable
+  (`components/ui/ExerciseInstructions` + `ExerciseInstructionsDialog`).
+
 - **Más sensibilidad y cambios visibles**: la recomendación responde a más señales del
   check-in — la **rigidez general** ahora prioriza movilidad/estiramiento (antes no influía) y
   la **fatiga** modera la sesión desde el nivel 4 (política recom. v3.2.0, seguridad v1.1.0) —

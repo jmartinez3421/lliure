@@ -1,38 +1,14 @@
 import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { exercises } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
 import type { SupportedLocale } from '@/domain/shared/locales'
-import { localize, localizeList } from '@/domain/shared/localized'
+import { localize } from '@/domain/shared/localized'
 import { useFavorites } from '@/hooks/useFavorites'
 import { formatPrescription } from '@/lib/prescription'
-
-function ListBlock({
-  title,
-  items,
-  ordered,
-}: {
-  title: string
-  items: string[]
-  ordered?: boolean
-}) {
-  if (items.length === 0) return null
-  const ListTag = ordered ? 'ol' : 'ul'
-  return (
-    <div>
-      <h2 className="text-sm font-medium">{title}</h2>
-      <ListTag
-        className={`mt-1 pl-5 text-sm text-muted ${ordered ? 'list-decimal' : 'list-disc'}`}
-      >
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ListTag>
-    </div>
-  )
-}
 
 function RelatedLinks({
   title,
@@ -134,23 +110,7 @@ export function ExerciseDetailPage() {
         ))}
       </div>
 
-      <ListBlock
-        title={t('exercises.detail.instructions')}
-        items={localizeList(exercise.instructions, relatedLocale)}
-        ordered
-      />
-      <ListBlock
-        title={t('exercises.detail.cues')}
-        items={localizeList(exercise.cues, relatedLocale)}
-      />
-      <ListBlock
-        title={t('exercises.detail.mistakes')}
-        items={localizeList(exercise.commonMistakes, relatedLocale)}
-      />
-      <ListBlock
-        title={t('exercises.detail.stopSignals')}
-        items={localizeList(exercise.stopSignals, relatedLocale)}
-      />
+      <ExerciseInstructions exercise={exercise} locale={relatedLocale} />
 
       <Card>
         <Card.Header>
