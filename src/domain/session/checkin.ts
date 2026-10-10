@@ -1,4 +1,4 @@
-import type { DailyCheckIn } from './types'
+import type { ActivityKind, DailyCheckIn } from './types'
 
 /**
  * El check-in usa una escala 1–5 (más amable que 0–10). El dominio de
@@ -35,6 +35,39 @@ export function dailyCheckIns(checkIns: DailyCheckIn[]): DailyCheckIn[] {
     byDay.set(dayKey(new Date(checkIn.createdAt)), checkIn)
   }
   return [...byDay.values()]
+}
+
+/** Minutos por defecto hasta la actividad cuando no hay check-in real. */
+export const BASELINE_ACTIVITY_MINUTES = 240
+
+/**
+ * Check-in neutro (sin dolor/fatiga) con el contexto disponible. Único punto
+ * para que Hoy y el planificador diario no dupliquen la construcción.
+ */
+export function baselineCheckIn(input: {
+  id: string
+  createdAt: string
+  availableMinutes: number
+  activity?: ActivityKind
+  startsInMinutes?: number
+}): DailyCheckIn {
+  return {
+    id: input.id,
+    createdAt: input.createdAt,
+    stiffness: 0,
+    fatigue: 0,
+    pain: 0,
+    painRegions: [],
+    domsRegions: [],
+    redFlags: [],
+    availableMinutes: input.availableMinutes,
+    nextActivity: input.activity
+      ? {
+          kind: input.activity,
+          startsInMinutes: input.startsInMinutes ?? BASELINE_ACTIVITY_MINUTES,
+        }
+      : undefined,
+  }
 }
 
 /** Último check-in registrado en un día concreto. */

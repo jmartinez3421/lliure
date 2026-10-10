@@ -1,3 +1,5 @@
+import type { SeasonPhase, SportLevel } from '../sports/types'
+
 export type RecommendationPolicy = {
   version: string
   /** Minutos por debajo de los cuales una actividad se considera inminente. */
@@ -29,6 +31,46 @@ export type RecommendationPolicy = {
   lowEnergyLevel: number
   /** Recuperación percibida (1–5) igual o por debajo de la cual se modera. */
   lowRecoveryLevel: number
+  /** Nº máximo de regiones objetivo derivadas de un deporte. */
+  topRegionsLimit: number
+  /** Umbral de demanda para considerar una región objetivo. */
+  topRegionsThreshold: number
+  /** Tope de minutos cuando hay una actividad de alta intensidad inminente. */
+  imminentTargetMinutes: number
+  /** Tope de minutos en día doble. */
+  doubleDayTargetMinutes: number
+  /** Tope de minutos en sesión de noche. */
+  nightTargetMinutes: number
+  /** Segundos mínimos por ejercicio en la rutina generada. */
+  minExerciseSeconds: number
+  /** Margen máximo por encima del objetivo antes de cortar (fracción). */
+  routineOverflowFactor: number
+  /** Fracción del objetivo que debe cubrirse para cerrar la rutina. */
+  routineFillFactor: number
+  /** Peso de la rigidez regional en el scoring. */
+  stiffnessScoreWeight: number
+  /** Peso de las agujetas regionales en el scoring. */
+  sorenessScoreWeight: number
+  /** Agujetas (0–1) a partir de las cuales penaliza cargar la zona. */
+  sorenessHeavyThreshold: number
+  /** Penalización por cargar una zona con agujetas altas. */
+  sorenessHeavyPenalty: number
+  /** Minutos entre alternativas respecto a la principal. */
+  alternativeMinutesStep: number
+  /** Ventana (días) para analizar tolerancia histórica. */
+  toleranceWindowDays: number
+  /** Muestras mínimas para marcar un ejercicio como poco tolerado. */
+  toleranceMinSamples: number
+  /** Proporción de saltos a partir de la cual un ejercicio se evita. */
+  toleranceSkipThreshold: number
+  /** Penalización en el scoring a un ejercicio poco tolerado. */
+  dislikedExercisePenalty: number
+  /** Factor de volumen por nivel del deporte principal. */
+  levelVolumeFactors: Record<SportLevel, number>
+  /** Factor de volumen por fase de temporada del deporte principal. */
+  seasonVolumeFactors: Record<SeasonPhase, number>
+  /** Si se adjunta la traza de scoring (explicabilidad). */
+  includeTrace: boolean
 }
 
 /**
@@ -36,7 +78,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '2.1.0',
+  version: '3.0.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -53,4 +95,29 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   trendFatigueThreshold: 6,
   lowEnergyLevel: 2,
   lowRecoveryLevel: 2,
+  topRegionsLimit: 4,
+  topRegionsThreshold: 0.4,
+  imminentTargetMinutes: 10,
+  doubleDayTargetMinutes: 8,
+  nightTargetMinutes: 10,
+  minExerciseSeconds: 90,
+  routineOverflowFactor: 1.15,
+  routineFillFactor: 0.9,
+  stiffnessScoreWeight: 0.4,
+  sorenessScoreWeight: 0.6,
+  sorenessHeavyThreshold: 0.8,
+  sorenessHeavyPenalty: 0.4,
+  alternativeMinutesStep: 3,
+  toleranceWindowDays: 30,
+  toleranceMinSamples: 2,
+  toleranceSkipThreshold: 0.5,
+  dislikedExercisePenalty: 0.5,
+  levelVolumeFactors: { beginner: 0.85, intermediate: 1, advanced: 1.15 },
+  seasonVolumeFactors: {
+    off: 1,
+    'pre-season': 1.1,
+    'in-season': 0.9,
+    recovery: 0.7,
+  },
+  includeTrace: true,
 }

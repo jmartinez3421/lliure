@@ -27,6 +27,37 @@ export type ExcludedMethod = {
   reasonKey: string
 }
 
+/** Señal del motor que contribuye al scoring de un ejercicio. */
+export type RecommendationSignal =
+  | 'sportDemand'
+  | 'nextSession'
+  | 'userNeed'
+  | 'goal'
+  | 'phase'
+  | 'preference'
+  | 'novelty'
+  | 'equipment'
+  | 'stiffness'
+  | 'soreness'
+  | 'tolerance'
+
+export type ScoreContribution = {
+  signal: RecommendationSignal
+  delta: number
+  /** Clave i18n del motivo (el dominio nunca devuelve texto traducido). */
+  reasonKey: string
+  evidenceLevel: 'strong' | 'moderate' | 'limited' | 'expert-consensus'
+}
+
+/** Traza explicable de un candidato (no se muestran números al usuario). */
+export type CandidateTrace = {
+  exerciseId: string
+  eligible: boolean
+  exclusionReasons: string[]
+  contributions: ScoreContribution[]
+  finalScore: number
+}
+
 export type Recommendation = {
   status: RecommendationStatus
   primary?: GeneratedRoutine
@@ -34,6 +65,8 @@ export type Recommendation = {
   reasons: RecommendationReason[]
   excludedMethods: ExcludedMethod[]
   safetyMessageKey?: string
+  /** Traza de scoring por candidato (explicabilidad). Opcional. */
+  trace?: CandidateTrace[]
 }
 
 export type RecommendationCatalog = {

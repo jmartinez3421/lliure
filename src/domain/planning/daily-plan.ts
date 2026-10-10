@@ -7,7 +7,8 @@ import type {
   Recommendation,
 } from '../recommendation/types'
 import type { RoutineItem } from '../routine/types'
-import type { ActivityKind, DailyCheckIn, SessionLog } from '../session/types'
+import { baselineCheckIn } from '../session/checkin'
+import type { ActivityKind, SessionLog } from '../session/types'
 import { getSport, sportCatalog } from '../sports'
 
 export type PlannedRoutine = {
@@ -76,20 +77,13 @@ export function planDay(input: DailyPlanInput): DailyPlan {
     activity: ActivityKind | undefined,
     suffix: string,
   ): Recommendation => {
-    const checkIn: DailyCheckIn = {
+    const checkIn = baselineCheckIn({
       id: `plan-${suffix}`,
       createdAt: now.toISOString(),
-      stiffness: 0,
-      fatigue: 0,
-      pain: 0,
-      painRegions: [],
-      domsRegions: [],
-      redFlags: [],
-      nextActivity: activity
-        ? { kind: activity, startsInMinutes: 240 }
-        : undefined,
       availableMinutes: profile.preferredSessionMinutes,
-    }
+      activity,
+      startsInMinutes: 240,
+    })
     // En descanso priorizamos recuperación/movilidad general.
     const planProfile: UserProfile =
       activity === undefined

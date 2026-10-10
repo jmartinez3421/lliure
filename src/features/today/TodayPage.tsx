@@ -12,7 +12,11 @@ import type { Restriction, Weekday, WeeklyPlan } from '@/domain/profile/types'
 import { generateRecommendation } from '@/domain/recommendation/engine'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
 import type { Recommendation } from '@/domain/recommendation/types'
-import { checkInForDay } from '@/domain/session/checkin'
+import {
+  BASELINE_ACTIVITY_MINUTES,
+  baselineCheckIn,
+  checkInForDay,
+} from '@/domain/session/checkin'
 import type {
   ActivityKind,
   DailyCheckIn,
@@ -38,8 +42,6 @@ const WEEKDAY_BY_INDEX: Weekday[] = [
 ]
 
 const BASELINE_CHECKIN_ID = 'home-baseline'
-/** Minutos hasta la sesión programada cuando no hay check-in (no inminente). */
-const BASELINE_ACTIVITY_MINUTES = 240
 
 /**
  * Construye el check-in efectivo del home. Si el usuario ya hizo check-in, se
@@ -64,18 +66,13 @@ function buildEffectiveCheckIn(
       : { ...todayCheckIn, nextActivity: activity }
   }
 
-  return {
+  return baselineCheckIn({
     id: BASELINE_CHECKIN_ID,
     createdAt: now.toISOString(),
-    stiffness: 0,
-    fatigue: 0,
-    pain: 0,
-    painRegions: [],
-    domsRegions: [],
-    redFlags: [],
     availableMinutes,
-    nextActivity: activity,
-  }
+    activity: firstActivity,
+    startsInMinutes: BASELINE_ACTIVITY_MINUTES,
+  })
 }
 
 export function TodayPage() {
