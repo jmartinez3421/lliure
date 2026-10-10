@@ -2,7 +2,7 @@
 
 Todas las versiones relevantes de Lliure.
 
-## No publicado
+## No publicado (camino a 1.2.0)
 
 - **Respiración guiada**: nueva sección con tres modos fijos (**box breathing**,
   **4-7-8** y **respiración de relajación**) y un modo **personalizable** con
@@ -10,6 +10,27 @@ Todas las versiones relevantes de Lliure.
   progreso, animación, háptica/sonido), guarda sesiones completas o parciales
   (tipo, preset, fecha, minutos y ciclos) en el esquema Dexie **v5** y muestra
   una gráfica de minutos por día navegable por **7/30/90 días e histórico**.
+
+## 1.1.0 — 2026-10-09
+
+**Multideporte.** La app pasa de estar centrada en CrossFit, kickboxing, MMA y
+montaña a un catálogo dirigido por datos de **~36 deportes**.
+
+Incluye:
+
+- **Catálogo de deportes** (`src/domain/sports/catalog.ts`) con demandas por
+  región y capacidad, acciones dominantes, tipos de sesión, señales de carga,
+  prioridades y reglas previas; añadir un deporte no toca el motor.
+- **Selección multideporte** (`UserSportProfile[]`) con prioridad, nivel,
+  frecuencia, días, temporada, lado dominante y próxima sesión; fusión ponderada
+  de demandas y **migración idempotente** del perfil V1 (esquema Dexie **v4**).
+- **Motor multideporte** con scoring configurable (`weights.ts`), contexto de
+  recomendación con readiness regional (rigidez/agujetas) y banderas de dolor
+  tipadas, y planes universales y por familia.
+- **Progresión** de una sola variable con respuesta diferida a 24 h.
+- **Analítica local opt-in** sin datos sensibles (ADR 0021).
+- **Contenido ampliado** a **94 ejercicios**, **40 rutinas** y **11 evaluaciones**
+  (validado en build; antes 40/13/9).
 
 ## 1.0.0 — 2026-10-09
 

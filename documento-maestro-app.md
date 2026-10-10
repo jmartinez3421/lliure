@@ -15,6 +15,10 @@
 >
 > **Verificación de base:** `bun run content:validate` → *"Contenido v1.2.0: 94 ejercicios,
 > 40 rutinas, 11 evaluaciones. 0 errores, 0 avisos."*
+>
+> **Nota (Fase 0, 2026-10-10):** este documento es la instantánea de la auditoría inicial.
+> Las cifras de cobertura y de nº de tests se corrigieron y se mantienen actualizadas en
+> [`docs/BASELINE.md`](docs/BASELINE.md).
 
 ---
 

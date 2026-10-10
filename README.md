@@ -15,13 +15,13 @@ contenido y de las decisiones funcionales.
 ## Estado — 1.1.0 (multideporte)
 
 - **Fase 0 — Auditoría**: completada.
-- **Fase 1 — Bootstrap**: completada. Shell oscuro, navegación de 5 secciones, routing,
+- **Fase 1 — Bootstrap**: completada. Shell oscuro, navegación de 6 secciones, routing,
   i18n (es/ca/en), tests y plataforma Android.
 - **Fase 2 — Dominio y contenido**: completada. Dominio tipado (`strict`), política de
   seguridad, ejercicios/rutinas/evaluaciones validados en build y biblioteca respaldada
   por contenido.
 - **Fase 3 — Persistencia**: completada. Puertos de repositorio, adaptador Dexie,
-  migraciones forward-only y export/import JSON con backup (esquema v4).
+  migraciones forward-only y export/import JSON con backup (esquema Dexie v5).
 - **Fase 4 — Onboarding**: completada. Wizard editable y prefillable, selección
   multideporte con búsqueda y familias, validación por paso y plan inicial explicable.
 - **Fase 5 — Hoy/recomendador**: completada. Check-in rápido, semáforo de seguridad y
@@ -91,6 +91,8 @@ Español (`es`, por defecto), catalán (`ca`) e inglés (`en`). La elección se 
 - [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) — cómo editar y validar el contenido.
 - [`docs/TESTING.md`](docs/TESTING.md) — cómo se ejecutan y organizan los tests.
 - [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md) — build y firma Android.
+- [`docs/BASELINE.md`](docs/BASELINE.md) — línea base reproducible y matriz de estado por módulo.
+- [`docs/PRODUCT_KPIS.md`](docs/PRODUCT_KPIS.md) — KPIs locales y éxito del recomendador.
 - [`docs/adr/`](docs/adr/) — decisiones de arquitectura (ADR).
 
 ## Plan de fases

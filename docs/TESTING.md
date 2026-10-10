@@ -48,8 +48,9 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 
 ## Cobertura
 
-`bun run test:coverage` (V8) sobre `src/domain` y `src/application`; en 1.0.0 ~86 % sentencias
-/~90 % líneas /~76 % ramas. Sin umbrales bloqueantes.
+`bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
+(2026-10-10): **91,36 % sentencias / 81,91 % ramas / 93,33 % funciones / 94,59 % líneas**
+(38 ficheros de test, 205 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 
@@ -60,8 +61,15 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - Pendiente: prueba en emulador (API 24 y actual) y dispositivo físico; icono/splash
   personalizados; keystore de release.
 
+## Fixtures
+
+- `src/tests/fixtures/` contiene factorías deterministas y anonimizadas para construir
+  escenarios (perfil nuevo, multideporte, poco tiempo, dolor, fatiga, restricción regional,
+  doble sesión, descanso e histórico largo), además de un catálogo mínimo de prueba.
+- No se importan desde código de producción; solo desde tests.
+
 ## Pendiente
 
-- E2E con Playwright (`test:e2e`) se añadirá en la fase de calidad end-to-end.
-- Validación de contenido (`content:validate`) llega con el contenido en la Fase 2.
-- Pruebas nativas en emulador Android (API 24 y actual) en la Fase 10.
+- **E2E**: decisión de la Fase 0 → se usará **Vitest Browser Mode** (no Playwright), para
+  reutilizar el runner ya presente. Implementación diferida; aún no hay script `test:e2e`.
+- Pruebas nativas en emulador Android (API 24 y actual) y en dispositivo físico.

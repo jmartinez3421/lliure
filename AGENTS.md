@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Lliure 1.0.0** — app de movilidad/estiramientos (Vite + React 19 + TypeScript) para CrossFit, kickboxing y MMA. Mobile-first, offline-first, Android vía Capacitor. MVP completo (Fases 0–11): shell + i18n (es/ca/en), dominio tipado `strict`, contenido validado (40 ejercicios, 13 rutinas, 9 evaluaciones), persistencia Dexie con export/import, onboarding, recomendador determinista, reproductor con sesión activa restaurable, biblioteca/rutinas con constructor, progreso con métricas derivadas, recordatorios locales, calidad nativa (APK/AAB) y endurecimiento (axe, cobertura, lenguaje).
+**Lliure 1.1.0** — app de movilidad/estiramientos **multideporte** (Vite + React 19 + TypeScript) para fuerza, resistencia, equipo, raqueta, combate, montaña y más. Mobile-first, offline-first, Android vía Capacitor. MVP completo (Fases 0–13): shell + i18n (es/ca/en), dominio tipado `strict`, contenido validado (**94 ejercicios, 40 rutinas, 11 evaluaciones**), persistencia Dexie **v5** con export/import, onboarding, recomendador determinista multideporte, reproductor con sesión activa restaurable, biblioteca/rutinas con constructor, respiración guiada, progreso con métricas derivadas, recordatorios locales, calidad nativa (APK/AAB) y endurecimiento (axe, cobertura, lenguaje).
 
 ## Commands
 
