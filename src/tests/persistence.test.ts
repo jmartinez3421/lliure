@@ -179,6 +179,7 @@ describe('persistence', () => {
       '008_program_enrollment',
       '009_weekly_goal',
       '010_active_breathing',
+      '011_analytics',
     ])
 
     const content = await db.meta.get('contentVersion')
@@ -230,6 +231,20 @@ describe('persistence', () => {
     expect(await repositories.program.get()).toEqual(enrollment)
     await repositories.program.clear()
     expect(await repositories.program.get()).toBeUndefined()
+  })
+
+  it('stores analytics events', async () => {
+    const repositories = createRepositories(freshDb())
+    expect(await repositories.analytics.list()).toHaveLength(0)
+    await repositories.analytics.add({
+      id: 'a1',
+      name: 'reason_opened',
+      at: '2026-01-01T00:00:00.000Z',
+      event: { name: 'reason_opened' },
+    })
+    expect(await repositories.analytics.list()).toHaveLength(1)
+    await repositories.analytics.clear()
+    expect(await repositories.analytics.list()).toHaveLength(0)
   })
 
   it('stores the active breathing snapshot', async () => {
