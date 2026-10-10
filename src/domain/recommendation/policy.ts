@@ -25,6 +25,10 @@ export type RecommendationPolicy = {
   trendPainThreshold: number
   /** Fatiga media (0–10) a partir de la cual la tendencia es persistente. */
   trendFatigueThreshold: number
+  /** Energía percibida (1–5) igual o por debajo de la cual se modera la sesión. */
+  lowEnergyLevel: number
+  /** Recuperación percibida (1–5) igual o por debajo de la cual se modera. */
+  lowRecoveryLevel: number
 }
 
 /**
@@ -32,7 +36,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '2.0.0',
+  version: '2.1.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -47,4 +51,6 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   trendMinSamples: 3,
   trendPainThreshold: 3,
   trendFatigueThreshold: 6,
+  lowEnergyLevel: 2,
+  lowRecoveryLevel: 2,
 }

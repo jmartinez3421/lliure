@@ -8,6 +8,18 @@ export type BodyRegion =
   | 'neck'
   | 'full-body'
 
+/** Regiones corporales en orden canónico (arriba → abajo) para mapas y listas. */
+export const BODY_REGIONS: BodyRegion[] = [
+  'neck',
+  'shoulder-scapula',
+  'thoracic-spine',
+  'wrist-elbow',
+  'hip-adductors',
+  'knee',
+  'ankle-foot',
+  'full-body',
+]
+
 export type Method =
   | 'car'
   | 'dynamic'

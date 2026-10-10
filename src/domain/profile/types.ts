@@ -64,11 +64,18 @@ export type Reminder = {
   kind: ReminderKind
 }
 
+/** Cómo tratar una región restringida: evitar por completo o reducir carga. */
+export type RestrictionStrategy = 'avoid' | 'reduce'
+
 export type Restriction = {
   id: string
   region: BodyRegion
+  /** Motivo no clínico indicado por el usuario. */
   reason: string
+  /** Caducidad ISO; si falta, la restricción no caduca. */
   until?: string
+  /** `avoid` (por defecto) excluye la región; `reduce` limita métodos intensos. */
+  strategy?: RestrictionStrategy
 }
 
 export type FavoriteRefType = 'exercise' | 'routine'

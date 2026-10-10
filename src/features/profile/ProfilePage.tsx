@@ -15,6 +15,7 @@ import {
 import { useProfile } from '@/hooks/useProfile'
 import { setAnalyticsConsent } from '@/hooks/useAnalytics'
 import { RemindersSection } from './RemindersSection'
+import { RestrictionsSection } from './RestrictionsSection'
 
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
@@ -306,6 +307,7 @@ export function ProfilePage() {
         </Card>
       )}
 
+      <RestrictionsSection />
       <SettingsSection />
       <SetRestSection />
       <RemindersSection />

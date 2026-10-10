@@ -13,6 +13,10 @@ import {
   type RecommendationContext,
 } from './context'
 import {
+  activeRestrictions,
+  restrictionStrategy,
+} from '../profile/restrictions'
+import {
   combineSportDemands,
   deriveUserSportProfiles,
   sportCatalog as defaultSportCatalog,
@@ -515,10 +519,17 @@ export function generateRecommendation(
     }
   }
 
-  // 2b. Tendencia de los últimos días: modera aunque hoy sea verde.
+  // 2b. Tendencia de los últimos días y energía/recuperación: moderan aunque
+  // hoy el semáforo sea verde.
   const trend = analyzeCheckInTrend(recentCheckIns, now, checkIn.id, policy)
+  const lowReadiness =
+    (checkIn.energy ?? 3) <= policy.lowEnergyLevel ||
+    (checkIn.recovery ?? 3) <= policy.lowRecoveryLevel
   const cautious =
-    readiness === 'amber' || trend.persistentPain || trend.persistentFatigue
+    readiness === 'amber' ||
+    trend.persistentPain ||
+    trend.persistentFatigue ||
+    lowReadiness
 
   const activitySport = sportForActivity(sports, activity?.kind)
   const isCombat = isCombatSport(activitySport)
@@ -582,6 +593,7 @@ export function generateRecommendation(
       params: { days: trend.samples },
     })
   }
+  if (lowReadiness) reasons.push({ key: 'recommendation.reason.lowReadiness' })
   if (isDoubleDay) reasons.push({ key: 'recommendation.reason.doubleDay' })
 
   // 6. Un objetivo primario y, como mucho, uno secundario.
@@ -634,13 +646,34 @@ export function generateRecommendation(
     excluded.set('eccentric', 'recommendation.excludedReason.recentLoad')
   }
 
-  const restrictedRegions = new Set(restrictions.map((item) => item.region))
+  // Restricciones vigentes: `avoid` excluye la región; `reduce` solo limita los
+  // métodos que cargan mucho esa zona.
+  const activeRestrictionList = activeRestrictions(restrictions, now)
+  const avoidRegions = new Set(
+    activeRestrictionList
+      .filter((item) => restrictionStrategy(item) === 'avoid')
+      .map((item) => item.region),
+  )
+  const reduceRegions = new Set(
+    activeRestrictionList
+      .filter((item) => restrictionStrategy(item) === 'reduce')
+      .map((item) => item.region),
+  )
+  if (avoidRegions.size > 0 || reduceRegions.size > 0) {
+    reasons.push({ key: 'recommendation.reason.restriction' })
+  }
   const availableEquipment = new Set(profile.equipment)
 
   // 7. Filtrar por método, restricciones, equipo y tiempo; y puntuar.
   const isAllowed = (exercise: Exercise): boolean => {
     if (exercise.methods.some((method) => excluded.has(method))) return false
-    if (intersects(restrictedRegions, exercise.regions)) return false
+    if (intersects(avoidRegions, exercise.regions)) return false
+    if (
+      intersects(reduceRegions, exercise.regions) &&
+      exercise.methods.some((method) => HEAVY_LOCAL_METHODS.includes(method))
+    ) {
+      return false
+    }
     const required = exercise.equipment.filter((item) => item !== 'none')
     if (!required.every((item) => availableEquipment.has(item))) return false
     return true

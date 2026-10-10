@@ -17,7 +17,7 @@ import type {
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 6
+export const SCHEMA_VERSION = 7
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -30,6 +30,7 @@ export const MIGRATIONS = [
   '004_multisport_profile',
   '005_breathing',
   '006_session_integrity',
+  '007_restriction_strategy',
 ] as const
 
 export type SyncMeta = {
@@ -115,6 +116,19 @@ export class LliureDatabase extends Dexie {
             if (!session.completionConfidence) {
               session.completionConfidence = 'legacy-assumed'
             }
+          }),
+      )
+
+    // 007_restriction_strategy: rellena la estrategia por defecto (`avoid`) en
+    // las restricciones existentes. Idempotente.
+    this.version(7)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('restrictions')
+          .toCollection()
+          .modify((restriction: Restriction) => {
+            if (!restriction.strategy) restriction.strategy = 'avoid'
           }),
       )
   }
