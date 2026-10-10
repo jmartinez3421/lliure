@@ -206,6 +206,15 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
   `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
 
+## Gestión de datos (ADR 0032)
+
+- **Pantalla** `/data` (enlazada desde Perfil): exportar JSON/CSV, previsualizar e importar
+  (reemplazar/fusionar), borrar por categoría, reset total, uso/versión.
+- **Export** incluye `reminders`; `activeSessions`/`activeBreathing`/`meta` excluidos.
+- **Validación** (`validateImportBundle`) antes de escribir; import en **transacción**
+  (`replace` limpia; `merge` es idempotente por id). Tras importar, la pantalla recarga para
+  reconciliar recordatorios y sesión activa.
+
 ## Respiración integrada (ADR 0031)
 
 - **Sesión restaurable**: `PersistedBreathing` + `ActiveBreathingStore` + tabla

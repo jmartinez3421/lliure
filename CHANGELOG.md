@@ -4,6 +4,12 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Gestión y portabilidad de datos** (ADR 0032): pantalla **Datos y privacidad** (`/data`)
+  para exportar (JSON y CSV de sesiones/evaluaciones), **previsualizar e importar**
+  (reemplazar o **fusionar**), **borrar por categoría**, **reset total** y ver uso/versión. El
+  export incluye `reminders`; se valida **antes** de escribir (un archivo corrupto no toca la
+  base) y `toAppSettings` conserva todos los campos.
+
 - **Respiración integrada** (ADR 0031): la sesión de respiración se **restaura** tras
   background/cierre (esquema Dexie **v10**, `ActiveBreathingStore`); aviso de parada
   (mareo/molestia/falta de aire); **animación opcional** (se puede seguir con fase,

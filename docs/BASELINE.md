@@ -197,3 +197,16 @@ Respiración integrada (ADR 0031).
   (mareo/molestia/falta de aire); animación opcional.
 - **Pendiente:** propósitos explícitos por preset, recordatorios propios de respiración,
   export/import desde la UI y ritmos personalizados.
+
+## Actualización — Fase 10 (2026-10-10)
+
+Gestión y portabilidad de datos (ADR 0032). Sin cambios de esquema (export schema 2).
+
+- **Tests:** 46 ficheros / **290 tests** (antes 46 / 287).
+- **Cobertura (dominio+aplicación):** 91,47 % st · 80,82 % ramas · 94,44 % fn ·
+  95,13 % ln.
+- **Datos:** pantalla `/data` (exportar JSON/CSV, previsualizar e importar con
+  reemplazar/fusionar, borrar por categoría, reset total, uso/versión). El export incluye
+  `reminders`; se valida antes de escribir; un archivo corrupto no modifica la base; fusionar
+  dos veces no duplica. `toAppSettings` conserva todos los campos.
+- **Pendiente:** fixtures de backup por versión (v1/v2) como archivos y validación por fila.

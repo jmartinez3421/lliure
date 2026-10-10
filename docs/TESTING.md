@@ -52,7 +52,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/progress.test.tsx` — registrar/borrar una evaluación y borrar una sesión, comprobando que recalcula.
 - `src/tests/reminders.test.ts` — planificación pura (días/ids/tiempo inválido), reconciliación con scheduler falso (concedido/denegado/no soportado) y persistencia de recordatorios.
 - `src/tests/profile-reminders.test.tsx` — añadir un recordatorio desde Perfil sin permiso no rompe y queda guardado.
-- `src/tests/export-import.test.ts` — normalización de exports antiguos (rellena arrays), rechazo de app/versión ajena e import con backup.
+- `src/tests/export-import.test.ts` — normalización de exports antiguos (rellena arrays), rechazo de app/versión ajena, import con backup, **validación sin lanzar**, **archivo corrupto que no modifica la base** y **merge idempotente** (importar dos veces no duplica).
 - `src/tests/a11y.test.tsx` — axe sin violaciones en las pantallas clave (color-contrast desactivado en happy-dom).
 - `src/tests/content.test.ts` — incluye que el contenido vigente no tiene lenguaje prohibido y que se detecta.
 - `src/tests/number-input.test.tsx` — el input numérico deja vaciar el campo y escribir otro valor, y restaura el último válido al salir vacío.
@@ -61,8 +61,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 9): **92,12 % sentencias / 80,58 % ramas / 94,75 % funciones /
-95,88 % líneas** (46 ficheros de test, 287 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 10): **91,47 % sentencias / 80,82 % ramas / 94,44 % funciones /
+95,13 % líneas** (46 ficheros de test, 290 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 
