@@ -129,3 +129,17 @@ Higiene del catálogo (ADR 0026). Sin cambios de esquema (es contenido + validad
 - **Cobertura de metadatos** (en `docs/CATALOG.md`): capacidades/acciones/fases 54/94,
   complejidad 34/94, impacto 9/94, alternativas 0/94, media 0/94.
 - **Documentación autogenerada:** `docs/CATALOG.md` (protegida por test contra la deriva).
+
+## Actualización — Fase 5 (2026-10-10)
+
+Motor de recomendación v2 (ADR 0027). Sin cambios de esquema.
+
+- **Tests:** 44 ficheros / **262 tests** (antes 43 / 250).
+- **Cobertura (dominio+aplicación):** 92,6 % st · 82,06 % ramas · 95,25 % fn · 96,34 % ln.
+- **Motor:** política centralizada v3.0.0 (sin constantes dispersas); traza de scoring
+  (`CandidateTrace`); señales de nivel, temporada y tolerancia histórica; composición
+  ordenada por fase de sesión; duplicados documentados excluidos del pool; `planDay` y Hoy
+  comparten `baselineCheckIn`. Golden e invariantes en
+  `recommendation-invariants.test.ts`.
+- **Pendiente:** traza visible en UI, property-based con `fast-check`, diversidad/ancillas
+  y alternativas guiadas por objetivo.

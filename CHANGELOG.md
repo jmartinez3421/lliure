@@ -4,6 +4,13 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Motor de recomendación v2** (ADR 0027): política centralizada (v3.0.0) sin constantes
+  dispersas; pipeline explícito; señales de **nivel**, **temporada** y **tolerancia
+  histórica** (ejercicios saltados recurrentemente); **traza de scoring** explicable
+  (`CandidateTrace`) sin mostrar números; composición ordenada por fase de sesión; exclusión
+  de duplicados documentados; `planDay` y Hoy comparten `baselineCheckIn`. Golden e
+  invariantes (determinismo, sin duplicados, equipo, restricciones, duración) por test.
+
 - **Higiene del catálogo** (ADR 0026): duplicados documentados con `Exercise.duplicateOf`
   (ocultos en la biblioteca, resolubles por id/slug), validadores de grafo en `content:validate`
   (duplicados sin marcar, ciclos de progresión, colisión de alias) —que destaparon y corrigieron

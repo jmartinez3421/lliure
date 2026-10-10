@@ -128,6 +128,14 @@ catálogo inyectado, políticas versionadas (`DEFAULT_RECOMMENDATION_POLICY` +
 Cubierto por `src/tests/recommendation.test.ts`. La UI de Hoy (`features/today`) recoge
 el check-in y pinta el resultado; el reproductor consume los items.
 
+**Motor v2 (ADR 0027):** política centralizada **v3.0.0** (sin constantes dispersas);
+pipeline explícito (gates → objetivo → demanda → elegibilidad → scoring → dosificación →
+composición → alternativas → explicación); señales de **nivel**, **temporada** y
+**tolerancia histórica**; **traza** (`CandidateTrace`) con `contributions` por candidato;
+items ordenados por **fase de sesión**; duplicados documentados excluidos; `planDay` y Hoy
+comparten `baselineCheckIn`. Golden e invariantes en
+`src/tests/recommendation-invariants.test.ts`.
+
 ## Check-in y restricciones (ADR 0024)
 
 - **Check-in en dos niveles** (`features/today/CheckInForm.tsx`): rápido (dolor, fatiga,
