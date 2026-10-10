@@ -4,6 +4,12 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Más sensibilidad y cambios visibles**: la recomendación responde a más señales del
+  check-in — la **rigidez general** ahora prioriza movilidad/estiramiento (antes no influía) y
+  la **fatiga** modera la sesión desde el nivel 4 (política recom. v3.2.0, seguridad v1.1.0) —
+  y muestra, **bajo demanda** («Ver cambios»), qué cambió respecto al cálculo anterior: estado,
+  duración, ejercicios añadidos/quitados y métodos excluidos.
+
 - **Recalcular la rutina desde Hoy**: botón «Recalcular» con confirmación en la tarjeta de
   recomendación que relee el check-in y las sesiones y refresca la hora para volver a calcular
   la rutina principal con el estado más reciente.

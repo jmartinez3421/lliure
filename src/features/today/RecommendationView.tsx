@@ -4,6 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { SafetyBanner } from '@/components/feedback/SafetyBanner'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { exercisesById } from '@/content'
+import {
+  hasChanges,
+  type RecommendationChange,
+} from '@/domain/recommendation/diff'
 import type {
   GeneratedRoutine,
   Recommendation,
@@ -23,6 +27,8 @@ type RecommendationViewProps = {
   checkIn?: DailyCheckIn
   onAdjust?: () => void
   onRecalculate?: () => void
+  /** Cambios respecto al cálculo anterior (se muestran bajo demanda). */
+  changes?: RecommendationChange
 }
 
 export function RecommendationView({
@@ -31,13 +37,20 @@ export function RecommendationView({
   checkIn,
   onAdjust,
   onRecalculate,
+  changes,
 }: RecommendationViewProps) {
   const { t, i18n } = useTranslation()
   const track = useAnalytics()
   const [showReasons, setShowReasons] = useState(false)
   const [showAlternatives, setShowAlternatives] = useState(false)
+  const [showChanges, setShowChanges] = useState(false)
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const primary = recommendation.primary
+
+  function exerciseName(id: string): string {
+    const exercise = exercisesById.get(id)
+    return exercise ? localize(exercise.name, locale) : id
+  }
 
   const contextChips: string[] = []
   if (checkIn?.nextActivity && checkIn.nextActivity.kind !== 'rest') {
@@ -186,7 +199,62 @@ export function RecommendationView({
                   {t('recommendation.recalculate')}
                 </Button>
               ) : null}
+              {changes && hasChanges(changes) ? (
+                <Button
+                  size="sm"
+                  variant="tertiary"
+                  onPress={() => setShowChanges((current) => !current)}
+                >
+                  {showChanges
+                    ? t('recommendation.changes.hide')
+                    : t('recommendation.changes.show')}
+                </Button>
+              ) : null}
             </div>
+
+            {showChanges && changes ? (
+              <div className="flex flex-col gap-1 rounded-md bg-surface-secondary p-2 text-xs text-muted">
+                <p className="font-medium text-foreground">
+                  {t('recommendation.changes.title')}
+                </p>
+                {changes.status ? (
+                  <p>
+                    {t('recommendation.changes.status', {
+                      from: t(`recommendation.status.${changes.status.from}`),
+                      to: t(`recommendation.status.${changes.status.to}`),
+                    })}
+                  </p>
+                ) : null}
+                {changes.minutes ? (
+                  <p>
+                    {t('recommendation.changes.minutes', {
+                      from: changes.minutes.from,
+                      to: changes.minutes.to,
+                    })}
+                  </p>
+                ) : null}
+                {changes.added.length > 0 ? (
+                  <p>
+                    {t('recommendation.changes.added')}:{' '}
+                    {changes.added.map(exerciseName).join(', ')}
+                  </p>
+                ) : null}
+                {changes.removed.length > 0 ? (
+                  <p>
+                    {t('recommendation.changes.removed')}:{' '}
+                    {changes.removed.map(exerciseName).join(', ')}
+                  </p>
+                ) : null}
+                {changes.excluded.length > 0 ? (
+                  <p>
+                    {t('recommendation.changes.excluded')}:{' '}
+                    {changes.excluded
+                      .map((method) => t(`enums.methods.${method}`))
+                      .join(', ')}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
 
             {showReasons ? (
               <div className="flex flex-col gap-2 border-t border-border pt-2">

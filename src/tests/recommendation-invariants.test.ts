@@ -218,6 +218,20 @@ describe('recommendation invariants', () => {
     // La rutina sigue existiendo y usa varias regiones, no solo «no-foco».
     expect(exerciseIds(focused.primary).length).toBeGreaterThan(0)
   })
+
+  it('prioritises mobility when general stiffness is high', () => {
+    const result = run({ checkIn: { stiffness: 6 } })
+    expect(result.reasons.map((reason) => reason.key)).toContain(
+      'recommendation.reason.stiffness',
+    )
+    const entry = result.trace?.find((item) => item.exerciseId === 'cat-camel')
+    expect(
+      entry?.contributions.some(
+        (contribution) =>
+          contribution.signal === 'stiffness' && contribution.delta > 0,
+      ),
+    ).toBe(true)
+  })
 })
 
 describe('recommendation golden cases', () => {

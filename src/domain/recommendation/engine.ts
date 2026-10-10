@@ -460,7 +460,20 @@ type ScoreContext = {
   disliked: Set<string>
   /** Regiones ya cubiertas por el plan a largo plazo (a complementar). */
   focusRegions: Set<BodyRegion>
+  /** Rigidez general normalizada (0–1); 0 si está por debajo del umbral. */
+  globalStiffness: number
 }
+
+/** Métodos que movilizan/estiramiento y ayudan con la rigidez general. */
+const MOBILITY_METHODS: Method[] = [
+  'static',
+  'dynamic',
+  'loaded-rom',
+  'loaded-stretch',
+  'car',
+  'foam-rolling',
+  'breathing',
+]
 
 function maxRegionValue(
   regions: readonly BodyRegion[],
@@ -508,6 +521,7 @@ function scoreExercise(exercise: Exercise, context: ScoreContext): Evaluation {
     recentLoad,
     disliked,
     focusRegions,
+    globalStiffness,
   } = context
 
   const contributions: ScoreContribution[] = []
@@ -601,6 +615,17 @@ function scoreExercise(exercise: Exercise, context: ScoreContext): Evaluation {
   // aquí se modera para dar espacio al resto del cuerpo.
   if (focusRegions.size > 0 && intersects(focusRegions, exercise.regions)) {
     add('complement', -policy.complementPenalty, 'expert-consensus')
+  }
+  // Rigidez general: prioriza movilidad/estiramiento frente a trabajo intenso.
+  if (
+    globalStiffness > 0 &&
+    exercise.methods.some((method) => MOBILITY_METHODS.includes(method))
+  ) {
+    add(
+      'stiffness',
+      policy.stiffnessMobilityWeight * globalStiffness,
+      'limited',
+    )
   }
 
   const score = contributions.reduce((total, item) => total + item.delta, 0)
@@ -825,6 +850,14 @@ export function generateRecommendation(
   if (focusRegions.size > 0) {
     reasons.push({ key: 'recommendation.reason.programFocus' })
   }
+  // Rigidez general: por encima del umbral, la sesión prioriza movilidad.
+  const globalStiffness =
+    checkIn.stiffness >= policy.stiffnessMobilityThreshold
+      ? checkIn.stiffness / 10
+      : 0
+  if (globalStiffness > 0) {
+    reasons.push({ key: 'recommendation.reason.stiffness' })
+  }
   // Gate 6. Equipo disponible.
   const availableEquipment = new Set(profile.equipment)
 
@@ -876,6 +909,7 @@ export function generateRecommendation(
     recentLoad,
     disliked,
     focusRegions,
+    globalStiffness,
   }
 
   // 6. Scoring + elegibilidad con traza.

@@ -120,6 +120,12 @@ describe('today check-in', () => {
     expect(
       screen.queryByText('Detente y busca valoración'),
     ).not.toBeInTheDocument()
+
+    // Los cambios respecto al cálculo anterior están disponibles bajo demanda.
+    await userEvent.click(screen.getByRole('button', { name: 'Ver cambios' }))
+    expect(
+      await screen.findByText('Cambios desde el último cálculo'),
+    ).toBeInTheDocument()
   })
 
   it('lets you recalculate the routine with a confirmation', async () => {

@@ -48,8 +48,9 @@ export type SafetyPolicy = {
  * para que ninguna capa los duplique.
  */
 export const DEFAULT_SAFETY_POLICY: SafetyPolicy = {
-  version: '1.0.0',
+  version: '1.1.0',
   pain: { greenMax: 2, amberMax: 4 },
-  fatigue: { greenMax: 6, amberMax: 8 },
+  // Fatiga más sensible: a partir del nivel 4 (score 6) la sesión se modera.
+  fatigue: { greenMax: 4, amberMax: 8 },
   amberVolumeReduction: [0.3, 0.5],
 }

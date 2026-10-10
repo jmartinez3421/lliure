@@ -538,6 +538,7 @@ export const en = {
       restriction: 'Your active restrictions by area are respected.',
       programFocus:
         'Your program already works that area; here the rest of the body is prioritised.',
+      stiffness: 'General stiffness: mobility is prioritised.',
     },
     excludedReason: {
       combatSoon: 'Intense work avoided because combat is imminent.',
@@ -565,6 +566,16 @@ export const en = {
     recalculateConfirm: 'Recalculate the routine with your current data?',
     recalculateYes: 'Yes, recalculate',
     recalculateNo: 'Cancel',
+    changes: {
+      show: 'View changes',
+      hide: 'Hide changes',
+      title: 'Changes since the last calculation',
+      status: 'Status: {{from}} → {{to}}',
+      minutes: 'Duration: {{from}} → {{to}} min',
+      added: 'Added',
+      removed: 'Removed',
+      excluded: 'Now excluded',
+    },
     exercises: '{{count}} exercises',
     trace: {
       sportDemand: 'Fits your sports demands.',

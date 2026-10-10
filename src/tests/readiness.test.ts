@@ -12,13 +12,22 @@ describe('computeReadiness', () => {
     ).toBe('red')
   })
 
-  it('is green at pain 2 and fatigue 6', () => {
+  it('is green at pain 2 and fatigue 4', () => {
     expect(
       computeReadiness(
-        { pain: 2, fatigue: 6, hasRedFlag: false },
+        { pain: 2, fatigue: 4, hasRedFlag: false },
         DEFAULT_SAFETY_POLICY,
       ),
     ).toBe('green')
+  })
+
+  it('is amber at fatigue 6 (level 4)', () => {
+    expect(
+      computeReadiness(
+        { pain: 0, fatigue: 6, hasRedFlag: false },
+        DEFAULT_SAFETY_POLICY,
+      ),
+    ).toBe('amber')
   })
 
   it('is amber at pain 3', () => {

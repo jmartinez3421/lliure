@@ -543,6 +543,7 @@ export const es: Translations = {
       restriction: 'Se respetan tus restricciones activas por zona.',
       programFocus:
         'Tu programa ya trabaja esa zona; aquí se prioriza el resto del cuerpo.',
+      stiffness: 'Rigidez general: se prioriza la movilidad.',
     },
     excludedReason: {
       combatSoon: 'Se evita trabajo intenso porque el combate es inminente.',
@@ -571,6 +572,16 @@ export const es: Translations = {
     recalculateConfirm: '¿Recalcular la rutina con tus datos actuales?',
     recalculateYes: 'Sí, recalcular',
     recalculateNo: 'Cancelar',
+    changes: {
+      show: 'Ver cambios',
+      hide: 'Ocultar cambios',
+      title: 'Cambios desde el último cálculo',
+      status: 'Estado: {{from}} → {{to}}',
+      minutes: 'Duración: {{from}} → {{to}} min',
+      added: 'Añadidos',
+      removed: 'Quitados',
+      excluded: 'Ahora se excluye',
+    },
     exercises: '{{count}} ejercicios',
     trace: {
       sportDemand: 'Encaja con la demanda de tus deportes.',

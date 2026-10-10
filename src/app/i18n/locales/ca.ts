@@ -543,6 +543,7 @@ export const ca: Translations = {
       restriction: 'Es respecten les teves restriccions actives per zona.',
       programFocus:
         'El teu programa ja treballa aquesta zona; aquí es prioritza la resta del cos.',
+      stiffness: 'Rigidesa general: es prioritza la mobilitat.',
     },
     excludedReason: {
       combatSoon: "S'evita treball intens perquè el combat és imminent.",
@@ -571,6 +572,16 @@ export const ca: Translations = {
     recalculateConfirm: 'Recalcular la rutina amb les teves dades actuals?',
     recalculateYes: 'Sí, recalcular',
     recalculateNo: 'Cancel·la',
+    changes: {
+      show: 'Veure canvis',
+      hide: 'Amagar canvis',
+      title: "Canvis des de l'últim càlcul",
+      status: 'Estat: {{from}} → {{to}}',
+      minutes: 'Durada: {{from}} → {{to}} min',
+      added: 'Afegits',
+      removed: 'Trets',
+      excluded: "Ara s'exclou",
+    },
     exercises: '{{count}} exercicis',
     trace: {
       sportDemand: 'Encaixa amb la demanda dels teus esports.',

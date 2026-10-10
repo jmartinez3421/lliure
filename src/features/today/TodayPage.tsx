@@ -1,5 +1,5 @@
 import { Button, Card } from '@heroui/react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
@@ -16,6 +16,11 @@ import {
 import type { ProgramEnrollment } from '@/domain/program/types'
 import { weeklyAdherence } from '@/domain/progress/metrics'
 import type { Restriction, Weekday, WeeklyPlan } from '@/domain/profile/types'
+import {
+  diffRecommendations,
+  recommendationSignature,
+  type RecommendationChange,
+} from '@/domain/recommendation/diff'
 import { generateRecommendation } from '@/domain/recommendation/engine'
 import { regionsForGoal } from '@/domain/recommendation/goal-regions'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
@@ -105,6 +110,12 @@ export function TodayPage() {
   const [editing, setEditing] = useState(false)
   const [confirmingRecalc, setConfirmingRecalc] = useState(false)
   const [dataLoaded, setDataLoaded] = useState(repositories === undefined)
+  const [changes, setChanges] = useState<RecommendationChange | undefined>(
+    undefined,
+  )
+  const previousRecommendationRef = useRef<
+    { signature: string; recommendation: Recommendation } | undefined
+  >(undefined)
 
   // Carga (o recarga) todos los datos que alimentan la recomendación. Se usa al
   // montar y al pulsar «Recalcular», para releer el check-in y refrescar la hora.
@@ -234,6 +245,17 @@ export function TodayPage() {
           { exercises, routines },
         )
       : undefined
+
+  // Registra qué cambia respecto al cálculo anterior (se muestra bajo demanda).
+  useEffect(() => {
+    if (!recommendation) return
+    const signature = recommendationSignature(recommendation)
+    const previous = previousRecommendationRef.current
+    if (previous && previous.signature !== signature) {
+      setChanges(diffRecommendations(previous.recommendation, recommendation))
+    }
+    previousRecommendationRef.current = { signature, recommendation }
+  }, [recommendation])
 
   async function handleSubmit(checkIn: DailyCheckIn) {
     if (repositories) {
@@ -396,6 +418,7 @@ export function TodayPage() {
             checkIn={effectiveCheckIn}
             onAdjust={() => setEditing(true)}
             onRecalculate={() => setConfirmingRecalc(true)}
+            changes={changes}
           />
           {confirmingRecalc ? (
             <Card>
