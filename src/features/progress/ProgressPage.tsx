@@ -5,6 +5,7 @@ import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ProgressRing } from '@/components/charts/ProgressRing'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import type { AssessmentResult } from '@/domain/assessment/types'
+import type { BreathingSessionLog } from '@/domain/breathing/types'
 import {
   postSessionAverages,
   sessionMinutes,
@@ -13,6 +14,7 @@ import {
 } from '@/domain/progress/metrics'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import { suggestedAssessmentIds, sportCatalog } from '@/domain/sports'
+import { BreathingEvolution } from '@/features/breathing/BreathingEvolution'
 import { useProfile } from '@/hooks/useProfile'
 import { AssessmentSection } from './AssessmentSection'
 import { FollowUpSection } from './FollowUpSection'
@@ -33,6 +35,9 @@ export function ProgressPage() {
   const repositories = useRepositoriesOrNull()
   const { profile } = useProfile()
   const [sessions, setSessions] = useState<SessionLog[]>([])
+  const [breathingSessions, setBreathingSessions] = useState<
+    BreathingSessionLog[]
+  >([])
   const [assessments, setAssessments] = useState<AssessmentResult[]>([])
   const [checkIns, setCheckIns] = useState<DailyCheckIn[]>([])
   const [nowMs, setNowMs] = useState(0)
@@ -44,13 +49,22 @@ export function ProgressPage() {
       repositories.sessions.list().catch(() => []),
       repositories.assessments.list().catch(() => []),
       repositories.checkIns.list().catch(() => []),
-    ]).then(([loadedSessions, loadedAssessments, loadedCheckIns]) => {
-      setSessions(loadedSessions)
-      setAssessments(loadedAssessments)
-      setCheckIns(loadedCheckIns)
-      setNowMs(Date.now())
-      setLoaded(true)
-    })
+      repositories.breathing.listSessions().catch(() => []),
+    ]).then(
+      ([
+        loadedSessions,
+        loadedAssessments,
+        loadedCheckIns,
+        loadedBreathing,
+      ]) => {
+        setSessions(loadedSessions)
+        setAssessments(loadedAssessments)
+        setCheckIns(loadedCheckIns)
+        setBreathingSessions(loadedBreathing)
+        setNowMs(Date.now())
+        setLoaded(true)
+      },
+    )
   }, [repositories])
 
   useEffect(() => {
@@ -112,6 +126,8 @@ export function ProgressPage() {
       <p className="text-xs text-muted">{t('progress.disclaimer')}</p>
 
       <TrendsSection sessions={sessions} checkIns={checkIns} nowMs={nowMs} />
+
+      <BreathingEvolution sessions={breathingSessions} nowMs={nowMs} />
 
       <ProgressionSection sessions={sessions} />
 

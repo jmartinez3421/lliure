@@ -90,7 +90,8 @@ Reglas:
 
 ## Componentes
 
-- `SafetyBanner`: `ready` (accent), `modify` (warning), `stop` (danger) — con etiqueta.
+- `SafetyBanner`: se muestra para `modify` (warning) y `stop` (danger), siempre con
+  etiqueta. El estado `ready` **no** pinta banner (la sesión verde habla por sí sola).
 - Los visuales de ejercicio son **recursos externos enlazados** (vídeo/artículo): se abren
   fuera de la app y no se redistribuyen imágenes de terceros.
 - CTA de inicio de rutina: `Button variant="primary"` (usa `--accent`).

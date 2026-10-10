@@ -10,6 +10,7 @@ import {
   DEFAULT_SET_REST_SECONDS,
   SET_REST_OPTIONS,
   type AppSettings,
+  type UserProfile,
 } from '@/domain/profile/types'
 import { useProfile } from '@/hooks/useProfile'
 import { setAnalyticsConsent } from '@/hooks/useAnalytics'
@@ -24,12 +25,96 @@ const DEFAULT_SETTINGS: AppSettings = {
   analyticsConsent: false,
 }
 
-function Row({ label, value }: { label: string; value: ReactNode }) {
+function Chips({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap gap-1">{children}</div>
+}
+
+function ChipGroup({
+  label,
+  children,
+}: {
+  label: string
+  children: ReactNode
+}) {
   return (
-    <div className="flex justify-between gap-3">
-      <dt className="text-muted">{label}</dt>
-      <dd className="text-right">{value}</dd>
+    <div className="flex flex-col gap-1.5">
+      <p className="text-xs uppercase tracking-wide text-muted">{label}</p>
+      <Chips>{children}</Chips>
     </div>
+  )
+}
+
+/** Tarjeta de resumen del perfil: mismos chips y degradado que el resto. */
+function ProfileSummary({
+  profile,
+  onEdit,
+}: {
+  profile: UserProfile
+  onEdit: () => void
+}) {
+  const { t } = useTranslation()
+
+  return (
+    <Card className="bg-gradient-surface">
+      <Card.Content className="flex flex-col gap-4">
+        <div className="flex items-start justify-between gap-3">
+          <p className="text-xs uppercase tracking-wide text-muted">
+            {t('profileDetails.overview')}
+          </p>
+          <Button size="sm" variant="secondary" onPress={onEdit}>
+            {t('profileDetails.edit')}
+          </Button>
+        </div>
+
+        <ChipGroup label={t('profileDetails.sports')}>
+          {profile.sports.map((sport) => {
+            const detail = profile.sportProfiles?.find(
+              (candidate) => candidate.sportId === sport,
+            )
+            return (
+              <span
+                key={sport}
+                className="rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent"
+              >
+                {t(sportNameKey(sportCatalog, sport))}
+                {detail ? ` · ${t(`enums.priorities.${detail.priority}`)}` : ''}
+              </span>
+            )
+          })}
+        </ChipGroup>
+
+        <ChipGroup label={t('profileDetails.goals')}>
+          {profile.goals.map((goal) => (
+            <span
+              key={goal}
+              className="rounded-full bg-brand-secondary/15 px-2 py-0.5 text-xs text-brand-secondary"
+            >
+              {t(`enums.goals.${goal}`)}
+            </span>
+          ))}
+        </ChipGroup>
+
+        <ChipGroup label={t('profileDetails.days')}>
+          {profile.trainingDays.map((day) => (
+            <span
+              key={day}
+              className="rounded-full bg-surface-secondary px-2 py-0.5 text-xs text-foreground"
+            >
+              {t(`enums.weekdays.${day}`)}
+            </span>
+          ))}
+        </ChipGroup>
+
+        <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-sm">
+          <span className="text-muted">{t('profileDetails.minutes')}</span>
+          <span className="tabular-nums">
+            {t('profileDetails.minutesValue', {
+              count: profile.preferredSessionMinutes,
+            })}
+          </span>
+        </div>
+      </Card.Content>
+    </Card>
   )
 }
 
@@ -190,69 +275,35 @@ export function ProfilePage() {
   const { profile, loaded } = useProfile()
 
   return (
-    <section className="flex flex-col gap-4">
+    <section className="flex flex-col gap-5">
       <div>
         <h1 className="text-2xl font-semibold">{t('pages.profile.title')}</h1>
         <p className="text-sm text-muted">{t('pages.profile.subtitle')}</p>
       </div>
 
       {!loaded ? null : profile ? (
+        <ProfileSummary
+          profile={profile}
+          onEdit={() => {
+            void navigate('/onboarding')
+          }}
+        />
+      ) : (
         <Card>
+          <Card.Header>
+            <Card.Description>{t('profileDetails.empty')}</Card.Description>
+          </Card.Header>
           <Card.Content>
-            <dl className="flex flex-col gap-2 text-sm">
-              <Row
-                label={t('profileDetails.sports')}
-                value={profile.sports
-                  .map((sport) => {
-                    const name = t(sportNameKey(sportCatalog, sport))
-                    const detail = profile.sportProfiles?.find(
-                      (candidate) => candidate.sportId === sport,
-                    )
-                    if (!detail) return name
-                    const parts = [
-                      t(`enums.priorities.${detail.priority}`),
-                      t(`enums.levels.${detail.level}`),
-                    ]
-                    if (detail.seasonPhase) {
-                      parts.push(t(`enums.seasonPhases.${detail.seasonPhase}`))
-                    }
-                    return `${name} (${parts.join(' · ')})`
-                  })
-                  .join(', ')}
-              />
-              <Row
-                label={t('profileDetails.days')}
-                value={profile.trainingDays
-                  .map((day) => t(`enums.weekdays.${day}`))
-                  .join(', ')}
-              />
-              <Row
-                label={t('profileDetails.goals')}
-                value={profile.goals
-                  .map((goal) => t(`enums.goals.${goal}`))
-                  .join(', ')}
-              />
-              <Row
-                label={t('profileDetails.minutes')}
-                value={t('profileDetails.minutesValue', {
-                  count: profile.preferredSessionMinutes,
-                })}
-              />
-            </dl>
-            <div className="mt-4">
-              <Button
-                variant="primary"
-                onPress={() => {
-                  void navigate('/onboarding')
-                }}
-              >
-                {t('profileDetails.edit')}
-              </Button>
-            </div>
+            <Button
+              variant="primary"
+              onPress={() => {
+                void navigate('/onboarding')
+              }}
+            >
+              {t('onboarding.start')}
+            </Button>
           </Card.Content>
         </Card>
-      ) : (
-        <p className="text-sm text-muted">{t('profileDetails.empty')}</p>
       )}
 
       <SettingsSection />

@@ -185,6 +185,7 @@ export const en = {
     },
   },
   profileDetails: {
+    overview: 'Your profile',
     edit: 'Edit setup',
     empty: 'No profile yet.',
     sports: 'Sports',

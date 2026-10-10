@@ -31,10 +31,12 @@ export function RecommendationView({
 
   return (
     <div className="flex flex-col gap-3">
-      <SafetyBanner
-        status={recommendation.status}
-        messageKey={recommendation.safetyMessageKey}
-      />
+      {recommendation.status !== 'ready' || recommendation.safetyMessageKey ? (
+        <SafetyBanner
+          status={recommendation.status}
+          messageKey={recommendation.safetyMessageKey}
+        />
+      ) : null}
 
       {primary ? (
         <Card className="bg-gradient-surface">

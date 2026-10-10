@@ -187,6 +187,7 @@ export const ca: Translations = {
     },
   },
   profileDetails: {
+    overview: 'El teu perfil',
     edit: 'Edita la configuració',
     empty: 'Encara no hi ha perfil.',
     sports: 'Esports',

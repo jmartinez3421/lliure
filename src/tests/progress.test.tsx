@@ -78,6 +78,16 @@ describe('progress', () => {
     expect(screen.getByLabelText(/Dolor 3\/5/)).toBeInTheDocument()
   })
 
+  it('includes the breathing evolution section', async () => {
+    await renderProgress()
+    expect(await screen.findByText('Evolución')).toBeInTheDocument()
+    expect(
+      await screen.findByText(
+        'Aún no hay sesiones de respiración en este periodo.',
+      ),
+    ).toBeInTheDocument()
+  })
+
   it('records and deletes an assessment, recalculating', async () => {
     const repositories = await renderProgress()
 

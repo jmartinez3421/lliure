@@ -60,7 +60,11 @@ describe('today check-in', () => {
       screen.getByRole('button', { name: 'Obtener recomendación' }),
     )
 
-    expect(await screen.findByText('Listo para entrenar')).toBeInTheDocument()
+    // El estado "verde" ya no muestra la etiqueta "Listo para entrenar".
+    expect(screen.queryByText('Listo para entrenar')).not.toBeInTheDocument()
+    expect(
+      (await screen.findAllByRole('button', { name: 'Iniciar rutina' })).length,
+    ).toBeGreaterThan(0)
   })
 
   it('stops and shows the safety message with a red flag', async () => {
