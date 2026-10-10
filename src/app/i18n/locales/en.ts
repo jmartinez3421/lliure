@@ -1034,6 +1034,18 @@ export const en = {
     confirmImport: 'Import',
     imported: 'Imported {{count}} records. Reloading…',
     deleted: 'Data deleted.',
+    analytics: 'Local analytics',
+    analyticsHelp:
+      'Anonymous events stored on your device (only if you consent). Here you can view, export or delete them.',
+    analyticsTotal: '{{count}} events recorded.',
+    analyticsChosen: 'Chosen minutes',
+    analyticsCompleted: 'Completed minutes',
+    analyticsAbandoned: 'Abandoned minutes',
+    analyticsSubstitutions: 'Substitutions',
+    analyticsUsefulness: 'Average usefulness',
+    exportAnalytics: 'Export analytics',
+    diagnostic: 'Diagnostic report',
+    deleteAnalytics: 'Delete analytics',
     delete: 'Delete by category',
     categories: {
       sessions: 'Sessions',

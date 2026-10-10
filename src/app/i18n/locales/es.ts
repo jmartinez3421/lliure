@@ -1047,6 +1047,18 @@ export const es: Translations = {
     confirmImport: 'Importar',
     imported: 'Importados {{count}} registros. Recargando…',
     deleted: 'Datos borrados.',
+    analytics: 'Analítica local',
+    analyticsHelp:
+      'Eventos anónimos guardados en tu dispositivo (solo si das consentimiento). Aquí puedes verlos, exportarlos o borrarlos.',
+    analyticsTotal: '{{count}} eventos registrados.',
+    analyticsChosen: 'Minutos elegidos',
+    analyticsCompleted: 'Minutos completados',
+    analyticsAbandoned: 'Minutos abandonados',
+    analyticsSubstitutions: 'Sustituciones',
+    analyticsUsefulness: 'Utilidad media',
+    exportAnalytics: 'Exportar analítica',
+    diagnostic: 'Informe de diagnóstico',
+    deleteAnalytics: 'Borrar analítica',
     delete: 'Borrar por categoría',
     categories: {
       sessions: 'Sesiones',

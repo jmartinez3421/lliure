@@ -1,45 +1,14 @@
-import { useCallback, useContext, useEffect } from 'react'
-import { PersistenceContext } from '@/app/providers/persistence'
+import { useContext } from 'react'
+import { AnalyticsContext } from '@/app/providers/analytics'
 import type { AnalyticsEvent } from '@/domain/analytics/events'
-import { localAnalyticsSink } from '@/infrastructure/analytics'
+
+function noop(): void {}
 
 /**
- * Consentimiento en memoria. Se inicializa desde los ajustes al montar el hook
- * y se actualiza al cambiar el interruptor de privacidad. Por defecto: off.
- */
-let consent = false
-
-export function setAnalyticsConsent(value: boolean): void {
-  consent = value
-}
-
-export function isAnalyticsEnabled(): boolean {
-  return consent
-}
-
-/**
- * Devuelve `track(event)` que solo registra si hay consentimiento explícito.
- * No hay red ni datos sensibles: los eventos están tipados y se sanean.
+ * Devuelve `track(event)` desde el `AnalyticsProvider`. Solo registra con
+ * consentimiento explícito; sin proveedor (p. ej. tests sueltos) es un no-op.
  */
 export function useAnalytics(): (event: AnalyticsEvent) => void {
-  const repositories = useContext(PersistenceContext)?.repositories
-
-  useEffect(() => {
-    if (!repositories) return
-    let active = true
-    repositories.settings
-      .get()
-      .then((settings) => {
-        if (active) consent = settings?.analyticsConsent ?? false
-      })
-      .catch(() => undefined)
-    return () => {
-      active = false
-    }
-  }, [repositories])
-
-  return useCallback((event: AnalyticsEvent) => {
-    if (!consent) return
-    localAnalyticsSink.track(event)
-  }, [])
+  const context = useContext(AnalyticsContext)
+  return context?.track ?? noop
 }

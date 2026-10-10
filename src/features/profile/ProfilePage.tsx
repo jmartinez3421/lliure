@@ -18,7 +18,7 @@ import {
   type WeeklyGoalKind,
 } from '@/domain/profile/types'
 import { useProfile } from '@/hooks/useProfile'
-import { setAnalyticsConsent } from '@/hooks/useAnalytics'
+import { useAnalyticsConsent } from '@/app/providers/analytics'
 import { RemindersSection } from './RemindersSection'
 import { RestrictionsSection } from './RestrictionsSection'
 
@@ -150,6 +150,7 @@ function SettingsSection() {
   const { t } = useTranslation()
   const repositories = useRepositoriesOrNull()
   const { theme, setTheme } = useAppTheme()
+  const { setConsent } = useAnalyticsConsent()
   const [settings, setSettings] = useState<AppSettings | undefined>(undefined)
   const [loaded, setLoaded] = useState(repositories === undefined)
 
@@ -160,11 +161,11 @@ function SettingsSection() {
       .then((value) => {
         const resolved = value ?? DEFAULT_SETTINGS
         setSettings(resolved)
-        setAnalyticsConsent(resolved.analyticsConsent ?? false)
+        setConsent(resolved.analyticsConsent ?? false)
         setLoaded(true)
       })
       .catch(() => setLoaded(true))
-  }, [repositories])
+  }, [repositories, setConsent])
 
   async function update(patch: Partial<AppSettings>) {
     const next: AppSettings = { ...(settings ?? DEFAULT_SETTINGS), ...patch }
@@ -300,7 +301,7 @@ function SettingsSection() {
             label={t('settings.analytics')}
             checked={current.analyticsConsent ?? false}
             onChange={(value) => {
-              setAnalyticsConsent(value)
+              setConsent(value)
               void update({ analyticsConsent: value })
             }}
           />

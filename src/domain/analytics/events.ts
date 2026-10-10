@@ -24,6 +24,88 @@ export type AnalyticsEvent =
 
 export type AnalyticsEventName = AnalyticsEvent['name']
 
+/** Evento persistido localmente (solo con consentimiento). */
+export type StoredAnalyticsEvent = {
+  id: string
+  name: AnalyticsEventName
+  at: string
+  event: AnalyticsEvent
+}
+
+export type AnalyticsSummary = {
+  total: number
+  byName: Partial<Record<AnalyticsEventName, number>>
+  chosenMinutes: number
+  completedMinutes: number
+  abandonedMinutes: number
+  substitutions: number
+  usefulnessAvg?: number
+}
+
+/** Agregados puros sobre los eventos locales (para la vista de analítica). */
+export function summarizeAnalytics(
+  events: StoredAnalyticsEvent[],
+): AnalyticsSummary {
+  const byName: Partial<Record<AnalyticsEventName, number>> = {}
+  let chosenMinutes = 0
+  let completedMinutes = 0
+  let abandonedMinutes = 0
+  let substitutions = 0
+  const usefulness: number[] = []
+  for (const stored of events) {
+    byName[stored.name] = (byName[stored.name] ?? 0) + 1
+    const event = stored.event
+    if (event.name === 'duration_chosen') chosenMinutes += event.minutes
+    if (event.name === 'routine_completed') completedMinutes += event.minutes
+    if (event.name === 'routine_abandoned') abandonedMinutes += event.minutes
+    if (event.name === 'exercise_substituted') substitutions += 1
+    if (event.name === 'usefulness_rated') usefulness.push(event.value)
+  }
+  return {
+    total: events.length,
+    byName,
+    chosenMinutes,
+    completedMinutes,
+    abandonedMinutes,
+    substitutions,
+    usefulnessAvg:
+      usefulness.length > 0
+        ? Math.round(
+            (usefulness.reduce((total, value) => total + value, 0) /
+              usefulness.length) *
+              10,
+          ) / 10
+        : undefined,
+  }
+}
+
+/** Informe de diagnóstico **sin datos personales**. */
+export type DiagnosticReport = {
+  app: 'lliure'
+  generatedAt: string
+  appVersion: string
+  schemaVersion: number
+  contentVersion: string
+  analytics: AnalyticsSummary
+}
+
+export function buildDiagnosticReport(input: {
+  generatedAt: string
+  appVersion: string
+  schemaVersion: number
+  contentVersion: string
+  events: StoredAnalyticsEvent[]
+}): DiagnosticReport {
+  return {
+    app: 'lliure',
+    generatedAt: input.generatedAt,
+    appVersion: input.appVersion,
+    schemaVersion: input.schemaVersion,
+    contentVersion: input.contentVersion,
+    analytics: summarizeAnalytics(input.events),
+  }
+}
+
 /**
  * Defensa en profundidad: elimina cualquier cadena larga que pudiera colarse
  * como identificador (los eventos tipados no deberían llevarla). Devuelve una

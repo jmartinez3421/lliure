@@ -10,6 +10,7 @@ import type {
   SessionRepository,
   SettingsRepository,
 } from '@/application/ports/repositories'
+import type { AnalyticsRepository } from '@/application/ports/analytics'
 import type { ActiveSessionStore } from '@/application/ports/active-session'
 import type {
   ActiveBreathingStore,
@@ -197,6 +198,20 @@ export function createReminderRepository(
     },
     remove: async (id) => {
       await db.reminders.delete(id)
+    },
+  }
+}
+
+export function createAnalyticsRepository(
+  db: LliureDatabase,
+): AnalyticsRepository {
+  return {
+    list: () => db.analyticsEvents.orderBy('at').toArray(),
+    add: async (record) => {
+      await db.analyticsEvents.put(record)
+    },
+    clear: async () => {
+      await db.analyticsEvents.clear()
     },
   }
 }

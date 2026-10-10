@@ -1045,6 +1045,18 @@ export const ca: Translations = {
     confirmImport: 'Importar',
     imported: 'Importats {{count}} registres. Recarregant…',
     deleted: 'Dades esborrades.',
+    analytics: 'Analítica local',
+    analyticsHelp:
+      'Esdeveniments anònims desats al teu dispositiu (només si dones consentiment). Aquí els pots veure, exportar o esborrar.',
+    analyticsTotal: '{{count}} esdeveniments registrats.',
+    analyticsChosen: 'Minuts triats',
+    analyticsCompleted: 'Minuts completats',
+    analyticsAbandoned: 'Minuts abandonats',
+    analyticsSubstitutions: 'Substitucions',
+    analyticsUsefulness: 'Utilitat mitjana',
+    exportAnalytics: 'Exportar analítica',
+    diagnostic: 'Informe de diagnòstic',
+    deleteAnalytics: 'Esborrar analítica',
     delete: 'Esborrar per categoria',
     categories: {
       sessions: 'Sessions',

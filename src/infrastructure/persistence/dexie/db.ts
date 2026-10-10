@@ -9,6 +9,7 @@ import type {
   UserProfile,
   WeeklyPlan,
 } from '@/domain/profile/types'
+import type { StoredAnalyticsEvent } from '@/domain/analytics/events'
 import type { ProgramEnrollment } from '@/domain/program/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import type { PersistedPlayer } from '@/domain/session/player'
@@ -19,7 +20,7 @@ import type {
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 10
+export const SCHEMA_VERSION = 11
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -36,6 +37,7 @@ export const MIGRATIONS = [
   '008_program_enrollment',
   '009_weekly_goal',
   '010_active_breathing',
+  '011_analytics',
 ] as const
 
 export type SyncMeta = {
@@ -65,6 +67,7 @@ export class LliureDatabase extends Dexie {
   breathingSessions!: Table<BreathingSessionLog, string>
   activeBreathing!: Table<ActiveBreathingRecord, string>
   programs!: Table<ProgramEnrollment, string>
+  analyticsEvents!: Table<StoredAnalyticsEvent, string>
   meta!: Table<SyncMeta, string>
 
   constructor(name = 'lliure') {
@@ -163,6 +166,11 @@ export class LliureDatabase extends Dexie {
     // 010_active_breathing: respiración activa restaurable.
     this.version(10).stores({
       activeBreathing: 'id',
+    })
+
+    // 011_analytics: eventos locales mínimos (solo con consentimiento).
+    this.version(11).stores({
+      analyticsEvents: 'id, name, at',
     })
   }
 }

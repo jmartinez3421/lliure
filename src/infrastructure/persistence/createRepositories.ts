@@ -1,6 +1,7 @@
 import type {
   ActiveBreathingStore,
   ActiveSessionStore,
+  AnalyticsRepository,
   AssessmentRepository,
   BreathingRepository,
   CheckInRepository,
@@ -20,6 +21,7 @@ import { createExportImportService } from './dexie/export-import'
 import {
   createActiveBreathingStore,
   createActiveSessionStore,
+  createAnalyticsRepository,
   createAssessmentRepository,
   createBreathingRepository,
   createCheckInRepository,
@@ -49,6 +51,7 @@ export type Repositories = {
   breathing: BreathingRepository
   activeBreathing: ActiveBreathingStore
   program: ProgramRepository
+  analytics: AnalyticsRepository
   exportImport: ExportImportService
 }
 
@@ -75,6 +78,7 @@ export function createRepositories(
     breathing: createBreathingRepository(db),
     activeBreathing: createActiveBreathingStore(db),
     program: createProgramRepository(db),
+    analytics: createAnalyticsRepository(db),
     exportImport: createExportImportService(db),
   }
 }

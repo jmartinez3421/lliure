@@ -13,9 +13,15 @@ import {
   summarizeBundle,
   validateImportBundle,
 } from '@/application/services/export-import'
+import {
+  buildDiagnosticReport,
+  summarizeAnalytics,
+  type StoredAnalyticsEvent,
+} from '@/domain/analytics/events'
 import type { AssessmentResult } from '@/domain/assessment/types'
 import { sessionMinutes } from '@/domain/progress/metrics'
 import type { SessionLog } from '@/domain/session/types'
+import { SCHEMA_VERSION } from '@/infrastructure/persistence/dexie/db'
 
 type Category =
   'sessions' | 'checkIns' | 'assessments' | 'breathing' | 'favorites'
@@ -86,15 +92,21 @@ export function DataPage() {
   const [message, setMessage] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
   const [usage, setUsage] = useState<number | undefined>(undefined)
+  const [analytics, setAnalytics] = useState<StoredAnalyticsEvent[]>([])
 
   useEffect(() => {
     void navigator.storage
       ?.estimate?.()
       .then((estimate) => setUsage(estimate.usage))
       .catch(() => undefined)
-  }, [])
+    void repositories?.analytics
+      .list()
+      .then(setAnalytics)
+      .catch(() => undefined)
+  }, [repositories])
 
   const summary = bundle ? summarizeBundle(bundle) : undefined
+  const analyticsSummary = summarizeAnalytics(analytics)
 
   async function onFile(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
@@ -172,6 +184,40 @@ export function DataPage() {
     if (!repositories) return
     await repositories.exportImport.clearAll()
     window.location.reload()
+  }
+
+  async function exportAnalytics() {
+    if (!repositories) return
+    const events = await repositories.analytics.list().catch(() => [])
+    download(
+      'lliure-analitica.json',
+      JSON.stringify(events, null, 2),
+      'application/json',
+    )
+  }
+
+  async function exportDiagnostic() {
+    if (!repositories) return
+    const events = await repositories.analytics.list().catch(() => [])
+    const report = buildDiagnosticReport({
+      generatedAt: new Date().toISOString(),
+      appVersion: '1.1.0',
+      schemaVersion: SCHEMA_VERSION,
+      contentVersion: contentManifest.version,
+      events,
+    })
+    download(
+      'lliure-diagnostico.json',
+      JSON.stringify(report, null, 2),
+      'application/json',
+    )
+  }
+
+  async function deleteAnalytics() {
+    if (!repositories) return
+    await repositories.analytics.clear().catch(() => undefined)
+    setAnalytics([])
+    setMessage(t('data.deleted'))
   }
 
   return (
@@ -283,6 +329,64 @@ export function DataPage() {
               {t(`data.categories.${category}`)}
             </Button>
           ))}
+        </Card.Content>
+      </Card>
+
+      <Card>
+        <Card.Header>
+          <SectionTitle>{t('data.analytics')}</SectionTitle>
+        </Card.Header>
+        <Card.Content className="flex flex-col gap-2 text-sm">
+          <p className="text-xs text-muted">{t('data.analyticsHelp')}</p>
+          <p className="text-xs text-muted">
+            {t('data.analyticsTotal', { count: analyticsSummary.total })}
+          </p>
+          <ul className="grid grid-cols-2 gap-1 text-xs text-muted">
+            <li>
+              {t('data.analyticsChosen')}: {analyticsSummary.chosenMinutes} min
+            </li>
+            <li>
+              {t('data.analyticsCompleted')}:{' '}
+              {analyticsSummary.completedMinutes} min
+            </li>
+            <li>
+              {t('data.analyticsAbandoned')}:{' '}
+              {analyticsSummary.abandonedMinutes} min
+            </li>
+            <li>
+              {t('data.analyticsSubstitutions')}:{' '}
+              {analyticsSummary.substitutions}
+            </li>
+            {analyticsSummary.usefulnessAvg !== undefined ? (
+              <li>
+                {t('data.analyticsUsefulness')}:{' '}
+                {analyticsSummary.usefulnessAvg}
+              </li>
+            ) : null}
+          </ul>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              variant="secondary"
+              onPress={() => void exportAnalytics()}
+            >
+              {t('data.exportAnalytics')}
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              onPress={() => void exportDiagnostic()}
+            >
+              {t('data.diagnostic')}
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onPress={() => void deleteAnalytics()}
+            >
+              <span className="text-danger">{t('data.deleteAnalytics')}</span>
+            </Button>
+          </div>
         </Card.Content>
       </Card>
 

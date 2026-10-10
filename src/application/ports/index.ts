@@ -10,6 +10,7 @@ export type {
   SessionRepository,
   SettingsRepository,
 } from './repositories'
+export type { AnalyticsRepository, AnalyticsSink } from './analytics'
 export type { ActiveSessionStore } from './active-session'
 export type { ActiveBreathingStore, BreathingRepository } from './breathing'
 export type { ReminderRepository } from './reminders'
