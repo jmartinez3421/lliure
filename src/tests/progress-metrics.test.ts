@@ -8,9 +8,12 @@ import {
   checkInTrend,
   minutesByRegion,
   pendingFollowUps,
+  plannedSessionMinutes,
   postSessionAverages,
+  progressInsights,
   sessionCompletionSummary,
   sessionMinutes,
+  sessionTolerance,
   weeklyAdherence,
 } from '@/domain/progress/metrics'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
@@ -96,6 +99,73 @@ describe('progress metrics', () => {
     expect(minutesByRegion([partial], catalog)).toEqual([
       { region: 'hip-adductors', minutes: 1 },
     ])
+  })
+
+  it('computes planned minutes separately from executed', () => {
+    const planned: SessionLog = {
+      ...session,
+      plannedItems: [{ exerciseId: 'a', prescription }],
+      completedItems: [],
+    }
+    expect(plannedSessionMinutes(planned)).toBe(1)
+    expect(sessionMinutes(planned)).toBe(0)
+  })
+
+  it('measures tolerance (skip rate)', () => {
+    const partial: SessionLog = {
+      ...session,
+      completedItems: [
+        { exerciseId: 'a', prescription, completedSets: 2, skipped: false },
+        { exerciseId: 'a', prescription, completedSets: 0, skipped: true },
+      ],
+    }
+    const tolerance = sessionTolerance([partial])
+    expect(tolerance.plannedItems).toBe(2)
+    expect(tolerance.skippedItems).toBe(1)
+    expect(tolerance.skipRate).toBe(0.5)
+  })
+
+  it('produces data-backed insights', () => {
+    const insights = progressInsights(
+      [session],
+      new Date('2026-10-09T12:00:00.000Z'),
+    )
+    expect(
+      insights.some(
+        (insight) => insight.key === 'progress.insights.weekSessions',
+      ),
+    ).toBe(true)
+    expect(
+      insights.every((insight) => Object.keys(insight.data).length > 0),
+    ).toBe(true)
+  })
+
+  it('does not mix assessment protocol versions', () => {
+    const results: AssessmentResult[] = [
+      {
+        id: 'r1',
+        protocolId: 'x',
+        protocolVersion: 1,
+        performedAt: '2026-10-01T00:00:00.000Z',
+        value: 10,
+        unit: 'cm',
+        pain: 0,
+        warmedUp: false,
+      },
+      {
+        id: 'r2',
+        protocolId: 'x',
+        protocolVersion: 2,
+        performedAt: '2026-10-02T00:00:00.000Z',
+        value: 12,
+        unit: 'cm',
+        pain: 0,
+        warmedUp: false,
+      },
+    ]
+    const trends = assessmentTrends(results)
+    expect(trends).toHaveLength(2)
+    expect(trends.every((trend) => trend.points.length === 1)).toBe(true)
   })
 
   it('summarises completion statuses, including legacy logs', () => {
