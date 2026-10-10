@@ -1,12 +1,19 @@
 import { Button, Card } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ProgressRing } from '@/components/charts/ProgressRing'
 import { BrandMark } from '@/components/ui/BrandMark'
+import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
-import { exercises, routines } from '@/content'
+import { exercises, programs, routines } from '@/content'
+import {
+  programNextStep,
+  programProgress,
+  programSessionsDone,
+} from '@/domain/program'
+import type { ProgramEnrollment } from '@/domain/program/types'
 import { weeklyAdherence } from '@/domain/progress/metrics'
 import type { Restriction, Weekday, WeeklyPlan } from '@/domain/profile/types'
 import { generateRecommendation } from '@/domain/recommendation/engine'
@@ -23,6 +30,7 @@ import type {
   SessionLog,
 } from '@/domain/session/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
+import { localize } from '@/domain/shared/localized'
 import { useStartSession } from '@/features/player/startSession'
 import { weekStartOf } from '@/features/onboarding/model'
 import { useProfile } from '@/hooks/useProfile'
@@ -89,6 +97,9 @@ export function TodayPage() {
   const [weeklyPlan, setWeeklyPlan] = useState<WeeklyPlan | undefined>(
     undefined,
   )
+  const [enrollment, setEnrollment] = useState<ProgramEnrollment | undefined>(
+    undefined,
+  )
   const [nowMs, setNowMs] = useState(0)
   const [editing, setEditing] = useState(false)
   const [dataLoaded, setDataLoaded] = useState(repositories === undefined)
@@ -102,13 +113,21 @@ export function TodayPage() {
       repositories.checkIns.list().catch(() => []),
       repositories.restrictions.list().catch(() => []),
       repositories.profile.getWeeklyPlan(planId).catch(() => undefined),
+      repositories.program.get().catch(() => undefined),
     ]).then(
-      ([loadedSessions, loadedCheckIns, loadedRestrictions, loadedPlan]) => {
+      ([
+        loadedSessions,
+        loadedCheckIns,
+        loadedRestrictions,
+        loadedPlan,
+        loadedEnrollment,
+      ]) => {
         if (!active) return
         setSessions(loadedSessions)
         setCheckIns(loadedCheckIns)
         setRestrictions(loadedRestrictions)
         setWeeklyPlan(loadedPlan)
+        setEnrollment(loadedEnrollment)
         setNowMs(nowEpochMs())
         setDataLoaded(true)
       },
@@ -189,6 +208,25 @@ export function TodayPage() {
         )
       : undefined
 
+  // Programa activo (si lo hay): foco de la semana y siguiente rutina.
+  const enrolledProgram = enrollment
+    ? programs.find((program) => program.id === enrollment.programId)
+    : undefined
+  const programState =
+    enrolledProgram && enrollment
+      ? programProgress(
+          enrolledProgram,
+          programSessionsDone(enrollment, sessions, enrolledProgram),
+        )
+      : undefined
+  const programStep =
+    enrolledProgram && programState
+      ? programNextStep(enrolledProgram, programState)
+      : undefined
+  const programRoutine = programStep?.routineId
+    ? routines.find((routine) => routine.id === programStep.routineId)
+    : undefined
+
   async function handleSubmit(checkIn: DailyCheckIn) {
     if (repositories) {
       try {
@@ -208,6 +246,17 @@ export function TodayPage() {
     startSource({
       templateId: routine.templateId,
       titleKey: routine.titleKey,
+      items: routine.items,
+    })
+  }
+
+  function startProgramRoutine(routineId: string | undefined) {
+    if (!routineId) return
+    const routine = routines.find((item) => item.id === routineId)
+    if (!routine) return
+    startSource({
+      templateId: routine.id,
+      titleKey: routine.name.es,
       items: routine.items,
     })
   }
@@ -284,6 +333,40 @@ export function TodayPage() {
           </span>
         </Card.Content>
       </Card>
+
+      {enrolledProgram && programState && programStep ? (
+        <Card>
+          <Card.Header>
+            <SectionTitle>
+              {localize(enrolledProgram.title, locale)}
+            </SectionTitle>
+            <Card.Description>
+              {t('programs.week', {
+                current: programState.week,
+                total: enrolledProgram.durationWeeks,
+              })}
+              {' · '}
+              {t(programState.block?.focusKey ?? 'programs.focus.maintenance')}
+            </Card.Description>
+          </Card.Header>
+          <Card.Content className="flex flex-wrap items-center gap-3">
+            <Button
+              size="sm"
+              variant="secondary"
+              isDisabled={Boolean(enrollment?.pausedAt) || !programRoutine}
+              onPress={() => startProgramRoutine(programStep.routineId)}
+            >
+              {t('programs.startNext')}
+            </Button>
+            <span className="min-w-0 flex-1 truncate text-xs text-muted">
+              {programRoutine ? localize(programRoutine.name, locale) : ''}
+            </span>
+            <Link to="/programs" className="text-xs text-accent">
+              {t('today.program.manage')}
+            </Link>
+          </Card.Content>
+        </Card>
+      ) : null}
 
       {recommendation ? (
         <div className="flex flex-col gap-3">

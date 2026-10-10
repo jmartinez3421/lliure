@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import i18n from '@/app/i18n'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
+import type { ProgramEnrollment } from '@/domain/program/types'
 import type { UserProfile } from '@/domain/profile/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
@@ -38,10 +39,11 @@ afterEach(async () => {
   await Promise.all(databases.splice(0).map((db) => db.delete()))
 })
 
-async function renderToday() {
+async function renderToday(enrollment?: ProgramEnrollment) {
   await i18n.changeLanguage('es')
   const repositories = makeRepositories()
   await repositories.profile.save(profile)
+  if (enrollment) await repositories.program.save(enrollment)
   const router = createMemoryRouter(routes, { initialEntries: ['/today'] })
   render(
     <AppProviders repositories={repositories}>
@@ -91,5 +93,25 @@ describe('today check-in', () => {
 
     expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
     expect(await repositories.checkIns.list()).toHaveLength(1)
+  })
+})
+
+describe('today program access', () => {
+  it('surfaces the active program with a one-tap next routine', async () => {
+    await renderToday({
+      id: 'enroll-1',
+      programId: 'program-ankle-squat',
+      programVersion: 1,
+      startedAt: '2026-01-01T00:00:00.000Z',
+      days: [],
+    })
+
+    expect(await screen.findByText('Tobillo y sentadilla')).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Hacer la sesión' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Ver programa' }),
+    ).toBeInTheDocument()
   })
 })

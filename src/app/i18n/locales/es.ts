@@ -184,6 +184,9 @@ export const es: Translations = {
       empty: 'Sin sesiones planificadas para hoy.',
       rest: 'Día de descanso',
     },
+    program: {
+      manage: 'Ver programa',
+    },
     quick: {
       title: 'Rutinas rápidas',
       body: 'Sesiones cortas para empezar ya.',

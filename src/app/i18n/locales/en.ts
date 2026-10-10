@@ -182,6 +182,9 @@ export const en = {
       empty: 'No sessions planned for today.',
       rest: 'Rest day',
     },
+    program: {
+      manage: 'View program',
+    },
     quick: {
       title: 'Quick routines',
       body: 'Short sessions to get started now.',

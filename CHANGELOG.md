@@ -4,6 +4,10 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Programa activo en Hoy**: si hay una inscripción, la pantalla Hoy muestra una tarjeta con
+  el programa, la **semana/foco** actual, la **siguiente rutina** a un toque y un enlace a
+  «Ver programa». Así se accede a las rutinas del programa sin salir de Hoy.
+
 - **Accesibilidad, rendimiento y robustez** (ADR 0034): **code-splitting por ruta**
   (`React.lazy` + `Suspense`) que baja el bundle inicial de ~573 kB a **~388 kB** (gzip ~98 kB)
   y elimina el aviso de chunk > 500 kB; **movimiento reducido persistido**

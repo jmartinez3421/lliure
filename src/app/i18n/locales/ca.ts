@@ -184,6 +184,9 @@ export const ca: Translations = {
       empty: 'Sense sessions planificades per a avui.',
       rest: 'Dia de descans',
     },
+    program: {
+      manage: 'Veure programa',
+    },
     quick: {
       title: 'Rutines ràpides',
       body: 'Sessions curtes per començar ara.',
