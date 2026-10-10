@@ -23,11 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-context/*
-
-# Galería de revisión (regenerable con scripts/generate-gallery.ts)
-gallery.html
-
 # Artefactos de build Android (APK/AAB) publicados por scripts/android.ts
 builds/
 
