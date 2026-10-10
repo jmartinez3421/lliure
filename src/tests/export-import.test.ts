@@ -4,7 +4,10 @@ import type {
   ExportBundle,
   ExportData,
 } from '@/application/ports/export-import'
-import { normalizeImportBundle } from '@/application/services/export-import'
+import {
+  normalizeImportBundle,
+  validateImportBundle,
+} from '@/application/services/export-import'
 import type { SessionLog } from '@/domain/session/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
@@ -30,6 +33,7 @@ function emptyData(): ExportData {
     breathingPresets: [],
     breathingSessions: [],
     programEnrollments: [],
+    reminders: [],
   }
 }
 
@@ -71,6 +75,19 @@ describe('normalizeImportBundle', () => {
       }),
     ).toThrow()
   })
+
+  it('validates a bundle without throwing', () => {
+    expect(validateImportBundle(null)).toContain('import.error.notObject')
+    expect(validateImportBundle({ app: 'other' })).toContain(
+      'import.error.notLliure',
+    )
+    expect(
+      validateImportBundle({ app: 'lliure', schemaVersion: 999 }),
+    ).toContain('import.error.version')
+    expect(validateImportBundle({ app: 'lliure', schemaVersion: 1 })).toEqual(
+      [],
+    )
+  })
 })
 
 describe('import migration', () => {
@@ -94,6 +111,36 @@ describe('import migration', () => {
 
     expect(result.imported).toBe(1)
     expect(result.backup).toBeDefined()
+    expect(await repositories.sessions.list()).toHaveLength(1)
+  })
+
+  it('does not modify the database when the file is corrupt', async () => {
+    const db = new LliureDatabase(
+      `lliure-import-${Math.random().toString(36).slice(2)}`,
+    )
+    databases.push(db)
+    const repositories = createRepositories(db)
+    await repositories.sessions.save(session)
+
+    await expect(
+      repositories.exportImport.importBundle({
+        app: 'other',
+      } as unknown as ExportBundle),
+    ).rejects.toThrow()
+    expect(await repositories.sessions.list()).toHaveLength(1)
+  })
+
+  it('merging twice does not duplicate entities', async () => {
+    const db = new LliureDatabase(
+      `lliure-import-${Math.random().toString(36).slice(2)}`,
+    )
+    databases.push(db)
+    const repositories = createRepositories(db)
+    await repositories.sessions.save(session)
+    const bundle = await repositories.exportImport.exportBundle()
+
+    await repositories.exportImport.importBundle(bundle, { mode: 'merge' })
+    await repositories.exportImport.importBundle(bundle, { mode: 'merge' })
     expect(await repositories.sessions.list()).toHaveLength(1)
   })
 })
