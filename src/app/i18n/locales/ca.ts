@@ -996,6 +996,7 @@ export const ca: Translations = {
     weeklyGoalHelp: 'Sessions o minuts per setmana; flexible i sense càstigs.',
     quietHours: 'Hores de silenci',
     quietHoursHelp: 'No s’envien recordatoris en aquesta franja.',
+    reducedMotion: 'Reduir moviment',
     analytics: 'Analítica local',
     analyticsHelp:
       'Desactivada per defecte. Si l’actives, es registren al teu dispositiu esdeveniments anònims (rutines, durada, substitució) sense text lliure ni dades de salut.',

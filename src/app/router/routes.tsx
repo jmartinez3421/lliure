@@ -1,21 +1,82 @@
+import {
+  Suspense,
+  createElement,
+  lazy,
+  type ComponentType,
+  type ReactNode,
+} from 'react'
 import { Navigate, type RouteObject } from 'react-router'
 import { AppShell } from '@/app/layout/AppShell'
 import { NotFoundPage } from '@/components/feedback/NotFoundPage'
 import { RouteErrorPage } from '@/components/feedback/RouteErrorPage'
-import { BreathingPage } from '@/features/breathing/BreathingPage'
-import { BreathingSessionPage } from '@/features/breathing/BreathingSessionPage'
-import { DataPage } from '@/features/data/DataPage'
-import { ExercisesPage } from '@/features/exercises/ExercisesPage'
-import { ExerciseDetailPage } from '@/features/exercises/ExerciseDetailPage'
-import { OnboardingPage } from '@/features/onboarding/OnboardingPage'
-import { PlayerPage } from '@/features/player/PlayerPage'
-import { ProfilePage } from '@/features/profile/ProfilePage'
-import { ProgramsPage } from '@/features/programs/ProgramsPage'
-import { ProgressPage } from '@/features/progress/ProgressPage'
-import { RoutineBuilderPage } from '@/features/routines/RoutineBuilderPage'
-import { RoutineDetailPage } from '@/features/routines/RoutineDetailPage'
-import { RoutinesPage } from '@/features/routines/RoutinesPage'
-import { TodayPage } from '@/features/today/TodayPage'
+import { PageSkeleton } from '@/components/ui/Skeleton'
+
+/**
+ * Cada pantalla se carga de forma diferida (code-splitting por ruta): reduce el
+ * bundle inicial y el aviso de chunk grande. Mientras carga, un esqueleto
+ * accesible resuelve el fallback.
+ */
+function page(loader: () => Promise<{ default: ComponentType }>): ReactNode {
+  const lazyComponent = lazy(loader)
+  return createElement(
+    Suspense,
+    { fallback: createElement(PageSkeleton) },
+    createElement(lazyComponent),
+  )
+}
+
+const loadToday = () =>
+  import('@/features/today/TodayPage').then((m) => ({ default: m.TodayPage }))
+const loadRoutines = () =>
+  import('@/features/routines/RoutinesPage').then((m) => ({
+    default: m.RoutinesPage,
+  }))
+const loadRoutineBuilder = () =>
+  import('@/features/routines/RoutineBuilderPage').then((m) => ({
+    default: m.RoutineBuilderPage,
+  }))
+const loadRoutineDetail = () =>
+  import('@/features/routines/RoutineDetailPage').then((m) => ({
+    default: m.RoutineDetailPage,
+  }))
+const loadExercises = () =>
+  import('@/features/exercises/ExercisesPage').then((m) => ({
+    default: m.ExercisesPage,
+  }))
+const loadExerciseDetail = () =>
+  import('@/features/exercises/ExerciseDetailPage').then((m) => ({
+    default: m.ExerciseDetailPage,
+  }))
+const loadBreathing = () =>
+  import('@/features/breathing/BreathingPage').then((m) => ({
+    default: m.BreathingPage,
+  }))
+const loadBreathingSession = () =>
+  import('@/features/breathing/BreathingSessionPage').then((m) => ({
+    default: m.BreathingSessionPage,
+  }))
+const loadProgress = () =>
+  import('@/features/progress/ProgressPage').then((m) => ({
+    default: m.ProgressPage,
+  }))
+const loadProfile = () =>
+  import('@/features/profile/ProfilePage').then((m) => ({
+    default: m.ProfilePage,
+  }))
+const loadPrograms = () =>
+  import('@/features/programs/ProgramsPage').then((m) => ({
+    default: m.ProgramsPage,
+  }))
+const loadData = () =>
+  import('@/features/data/DataPage').then((m) => ({ default: m.DataPage }))
+const loadOnboarding = () =>
+  import('@/features/onboarding/OnboardingPage').then((m) => ({
+    default: m.OnboardingPage,
+  }))
+const loadPlayer = () =>
+  import('@/features/player/PlayerPage').then((m) => ({
+    default: m.PlayerPage,
+  }))
 
 export const routes: RouteObject[] = [
   {
@@ -24,33 +85,33 @@ export const routes: RouteObject[] = [
     errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: <Navigate to="/today" replace /> },
-      { path: 'today', element: <TodayPage /> },
-      { path: 'routines', element: <RoutinesPage /> },
-      { path: 'programs', element: <ProgramsPage /> },
-      { path: 'routines/new', element: <RoutineBuilderPage /> },
-      { path: 'routines/:id', element: <RoutineDetailPage /> },
-      { path: 'routines/:id/edit', element: <RoutineBuilderPage /> },
-      { path: 'exercises', element: <ExercisesPage /> },
-      { path: 'exercises/:slug', element: <ExerciseDetailPage /> },
-      { path: 'breathe', element: <BreathingPage /> },
-      { path: 'progress', element: <ProgressPage /> },
-      { path: 'profile', element: <ProfilePage /> },
-      { path: 'data', element: <DataPage /> },
+      { path: 'today', element: page(loadToday) },
+      { path: 'routines', element: page(loadRoutines) },
+      { path: 'programs', element: page(loadPrograms) },
+      { path: 'routines/new', element: page(loadRoutineBuilder) },
+      { path: 'routines/:id', element: page(loadRoutineDetail) },
+      { path: 'routines/:id/edit', element: page(loadRoutineBuilder) },
+      { path: 'exercises', element: page(loadExercises) },
+      { path: 'exercises/:slug', element: page(loadExerciseDetail) },
+      { path: 'breathe', element: page(loadBreathing) },
+      { path: 'progress', element: page(loadProgress) },
+      { path: 'profile', element: page(loadProfile) },
+      { path: 'data', element: page(loadData) },
     ],
   },
   {
     path: '/onboarding',
-    element: <OnboardingPage />,
+    element: page(loadOnboarding),
     errorElement: <RouteErrorPage />,
   },
   {
     path: '/player',
-    element: <PlayerPage />,
+    element: page(loadPlayer),
     errorElement: <RouteErrorPage />,
   },
   {
     path: '/breathe/session',
-    element: <BreathingSessionPage />,
+    element: page(loadBreathingSession),
     errorElement: <RouteErrorPage />,
   },
   { path: '*', element: <NotFoundPage /> },

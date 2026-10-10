@@ -306,6 +306,11 @@ function SettingsSection() {
             }}
           />
           <p className="text-xs text-muted">{t('settings.analyticsHelp')}</p>
+          <CheckRow
+            label={t('settings.reducedMotion')}
+            checked={current.reducedMotion ?? false}
+            onChange={(value) => void update({ reducedMotion: value })}
+          />
         </div>
       </Card.Content>
     </Card>

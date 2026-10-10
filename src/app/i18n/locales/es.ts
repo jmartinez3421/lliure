@@ -998,6 +998,7 @@ export const es: Translations = {
     weeklyGoalHelp: 'Sesiones o minutos por semana; flexible y sin castigos.',
     quietHours: 'Horas de silencio',
     quietHoursHelp: 'No se envían recordatorios en esta franja.',
+    reducedMotion: 'Reducir movimiento',
     analytics: 'Analítica local',
     analyticsHelp:
       'Desactivada por defecto. Si la activas, se registran en tu dispositivo eventos anónimos (rutinas, duración, sustitución) sin texto libre ni datos de salud.',

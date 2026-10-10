@@ -28,6 +28,7 @@ function toAppSettings(stored: StoredSettings): AppSettings {
     weeklyGoal: stored.weeklyGoal,
     quietHours: stored.quietHours,
     disabledReminderKinds: stored.disabledReminderKinds,
+    reducedMotion: stored.reducedMotion ?? false,
   }
 }
 

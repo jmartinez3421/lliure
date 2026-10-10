@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { I18nextProvider, useTranslation } from 'react-i18next'
 import i18n from '@/app/i18n'
@@ -7,7 +7,34 @@ import { ErrorBoundary } from '@/components/feedback/ErrorBoundary'
 import { AnalyticsProvider } from './AnalyticsProvider'
 import { NativeShell } from './NativeShell'
 import { PersistenceProvider } from './PersistenceProvider'
+import { useRepositoriesOrNull } from './persistence'
 import { ThemeProvider } from './ThemeProvider'
+
+/** Aplica la preferencia de movimiento reducido persistida a Framer Motion. */
+function MotionShell({ children }: { children: ReactNode }) {
+  const repositories = useRepositoriesOrNull()
+  const [reduce, setReduce] = useState(false)
+
+  useEffect(() => {
+    if (!repositories) return
+    let active = true
+    repositories.settings
+      .get()
+      .then((settings) => {
+        if (active) setReduce(settings?.reducedMotion ?? false)
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [repositories])
+
+  return (
+    <MotionConfig reducedMotion={reduce ? 'always' : 'user'}>
+      {children}
+    </MotionConfig>
+  )
+}
 
 function LanguageSync() {
   const { i18n: instance } = useTranslation()
@@ -32,11 +59,11 @@ export function AppProviders({ children, repositories }: AppProvidersProps) {
         <PersistenceProvider repositories={repositories}>
           <AnalyticsProvider>
             <ThemeProvider>
-              <MotionConfig reducedMotion="user">
+              <MotionShell>
                 <LanguageSync />
                 <NativeShell />
                 {children}
-              </MotionConfig>
+              </MotionShell>
             </ThemeProvider>
           </AnalyticsProvider>
         </PersistenceProvider>

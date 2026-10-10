@@ -125,6 +125,8 @@ export type AppSettings = {
   quietHours?: QuietHours
   /** Categorías de recordatorio desactivadas. */
   disabledReminderKinds?: ReminderKind[]
+  /** Forzar reducción de movimiento (además de `prefers-reduced-motion`). */
+  reducedMotion?: boolean
 }
 
 export type ContentVersionInfo = {

@@ -20,7 +20,7 @@ import type {
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 11
+export const SCHEMA_VERSION = 12
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -38,6 +38,7 @@ export const MIGRATIONS = [
   '009_weekly_goal',
   '010_active_breathing',
   '011_analytics',
+  '012_reduced_motion',
 ] as const
 
 export type SyncMeta = {
@@ -172,5 +173,19 @@ export class LliureDatabase extends Dexie {
     this.version(11).stores({
       analyticsEvents: 'id, name, at',
     })
+
+    // 012_reduced_motion: preferencia de movimiento reducido. Idempotente.
+    this.version(12)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('settings')
+          .toCollection()
+          .modify((settings: StoredSettings) => {
+            if (settings.reducedMotion === undefined) {
+              settings.reducedMotion = false
+            }
+          }),
+      )
   }
 }

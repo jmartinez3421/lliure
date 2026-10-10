@@ -986,6 +986,7 @@ export const en = {
     weeklyGoalHelp: 'Sessions or minutes per week; flexible, no penalties.',
     quietHours: 'Quiet hours',
     quietHoursHelp: 'No reminders are sent during this window.',
+    reducedMotion: 'Reduce motion',
     analytics: 'Local analytics',
     analyticsHelp:
       'Off by default. If enabled, anonymous events are stored on your device (routines, duration, substitutions) with no free text or health data.',
