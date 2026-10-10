@@ -4,6 +4,12 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Accesibilidad, rendimiento y robustez** (ADR 0034): **code-splitting por ruta**
+  (`React.lazy` + `Suspense`) que baja el bundle inicial de ~573 kB a **~388 kB** (gzip ~98 kB)
+  y elimina el aviso de chunk > 500 kB; **movimiento reducido persistido**
+  (`AppSettings.reducedMotion`, Dexie **v12**) además de `prefers-reduced-motion`; fallback de
+  carga accesible; prueba de robustez con **1.500 sesiones** en IndexedDB.
+
 - **Analítica local y observabilidad** (ADR 0033): `AnalyticsProvider` inyectable sin estado
   de módulo (consentimiento **off por defecto**); eventos mínimos persistidos y **saneados**
   en `analyticsEvents` (esquema Dexie **v11**) solo con consentimiento; **vista local** en

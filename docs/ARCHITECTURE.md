@@ -206,6 +206,14 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
   `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
 
+## Rendimiento y robustez (ADR 0034)
+
+- **Code-splitting por ruta** (`React.lazy` + `Suspense` con `PageSkeleton`): el bundle
+  inicial queda por debajo del umbral de 500 kB.
+- **Movimiento reducido persistido** (`AppSettings.reducedMotion`, Dexie **v12**): `MotionShell`
+  aplica `reducedMotion="always"` además de `prefers-reduced-motion`.
+- **Robustez**: sesión activa restaurable (timestamps); test con 1.500 sesiones.
+
 ## Analítica local (ADR 0033)
 
 - `AnalyticsProvider` (en `src/app/providers`) expone `{ consent, setConsent, track }` por

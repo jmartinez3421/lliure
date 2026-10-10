@@ -43,6 +43,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/goals.test.ts` — objetivo semanal (sesiones/minutos), constancia compasiva (sin reset), resumen con acción y ajuste de duración.
 - `src/tests/persistence.test.ts` — incluye las tablas `activeBreathing` y `analyticsEvents` y las migraciones v10/v11.
 - `src/tests/analytics.test.ts` — saneado, sumidero en memoria aislado (sin estado de módulo), agregados y **informe de diagnóstico sin datos personales**.
+- `src/tests/robustness.test.ts` — guardado y agregación con **1.500 sesiones** en IndexedDB (rendimiento/robustez de historiales largos).
 - `src/tests/reminders.test.ts` — incluye franja de silencio (incluso cruzando medianoche) y categorías desactivadas.
 - `src/tests/today.test.tsx` — check-in verde → recomendación lista; bandera roja → parada con mensaje de seguridad.
 - `src/tests/player-machine.test.ts` — pasos por lado, tiempo por timestamps, pausa/reanudación, avance a completado y restauración con tiempo transcurrido.
@@ -62,8 +63,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 11): **91,54 % sentencias / 81,01 % ramas / 94,5 % funciones /
-95,2 % líneas** (46 ficheros de test, 292 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 12): **91,62 % sentencias / 81,12 % ramas / 94,5 % funciones /
+95,2 % líneas** (47 ficheros de test, 293 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 

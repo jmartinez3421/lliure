@@ -222,3 +222,17 @@ Analítica local y observabilidad (ADR 0033).
   defecto); eventos saneados persistidos solo con consentimiento; vista local en `/data` con
   exportar/borrar; informe de diagnóstico sin datos personales. Sin proveedor, no-op.
 - **Pendiente:** logging técnico con niveles/redacción y vista de evolución temporal.
+
+## Actualización — Fase 12 (2026-10-10)
+
+Accesibilidad, rendimiento y robustez (ADR 0034).
+
+- **Esquema Dexie:** v11 → **v12** (migración `012_reduced_motion`).
+- **Bundle inicial:** `index.js` 573,29 kB → **387,92 kB** (gzip **98,33 kB**); el aviso de
+  chunk > 500 kB **desaparece** (code-splitting por ruta).
+- **Tests:** 47 ficheros / **293 tests** (antes 46 / 292).
+- **Cobertura (dominio+aplicación):** 91,62 % st · 81,12 % ramas · 94,5 % fn · 95,2 % ln.
+- **A11y/robustez:** movimiento reducido persistido (además de `prefers-reduced-motion`);
+  fallback de carga accesible; prueba con **1.500 sesiones** en IndexedDB.
+- **Pendiente (dispositivo/CI):** axe en navegador real, TalkBack, LCP/INP y presupuestos de
+  rendimiento, y pruebas en API Android mínima/reciente.
