@@ -15,10 +15,11 @@ import type { PersistedPlayer } from '@/domain/session/player'
 import type {
   BreathingSessionLog,
   CustomBreathingPreset,
+  PersistedBreathing,
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 9
+export const SCHEMA_VERSION = 10
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -34,6 +35,7 @@ export const MIGRATIONS = [
   '007_restriction_strategy',
   '008_program_enrollment',
   '009_weekly_goal',
+  '010_active_breathing',
 ] as const
 
 export type SyncMeta = {
@@ -44,6 +46,8 @@ export type SyncMeta = {
 export type StoredSettings = AppSettings & { id: string }
 
 export type ActiveSessionRecord = PersistedPlayer & { id: string }
+
+export type ActiveBreathingRecord = PersistedBreathing & { id: string }
 
 export class LliureDatabase extends Dexie {
   sessions!: Table<SessionLog, string>
@@ -59,6 +63,7 @@ export class LliureDatabase extends Dexie {
   reminders!: Table<Reminder, string>
   breathingPresets!: Table<CustomBreathingPreset, string>
   breathingSessions!: Table<BreathingSessionLog, string>
+  activeBreathing!: Table<ActiveBreathingRecord, string>
   programs!: Table<ProgramEnrollment, string>
   meta!: Table<SyncMeta, string>
 
@@ -154,5 +159,10 @@ export class LliureDatabase extends Dexie {
             }
           }),
       )
+
+    // 010_active_breathing: respiración activa restaurable.
+    this.version(10).stores({
+      activeBreathing: 'id',
+    })
   }
 }

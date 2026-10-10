@@ -1,4 +1,5 @@
 import type {
+  ActiveBreathingStore,
   ActiveSessionStore,
   AssessmentRepository,
   BreathingRepository,
@@ -17,6 +18,7 @@ import type {
 import { LliureDatabase } from './dexie/db'
 import { createExportImportService } from './dexie/export-import'
 import {
+  createActiveBreathingStore,
   createActiveSessionStore,
   createAssessmentRepository,
   createBreathingRepository,
@@ -45,6 +47,7 @@ export type Repositories = {
   activeSession: ActiveSessionStore
   reminders: ReminderRepository
   breathing: BreathingRepository
+  activeBreathing: ActiveBreathingStore
   program: ProgramRepository
   exportImport: ExportImportService
 }
@@ -70,6 +73,7 @@ export function createRepositories(
     activeSession: createActiveSessionStore(db),
     reminders: createReminderRepository(db),
     breathing: createBreathingRepository(db),
+    activeBreathing: createActiveBreathingStore(db),
     program: createProgramRepository(db),
     exportImport: createExportImportService(db),
   }

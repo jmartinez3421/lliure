@@ -345,7 +345,14 @@ export function progress(
  * segundo plano, lo deja a 0 para que el bucle del reproductor avance.
  */
 export function restore(
-  persisted: PersistedPlayer,
+  persisted: {
+    plan: { sessionId: string }
+    status: 'running' | 'paused'
+    stepIndex: number
+    remainingMs: number
+    savedAtMs: number
+    records?: StepRecord[]
+  },
   steps: PlayerStep[],
   nowMs: number,
   nowEpochMs: number,

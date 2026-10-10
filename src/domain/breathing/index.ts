@@ -7,6 +7,7 @@ export type {
   BreathingStep,
   CustomBreathingPreset,
   FixedBreathingPreset,
+  PersistedBreathing,
 } from './types'
 export {
   BREATH_LIMITS,

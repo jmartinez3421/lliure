@@ -10,6 +10,7 @@ import type {
   BreathingPlan,
   BreathingSessionLog,
   BreathingStep,
+  PersistedBreathing,
 } from '@/domain/breathing/types'
 import type { AppSettings } from '@/domain/profile/types'
 import {
@@ -20,6 +21,7 @@ import {
   pause as pauseState,
   progress as progressOf,
   remainingMs,
+  restore as restoreState,
   resume as resumeState,
   type PlayerState,
 } from '@/domain/session/player'
@@ -57,6 +59,7 @@ export type BreathingController = {
   progress: { index: number; total: number }
   lastLog?: BreathingSessionLog
   start: (plan: BreathingPlan) => void
+  restore: () => Promise<boolean>
   play: () => void
   pause: () => void
   skip: () => void
@@ -153,7 +156,36 @@ export function useBreathingPlayer(): BreathingController {
     if (settings?.sound ?? true) beep(PHASE_BEEP[step.phase])
   }, [state])
 
-  // Al completar: guardar la práctica una sola vez.
+  // Persistir la respiración activa para poder restaurarla.
+  const persist = useCallback(async () => {
+    const current = stateRef.current
+    const currentPlan = planRef.current
+    if (!repositories || !currentPlan) return
+    if (current.status !== 'running' && current.status !== 'paused') return
+    const snapshot: PersistedBreathing = {
+      plan: currentPlan,
+      status: current.status,
+      stepIndex: current.stepIndex,
+      remainingMs: remainingMs(current, stepsRef.current, clock()),
+      savedAtMs: Date.now(),
+    }
+    await repositories.activeBreathing.save(snapshot).catch(() => undefined)
+  }, [repositories, clock])
+
+  useEffect(() => {
+    void persist()
+  }, [state, plan, persist])
+
+  useEffect(() => {
+    function handleVisibility() {
+      if (document.visibilityState === 'hidden') void persist()
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () =>
+      document.removeEventListener('visibilitychange', handleVisibility)
+  }, [persist])
+
+  // Al completar: guardar la práctica una sola vez y limpiar la activa.
   useEffect(() => {
     if (state.status !== 'completed' || loggedRef.current) return
     loggedRef.current = true
@@ -170,6 +202,7 @@ export function useBreathingPlayer(): BreathingController {
     if (!log) return
     setLastLog(log)
     void repositories?.breathing.saveSession(log).catch(() => undefined)
+    void repositories?.activeBreathing.clear().catch(() => undefined)
   }, [state, repositories, clock])
 
   const start = useCallback(
@@ -184,6 +217,27 @@ export function useBreathingPlayer(): BreathingController {
     },
     [clock],
   )
+
+  const restore = useCallback(async (): Promise<boolean> => {
+    if (!repositories) return false
+    const persisted = await repositories.activeBreathing
+      .load()
+      .catch(() => undefined)
+    if (!persisted) return false
+    const rebuilt = buildBreathingSteps(
+      persisted.plan.pattern,
+      persisted.plan.cycles,
+    )
+    const restored = restoreState(persisted, rebuilt, clock(), Date.now())
+    feedbackStepRef.current =
+      restored.status === 'running' ? restored.stepIndex : -1
+    loggedRef.current = false
+    startedAtRef.current = nowIso()
+    setPlan(persisted.plan)
+    setNow(clock())
+    setState(restored)
+    return true
+  }, [repositories, clock])
 
   const play = useCallback(() => {
     setState((current) => resumeState(current, stepsRef.current, clock()))
@@ -224,6 +278,7 @@ export function useBreathingPlayer(): BreathingController {
       }
     }
     setState((currentState) => abandonState(currentState))
+    void repositories?.activeBreathing.clear().catch(() => undefined)
   }, [repositories, clock])
 
   const reset = useCallback(() => {
@@ -231,7 +286,8 @@ export function useBreathingPlayer(): BreathingController {
     setPlan(undefined)
     setState({ status: 'idle' })
     setLastLog(undefined)
-  }, [])
+    void repositories?.activeBreathing.clear().catch(() => undefined)
+  }, [repositories])
 
   const currentStep =
     state.status === 'running' || state.status === 'paused'
@@ -249,6 +305,7 @@ export function useBreathingPlayer(): BreathingController {
     progress: progressOf(state, steps),
     lastLog,
     start,
+    restore,
     play,
     pause,
     skip,

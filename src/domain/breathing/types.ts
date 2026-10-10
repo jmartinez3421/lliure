@@ -58,6 +58,15 @@ export type BreathingStep = PlayerStep & {
   cycle: number
 }
 
+/** Snapshot serializable para restaurar una respiración tras cierre/background. */
+export type PersistedBreathing = {
+  plan: BreathingPlan
+  status: 'running' | 'paused'
+  stepIndex: number
+  remainingMs: number
+  savedAtMs: number
+}
+
 /**
  * Registro de una sesión (completa o parcial). Almacena minutos y ciclos para
  * el historial y la gráfica; nunca texto clínico.

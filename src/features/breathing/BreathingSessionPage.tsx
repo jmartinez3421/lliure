@@ -22,12 +22,18 @@ export function BreathingSessionPage() {
   const player = useBreathingPlayer()
   const startedRef = useRef(false)
   const [confirmingAbandon, setConfirmingAbandon] = useState(false)
+  const [showOrb, setShowOrb] = useState(true)
 
   useEffect(() => {
     if (startedRef.current) return
     startedRef.current = true
     const plan = (location.state as { plan?: BreathingPlan } | null)?.plan
-    if (plan) player.start(plan)
+    if (plan) {
+      player.start(plan)
+    } else {
+      // Restaurar una respiración activa tras cierre/background.
+      void player.restore()
+    }
   }, [location.state, player])
 
   const { state, plan, currentStep } = player
@@ -121,12 +127,14 @@ export function BreathingSessionPage() {
             </span>
 
             <div className="relative flex items-center justify-center">
-              <BreathingOrb
-                phase={currentStep?.phase}
-                durationMs={player.durationMs}
-                active={!isPaused}
-              />
-              <div className="absolute">
+              {showOrb ? (
+                <BreathingOrb
+                  phase={currentStep?.phase}
+                  durationMs={player.durationMs}
+                  active={!isPaused}
+                />
+              ) : null}
+              <div className={showOrb ? 'absolute' : undefined}>
                 <PlayerTimer
                   remainingMs={player.remainingMs}
                   durationMs={player.durationMs}
@@ -138,6 +146,20 @@ export function BreathingSessionPage() {
               {t('breathing.session.elapsed', {
                 count: Math.max(0, Math.round(player.elapsedMs / 1000)),
               })}
+            </p>
+
+            <button
+              type="button"
+              className="text-xs text-muted underline"
+              onClick={() => setShowOrb((current) => !current)}
+            >
+              {showOrb
+                ? t('breathing.session.hideAnimation')
+                : t('breathing.session.showAnimation')}
+            </button>
+
+            <p className="max-w-xs text-xs text-muted">
+              {t('breathing.session.stopHint')}
             </p>
           </div>
 
