@@ -552,6 +552,15 @@ export const es: Translations = {
       pain: 'Dolor ahora',
       usefulness: 'Utilidad',
     },
+    skipReason: {
+      title: '¿Por qué lo saltas?',
+      pain: 'Molestia',
+      'too-hard': 'Demasiado difícil',
+      time: 'Sin tiempo',
+      equipment: 'Sin material',
+      other: 'Otro motivo',
+      none: 'Sin motivo',
+    },
     save: 'Guardar',
     done: 'Hecho',
   },
@@ -707,6 +716,7 @@ export const es: Translations = {
       title: 'Sesiones',
       empty: 'Todavía no hay sesiones.',
       minutes: '{{count}} min',
+      partial: 'Parcial {{completed}}/{{total}}',
       delete: 'Eliminar',
     },
     progression: {

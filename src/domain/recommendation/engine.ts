@@ -134,6 +134,8 @@ function collectRecentLoad(
   for (const session of sessions) {
     if (new Date(session.startedAt).getTime() < since) continue
     for (const item of session.completedItems) {
+      // Un item saltado (o sin series completadas) no cuenta como carga.
+      if (item.skipped || item.completedSets <= 0) continue
       const exercise = byId.get(item.exerciseId)
       if (!exercise) continue
       for (const region of exercise.regions) regions.add(region)

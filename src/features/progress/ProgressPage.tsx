@@ -8,6 +8,7 @@ import type { AssessmentResult } from '@/domain/assessment/types'
 import type { BreathingSessionLog } from '@/domain/breathing/types'
 import {
   postSessionAverages,
+  sessionCompletionSummary,
   sessionMinutes,
   totalMinutes,
   weeklyAdherence,
@@ -159,29 +160,42 @@ export function ProgressPage() {
             <p className="text-sm text-muted">{t('progress.sessions.empty')}</p>
           ) : (
             <ul className="flex flex-col gap-1 text-sm">
-              {sessions.map((session) => (
-                <li
-                  key={session.id}
-                  className="flex items-center justify-between gap-2"
-                >
-                  <span className="text-muted">
-                    {session.completedAt
-                      ? new Date(session.completedAt).toLocaleDateString()
-                      : session.id}{' '}
-                    ·{' '}
-                    {t('progress.sessions.minutes', {
-                      count: sessionMinutes(session),
-                    })}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => void removeSession(session.id)}
-                    className="rounded border border-field-border px-2 py-0.5 text-xs"
+              {sessions.map((session) => {
+                const summary = sessionCompletionSummary(session)
+                const incomplete =
+                  summary.partial + summary.skipped + summary.substituted > 0
+                return (
+                  <li
+                    key={session.id}
+                    className="flex items-center justify-between gap-2"
                   >
-                    {t('progress.sessions.delete')}
-                  </button>
-                </li>
-              ))}
+                    <span className="flex items-center gap-2 text-muted">
+                      {session.completedAt
+                        ? new Date(session.completedAt).toLocaleDateString()
+                        : session.id}{' '}
+                      ·{' '}
+                      {t('progress.sessions.minutes', {
+                        count: sessionMinutes(session),
+                      })}
+                      {incomplete ? (
+                        <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-xs">
+                          {t('progress.sessions.partial', {
+                            completed: summary.completed,
+                            total: summary.total,
+                          })}
+                        </span>
+                      ) : null}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void removeSession(session.id)}
+                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                    >
+                      {t('progress.sessions.delete')}
+                    </button>
+                  </li>
+                )
+              })}
             </ul>
           )}
         </Card.Content>

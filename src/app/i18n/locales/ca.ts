@@ -551,6 +551,15 @@ export const ca: Translations = {
       pain: 'Dolor ara',
       usefulness: 'Utilitat',
     },
+    skipReason: {
+      title: 'Per què el saltes?',
+      pain: 'Molèstia',
+      'too-hard': 'Massa difícil',
+      time: 'Sense temps',
+      equipment: 'Sense material',
+      other: 'Altre motiu',
+      none: 'Sense motiu',
+    },
     save: 'Desa',
     done: 'Fet',
   },
@@ -706,6 +715,7 @@ export const ca: Translations = {
       title: 'Sessions',
       empty: 'Encara no hi ha sessions.',
       minutes: '{{count}} min',
+      partial: 'Parcial {{completed}}/{{total}}',
       delete: 'Eliminar',
     },
     progression: {

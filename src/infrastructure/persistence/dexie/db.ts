@@ -17,7 +17,7 @@ import type {
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 5
+export const SCHEMA_VERSION = 6
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -29,6 +29,7 @@ export const MIGRATIONS = [
   '003_reminders',
   '004_multisport_profile',
   '005_breathing',
+  '006_session_integrity',
 ] as const
 
 export type SyncMeta = {
@@ -101,5 +102,20 @@ export class LliureDatabase extends Dexie {
       breathingPresets: 'id, updatedAt',
       breathingSessions: 'id, startedAt, mode',
     })
+
+    // 006_session_integrity: marca los logs anteriores como `legacy-assumed`
+    // (asumían ejecución completa). No reescribe datos: solo añade fidelidad.
+    this.version(6)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('sessions')
+          .toCollection()
+          .modify((session: SessionLog) => {
+            if (!session.completionConfidence) {
+              session.completionConfidence = 'legacy-assumed'
+            }
+          }),
+      )
   }
 }

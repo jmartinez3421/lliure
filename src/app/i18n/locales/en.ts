@@ -547,6 +547,15 @@ export const en = {
       pain: 'Pain now',
       usefulness: 'Usefulness',
     },
+    skipReason: {
+      title: 'Why skip it?',
+      pain: 'Discomfort',
+      'too-hard': 'Too hard',
+      time: 'No time',
+      equipment: 'No equipment',
+      other: 'Other reason',
+      none: 'No reason',
+    },
     save: 'Save',
     done: 'Done',
   },
@@ -702,6 +711,7 @@ export const en = {
       title: 'Sessions',
       empty: 'No sessions yet.',
       minutes: '{{count}} min',
+      partial: 'Partial {{completed}}/{{total}}',
       delete: 'Delete',
     },
     progression: {

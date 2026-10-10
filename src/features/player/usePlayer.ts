@@ -2,27 +2,36 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { exercisesById } from '@/content'
 import type { AppSettings } from '@/domain/profile/types'
+import { sessionMinutes } from '@/domain/progress/metrics'
+import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import type { RoutineItem } from '@/domain/routine/types'
+import { buildSessionLog } from '@/domain/session/log'
 import {
   abandon as abandonState,
   advance,
   begin,
   buildSteps,
+  complete as completeState,
   pause as pauseState,
+  previous as previousState,
   progress as progressOf,
   remainingMs,
   restore as restoreState,
   resume as resumeState,
-  sessionIdOf,
+  skip as skipState,
   type PersistedPlayer,
   type PlayerPlan,
   type PlayerState,
   type PlayerStep,
 } from '@/domain/session/player'
-import type { SessionLog } from '@/domain/session/types'
+import type {
+  SessionLog,
+  SkippedReason,
+  SkippedReasonEntry,
+  SubstitutionRecord,
+} from '@/domain/session/types'
 import { vibrate } from '@/infrastructure/haptics'
 import { beep } from '@/infrastructure/media/beep'
-import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import { useAnalytics } from '@/hooks/useAnalytics'
 import { useKeepAwake } from './useKeepAwake'
 
@@ -51,33 +60,12 @@ export type PlayerController = {
   play: () => void
   pause: () => void
   previous: () => void
-  skip: () => void
+  skip: (reason?: SkippedReason) => void
   substitute: () => void
   complete: () => void
   abandon: (reason?: string) => void
   reset: () => void
   savePostRatings: (ratings: PostRatings) => Promise<void>
-}
-
-function buildLog(plan: PlayerPlan): SessionLog {
-  const plannedItems = plan.items
-    .filter((item) => item.kind === 'exercise')
-    .map((item) => ({
-      exerciseId: item.exerciseId,
-      prescription: item.prescription,
-    }))
-  return {
-    id: plan.sessionId,
-    templateId: plan.templateId,
-    startedAt: new Date().toISOString(),
-    completedAt: new Date().toISOString(),
-    plannedItems,
-    completedItems: plannedItems.map((item) => ({
-      ...item,
-      completedSets: item.prescription.sets,
-      skipped: false,
-    })),
-  }
 }
 
 export function usePlayer(): PlayerController {
@@ -103,7 +91,10 @@ export function usePlayer(): PlayerController {
   const stepsRef = useRef(steps)
   const settingsRef = useRef<AppSettings | undefined>(undefined)
   const feedbackStepRef = useRef(-1)
-  const startedAtRef = useRef(0)
+  const startedAtRef = useRef<string>('')
+  const substitutionsRef = useRef<SubstitutionRecord[]>([])
+  const skippedReasonsRef = useRef<SkippedReasonEntry[]>([])
+  const savedSessionRef = useRef<string | null>(null)
 
   useEffect(() => {
     planRef.current = plan
@@ -174,6 +165,9 @@ export function usePlayer(): PlayerController {
       stepIndex: current.stepIndex,
       remainingMs: remainingMs(current, stepsRef.current, clock()),
       savedAtMs: Date.now(),
+      records: current.records,
+      substitutions: substitutionsRef.current,
+      startedAt: startedAtRef.current,
     }
     await repositories.activeSession.save(snapshot).catch(() => undefined)
   }, [repositories, clock])
@@ -193,27 +187,37 @@ export function usePlayer(): PlayerController {
       document.removeEventListener('visibilitychange', handleVisibility)
   }, [persist])
 
-  // Al completar: guardar SessionLog, registrar analítica y limpiar la sesión.
+  // Al completar: guardar el SessionLog (una sola vez) y limpiar la sesión.
   useEffect(() => {
     if (state.status !== 'completed') return
     const currentPlan = planRef.current
     if (!currentPlan) return
-    const log = buildLog(currentPlan)
+    if (savedSessionRef.current === state.sessionId) return
+    savedSessionRef.current = state.sessionId
+    const log = buildSessionLog({
+      plan: currentPlan,
+      steps: stepsRef.current,
+      records: state.records,
+      substitutions: substitutionsRef.current,
+      skippedReasons: skippedReasonsRef.current,
+      startedAt: startedAtRef.current || new Date().toISOString(),
+      completedAt: new Date().toISOString(),
+    })
     setLastLog(log)
     if (repositories) {
       void repositories.sessions.save(log).catch(() => undefined)
       void repositories.activeSession.clear().catch(() => undefined)
     }
-    track({
-      name: 'routine_completed',
-      minutes: estimateRoutineMinutes(currentPlan.items),
-    })
-  }, [state.status, repositories, track])
+    track({ name: 'routine_completed', minutes: sessionMinutes(log) })
+  }, [state, repositories, track])
 
   const start = useCallback(
     (nextPlan: PlayerPlan) => {
       feedbackStepRef.current = -1
-      startedAtRef.current = Date.now()
+      startedAtRef.current = new Date().toISOString()
+      substitutionsRef.current = []
+      skippedReasonsRef.current = []
+      savedSessionRef.current = null
       setLastLog(undefined)
       setPlan(nextPlan)
       setNow(clock())
@@ -237,6 +241,10 @@ export function usePlayer(): PlayerController {
     const restored = restoreState(persisted, rebuilt, clock(), Date.now())
     feedbackStepRef.current =
       restored.status === 'running' ? restored.stepIndex : -1
+    substitutionsRef.current = persisted.substitutions ?? []
+    skippedReasonsRef.current = []
+    startedAtRef.current = persisted.startedAt ?? new Date().toISOString()
+    savedSessionRef.current = null
     setPlan(persisted.plan)
     setNow(clock())
     setState(restored)
@@ -251,32 +259,39 @@ export function usePlayer(): PlayerController {
     setState((current) => pauseState(current, stepsRef.current, clock()))
   }, [clock])
 
-  const skip = useCallback(() => {
-    setState((current) => advance(current, stepsRef.current, clock()))
-  }, [clock])
+  const skip = useCallback(
+    (reason?: SkippedReason) => {
+      if (reason) {
+        const current = stateRef.current
+        const currentPlan = planRef.current
+        if (
+          (current.status === 'running' || current.status === 'paused') &&
+          currentPlan
+        ) {
+          const step = stepsRef.current[current.stepIndex]
+          const item = step ? currentPlan.items[step.itemIndex] : undefined
+          if (step && item && item.kind === 'exercise') {
+            skippedReasonsRef.current = [
+              ...skippedReasonsRef.current.filter(
+                (entry) => entry.itemIndex !== step.itemIndex,
+              ),
+              { itemIndex: step.itemIndex, reason },
+            ]
+          }
+        }
+      }
+      setState((current) => skipState(current, stepsRef.current, clock()))
+    },
+    [clock],
+  )
 
   const previous = useCallback(() => {
-    const now = clock()
-    setState((current) => {
-      if (current.status !== 'running' && current.status !== 'paused') {
-        return current
-      }
-      feedbackStepRef.current = -1
-      return {
-        status: 'running',
-        sessionId: current.sessionId,
-        stepIndex: Math.max(0, current.stepIndex - 1),
-        stepStartedAtMs: now,
-      }
-    })
+    setState((current) => previousState(current, stepsRef.current, clock()))
   }, [clock])
 
   const complete = useCallback(() => {
-    setState((current) => {
-      const sessionId = sessionIdOf(current)
-      return sessionId ? { status: 'completed', sessionId } : current
-    })
-  }, [])
+    setState((current) => completeState(current, stepsRef.current, clock()))
+  }, [clock])
 
   const abandon = useCallback(
     (reason?: string) => {
@@ -292,6 +307,9 @@ export function usePlayer(): PlayerController {
   )
 
   const reset = useCallback(() => {
+    substitutionsRef.current = []
+    skippedReasonsRef.current = []
+    savedSessionRef.current = null
     setPlan(undefined)
     setState({ status: 'idle' })
     void repositories?.activeSession.clear().catch(() => undefined)
@@ -324,8 +342,25 @@ export function usePlayer(): PlayerController {
     }
     const nextPlan = { ...currentPlan, items }
     const nextSteps = buildSteps(items, currentPlan.restSeconds)
-    const firstStep = nextSteps.findIndex(
-      (candidate) => candidate.itemIndex === step.itemIndex,
+    const firstStep = Math.max(
+      0,
+      nextSteps.findIndex(
+        (candidate) => candidate.itemIndex === step.itemIndex,
+      ),
+    )
+    substitutionsRef.current = [
+      ...substitutionsRef.current.filter(
+        (entry) => entry.itemIndex !== step.itemIndex,
+      ),
+      {
+        itemIndex: step.itemIndex,
+        fromExerciseId: item.exerciseId,
+        toExerciseId: regressionId,
+      },
+    ]
+    // La sustitución reinicia ese item: se descartan sus registros previos.
+    const records = current.records.filter(
+      (record) => record.stepIndex < firstStep,
     )
     feedbackStepRef.current = -1
     setPlan(nextPlan)
@@ -333,8 +368,9 @@ export function usePlayer(): PlayerController {
     setState({
       status: 'running',
       sessionId: nextPlan.sessionId,
-      stepIndex: Math.max(0, firstStep),
+      stepIndex: firstStep,
       stepStartedAtMs: clock(),
+      records,
     })
     track({ name: 'exercise_substituted' })
   }, [clock, track])

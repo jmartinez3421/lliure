@@ -16,11 +16,11 @@ import {
   abandon as abandonState,
   advance,
   begin,
+  complete as completeState,
   pause as pauseState,
   progress as progressOf,
   remainingMs,
   resume as resumeState,
-  sessionIdOf,
   type PlayerState,
 } from '@/domain/session/player'
 import { vibrate } from '@/infrastructure/haptics'
@@ -198,11 +198,8 @@ export function useBreathingPlayer(): BreathingController {
   }, [clock])
 
   const complete = useCallback(() => {
-    setState((current) => {
-      const sessionId = sessionIdOf(current)
-      return sessionId ? { status: 'completed', sessionId } : current
-    })
-  }, [])
+    setState((current) => completeState(current, stepsRef.current, clock()))
+  }, [clock])
 
   // Al abandonar se registra la práctica parcial (minutos y ciclos hechos).
   const abandon = useCallback(() => {

@@ -1,8 +1,13 @@
 import type { AssessmentResult } from '../assessment/types'
-import { estimatePrescriptionSeconds } from '../exercise/prescription'
 import type { Exercise } from '../exercise/types'
 import { dailyCheckIns, dayKey } from '../session/checkin'
-import type { DailyCheckIn, SessionLog } from '../session/types'
+import { completedItemSeconds } from '../session/log'
+import type {
+  CompletedSessionItem,
+  CompletionStatus,
+  DailyCheckIn,
+  SessionLog,
+} from '../session/types'
 import type { BodyRegion, Method } from '../shared/taxonomy'
 
 export type RegionMinutes = { region: BodyRegion; minutes: number }
@@ -27,10 +32,13 @@ export type AssessmentTrend = {
   points: AssessmentPoint[]
 }
 
-/** Minutos estimados de una sesión a partir de sus items completados. */
+/**
+ * Minutos realmente completados de una sesión (volumen ejecutado, no el
+ * planificado). Un item saltado no aporta minutos (Fase 1).
+ */
 export function sessionMinutes(session: SessionLog): number {
   const seconds = session.completedItems.reduce(
-    (total, item) => total + estimatePrescriptionSeconds(item.prescription),
+    (total, item) => total + completedItemSeconds(item),
     0,
   )
   return Math.round(seconds / 60)
@@ -38,6 +46,35 @@ export function sessionMinutes(session: SessionLog): number {
 
 export function totalMinutes(sessions: SessionLog[]): number {
   return sessions.reduce((total, session) => total + sessionMinutes(session), 0)
+}
+
+/** Estado de ejecución de un item, derivado para logs legacy. */
+export function itemCompletionStatus(
+  item: CompletedSessionItem,
+): CompletionStatus {
+  if (item.status) return item.status
+  return item.skipped ? 'skipped' : 'completed'
+}
+
+export type SessionCompletionSummary = {
+  total: number
+} & Record<CompletionStatus, number>
+
+/** Recuento de items por estado de ejecución (para el historial). */
+export function sessionCompletionSummary(
+  session: SessionLog,
+): SessionCompletionSummary {
+  const summary: SessionCompletionSummary = {
+    total: session.completedItems.length,
+    completed: 0,
+    partial: 0,
+    skipped: 0,
+    substituted: 0,
+  }
+  for (const item of session.completedItems) {
+    summary[itemCompletionStatus(item)] += 1
+  }
+  return summary
 }
 
 function addMinutes(
@@ -59,7 +96,9 @@ export function minutesByRegion(
     for (const item of session.completedItems) {
       const exercise = byId.get(item.exerciseId)
       if (!exercise) continue
-      const minutes = estimatePrescriptionSeconds(item.prescription) / 60
+      const seconds = completedItemSeconds(item)
+      if (seconds <= 0) continue
+      const minutes = seconds / 60
       for (const region of exercise.regions) addMinutes(totals, region, minutes)
     }
   }
@@ -83,7 +122,9 @@ export function minutesByMethod(
     for (const item of session.completedItems) {
       const exercise = byId.get(item.exerciseId)
       if (!exercise) continue
-      const minutes = estimatePrescriptionSeconds(item.prescription) / 60
+      const seconds = completedItemSeconds(item)
+      if (seconds <= 0) continue
+      const minutes = seconds / 60
       for (const method of exercise.methods) addMinutes(totals, method, minutes)
     }
   }

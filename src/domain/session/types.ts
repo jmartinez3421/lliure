@@ -39,10 +39,47 @@ export type SessionItem = {
   prescription: Prescription
 }
 
+/** Estado real de ejecución de un item de sesión. */
+export type CompletionStatus =
+  'completed' | 'partial' | 'skipped' | 'substituted'
+
+/** Motivo no clínico por el que se salta un ejercicio. */
+export type SkippedReason = 'pain' | 'too-hard' | 'time' | 'equipment' | 'other'
+
+/**
+ * Item ejecutado de una sesión. Los campos de la Fase 1 son **opcionales** para
+ * que los logs anteriores sigan siendo legibles sin falsificar precisión.
+ */
 export type CompletedSessionItem = SessionItem & {
   completedSets: number
   skipped: boolean
+  /** Estado de ejecución (Fase 1). Ausente en logs legacy. */
+  status?: CompletionStatus
+  /** Ejercicio original si el item fue sustituido por una regresión. */
+  originalExerciseId?: string
+  plannedSeconds?: number
+  completedSeconds?: number
+  completedSides?: Array<'left' | 'right' | 'both'>
+  skippedReason?: SkippedReason
+  perceivedEffort?: number
+  discomfort?: number
 }
+
+/** Sustitución de un ejercicio por otro dentro de una sesión. */
+export type SubstitutionRecord = {
+  itemIndex: number
+  fromExerciseId: string
+  toExerciseId: string
+}
+
+/** Motivo de salto asociado a un item. */
+export type SkippedReasonEntry = {
+  itemIndex: number
+  reason: SkippedReason
+}
+
+/** Fidelidad del registro: `legacy-assumed` en logs anteriores a la Fase 1. */
+export type CompletionConfidence = 'exact' | 'legacy-assumed'
 
 export type SessionFollowUp = {
   recordedAt: string
@@ -63,4 +100,10 @@ export type SessionLog = {
   usefulness?: number
   notes?: string
   followUp24h?: SessionFollowUp
+  /**
+   * Fidelidad del registro de ejecución. `exact` cuando se registró set/lado/
+   * tiempo real (Fase 1); `legacy-assumed` en logs migrados que asumían
+   * completado. Ausente se interpreta como legacy en métricas de fidelidad.
+   */
+  completionConfidence?: CompletionConfidence
 }

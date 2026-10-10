@@ -7,6 +7,7 @@ import { pageVariants } from '@/components/motion/variants'
 import { exercisesById } from '@/content'
 import type { RoutineItem } from '@/domain/routine/types'
 import type { PlayerPlan } from '@/domain/session/player'
+import type { SkippedReason } from '@/domain/session/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize, localizeList } from '@/domain/shared/localized'
 import { formatPrescription } from '@/lib/prescription'
@@ -15,6 +16,14 @@ import { PlayerTimer } from './PlayerTimer'
 import { SessionSummary } from './SessionSummary'
 import { usePlayer } from './usePlayer'
 
+const SKIP_REASONS: SkippedReason[] = [
+  'pain',
+  'too-hard',
+  'time',
+  'equipment',
+  'other',
+]
+
 export function PlayerPage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
@@ -22,6 +31,7 @@ export function PlayerPage() {
   const player = usePlayer()
   const startedRef = useRef(false)
   const [confirmingAbandon, setConfirmingAbandon] = useState(false)
+  const [skipPrompt, setSkipPrompt] = useState(false)
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
 
   useEffect(() => {
@@ -85,6 +95,20 @@ export function PlayerPage() {
   function confirmAbandon() {
     player.abandon()
     void navigate('/today')
+  }
+
+  function handleSkip() {
+    // El motivo solo se pide al saltar un ejercicio (no un descanso).
+    if (currentStep?.isRest) {
+      player.skip()
+      return
+    }
+    setSkipPrompt(true)
+  }
+
+  function chooseSkipReason(reason?: SkippedReason) {
+    setSkipPrompt(false)
+    player.skip(reason)
   }
 
   function itemName(item: RoutineItem | undefined): string {
@@ -157,7 +181,11 @@ export function PlayerPage() {
                   </p>
                 ) : null}
 
-                <Button variant="secondary" size="sm" onPress={player.skip}>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onPress={() => player.skip()}
+                >
                   {t('player.skipRest')}
                 </Button>
               </>
@@ -250,6 +278,37 @@ export function PlayerPage() {
                 </Card.Content>
               </Card>
             </motion.div>
+          ) : skipPrompt ? (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
+              <Card>
+                <Card.Content>
+                  <p className="text-sm">{t('player.skipReason.title')}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {SKIP_REASONS.map((reason) => (
+                      <Button
+                        key={reason}
+                        size="sm"
+                        variant="secondary"
+                        onPress={() => chooseSkipReason(reason)}
+                      >
+                        {t(`player.skipReason.${reason}`)}
+                      </Button>
+                    ))}
+                    <Button
+                      size="sm"
+                      variant="tertiary"
+                      onPress={() => chooseSkipReason()}
+                    >
+                      {t('player.skipReason.none')}
+                    </Button>
+                  </div>
+                </Card.Content>
+              </Card>
+            </motion.div>
           ) : (
             <PlayerControls
               isPaused={isPaused}
@@ -257,7 +316,7 @@ export function PlayerPage() {
               onPlay={player.play}
               onPause={player.pause}
               onPrevious={player.previous}
-              onSkip={player.skip}
+              onSkip={handleSkip}
               onFinish={player.complete}
               onAbandon={() => setConfirmingAbandon(true)}
             />
