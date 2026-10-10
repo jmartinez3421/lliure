@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { contentManifest } from '@/content/content-manifest'
 import { validateContent } from '@/content/validation'
+import type { Exercise } from '@/domain/exercise/types'
 
 function first<T>(items: T[]): T {
   const value = items[0]
@@ -88,6 +89,77 @@ describe('content manifest', () => {
     }
     expect(validateContent(faulty).map((issue) => issue.code)).toContain(
       'banned-language',
+    )
+  })
+
+  it('flags undocumented duplicate exercises', () => {
+    const a = first(contentManifest.exercises)
+    const b = contentManifest.exercises[1]
+    if (!b) throw new Error('Expected two exercises')
+    const dupA: Exercise = {
+      ...a,
+      name: { es: 'Movimiento X' },
+      regions: ['knee'],
+      duplicateOf: undefined,
+    }
+    const dupB: Exercise = {
+      ...b,
+      name: { es: 'Movimiento X' },
+      regions: ['knee'],
+      duplicateOf: undefined,
+    }
+    const faulty = {
+      ...contentManifest,
+      exercises: [dupA, dupB, ...contentManifest.exercises.slice(2)],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'duplicate-exercise',
+    )
+  })
+
+  it('flags a duplicateOf that does not resolve', () => {
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        { ...first(contentManifest.exercises), duplicateOf: 'does-not-exist' },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'unknown-duplicate-ref',
+    )
+  })
+
+  it('flags a cycle in the progression graph', () => {
+    const a = first(contentManifest.exercises)
+    const b = contentManifest.exercises[1]
+    if (!b) throw new Error('Expected two exercises')
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        { ...a, progressions: [b.id] },
+        { ...b, progressions: [a.id] },
+        ...contentManifest.exercises.slice(2),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'relation-cycle',
+    )
+  })
+
+  it('flags an alias that collides with an existing id', () => {
+    const a = first(contentManifest.exercises)
+    const b = contentManifest.exercises[1]
+    if (!b) throw new Error('Expected two exercises')
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        { ...a, aliases: [b.id] },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'alias-collision',
     )
   })
 })
