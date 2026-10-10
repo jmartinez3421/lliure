@@ -206,6 +206,15 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
   `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
 
+## Adherencia y recordatorios (ADR 0030)
+
+- **Objetivo semanal** (`AppSettings.weeklyGoal`, sesiones o minutos) + dominio puro
+  (`src/domain/profile/goals.ts`): `weeklyGoalProgress`, `activityStreak` (compasiva),
+  `weeklySummary` (una acción) y `suggestDurationAdjustment`. Migración Dexie **v9**.
+- **Recordatorios**: `ReminderSettings` (franja de silencio + categorías desactivadas) en
+  `buildReminderNotificationPlans`; `isWithinQuietHours` soporta ventanas que cruzan medianoche.
+  El permiso se pide solo al activar; `reconcileReminders` nunca lanza.
+
 ## Progreso útil (ADR 0029)
 
 - Métricas puras separadas: **planificado** (`plannedSessionMinutes`/`totalPlannedMinutes`) vs

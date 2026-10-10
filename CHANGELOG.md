@@ -4,6 +4,11 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Adherencia, hábitos y recordatorios** (ADR 0030): objetivo semanal flexible (sesiones o
+  minutos) con control en Ajustes (migración Dexie **v9**); constancia **compasiva** sin reset
+  punitivo; resumen semanal con una acción concreta; sugerencia de acortar la sesión si se
+  salta mucho; recordatorios con **franja de silencio** y categorías desactivables.
+
 - **Evaluaciones y progreso útil** (ADR 0029): evaluaciones clasificadas por región/capacidad/
   deporte; las tendencias **no mezclan versiones** de protocolo; se separan planificado/
   ejecutado/tolerancia/utilidad; **insights descriptivos** con los datos que los justifican;

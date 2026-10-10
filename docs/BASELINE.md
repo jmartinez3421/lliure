@@ -170,3 +170,17 @@ Evaluaciones y progreso útil (ADR 0029). Sin cambios de esquema.
   CTA de evaluación inicial.
 - **Pendiente:** anotaciones, evaluación intermedia/final del programa, exportar historial
   desde la UI y dashboard de 3 tarjetas.
+
+## Actualización — Fase 8 (2026-10-10)
+
+Adherencia, hábitos y recordatorios (ADR 0030).
+
+- **Esquema Dexie:** v8 → **v9** (migración `009_weekly_goal`).
+- **Tests:** 46 ficheros / **286 tests** (antes 45 / 275).
+- **Cobertura (dominio+aplicación):** 92,12 % st · 80,58 % ramas · 94,75 % fn ·
+  95,88 % ln.
+- **Adherencia:** objetivo semanal flexible (sesiones/minutos), constancia compasiva,
+  resumen con una acción y ajuste de duración; recordatorios con franja de silencio y
+  categorías desactivables.
+- **Pendiente:** snooze/«hoy no», intenciones de implementación, planes «mínimo viable» y
+  no notificar tras cumplir el objetivo.
