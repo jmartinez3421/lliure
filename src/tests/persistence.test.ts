@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto'
+import Dexie, { type Table } from 'dexie'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { AssessmentResult } from '@/domain/assessment/types'
 import type { SessionLog } from '@/domain/session/types'
@@ -6,13 +7,40 @@ import { createRepositories } from '@/infrastructure/persistence/createRepositor
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
 import { initializePersistence } from '@/infrastructure/persistence/initialize'
 
-const tracked: LliureDatabase[] = []
+/**
+ * Base "legacy" en v5 para probar la migración 006 sin un binario antiguo.
+ * Replica el conjunto de tablas vigente en v5.
+ */
+class LegacyDatabase extends Dexie {
+  sessions!: Table<SessionLog, string>
+  constructor(name: string) {
+    super(name)
+    this.version(5).stores({
+      sessions: 'id, startedAt, templateId',
+      checkIns: 'id, createdAt',
+      assessments: 'id, protocolId, performedAt',
+      profiles: 'id',
+      weeklyPlans: 'id, weekStart',
+      customRoutines: 'id, updatedAt',
+      favorites: 'id, refType, refId',
+      restrictions: 'id, region',
+      settings: 'id',
+      meta: 'key',
+      activeSessions: 'id',
+      reminders: 'id',
+      breathingPresets: 'id, updatedAt',
+      breathingSessions: 'id, startedAt, mode',
+    })
+  }
+}
+
+const tracked: Dexie[] = []
 
 function uniqueName(): string {
   return `lliure-test-${Math.random().toString(36).slice(2)}`
 }
 
-function track(db: LliureDatabase): LliureDatabase {
+function track<T extends Dexie>(db: T): T {
   tracked.push(db)
   return db
 }
@@ -139,9 +167,41 @@ describe('persistence', () => {
       '003_reminders',
       '004_multisport_profile',
       '005_breathing',
+      '006_session_integrity',
     ])
 
     const content = await db.meta.get('contentVersion')
     expect(content?.value).toBe('1.0.0')
+  })
+
+  it('migrates legacy session logs to completionConfidence legacy-assumed', async () => {
+    const name = uniqueName()
+    const legacy = track(new LegacyDatabase(name))
+    await legacy.open()
+    await legacy.sessions.put({ ...session, id: 'legacy-1' })
+    legacy.close()
+
+    const db = track(new LliureDatabase(name))
+    await db.open()
+    const stored = await db.sessions.get('legacy-1')
+    expect(stored?.completionConfidence).toBe('legacy-assumed')
+  })
+
+  it('does not overwrite an exact completionConfidence on upgrade', async () => {
+    const name = uniqueName()
+    const legacy = track(new LegacyDatabase(name))
+    await legacy.open()
+    await legacy.sessions.put({
+      ...session,
+      id: 'exact-1',
+      completionConfidence: 'exact',
+    })
+    legacy.close()
+
+    const db = track(new LliureDatabase(name))
+    await db.open()
+    expect((await db.sessions.get('exact-1'))?.completionConfidence).toBe(
+      'exact',
+    )
   })
 })

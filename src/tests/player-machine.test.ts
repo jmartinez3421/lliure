@@ -4,10 +4,14 @@ import {
   advance,
   begin,
   buildSteps,
+  complete,
   pause,
+  previous,
+  recordsOf,
   remainingMs,
   restore,
   resume,
+  skip,
   type PersistedPlayer,
   type PlayerPlan,
 } from '@/domain/session/player'
@@ -204,5 +208,61 @@ describe('player machine', () => {
     }
     const restored = restore(persisted, steps, 1_000, 999_999)
     expect(remainingMs(restored, steps, 1_000)).toBe(0)
+  })
+
+  it('records each step outcome as completed or skipped', () => {
+    let state = begin(plan, 0)
+    state = advance(state, steps, 1_000)
+    state = skip(state, steps, 2_000)
+    expect(state.status).toBe('running')
+    if (state.status !== 'running') return
+    expect(state.records).toEqual([
+      { stepIndex: 0, outcome: 'completed', elapsedMs: 1_000 },
+      { stepIndex: 1, outcome: 'skipped', elapsedMs: 1_000 },
+    ])
+  })
+
+  it('skipping past the last step completes with skipped records', () => {
+    let state = begin(plan, 0)
+    for (let index = 0; index < steps.length; index += 1) {
+      state = skip(state, steps, index * 1_000)
+    }
+    expect(state.status).toBe('completed')
+    if (state.status !== 'completed') return
+    expect(state.records).toHaveLength(steps.length)
+    expect(state.records.every((record) => record.outcome === 'skipped')).toBe(
+      true,
+    )
+  })
+
+  it('finishing early records the current step as skipped', () => {
+    const finished = complete(begin(plan, 0), steps, 1_500)
+    expect(finished.status).toBe('completed')
+    if (finished.status !== 'completed') return
+    expect(finished.records).toEqual([
+      { stepIndex: 0, outcome: 'skipped', elapsedMs: 1_500 },
+    ])
+  })
+
+  it('going back drops the record of the step being redone', () => {
+    const state = advance(begin(plan, 0), steps, 1_000)
+    const back = previous(state, steps, 3_000)
+    expect(back.status).toBe('running')
+    if (back.status !== 'running') return
+    expect(back.stepIndex).toBe(0)
+    expect(back.records).toHaveLength(0)
+  })
+
+  it('restores accumulated records from a persisted snapshot', () => {
+    const persisted: PersistedPlayer = {
+      plan,
+      status: 'running',
+      stepIndex: 1,
+      remainingMs: 5_000,
+      savedAtMs: 0,
+      records: [{ stepIndex: 0, outcome: 'completed', elapsedMs: 10_000 }],
+    }
+    const restored = restore(persisted, steps, 1_000, 1_000)
+    expect(recordsOf(restored)).toHaveLength(1)
   })
 })

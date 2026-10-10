@@ -9,6 +9,7 @@ import {
   minutesByRegion,
   pendingFollowUps,
   postSessionAverages,
+  sessionCompletionSummary,
   sessionMinutes,
   weeklyAdherence,
 } from '@/domain/progress/metrics'
@@ -73,6 +74,45 @@ describe('progress metrics', () => {
   it('aggregates minutes by region', () => {
     const regions = minutesByRegion([session], catalog)
     expect(regions).toEqual([{ region: 'hip-adductors', minutes: 1 }])
+  })
+
+  it('counts only completed volume for a partial session', () => {
+    const partial: SessionLog = {
+      ...session,
+      id: 's-partial',
+      completedItems: [
+        {
+          exerciseId: 'a',
+          prescription,
+          completedSets: 1,
+          skipped: false,
+          completedSeconds: 60,
+        },
+        { exerciseId: 'a', prescription, completedSets: 2, skipped: true },
+      ],
+    }
+    // 60 s completados -> 1 min; el item saltado no aporta volumen.
+    expect(sessionMinutes(partial)).toBe(1)
+    expect(minutesByRegion([partial], catalog)).toEqual([
+      { region: 'hip-adductors', minutes: 1 },
+    ])
+  })
+
+  it('summarises completion statuses, including legacy logs', () => {
+    const legacy: SessionLog = {
+      ...session,
+      completedItems: [
+        { exerciseId: 'a', prescription, completedSets: 2, skipped: false },
+        { exerciseId: 'a', prescription, completedSets: 0, skipped: true },
+      ],
+    }
+    expect(sessionCompletionSummary(legacy)).toEqual({
+      total: 2,
+      completed: 1,
+      partial: 0,
+      skipped: 1,
+      substituted: 0,
+    })
   })
 
   it('groups assessment results into trends', () => {

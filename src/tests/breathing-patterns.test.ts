@@ -21,6 +21,7 @@ import {
   pause,
   remainingMs,
   resume,
+  type PlayerState,
 } from '@/domain/session/player'
 
 describe('breathing patterns', () => {
@@ -145,7 +146,11 @@ describe('breathing player', () => {
   })
 
   it('reports the full duration for a completed run', () => {
-    const completed = { status: 'completed', sessionId: 'b1' } as const
+    const completed: PlayerState = {
+      status: 'completed',
+      sessionId: 'b1',
+      records: [],
+    }
     expect(elapsedBreathingMs(completed, steps, 0)).toBe(
       breathingDurationMs(plan.pattern, plan.cycles),
     )
