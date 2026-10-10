@@ -10,6 +10,11 @@ Todas las versiones relevantes de Lliure.
   y muestra, **bajo demanda** («Ver cambios»), qué cambió respecto al cálculo anterior: estado,
   duración, ejercicios añadidos/quitados y métodos excluidos.
 
+- **Filtro suave por zona dolorida** (ADR 0035): si marcas zonas con dolor, se **excluyen ese
+  día** los ejercicios **balísticos/de impacto** (saltos, aterrizajes, cambios de dirección,
+  sprints, golpeos) que cargan esas zonas —p. ej. marcar «rodilla» evita saltos y cambios de
+  dirección—, sin dejar de trabajar la zona de forma suave.
+
 - **Recalcular la rutina desde Hoy**: botón «Recalcular» con confirmación en la tarjeta de
   recomendación que relee el check-in y las sesiones y refresca la hora para volver a calcular
   la rutina principal con el estado más reciente.

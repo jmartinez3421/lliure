@@ -544,6 +544,8 @@ export const ca: Translations = {
       programFocus:
         'El teu programa ja treballa aquesta zona; aquí es prioritza la resta del cos.',
       stiffness: 'Rigidesa general: es prioritza la mobilitat.',
+      painFilter:
+        'Zones amb dolor: s’eviten salts, impactes i canvis de direcció aquí.',
     },
     excludedReason: {
       combatSoon: "S'evita treball intens perquè el combat és imminent.",
@@ -603,6 +605,7 @@ export const ca: Translations = {
       reduced: 'Càrrega intensa sobre una zona a reduir.',
       equipment: 'Falta equip.',
       duplicate: "Variant duplicada d'un altre exercici.",
+      painImpact: 'Salt o impacte sobre una zona amb dolor.',
     },
     routine: {
       primary: 'Rutina principal',

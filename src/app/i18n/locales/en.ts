@@ -539,6 +539,8 @@ export const en = {
       programFocus:
         'Your program already works that area; here the rest of the body is prioritised.',
       stiffness: 'General stiffness: mobility is prioritised.',
+      painFilter:
+        'Painful areas: jumps, impacts and changes of direction are avoided there.',
     },
     excludedReason: {
       combatSoon: 'Intense work avoided because combat is imminent.',
@@ -597,6 +599,7 @@ export const en = {
       reduced: 'Heavy load on an area to reduce.',
       equipment: 'Missing equipment.',
       duplicate: 'Duplicate variant of another exercise.',
+      painImpact: 'Jump or impact on a painful area.',
     },
     routine: {
       primary: 'Main routine',

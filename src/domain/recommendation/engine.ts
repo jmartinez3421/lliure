@@ -7,7 +7,13 @@ import { computeReadiness } from '../safety/readiness'
 import { hasBlockingPainFlag } from '../safety/pain'
 import { dailyCheckIns, dayKey } from '../session/checkin'
 import type { DailyCheckIn, SessionLog } from '../session/types'
-import type { BodyRegion, Goal, Method, Timing } from '../shared/taxonomy'
+import type {
+  BodyRegion,
+  Goal,
+  Method,
+  Movement,
+  Timing,
+} from '../shared/taxonomy'
 import {
   activeRestrictions,
   restrictionStrategy,
@@ -23,6 +29,7 @@ import {
   sportCatalog as defaultSportCatalog,
   sportForActivity,
   topRegions,
+  type MovementAction,
   type SessionPhase,
   type SportCatalog,
   type SportProfile,
@@ -464,6 +471,37 @@ type ScoreContext = {
   globalStiffness: number
 }
 
+/**
+ * Movimientos **balísticos/de impacto** que conviene excluir del trabajo sobre
+ * una zona con dolor (saltos, aterrizajes, cambios de dirección, sprints,
+ * golpeos). El filtro es suave: solo se activa con la zona marcada y ese día.
+ */
+const BALLISTIC_MOVEMENTS: Movement[] = ['jump']
+const BALLISTIC_ACTIONS: MovementAction[] = [
+  'jump',
+  'landing',
+  'change-of-direction',
+  'sprint',
+  'kick',
+  'strike',
+  'throw',
+  'swing',
+]
+
+function isBallistic(exercise: Exercise): boolean {
+  if (exercise.impact === 'moderate' || exercise.impact === 'high') return true
+  if (
+    exercise.movements.some((movement) =>
+      BALLISTIC_MOVEMENTS.includes(movement),
+    )
+  ) {
+    return true
+  }
+  return (exercise.actions ?? []).some((action) =>
+    BALLISTIC_ACTIONS.includes(action),
+  )
+}
+
 /** Métodos que movilizan/estiramiento y ayudan con la rigidez general. */
 const MOBILITY_METHODS: Method[] = [
   'static',
@@ -858,6 +896,18 @@ export function generateRecommendation(
   if (globalStiffness > 0) {
     reasons.push({ key: 'recommendation.reason.stiffness' })
   }
+  // Filtro suave por dolor: en las zonas marcadas se evitan los movimientos
+  // balísticos/de impacto (saltos, cambios de dirección, golpeos) ese día.
+  const painRegions = new Set<BodyRegion>(checkIn.painRegions)
+  const painFilterActive =
+    painRegions.size > 0 &&
+    catalog.exercises.some(
+      (exercise) =>
+        intersects(painRegions, exercise.regions) && isBallistic(exercise),
+    )
+  if (painFilterActive) {
+    reasons.push({ key: 'recommendation.reason.painFilter' })
+  }
   // Gate 6. Equipo disponible.
   const availableEquipment = new Set(profile.equipment)
 
@@ -879,6 +929,14 @@ export function generateRecommendation(
       exercise.methods.some((method) => HEAVY_LOCAL_METHODS.includes(method))
     ) {
       reasonsOut.push('recommendation.exclusion.reduced')
+    }
+    // Zona con dolor + movimiento balístico/de impacto: fuera ese día.
+    if (
+      painFilterActive &&
+      intersects(painRegions, exercise.regions) &&
+      isBallistic(exercise)
+    ) {
+      reasonsOut.push('recommendation.exclusion.painImpact')
     }
     const required = exercise.equipment.filter((item) => item !== 'none')
     if (!required.every((item) => availableEquipment.has(item))) {

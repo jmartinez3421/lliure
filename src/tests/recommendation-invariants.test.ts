@@ -219,6 +219,59 @@ describe('recommendation invariants', () => {
     expect(exerciseIds(focused.primary).length).toBeGreaterThan(0)
   })
 
+  it('excludes ballistic work over a painful area (knee)', () => {
+    const result = run({ checkIn: { painRegions: ['knee'] } })
+    const ballisticActions = [
+      'jump',
+      'landing',
+      'change-of-direction',
+      'sprint',
+      'kick',
+      'strike',
+      'throw',
+      'swing',
+    ]
+    function isBallistic(id: string): boolean {
+      const exercise = byId.get(id)
+      if (!exercise) return false
+      return (
+        exercise.impact === 'moderate' ||
+        exercise.impact === 'high' ||
+        exercise.movements.includes('jump') ||
+        (exercise.actions ?? []).some((action) =>
+          ballisticActions.includes(action),
+        )
+      )
+    }
+
+    expect(result.reasons.map((reason) => reason.key)).toContain(
+      'recommendation.reason.painFilter',
+    )
+    // La rutina sigue existiendo (se filtra el impacto, no la zona).
+    expect(exerciseIds(result.primary).length).toBeGreaterThan(0)
+    // Ningún ejercicio balístico sobre la rodilla entra en las opciones.
+    const chosen = [
+      ...exerciseIds(result.primary),
+      ...(result.alternatives ?? []).flatMap((alternative) =>
+        exerciseIds(alternative),
+      ),
+    ]
+    for (const id of chosen) {
+      const exercise = byId.get(id)
+      if (exercise?.regions.includes('knee') && isBallistic(id)) {
+        throw new Error(`balístico sobre rodilla: ${id}`)
+      }
+    }
+    // Un salto sobre la rodilla queda excluido con su motivo.
+    const trace = result.trace?.find(
+      (item) => item.exerciseId === 'snap-down-to-stick',
+    )
+    expect(trace?.eligible).toBe(false)
+    expect(trace?.exclusionReasons).toContain(
+      'recommendation.exclusion.painImpact',
+    )
+  })
+
   it('prioritises mobility when general stiffness is high', () => {
     const result = run({ checkIn: { stiffness: 6 } })
     expect(result.reasons.map((reason) => reason.key)).toContain(

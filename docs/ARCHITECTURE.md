@@ -136,6 +136,14 @@ items ordenados por **fase de sesión**; duplicados documentados excluidos; `pla
 comparten `baselineCheckIn`. Golden e invariantes en
 `src/tests/recommendation-invariants.test.ts`.
 
+**Sensibilidad y filtro de dolor (ADR 0035, política v3.2.0):** la **rigidez general** por
+encima del umbral prioriza movilidad/estiramiento y la **fatiga** modera desde el nivel 4
+(seguridad v1.1.0); las **zonas con dolor** activan un **filtro suave** que excluye ese día los
+ejercicios **balísticos/de impacto** (saltos, aterrizajes, cambios de dirección, sprints,
+golpeos) que tocan esas zonas, sin excluir la zona. `diffRecommendations`
+(`recommendation/diff.ts`, puro) describe los cambios respecto al cálculo anterior (visibles
+bajo demanda en Hoy).
+
 ## Check-in y restricciones (ADR 0024)
 
 - **Check-in en dos niveles** (`features/today/CheckInForm.tsx`): rápido (dolor, fatiga,
@@ -147,7 +155,8 @@ comparten `baselineCheckIn`. Golden e invariantes en
   `src/domain/profile/restrictions.ts` (`isRestrictionActive`, `activeRestrictions`).
 - **Motor**: solo restricciones vigentes; `avoid` excluye la región y `reduce` excluye
   métodos intensos sobre ella. Energía/recuperación bajas (≤ `lowEnergyLevel`/
-  `lowRecoveryLevel`) moderan la sesión.
+  `lowRecoveryLevel`) moderan la sesión. Las **zonas con dolor** activan además un **filtro
+  suave** que excluye saltos/impactos/cambios de dirección sobre ellas (ADR 0035).
 - **Mapa corporal accesible** (`components/ui/BodyMap.tsx`): cuadrícula de botones con
   etiqueta textual (sin imagen), operable por teclado/lector, con lista textual de zonas.
 

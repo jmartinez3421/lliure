@@ -544,6 +544,8 @@ export const es: Translations = {
       programFocus:
         'Tu programa ya trabaja esa zona; aquí se prioriza el resto del cuerpo.',
       stiffness: 'Rigidez general: se prioriza la movilidad.',
+      painFilter:
+        'Zonas con dolor: se evitan saltos, impactos y cambios de dirección ahí.',
     },
     excludedReason: {
       combatSoon: 'Se evita trabajo intenso porque el combate es inminente.',
@@ -603,6 +605,7 @@ export const es: Translations = {
       reduced: 'Carga intensa sobre una zona a reducir.',
       equipment: 'Falta equipo.',
       duplicate: 'Variante duplicada de otro ejercicio.',
+      painImpact: 'Salto o impacto sobre una zona con dolor.',
     },
     routine: {
       primary: 'Rutina principal',
