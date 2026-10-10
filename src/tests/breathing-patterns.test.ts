@@ -144,6 +144,13 @@ describe('breathing player', () => {
     expect(elapsedBreathingMs(state, steps, 5_000)).toBe(5_000)
   })
 
+  it('reports the full duration for a completed run', () => {
+    const completed = { status: 'completed', sessionId: 'b1' } as const
+    expect(elapsedBreathingMs(completed, steps, 0)).toBe(
+      breathingDurationMs(plan.pattern, plan.cycles),
+    )
+  })
+
   it('turns a completed run into a session log', () => {
     const log = breathingLogFromRun({
       plan,

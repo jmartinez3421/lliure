@@ -1,12 +1,82 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+} from 'node:fs'
+import { extname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 /**
- * Runner de Gradle para Android. Resuelve un JDK 21 (lo exige Capacitor 8) y
- * lanza la tarea indicada en `android/`. Uso: `tsx scripts/android.ts <task>`.
+ * Runner de Gradle para Android. Resuelve un JDK 21 (lo exige Capacitor 8),
+ * lanza la tarea indicada en `android/` y publica los artefactos generados
+ * (APK/AAB) en `builds/Lliure_<version>.<formato>`.
+ * Uso: `tsx scripts/android.ts <task>`.
  */
 const task = process.argv[2] ?? 'assembleDebug'
+
+const repoRoot = fileURLToPath(new URL('..', import.meta.url))
+
+/** Versión de la app: única fuente de verdad en package.json. */
+function packageVersion(): string {
+  const pkg = JSON.parse(
+    readFileSync(join(repoRoot, 'package.json'), 'utf8'),
+  ) as { version?: string }
+  return pkg.version ?? '0.0.0'
+}
+
+/**
+ * Localiza los artefactos que Gradle deja para una tarea `assemble*`/`bundle*`.
+ * `assembleDebug` → `outputs/apk/debug/*.apk`; `bundleRelease` →
+ * `outputs/bundle/release/*.aab`.
+ */
+function collectArtifacts(buildTask: string): string[] {
+  const match = /^(assemble|bundle)([A-Za-z0-9]+)$/.exec(buildTask)
+  if (!match) return []
+
+  const kind = match[1] === 'assemble' ? 'apk' : 'bundle'
+  const extension = kind === 'apk' ? '.apk' : '.aab'
+  const dir = join(
+    repoRoot,
+    'android',
+    'app',
+    'build',
+    'outputs',
+    kind,
+    match[2].toLowerCase(),
+  )
+  if (!existsSync(dir)) return []
+
+  return (
+    readdirSync(dir)
+      .filter((file) => file.endsWith(extension))
+      // Si conviven firmado y `-unsigned`, el firmado se copia después y gana.
+      .sort(
+        (a, b) =>
+          Number(a.includes('unsigned')) - Number(b.includes('unsigned')),
+      )
+      .map((file) => join(dir, file))
+  )
+}
+
+/** Copia los artefactos generados a `builds/` con nombre `Lliure_<version>.<formato>`. */
+function publishArtifacts(buildTask: string): void {
+  const artifacts = collectArtifacts(buildTask)
+  if (artifacts.length === 0) return
+
+  const version = packageVersion()
+  const buildsDir = join(repoRoot, 'builds')
+  mkdirSync(buildsDir, { recursive: true })
+
+  for (const artifact of artifacts) {
+    const format = extname(artifact).slice(1)
+    const destination = join(buildsDir, `Lliure_${version}.${format}`)
+    copyFileSync(artifact, destination)
+    console.log(`Artefacto publicado: ${destination}`)
+  }
+}
 
 function javaMajor(home: string): number | undefined {
   const javaBin = join(
@@ -89,4 +159,9 @@ const result = spawnSync(gradlew, [task, '--no-daemon', '--console=plain'], {
   env: { ...process.env, JAVA_HOME: jdk },
   shell: process.platform === 'win32',
 })
+
+if (result.status === 0) {
+  publishArtifacts(task)
+}
+
 process.exit(result.status ?? 1)

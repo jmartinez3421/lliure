@@ -54,8 +54,9 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Nativo (Android)
 
 - Requisitos y comandos en `docs/RELEASE_ANDROID.md` (**Gradle requiere JDK 21**).
-- Verificado en este entorno: `assembleDebug` → `Lliure_v0.apk` (4.3 MB) y `bundleRelease`
-  → `app-release.aab` (3.2 MB), con `minSdk 24` y `compileSdk/targetSdk 36`.
+- Verificado en este entorno: `assembleDebug` → `builds/Lliure_1.0.0.apk` (4.3 MB) y
+  `bundleRelease` → `builds/Lliure_1.0.0.aab` (3.2 MB), con `minSdk 24` y
+  `compileSdk/targetSdk 36`.
 - Pendiente: prueba en emulador (API 24 y actual) y dispositivo físico; icono/splash
   personalizados; keystore de release.
 

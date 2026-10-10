@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import {
+  BREATH_LIMITS,
   breathingDurationMinutes,
+  clampCycles,
   fixedBreathingPreset,
   patternLabel,
 } from '@/domain/breathing'
@@ -21,7 +23,12 @@ import { useBreathingData } from './useBreathingData'
 function FixedPresetCard({ preset }: { preset: FixedBreathingPreset }) {
   const { t } = useTranslation()
   const start = useStartBreathing()
-  const minutes = breathingDurationMinutes(preset.pattern, preset.defaultCycles)
+  const [cycles, setCycles] = useState(preset.defaultCycles)
+  const minutes = breathingDurationMinutes(preset.pattern, cycles)
+
+  function adjust(delta: number) {
+    setCycles((current) => clampCycles(current + delta))
+  }
 
   return (
     <Card>
@@ -45,6 +52,36 @@ function FixedPresetCard({ preset }: { preset: FixedBreathingPreset }) {
             </dd>
           </div>
         </dl>
+
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-sm text-muted">
+            {t('breathing.custom.cycles')}
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label={t('onboarding.decrease')}
+              disabled={cycles <= BREATH_LIMITS.minCycles}
+              onClick={() => adjust(-1)}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-field-border text-lg text-foreground disabled:opacity-40"
+            >
+              −
+            </button>
+            <span className="w-8 text-center text-base font-medium tabular-nums">
+              {cycles}
+            </span>
+            <button
+              type="button"
+              aria-label={t('onboarding.increase')}
+              disabled={cycles >= BREATH_LIMITS.maxCycles}
+              onClick={() => adjust(1)}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-field-border text-lg text-foreground disabled:opacity-40"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
         <Button
           variant="primary"
           className="self-start"
@@ -55,7 +92,7 @@ function FixedPresetCard({ preset }: { preset: FixedBreathingPreset }) {
               presetId: preset.id,
               presetNameKey: preset.nameKey,
               pattern: preset.pattern,
-              cycles: preset.defaultCycles,
+              cycles,
             })
           }
         >
@@ -112,7 +149,10 @@ export function BreathingPage() {
           </Card.Content>
         </Card>
       ) : (
-        <FixedPresetCard preset={fixedBreathingPreset(selected)} />
+        <FixedPresetCard
+          key={selected}
+          preset={fixedBreathingPreset(selected)}
+        />
       )}
 
       <p className="text-xs text-muted">{t('breathing.disclaimer')}</p>

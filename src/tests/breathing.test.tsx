@@ -3,14 +3,20 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import i18n from '@/app/i18n'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
+import type { BreathingPlan } from '@/domain/breathing/types'
 import type { BreathingSessionLog } from '@/domain/breathing/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
 import { phaseTone } from '@/features/breathing/phaseTone'
+import { beep } from '@/infrastructure/media/beep'
+import { vibrate } from '@/infrastructure/haptics'
+
+vi.mock('@/infrastructure/haptics', () => ({ vibrate: vi.fn() }))
+vi.mock('@/infrastructure/media/beep', () => ({ beep: vi.fn() }))
 
 const databases: LliureDatabase[] = []
 
@@ -101,6 +107,43 @@ describe('breathing page', () => {
     const saved = await repositories.breathing.listPresets()
     expect(saved[0]?.name).toBe('Calma nocturna')
     expect(await screen.findByText('Calma nocturna')).toBeInTheDocument()
+  })
+
+  it('lets the user adjust cycles before starting', async () => {
+    await renderBreathe()
+    // Box breathing arranca con 8 ciclos por defecto.
+    expect(screen.getByText('8')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Más' }))
+    expect(screen.getByText('9')).toBeInTheDocument()
+  })
+
+  it('plays feedback between phases even without saved settings', async () => {
+    const plan: BreathingPlan = {
+      sessionId: 'b1',
+      mode: 'box',
+      custom: false,
+      presetId: 'box',
+      presetNameKey: 'breathing.presets.box.name',
+      pattern: {
+        inhaleSeconds: 4,
+        holdInSeconds: 4,
+        exhaleSeconds: 4,
+        holdOutSeconds: 4,
+      },
+      cycles: 1,
+    }
+    const router = createMemoryRouter(routes, {
+      initialEntries: [{ pathname: '/breathe/session', state: { plan } }],
+    })
+    render(
+      <AppProviders repositories={makeRepositories()}>
+        <RouterProvider router={router} />
+      </AppProviders>,
+    )
+    await waitFor(() => {
+      expect(beep).toHaveBeenCalled()
+    })
+    expect(vibrate).toHaveBeenCalled()
   })
 
   it('sums breathed minutes for the current window', async () => {

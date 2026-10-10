@@ -158,8 +158,9 @@ export function usePlayer(): PlayerController {
     if (state.stepIndex === feedbackStepRef.current) return
     feedbackStepRef.current = state.stepIndex
     const settings = settingsRef.current
-    if (settings?.haptics) vibrate(20)
-    if (settings?.sound) beep()
+    // Sin ajustes guardados, el feedback va activado por defecto.
+    if (settings?.haptics ?? true) vibrate(20)
+    if (settings?.sound ?? true) beep()
   }, [state])
 
   const persist = useCallback(async () => {

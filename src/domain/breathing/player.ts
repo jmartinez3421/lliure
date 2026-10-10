@@ -69,13 +69,17 @@ export function breathingDurationMinutes(
 
 /**
  * Tiempo realmente practicado: suma de los pasos completados más lo transcurrido
- * del paso actual. Se basa en timestamps, nunca en decrementos acumulativos.
+ * del paso actual. Se basa en timestamps, nunca en decrementos acumulativos. En
+ * una sesión completada devuelve la duración total de la secuencia.
  */
 export function elapsedBreathingMs(
   state: PlayerState,
   steps: BreathingStep[],
   nowMs: number,
 ): number {
+  if (state.status === 'completed') {
+    return steps.reduce((total, step) => total + step.durationMs, 0)
+  }
   if (state.status !== 'running' && state.status !== 'paused') return 0
   let total = 0
   for (let index = 0; index < state.stepIndex; index += 1) {

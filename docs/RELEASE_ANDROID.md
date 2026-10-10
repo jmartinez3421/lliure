@@ -38,8 +38,16 @@ En Windows, `scripts/android.ts` usa `gradlew.bat` automáticamente.
 
 ## Artefactos
 
-- APK debug: `../android/app/build/outputs/apk/debug/Lliure_v0.apk`
-- AAB release: `android/app/build/outputs/bundle/release/app-release.aab`
+Tras `android:debug`/`android:release`, `scripts/android.ts` copia el artefacto generado a
+`builds/` (**ignorado por git**) con el nombre `Lliure_<version>.<formato>`, tomando la
+versión del campo `version` de `package.json`:
+
+- APK debug: `builds/Lliure_1.0.0.apk`
+- AAB release: `builds/Lliure_1.0.0.aab`
+
+El original sigue en `android/app/build/outputs/…`. El `versionName` de Android también se
+lee de `package.json` (`android/app/build.gradle`), así que ambos se mantienen sincronizados
+al subir la versión.
 
 ## Firma de release
 

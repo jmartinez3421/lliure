@@ -6,6 +6,7 @@ import {
   elapsedBreathingMs,
 } from '@/domain/breathing/player'
 import type {
+  BreathPhase,
   BreathingPlan,
   BreathingSessionLog,
   BreathingStep,
@@ -28,6 +29,22 @@ import { nowIso } from '@/lib/time'
 import { useKeepAwake } from '@/features/player/useKeepAwake'
 
 const TICK_MS = 100
+
+/** Pit distinto por fase para anticipar el cambio sin mirar la pantalla. */
+const PHASE_BEEP: Record<BreathPhase, number> = {
+  inhale: 660,
+  'hold-in': 784,
+  exhale: 440,
+  'hold-out': 587,
+}
+
+/** Vibración por fase: algo más marcada al exhalar. */
+const PHASE_VIBRATE_MS: Record<BreathPhase, number> = {
+  inhale: 18,
+  'hold-in': 12,
+  exhale: 28,
+  'hold-out': 12,
+}
 
 export type BreathingController = {
   state: PlayerState
@@ -128,9 +145,12 @@ export function useBreathingPlayer(): BreathingController {
     if (state.status !== 'running') return
     if (state.stepIndex === feedbackStepRef.current) return
     feedbackStepRef.current = state.stepIndex
+    const step = stepsRef.current[state.stepIndex]
+    if (!step) return
     const settings = settingsRef.current
-    if (settings?.haptics) vibrate(12)
-    if (settings?.sound) beep(state.stepIndex % 2 === 0 ? 660 : 880)
+    // Sin ajustes guardados (p. ej. sin perfil) el feedback va activado.
+    if (settings?.haptics ?? true) vibrate(PHASE_VIBRATE_MS[step.phase])
+    if (settings?.sound ?? true) beep(PHASE_BEEP[step.phase])
   }, [state])
 
   // Al completar: guardar la práctica una sola vez.
