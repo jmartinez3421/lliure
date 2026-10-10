@@ -26,7 +26,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/localized.test.ts` — `localize`/`localizeList` y fallback a español.
 - `src/tests/prescription.test.ts` — estimación de duración y coherencia mode/unit.
 - `src/tests/readiness.test.ts` — semáforo verde/ámbar/rojo y banderas rojas.
-- `src/tests/content.test.ts` — el manifiesto valida sin errores y detecta contenido inválido.
+- `src/tests/content.test.ts` — el manifiesto valida sin errores y detecta contenido inválido; incluye las reglas de higiene: duplicados sin marcar, `duplicateOf` irresoluble, ciclos de progresión y colisión de alias.
+- `src/tests/catalog-doc.test.ts` — `docs/CATALOG.md` está sincronizado con el contenido (falla si deriva).
 - `src/tests/persistence.test.ts` — Dexie con `fake-indexeddb`: persistencia tras reapertura, export/import con backup, import destructivo, rechazo de `schemaVersion` futuro, migraciones idempotentes y la migración **v6** (`006_session_integrity`) desde una base v5 real.
 - `src/tests/session-log.test.ts` — ejecución real: completado/parcial/saltado/sustituido, series y lados completados, segundos y motivo de salto, `completedItemSeconds` y propiedad «un estado por item».
 - `src/tests/restrictions.test.ts` — vigencia/caducidad, estrategia por defecto y filtrado de restricciones activas.
@@ -54,8 +55,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 3): **91,8 % sentencias / 82,7 % ramas / 95 % funciones /
-95,7 % líneas** (42 ficheros de test, 245 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 4): **91,8 % sentencias / 82,7 % ramas / 95 % funciones /
+95,7 % líneas** (43 ficheros de test, 250 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 

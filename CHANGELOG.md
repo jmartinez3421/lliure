@@ -4,6 +4,12 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Higiene del catálogo** (ADR 0026): duplicados documentados con `Exercise.duplicateOf`
+  (ocultos en la biblioteca, resolubles por id/slug), validadores de grafo en `content:validate`
+  (duplicados sin marcar, ciclos de progresión, colisión de alias) —que destaparon y corrigieron
+  un ciclo real— y **documentación del catálogo autogenerada** (`docs/CATALOG.md`, `content:docs`)
+  con cobertura de metadatos, protegida por un test contra la deriva.
+
 - **Tema claro/oscuro/sistema, estados defensivos y Hoy más claro** (ADR 0025): tema claro con
   contraste AA verificado por test y control en Ajustes; esqueletos de carga en las pantallas
   clave (nunca `null` visible); la recomendación de Hoy es una tarjeta compacta con contexto

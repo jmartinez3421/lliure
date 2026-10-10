@@ -115,3 +115,17 @@ esquema (el tema vive en `AppSettings.theme`, ya existente).
   contexto y acción primaria única.
 - **Diferido:** navegación 6→5 pestañas, calendario semanal editable y vistas de biblioteca
   por objetivo (requieren prototipo y prueba de usabilidad).
+
+## Actualización — Fase 4 (2026-10-10)
+
+Higiene del catálogo (ADR 0026). Sin cambios de esquema (es contenido + validadores).
+
+- **Tests:** 43 ficheros / **250 tests** (antes 42 / 245).
+- **Cobertura (dominio+aplicación):** 91,79 % st · 82,68 % ramas · 95,02 % fn ·
+  95,66 % ln (sin cambios: `src/content` queda fuera del alcance de cobertura).
+- **Contenido:** 94/40/11; 6 duplicados documentados (`duplicateOf`); 0 errores de validación
+  con las reglas nuevas (duplicados, ciclos, alias). Se corrigió un ciclo real
+  (`soleus-stretch` ⇄ `gastrocnemius-stretch`).
+- **Cobertura de metadatos** (en `docs/CATALOG.md`): capacidades/acciones/fases 54/94,
+  complejidad 34/94, impacto 9/94, alternativas 0/94, media 0/94.
+- **Documentación autogenerada:** `docs/CATALOG.md` (protegida por test contra la deriva).

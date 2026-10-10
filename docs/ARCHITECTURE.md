@@ -259,7 +259,16 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 ## Contenido
 
 Pipeline `validate → build`. El contenido declarativo vive en `src/content/**` y se
-valida con `validateContent(manifest)` antes de empaquetar (ADR 0009):
+valida con `validateContent(manifest)` antes de empaquetar (ADR 0009). Además (ADR 0026):
+
+- **Duplicados documentados** con `Exercise.duplicateOf` (id canónico): la biblioteca los oculta,
+  pero siguen resolviéndose por id/slug. El validador comprueba que resuelvan y no formen ciclos.
+- **Validadores de grafo**: `duplicate-exercise`, `relation-cycle`, `alias-collision`,
+  `duplicate-self`, `unknown-duplicate-ref`.
+- **Documentación autogenerada**: `docs/CATALOG.md` vía `bun run content:docs`
+  (`src/content/catalog-doc.ts`); un test (`catalog-doc.test.ts`) falla si deriva.
+
+Reglas del contenido:
 
 - `LocalizedText` / `LocalizedList`: `es` obligatorio, `ca`/`en` opcionales con fallback.
 - Relaciones por **id** (`regressions`/`progressions`, items de rutina) en lugar de texto
