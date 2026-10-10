@@ -143,3 +143,16 @@ Motor de recomendación v2 (ADR 0027). Sin cambios de esquema.
   `recommendation-invariants.test.ts`.
 - **Pendiente:** traza visible en UI, property-based con `fast-check`, diversidad/ancillas
   y alternativas guiadas por objetivo.
+
+## Actualización — Fase 6 (2026-10-10)
+
+Planes de varias semanas (ADR 0028).
+
+- **Esquema Dexie:** v7 → **v8** (migración `008_program_enrollment`, tabla `programs`).
+- **Contenido:** v1.2.0 → **v1.3.0** (+5 programas).
+- **Tests:** 45 ficheros / **271 tests** (antes 44 / 262).
+- **Cobertura (dominio+aplicación):** 92 % st · 80,79 % ramas · 94,77 % fn · 96 % ln.
+- **Módulos:** «Programas de varias semanas» Implementado (contenido + dominio puro +
+  persistencia + UI `/programs`); export/import incluye `programEnrollments`.
+- **Pendiente:** integrar el foco del programa en el motor de Hoy, evaluación intermedia/
+  final, reprogramación de días y reglas de descarga.

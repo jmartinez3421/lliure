@@ -38,6 +38,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/onboarding.test.tsx` — flujo completo del wizard con repositorios reales sobre `fake-indexeddb` (crea y guarda el perfil) y prefill en modo edición.
 - `src/tests/recommendation.test.ts` — casos obligatorios del motor (bandera roja, dolor 6, dolor 4, kickboxing en 2 h + aductor, overhead, día doble, noche, DOMS de gemelo antes de montaña) y determinismo.
 - `src/tests/recommendation-invariants.test.ts` — invariantes (determinismo, sin duplicados, equipo disponible, sin regiones evitadas, duración acotada), traza explicable, tolerancia y **golden cases versionados**.
+- `src/tests/program.test.ts` — progreso recalculado desde sesiones realizadas, rotación del siguiente paso, descarga, elegibilidad y conteo de sesiones del programa.
 - `src/tests/today.test.tsx` — check-in verde → recomendación lista; bandera roja → parada con mensaje de seguridad.
 - `src/tests/player-machine.test.ts` — pasos por lado, tiempo por timestamps, pausa/reanudación, avance a completado y restauración con tiempo transcurrido.
 - `src/tests/active-session.test.ts` — guardar/cargar/limpiar la sesión activa y sobrevivir a una reapertura.
@@ -56,8 +57,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 5): **92,6 % sentencias / 82,06 % ramas / 95,25 % funciones /
-96,34 % líneas** (44 ficheros de test, 262 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 6): **92 % sentencias / 80,79 % ramas / 94,77 % funciones /
+96 % líneas** (45 ficheros de test, 271 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 

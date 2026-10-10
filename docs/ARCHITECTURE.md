@@ -206,6 +206,19 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
   `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
 
+## Programas de varias semanas (ADR 0028)
+
+- **Contenido** (`src/content/programs`): `TrainingProgram` con bloques que referencian
+  rutinas por id, elegibilidad (deporte/equipo/objetivo), reglas de progresión y medidas de
+  resultado. Validados en build.
+- **Dominio puro** (`src/domain/program`): `programProgress`, `programNextStep`,
+  `programSessionsDone`, `suggestProgramProgression`, `isProgramEligible`. El progreso se
+  recalcula desde las **sesiones realizadas** (no el calendario).
+- **Persistencia**: `ProgramEnrollment` en la tabla `programs` (esquema Dexie **v8**) tras el
+  puerto `ProgramRepository`; incluido en export/import.
+- **UI**: `/programs` (enlazada desde Rutinas) con inscripción, semana/foco/siguiente paso,
+  pausar/reanudar y salir sin perder rutinas ni historial.
+
 ## Biblioteca y rutinas
 
 - Biblioteca (`/exercises`, `/exercises/:slug`) con búsqueda/filtros y detalle; favoritos

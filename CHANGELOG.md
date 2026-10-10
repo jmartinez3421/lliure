@@ -4,6 +4,13 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Planes de varias semanas** (ADR 0028): programas declarativos que referencian rutinas
+  existentes (tobillo, overhead, cadera, mañana/noche, viaje), con elegibilidad por
+  deporte/equipo/objetivo; inscripción persistida (esquema Dexie **v8**); progreso
+  **recalculado desde sesiones realizadas** (las semanas incompletas no penalizan); pantalla
+  `/programs` con semana/foco/siguiente paso, pausar/reanudar/salir (sin borrar rutinas ni
+  historial); validación de contenido y export/import.
+
 - **Motor de recomendación v2** (ADR 0027): política centralizada (v3.0.0) sin constantes
   dispersas; pipeline explícito; señales de **nivel**, **temporada** y **tolerancia
   histórica** (ejercicios saltados recurrentemente); **traza de scoring** explicable
