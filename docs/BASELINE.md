@@ -156,3 +156,17 @@ Planes de varias semanas (ADR 0028).
   persistencia + UI `/programs`); export/import incluye `programEnrollments`.
 - **Pendiente:** integrar el foco del programa en el motor de Hoy, evaluación intermedia/
   final, reprogramación de días y reglas de descarga.
+
+## Actualización — Fase 7 (2026-10-10)
+
+Evaluaciones y progreso útil (ADR 0029). Sin cambios de esquema.
+
+- **Tests:** 45 ficheros / **275 tests** (antes 45 / 271).
+- **Cobertura (dominio+aplicación):** 91,96 % st · 80,46 % ramas · 94,54 % fn ·
+  95,76 % ln.
+- **Progreso:** evaluaciones clasificadas por región/capacidad/deporte; tendencias **sin
+  mezclar versiones**; planificado/ejecutado/tolerancia/utilidad separados; **insights**
+  con datos justificativos; rango 7/30/90/todo con agregación semanal; historial paginado;
+  CTA de evaluación inicial.
+- **Pendiente:** anotaciones, evaluación intermedia/final del programa, exportar historial
+  desde la UI y dashboard de 3 tarjetas.

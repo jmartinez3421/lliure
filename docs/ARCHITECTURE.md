@@ -206,6 +206,16 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
   `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
 
+## Progreso útil (ADR 0029)
+
+- Métricas puras separadas: **planificado** (`plannedSessionMinutes`/`totalPlannedMinutes`) vs
+  **ejecutado** (`sessionMinutes`/`minutesByRegion`/`minutesByMethod`), **tolerancia**
+  (`sessionTolerance`), **utilidad** (`postSessionAverages`) y **tendencias de evaluación**.
+- `assessmentTrends` agrupa por `protocolId` + `side` + `protocolVersion` (no mezcla versiones).
+- `progressInsights` genera observaciones **descriptivas** con los `data` que las justifican.
+- El gráfico de check-ins usa ventanas 7/30/90/todo con **agregación semanal**; el historial
+  de sesiones **pagina**. La UI de Progreso ofrece una CTA de **evaluación inicial**.
+
 ## Programas de varias semanas (ADR 0028)
 
 - **Contenido** (`src/content/programs`): `TrainingProgram` con bloques que referencian

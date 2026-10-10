@@ -4,6 +4,12 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Evaluaciones y progreso útil** (ADR 0029): evaluaciones clasificadas por región/capacidad/
+  deporte; las tendencias **no mezclan versiones** de protocolo; se separan planificado/
+  ejecutado/tolerancia/utilidad; **insights descriptivos** con los datos que los justifican;
+  el gráfico de check-ins tiene rango 7/30/90/todo (con agregación semanal) y el historial
+  pagina; CTA de **evaluación inicial** como flujo de retorno.
+
 - **Planes de varias semanas** (ADR 0028): programas declarativos que referencian rutinas
   existentes (tobillo, overhead, cadera, mañana/noche, viaje), con elegibilidad por
   deporte/equipo/objetivo; inscripción persistida (esquema Dexie **v8**); progreso
