@@ -29,6 +29,7 @@ function emptyData(): ExportData {
     settings: [],
     breathingPresets: [],
     breathingSessions: [],
+    programEnrollments: [],
   }
 }
 

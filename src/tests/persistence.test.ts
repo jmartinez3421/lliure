@@ -171,6 +171,7 @@ describe('persistence', () => {
       '005_breathing',
       '006_session_integrity',
       '007_restriction_strategy',
+      '008_program_enrollment',
     ])
 
     const content = await db.meta.get('contentVersion')
@@ -206,6 +207,22 @@ describe('persistence', () => {
     expect((await db.sessions.get('exact-1'))?.completionConfidence).toBe(
       'exact',
     )
+  })
+
+  it('stores the active program enrollment', async () => {
+    const repositories = createRepositories(freshDb())
+    expect(await repositories.program.get()).toBeUndefined()
+    const enrollment = {
+      id: 'e1',
+      programId: 'program-ankle-squat',
+      programVersion: 1,
+      startedAt: '2026-01-01T00:00:00.000Z',
+      days: [],
+    }
+    await repositories.program.save(enrollment)
+    expect(await repositories.program.get()).toEqual(enrollment)
+    await repositories.program.clear()
+    expect(await repositories.program.get()).toBeUndefined()
   })
 
   it('backfills the restriction strategy to avoid on upgrade', async () => {
