@@ -541,6 +541,8 @@ export const ca: Translations = {
       lowReadiness:
         'Energia o recuperació baixes: sessió més suau i amb menys volum.',
       restriction: 'Es respecten les teves restriccions actives per zona.',
+      programFocus:
+        'El teu programa ja treballa aquesta zona; aquí es prioritza la resta del cos.',
     },
     excludedReason: {
       combatSoon: "S'evita treball intens perquè el combat és imminent.",
@@ -578,6 +580,7 @@ export const ca: Translations = {
       stiffness: 'Prioritza zones amb rigidesa.',
       soreness: 'Evita carregar zones amb agulletes.',
       tolerance: "L'has saltat sovint; es penalitza.",
+      complement: 'Complementa el que ja treballa el teu programa.',
     },
     exclusion: {
       method: 'Mètode exclòs avui.',

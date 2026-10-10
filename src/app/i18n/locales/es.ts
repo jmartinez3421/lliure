@@ -541,6 +541,8 @@ export const es: Translations = {
       lowReadiness:
         'Energía o recuperación bajas: sesión más suave y con menos volumen.',
       restriction: 'Se respetan tus restricciones activas por zona.',
+      programFocus:
+        'Tu programa ya trabaja esa zona; aquí se prioriza el resto del cuerpo.',
     },
     excludedReason: {
       combatSoon: 'Se evita trabajo intenso porque el combate es inminente.',
@@ -578,6 +580,7 @@ export const es: Translations = {
       stiffness: 'Prioriza zonas con rigidez.',
       soreness: 'Evita cargar zonas con agujetas.',
       tolerance: 'Lo has saltado a menudo; se penaliza.',
+      complement: 'Complementa lo que ya trabaja tu programa.',
     },
     exclusion: {
       method: 'Método excluido hoy.',

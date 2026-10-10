@@ -2,7 +2,7 @@ import type { Exercise } from '../exercise/types'
 import type { RoutineItem, RoutineTemplate } from '../routine/types'
 import type { Restriction, UserProfile } from '../profile/types'
 import type { DailyCheckIn, SessionLog } from '../session/types'
-import type { Method } from '../shared/taxonomy'
+import type { BodyRegion, Method } from '../shared/taxonomy'
 
 export type RecommendationStatus = 'ready' | 'modify' | 'stop'
 
@@ -40,6 +40,7 @@ export type RecommendationSignal =
   | 'stiffness'
   | 'soreness'
   | 'tolerance'
+  | 'complement'
 
 export type ScoreContribution = {
   signal: RecommendationSignal
@@ -80,5 +81,11 @@ export type RecommendationInput = {
   recentSessions?: SessionLog[]
   recentCheckIns?: DailyCheckIn[]
   restrictions?: Restriction[]
+  /**
+   * Regiones que ya cubre el plan a largo plazo (p. ej. el foco de un programa
+   * activo). La recomendación diaria las **modera** para complementar al resto
+   * del cuerpo en lugar de repetir el mismo foco.
+   */
+  focusRegions?: BodyRegion[]
   now: Date
 }

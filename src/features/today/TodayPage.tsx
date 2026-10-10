@@ -17,6 +17,7 @@ import type { ProgramEnrollment } from '@/domain/program/types'
 import { weeklyAdherence } from '@/domain/progress/metrics'
 import type { Restriction, Weekday, WeeklyPlan } from '@/domain/profile/types'
 import { generateRecommendation } from '@/domain/recommendation/engine'
+import { regionsForGoal } from '@/domain/recommendation/goal-regions'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
 import type { Recommendation } from '@/domain/recommendation/types'
 import {
@@ -193,22 +194,8 @@ export function TodayPage() {
         }
       : profile
 
-  const recommendation: Recommendation | undefined =
-    effectiveCheckIn && effectiveProfile && nowMs
-      ? generateRecommendation(
-          {
-            checkIn: effectiveCheckIn,
-            profile: effectiveProfile,
-            recentSessions: sessions,
-            recentCheckIns: checkIns,
-            restrictions,
-            now: new Date(nowMs),
-          },
-          { exercises, routines },
-        )
-      : undefined
-
-  // Programa activo (si lo hay): foco de la semana y siguiente rutina.
+  // Programa activo (si lo hay): foco de la semana, siguiente rutina y regiones
+  // que el programa ya trabaja (para que la recomendación diaria complemente).
   const enrolledProgram = enrollment
     ? programs.find((program) => program.id === enrollment.programId)
     : undefined
@@ -226,6 +213,25 @@ export function TodayPage() {
   const programRoutine = programStep?.routineId
     ? routines.find((routine) => routine.id === programStep.routineId)
     : undefined
+  const programFocus = enrolledProgram
+    ? regionsForGoal(enrolledProgram.goal)
+    : []
+
+  const recommendation: Recommendation | undefined =
+    effectiveCheckIn && effectiveProfile && nowMs
+      ? generateRecommendation(
+          {
+            checkIn: effectiveCheckIn,
+            profile: effectiveProfile,
+            recentSessions: sessions,
+            recentCheckIns: checkIns,
+            restrictions,
+            focusRegions: programFocus,
+            now: new Date(nowMs),
+          },
+          { exercises, routines },
+        )
+      : undefined
 
   async function handleSubmit(checkIn: DailyCheckIn) {
     if (repositories) {

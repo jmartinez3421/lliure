@@ -8,6 +8,7 @@ import type {
   Recommendation,
 } from '@/domain/recommendation/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
+import type { BodyRegion } from '@/domain/shared/taxonomy'
 
 const catalog = {
   exercises: contentManifest.exercises,
@@ -55,6 +56,7 @@ function run(
     checkIn?: Partial<DailyCheckIn>
     restrictions?: Restriction[]
     recentSessions?: SessionLog[]
+    focusRegions?: BodyRegion[]
   } = {},
 ): Recommendation {
   return generateRecommendation(
@@ -63,6 +65,7 @@ function run(
       profile: profile(over.profile),
       restrictions: over.restrictions,
       recentSessions: over.recentSessions,
+      focusRegions: over.focusRegions,
       now: NOW,
     },
     catalog,
@@ -194,6 +197,26 @@ describe('recommendation invariants', () => {
     const result = run()
     const ids = exerciseIds(result.primary)
     expect(ids).not.toContain('cat-cow')
+  })
+
+  it('moderates the focus regions of a long-term plan and explains it', () => {
+    const result = run({ focusRegions: ['thoracic-spine'] })
+    expect(result.reasons.map((reason) => reason.key)).toContain(
+      'recommendation.reason.programFocus',
+    )
+    const entry = result.trace?.find((item) => item.exerciseId === 'cat-camel')
+    expect(
+      entry?.contributions.some(
+        (contribution) =>
+          contribution.signal === 'complement' && contribution.delta < 0,
+      ),
+    ).toBe(true)
+  })
+
+  it('complements the focus without excluding the whole body', () => {
+    const focused = run({ focusRegions: ['thoracic-spine'] })
+    // La rutina sigue existiendo y usa varias regiones, no solo «no-foco».
+    expect(exerciseIds(focused.primary).length).toBeGreaterThan(0)
   })
 })
 

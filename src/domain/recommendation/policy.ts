@@ -65,6 +65,8 @@ export type RecommendationPolicy = {
   toleranceSkipThreshold: number
   /** Penalización en el scoring a un ejercicio poco tolerado. */
   dislikedExercisePenalty: number
+  /** Penalización a ejercicios que tocan el foco de un plan a largo plazo. */
+  complementPenalty: number
   /** Factor de volumen por nivel del deporte principal. */
   levelVolumeFactors: Record<SportLevel, number>
   /** Factor de volumen por fase de temporada del deporte principal. */
@@ -78,7 +80,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '3.0.0',
+  version: '3.1.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -112,6 +114,7 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   toleranceMinSamples: 2,
   toleranceSkipThreshold: 0.5,
   dislikedExercisePenalty: 0.5,
+  complementPenalty: 0.15,
   levelVolumeFactors: { beginner: 0.85, intermediate: 1, advanced: 1.15 },
   seasonVolumeFactors: {
     off: 1,

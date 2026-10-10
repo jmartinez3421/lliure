@@ -31,6 +31,7 @@ import {
   DEFAULT_RECOMMENDATION_POLICY,
   type RecommendationPolicy,
 } from './policy'
+import { GOAL_REGIONS } from './goal-regions'
 import { DEFAULT_SCORING_WEIGHTS, type ScoringWeights } from './weights'
 import type {
   CandidateTrace,
@@ -52,23 +53,6 @@ const WEEKDAY_BY_INDEX: Weekday[] = [
   'fri',
   'sat',
 ]
-
-const GOAL_REGIONS: Record<Goal, BodyRegion[]> = {
-  'ankle-dorsiflexion': ['ankle-foot'],
-  'hip-rotation': ['hip-adductors'],
-  'adductor-length': ['hip-adductors'],
-  'thoracic-extension': ['thoracic-spine'],
-  'thoracic-rotation': ['thoracic-spine'],
-  'shoulder-flexion': ['shoulder-scapula'],
-  'shoulder-external-rotation': ['shoulder-scapula'],
-  'scapular-control': ['shoulder-scapula'],
-  'wrist-extension': ['wrist-elbow'],
-  'neck-control': ['neck'],
-  'knee-control': ['knee'],
-  'end-range-strength': [],
-  recovery: ['full-body'],
-  'general-mobility': ['full-body'],
-}
 
 /**
  * Traduce una región demandada a un objetivo declarado. Permite elegir el
@@ -474,6 +458,8 @@ type ScoreContext = {
   regionalSoreness: Partial<Record<BodyRegion, number>>
   recentLoad: { regions: Set<BodyRegion>; methods: Set<Method> }
   disliked: Set<string>
+  /** Regiones ya cubiertas por el plan a largo plazo (a complementar). */
+  focusRegions: Set<BodyRegion>
 }
 
 function maxRegionValue(
@@ -521,6 +507,7 @@ function scoreExercise(exercise: Exercise, context: ScoreContext): Evaluation {
     regionalSoreness,
     recentLoad,
     disliked,
+    focusRegions,
   } = context
 
   const contributions: ScoreContribution[] = []
@@ -610,6 +597,11 @@ function scoreExercise(exercise: Exercise, context: ScoreContext): Evaluation {
   if (disliked.has(exercise.id)) {
     add('tolerance', -policy.dislikedExercisePenalty, 'limited')
   }
+  // Complemento: el foco del plan a largo plazo ya se trabaja aparte, así que
+  // aquí se modera para dar espacio al resto del cuerpo.
+  if (focusRegions.size > 0 && intersects(focusRegions, exercise.regions)) {
+    add('complement', -policy.complementPenalty, 'expert-consensus')
+  }
 
   const score = contributions.reduce((total, item) => total + item.delta, 0)
   return { score, contributions }
@@ -638,6 +630,7 @@ export function generateRecommendation(
     recentSessions = [],
     recentCheckIns = [],
     restrictions = [],
+    focusRegions: inputFocusRegions = [],
     now,
   } = input
 
@@ -827,6 +820,11 @@ export function generateRecommendation(
   if (avoidRegions.size > 0 || reduceRegions.size > 0) {
     reasons.push({ key: 'recommendation.reason.restriction' })
   }
+  // Foco del plan a largo plazo (p. ej. un programa activo): se complementa.
+  const focusRegions = new Set<BodyRegion>(inputFocusRegions)
+  if (focusRegions.size > 0) {
+    reasons.push({ key: 'recommendation.reason.programFocus' })
+  }
   // Gate 6. Equipo disponible.
   const availableEquipment = new Set(profile.equipment)
 
@@ -877,6 +875,7 @@ export function generateRecommendation(
     regionalSoreness: normalizeRegional(context.readiness.regional.soreness),
     recentLoad,
     disliked,
+    focusRegions,
   }
 
   // 6. Scoring + elegibilidad con traza.

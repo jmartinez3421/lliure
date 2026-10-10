@@ -4,6 +4,10 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **La rutina diaria complementa al programa**: cuando hay un programa activo, la
+  recomendación de Hoy **modera las regiones que ese programa ya trabaja** (señal de
+  complemento) para dar prioridad al resto del cuerpo, con un motivo explicable.
+
 - **Programa activo en Hoy**: si hay una inscripción, la pantalla Hoy muestra una tarjeta con
   el programa, la **semana/foco** actual, la **siguiente rutina** a un toque y un enlace a
   «Ver programa». Así se accede a las rutinas del programa sin salir de Hoy.

@@ -536,6 +536,8 @@ export const en = {
         'Accumulated fatigue over the last {{days}} days: lower the volume.',
       lowReadiness: 'Low energy or recovery: gentler session with less volume.',
       restriction: 'Your active restrictions by area are respected.',
+      programFocus:
+        'Your program already works that area; here the rest of the body is prioritised.',
     },
     excludedReason: {
       combatSoon: 'Intense work avoided because combat is imminent.',
@@ -572,6 +574,7 @@ export const en = {
       stiffness: 'Prioritises stiff areas.',
       soreness: 'Avoids loading sore areas.',
       tolerance: 'You skipped it often; penalised.',
+      complement: 'Complements what your program already works.',
     },
     exclusion: {
       method: 'Method excluded today.',
