@@ -846,6 +846,23 @@ export const ca: Translations = {
         'Salts prop del {{percent}}% dels exercicis; prova sessions més curtes.',
       weekSessions: 'Aquesta setmana: {{count}} sessions.',
     },
+    goal: {
+      title: 'Objectiu setmanal',
+      kindSessions: 'Sessions',
+      kindMinutes: 'Minuts',
+      progress: '{{done}}/{{target}}',
+      streakDays: '{{count}} dies actius (últims 7)',
+      streakWeeks: '{{count}} setmanes seguides',
+      action: {
+        start: 'Comença amb una sessió curta aquesta setmana.',
+        close: 'Et queda {{remaining}} per complir l’objectiu.',
+        keep: 'Et queden {{remaining}}; reparteix la setmana.',
+        met: 'Objectiu complert. Mantén el ritme.',
+      },
+    },
+    adjust: {
+      shorter: 'Salts molt: prova una sessió més curta ({{minutes}} min).',
+    },
     progression: {
       title: 'Progressió suggerida',
       help: 'Mou una sola variable alhora segons compliment i resposta.',
@@ -968,6 +985,10 @@ export const ca: Translations = {
     sound: 'So',
     voice: 'Veu',
     setRest: 'Descans entre sèries',
+    weeklyGoal: 'Objectiu setmanal',
+    weeklyGoalHelp: 'Sessions o minuts per setmana; flexible i sense càstigs.',
+    quietHours: 'Hores de silenci',
+    quietHoursHelp: 'No s’envien recordatoris en aquesta franja.',
     analytics: 'Analítica local',
     analyticsHelp:
       'Desactivada per defecte. Si l’actives, es registren al teu dispositiu esdeveniments anònims (rutines, durada, substitució) sense text lliure ni dades de salut.',

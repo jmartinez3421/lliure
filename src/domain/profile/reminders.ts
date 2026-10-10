@@ -1,4 +1,28 @@
-import type { Reminder, Weekday } from './types'
+import type { QuietHours, Reminder, Weekday } from './types'
+
+/** Ajustes que afectan a la programación de recordatorios. */
+export type ReminderSettings = {
+  quietHours?: QuietHours
+  disabledKinds?: Reminder['kind'][]
+}
+
+/**
+ * ¿La hora cae en la franja de silencio? Soporta ventanas que cruzan
+ * medianoche (p. ej. 22 → 7).
+ */
+export function isWithinQuietHours(
+  hour: number,
+  minute: number,
+  quiet?: QuietHours,
+): boolean {
+  if (!quiet) return false
+  const value = hour * 60 + minute
+  const start = quiet.start * 60
+  const end = quiet.end * 60
+  if (start === end) return false
+  if (start < end) return value >= start && value < end
+  return value >= start || value < end
+}
 
 export const REMINDER_TITLE_KEY = 'reminders.notification.title'
 
@@ -50,11 +74,13 @@ export function notificationId(reminderId: string, weekday: number): number {
 
 export function buildReminderNotificationPlans(
   reminders: Reminder[],
+  settings: ReminderSettings = {},
 ): ReminderNotificationPlan[] {
   const plans: ReminderNotificationPlan[] = []
 
   for (const reminder of reminders) {
     if (!reminder.enabled) continue
+    if (settings.disabledKinds?.includes(reminder.kind)) continue
     const [hourPart, minutePart] = reminder.time.split(':')
     const hour = Number(hourPart)
     const minute = Number(minutePart)
@@ -68,6 +94,8 @@ export function buildReminderNotificationPlans(
     ) {
       continue
     }
+    // Respetar la franja de silencio.
+    if (isWithinQuietHours(hour, minute, settings.quietHours)) continue
 
     for (const day of reminder.days) {
       const weekday = ISO_WEEKDAY[day]

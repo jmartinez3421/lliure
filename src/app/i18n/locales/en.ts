@@ -840,6 +840,23 @@ export const en = {
         'You skip about {{percent}}% of exercises; try shorter sessions.',
       weekSessions: 'This week: {{count}} sessions.',
     },
+    goal: {
+      title: 'Weekly goal',
+      kindSessions: 'Sessions',
+      kindMinutes: 'Minutes',
+      progress: '{{done}}/{{target}}',
+      streakDays: '{{count}} active days (last 7)',
+      streakWeeks: '{{count}} weeks in a row',
+      action: {
+        start: 'Start with a short session this week.',
+        close: 'You are {{remaining}} away from your goal.',
+        keep: 'You have {{remaining}} left; spread it across the week.',
+        met: 'Goal met. Keep the rhythm.',
+      },
+    },
+    adjust: {
+      shorter: 'You skip a lot: try a shorter session ({{minutes}} min).',
+    },
     progression: {
       title: 'Suggested progression',
       help: 'Move one variable at a time based on compliance and response.',
@@ -958,6 +975,10 @@ export const en = {
     sound: 'Sound',
     voice: 'Voice',
     setRest: 'Rest between sets',
+    weeklyGoal: 'Weekly goal',
+    weeklyGoalHelp: 'Sessions or minutes per week; flexible, no penalties.',
+    quietHours: 'Quiet hours',
+    quietHoursHelp: 'No reminders are sent during this window.',
     analytics: 'Local analytics',
     analyticsHelp:
       'Off by default. If enabled, anonymous events are stored on your device (routines, duration, substitutions) with no free text or health data.',

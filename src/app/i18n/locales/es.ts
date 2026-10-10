@@ -847,6 +847,23 @@ export const es: Translations = {
         'Saltas cerca del {{percent}}% de los ejercicios; prueba sesiones más cortas.',
       weekSessions: 'Esta semana: {{count}} sesiones.',
     },
+    goal: {
+      title: 'Objetivo semanal',
+      kindSessions: 'Sesiones',
+      kindMinutes: 'Minutos',
+      progress: '{{done}}/{{target}}',
+      streakDays: '{{count}} días activos (últimos 7)',
+      streakWeeks: '{{count}} semanas seguidas',
+      action: {
+        start: 'Empieza con una sesión corta esta semana.',
+        close: 'Te queda {{remaining}} para cumplir el objetivo.',
+        keep: 'Te quedan {{remaining}}; reparte la semana.',
+        met: 'Objetivo cumplido. Mantén el ritmo.',
+      },
+    },
+    adjust: {
+      shorter: 'Saltas mucho: prueba una sesión más corta ({{minutes}} min).',
+    },
     progression: {
       title: 'Progresión sugerida',
       help: 'Mueve una sola variable cada vez según cumplimiento y respuesta.',
@@ -970,6 +987,10 @@ export const es: Translations = {
     sound: 'Sonido',
     voice: 'Voz',
     setRest: 'Descanso entre series',
+    weeklyGoal: 'Objetivo semanal',
+    weeklyGoalHelp: 'Sesiones o minutos por semana; flexible y sin castigos.',
+    quietHours: 'Horas de silencio',
+    quietHoursHelp: 'No se envían recordatorios en esta franja.',
     analytics: 'Analítica local',
     analyticsHelp:
       'Desactivada por defecto. Si la activas, se registran en tu dispositivo eventos anónimos (rutinas, duración, sustitución) sin texto libre ni datos de salud.',

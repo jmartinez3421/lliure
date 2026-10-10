@@ -18,7 +18,7 @@ import type {
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 8
+export const SCHEMA_VERSION = 9
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -33,6 +33,7 @@ export const MIGRATIONS = [
   '006_session_integrity',
   '007_restriction_strategy',
   '008_program_enrollment',
+  '009_weekly_goal',
 ] as const
 
 export type SyncMeta = {
@@ -139,5 +140,19 @@ export class LliureDatabase extends Dexie {
     this.version(8).stores({
       programs: 'id',
     })
+
+    // 009_weekly_goal: objetivo semanal por defecto si faltaba. Idempotente.
+    this.version(9)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table('settings')
+          .toCollection()
+          .modify((settings: StoredSettings) => {
+            if (!settings.weeklyGoal) {
+              settings.weeklyGoal = { kind: 'sessions', target: 3 }
+            }
+          }),
+      )
   }
 }

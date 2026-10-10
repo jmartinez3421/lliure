@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { useAppTheme, type AppTheme } from '@/app/providers/theme'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { NumberInput } from '@/components/ui/NumberInput'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
@@ -14,6 +15,7 @@ import {
   SET_REST_OPTIONS,
   type AppSettings,
   type UserProfile,
+  type WeeklyGoalKind,
 } from '@/domain/profile/types'
 import { useProfile } from '@/hooks/useProfile'
 import { setAnalyticsConsent } from '@/hooks/useAnalytics'
@@ -200,6 +202,85 @@ function SettingsSection() {
             <span>{t('language.label')}</span>
             <LanguageSwitcher />
           </div>
+          <div className="flex items-center justify-between gap-3">
+            <span>{t('settings.weeklyGoal')}</span>
+            <div className="flex items-center gap-2">
+              <Select
+                id="weekly-goal-kind"
+                value={current.weeklyGoal?.kind ?? 'sessions'}
+                onChange={(event) =>
+                  void update({
+                    weeklyGoal: {
+                      kind: event.target.value as WeeklyGoalKind,
+                      target: current.weeklyGoal?.target ?? 3,
+                    },
+                  })
+                }
+              >
+                <option value="sessions">
+                  {t('progress.goal.kindSessions')}
+                </option>
+                <option value="minutes">
+                  {t('progress.goal.kindMinutes')}
+                </option>
+              </Select>
+              <NumberInput
+                id="weekly-goal-target"
+                min={1}
+                max={30}
+                value={current.weeklyGoal?.target ?? 3}
+                onChange={(value) =>
+                  void update({
+                    weeklyGoal: {
+                      kind: current.weeklyGoal?.kind ?? 'sessions',
+                      target: value,
+                    },
+                  })
+                }
+                className="w-16 rounded border border-field-border bg-surface px-2 py-1 text-right tabular-nums text-foreground"
+              />
+            </div>
+          </div>
+          <p className="text-xs text-muted">{t('settings.weeklyGoalHelp')}</p>
+
+          <div className="flex items-center justify-between gap-3">
+            <span>{t('settings.quietHours')}</span>
+            <div className="flex items-center gap-2">
+              <NumberInput
+                id="quiet-start"
+                min={0}
+                max={23}
+                value={current.quietHours?.start ?? 22}
+                onChange={(value) =>
+                  void update({
+                    quietHours: {
+                      start: value,
+                      end: current.quietHours?.end ?? 7,
+                    },
+                  })
+                }
+                className="w-14 rounded border border-field-border bg-surface px-2 py-1 text-right tabular-nums text-foreground"
+              />
+              <span aria-hidden>–</span>
+              <NumberInput
+                id="quiet-end"
+                min={0}
+                max={23}
+                value={current.quietHours?.end ?? 7}
+                onChange={(value) =>
+                  void update({
+                    quietHours: {
+                      start: current.quietHours?.start ?? 22,
+                      end: value,
+                    },
+                  })
+                }
+                className="w-14 rounded border border-field-border bg-surface px-2 py-1 text-right tabular-nums text-foreground"
+              />
+            </div>
+          </div>
+          <p className="text-xs text-muted">{t('settings.quietHoursHelp')}</p>
+
           <CheckRow
             label={t('settings.haptics')}
             checked={current.haptics}

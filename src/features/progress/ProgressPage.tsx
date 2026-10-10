@@ -8,6 +8,13 @@ import { PageSkeleton } from '@/components/ui/Skeleton'
 import type { AssessmentResult } from '@/domain/assessment/types'
 import type { BreathingSessionLog } from '@/domain/breathing/types'
 import {
+  activityStreak,
+  suggestDurationAdjustment,
+  weeklyGoalProgress,
+  weeklySummary,
+} from '@/domain/profile/goals'
+import type { AppSettings } from '@/domain/profile/types'
+import {
   postSessionAverages,
   progressInsights,
   sessionCompletionSummary,
@@ -46,6 +53,7 @@ export function ProgressPage() {
   const [nowMs, setNowMs] = useState(0)
   const [loaded, setLoaded] = useState(repositories === undefined)
   const [historyLimit, setHistoryLimit] = useState(10)
+  const [settings, setSettings] = useState<AppSettings | undefined>(undefined)
 
   const refresh = useCallback(() => {
     if (!repositories) return
@@ -54,17 +62,20 @@ export function ProgressPage() {
       repositories.assessments.list().catch(() => []),
       repositories.checkIns.list().catch(() => []),
       repositories.breathing.listSessions().catch(() => []),
+      repositories.settings.get().catch(() => undefined),
     ]).then(
       ([
         loadedSessions,
         loadedAssessments,
         loadedCheckIns,
         loadedBreathing,
+        loadedSettings,
       ]) => {
         setSessions(loadedSessions)
         setAssessments(loadedAssessments)
         setCheckIns(loadedCheckIns)
         setBreathingSessions(loadedBreathing)
+        setSettings(loadedSettings)
         setNowMs(Date.now())
         setLoaded(true)
       },
@@ -85,6 +96,32 @@ export function ProgressPage() {
   const insights = useMemo(
     () => progressInsights(sessions, new Date(nowMs)),
     [sessions, nowMs],
+  )
+
+  const goal = useMemo(
+    () => settings?.weeklyGoal ?? { kind: 'sessions' as const, target: 3 },
+    [settings],
+  )
+  const goalProgress = useMemo(
+    () => weeklyGoalProgress(sessions, new Date(nowMs), goal),
+    [sessions, nowMs, goal],
+  )
+  const streak = useMemo(
+    () => activityStreak(sessions, new Date(nowMs)),
+    [sessions, nowMs],
+  )
+  const summary = useMemo(
+    () => weeklySummary(sessions, new Date(nowMs), goal),
+    [sessions, nowMs, goal],
+  )
+  const adjustment = useMemo(
+    () =>
+      suggestDurationAdjustment(
+        sessions,
+        new Date(nowMs),
+        profile?.preferredSessionMinutes ?? 15,
+      ),
+    [sessions, nowMs, profile],
   )
 
   const thisWeek = weeks[weeks.length - 1]
@@ -129,6 +166,41 @@ export function ProgressPage() {
               }
             />
           </div>
+        </Card.Content>
+      </Card>
+
+      <Card>
+        <Card.Header>
+          <SectionTitle>{t('progress.goal.title')}</SectionTitle>
+        </Card.Header>
+        <Card.Content className="flex flex-col gap-2 text-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-muted">
+              {goal.kind === 'sessions'
+                ? t('progress.goal.kindSessions')
+                : t('progress.goal.kindMinutes')}
+            </span>
+            <span className="tabular-nums">
+              {t('progress.goal.progress', {
+                done: goalProgress.done,
+                target: goalProgress.target,
+              })}
+            </span>
+          </div>
+          <p className="text-xs text-muted">
+            {t(summary.actionKey, summary.params)}
+          </p>
+          <p className="text-xs text-muted">
+            {t('progress.goal.streakDays', { count: streak.activeDays })} ·{' '}
+            {t('progress.goal.streakWeeks', { count: streak.activeWeeks })}
+          </p>
+          {adjustment ? (
+            <p className="text-xs text-warning">
+              {t(adjustment.reasonKey, {
+                minutes: adjustment.suggestedMinutes,
+              })}
+            </p>
+          ) : null}
         </Card.Content>
       </Card>
 

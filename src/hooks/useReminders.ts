@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import {
@@ -9,6 +9,7 @@ import type { NotificationPermission } from '@/application/ports/notifications'
 import {
   buildReminderNotificationPlans,
   toScheduledNotifications,
+  type ReminderSettings,
 } from '@/domain/profile/reminders'
 import type { Reminder } from '@/domain/profile/types'
 import { createNotificationScheduler } from '@/infrastructure/notifications'
@@ -20,11 +21,25 @@ export function useReminders() {
   const [reminders, setReminders] = useState<Reminder[]>([])
   const [permission, setPermission] = useState<NotificationPermission>('prompt')
   const [loaded, setLoaded] = useState(repositories === undefined)
+  const settingsRef = useRef<ReminderSettings>({})
+
+  useEffect(() => {
+    if (!repositories) return
+    void repositories.settings
+      .get()
+      .then((settings) => {
+        settingsRef.current = {
+          quietHours: settings?.quietHours,
+          disabledKinds: settings?.disabledReminderKinds,
+        }
+      })
+      .catch(() => undefined)
+  }, [repositories])
 
   const apply = useCallback(
     async (list: Reminder[]) => {
       const notifications = toScheduledNotifications(
-        buildReminderNotificationPlans(list),
+        buildReminderNotificationPlans(list, settingsRef.current),
         (key) => t(key),
       )
       const result = await reconcileReminders(scheduler, notifications)

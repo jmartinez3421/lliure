@@ -97,6 +97,20 @@ export type CustomRoutine = {
 
 export type AppTheme = 'dark' | 'light' | 'system'
 
+/** Objetivo semanal flexible elegido por el usuario. */
+export type WeeklyGoalKind = 'sessions' | 'minutes'
+
+export type WeeklyGoal = {
+  kind: WeeklyGoalKind
+  target: number
+}
+
+/** Franja horaria en la que no se notifica (24 h). */
+export type QuietHours = {
+  start: number
+  end: number
+}
+
 export type AppSettings = {
   theme: AppTheme
   locale: SupportedLocale
@@ -105,6 +119,12 @@ export type AppSettings = {
   voice: boolean
   /** Consentimiento de analítica local (por defecto desactivado). */
   analyticsConsent?: boolean
+  /** Objetivo semanal (sesiones o minutos). */
+  weeklyGoal?: WeeklyGoal
+  /** Horas de silencio de recordatorios. */
+  quietHours?: QuietHours
+  /** Categorías de recordatorio desactivadas. */
+  disabledReminderKinds?: ReminderKind[]
 }
 
 export type ContentVersionInfo = {
