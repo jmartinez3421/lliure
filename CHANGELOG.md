@@ -4,6 +4,14 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Check-in de baja fricción y restricciones** (ADR 0024): check-in en dos
+  niveles (rápido + ampliado opcional con energía, recuperación y rigidez/agujetas
+  por zona; «prefiero no responder»), y gestión de **restricciones temporales por
+  zona** (motivo no clínico, estrategia evitar/reducir y caducidad) desde Perfil.
+  El motor aplica solo restricciones vigentes (`avoid` excluye la zona; `reduce`
+  limita métodos intensos) y modera la sesión con energía/recuperación bajas.
+  Migración Dexie **v7**.
+
 - **Integridad del registro de sesión** (ADR 0023): el reproductor registra la
   ejecución real (por serie, lado y tiempo) en lugar de marcar todo como completado.
   Diferencia completar, saltar, sustituir y terminar antes; el historial muestra

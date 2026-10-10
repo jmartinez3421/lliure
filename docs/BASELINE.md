@@ -51,7 +51,7 @@ No hay umbrales bloqueantes.
 | Respiración | Implementado (sin restaurar sesión activa) | `features/breathing` |
 | Progreso / Evaluaciones | Implementado | `features/progress` |
 | Recordatorios | Implementado (Android) | `infrastructure/notifications` |
-| Restricciones | Parcial (leídas, no editables) | `features/today/TodayPage.tsx` |
+| Restricciones | Implementado | `features/profile/RestrictionsSection.tsx`, `domain/profile/restrictions.ts` |
 | Analítica local | Parcial (en memoria, sin vista) | `infrastructure/analytics` |
 | Tema dark/light/system | Parcial (dark efectivo) | `app/providers/ThemeProvider.tsx` |
 | Multimedia de ejercicios | Pendiente | — |
@@ -89,3 +89,16 @@ Fase 0; estos son los valores tras la Fase 1.
   Aparece el aviso de chunk > 500 kB (no bloqueante; se abordará en rendimiento).
 - **Módulos:** el Player pasa a «Implementado (registro exacto)»; el historial muestra
   sesiones parciales. Métricas y carga reciente usan el volumen realmente completado.
+
+## Actualización — Fase 2 (2026-10-10)
+
+Check-in de baja fricción y restricciones (ADR 0024).
+
+- **Esquema Dexie:** v6 → **v7** (migración `007_restriction_strategy`, idempotente).
+- **Tests:** 41 ficheros / **237 tests** (antes 39 / 227).
+- **Cobertura (dominio+aplicación):** 91,79 % st · 82,68 % ramas · 95,02 % fn ·
+  95,66 % ln.
+- **Build:** 2428 módulos · vite ~204 ms.
+- **Módulos:** Restricciones pasa a «Implementado» (CRUD con caducidad y estrategia);
+  el check-in pasa a dos niveles y cablea `energy`/`recovery`/readiness regional; el
+  motor aplica solo restricciones vigentes y modera con energía/recuperación bajas.

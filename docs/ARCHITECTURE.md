@@ -46,8 +46,9 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
   `appliedMigrations` y `contentVersion`. `initializePersistence` es idempotente.
 - Esquema **v2** (`002_active_session`) añade la tabla `activeSessions` para la sesión
   activa restaurable, tras el puerto `ActiveSessionStore` (ADR 0013).
-- Esquema **v5** (`005_breathing`) añade respiración (ADR 0022) y **v6**
-  (`006_session_integrity`) marca los logs previos como `legacy-assumed` (ADR 0023).
+- Esquema **v5** (`005_breathing`) añade respiración (ADR 0022), **v6**
+  (`006_session_integrity`) marca los logs previos como `legacy-assumed` (ADR 0023) y
+  **v7** (`007_restriction_strategy`) rellena la estrategia de las restricciones (ADR 0024).
 - Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`); la importación es
   destructiva y permite backup previo.
 - El contenido estático no se persiste: se sirve del bundle.
@@ -126,6 +127,21 @@ catálogo inyectado, políticas versionadas (`DEFAULT_RECOMMENDATION_POLICY` +
 `DEFAULT_SAFETY_POLICY`), motivos/exclusiones como claves i18n y salida determinista.
 Cubierto por `src/tests/recommendation.test.ts`. La UI de Hoy (`features/today`) recoge
 el check-in y pinta el resultado; el reproductor consume los items.
+
+## Check-in y restricciones (ADR 0024)
+
+- **Check-in en dos niveles** (`features/today/CheckInForm.tsx`): rápido (dolor, fatiga,
+  rigidez, minutos, actividad, zonas con dolor y señales de alarma) y ampliado opcional
+  (energía, recuperación, rigidez/agujetas por zona). «Prefiero no responder» omite lo
+  ampliado. Se cablean `energy`/`recovery` y `stiffnessByRegion`/`sorenessByRegion`.
+- **Restricciones temporales** por zona (`features/profile/RestrictionsSection.tsx`) con
+  motivo no clínico, estrategia (`avoid`/`reduce`) y caducidad. Dominio puro en
+  `src/domain/profile/restrictions.ts` (`isRestrictionActive`, `activeRestrictions`).
+- **Motor**: solo restricciones vigentes; `avoid` excluye la región y `reduce` excluye
+  métodos intensos sobre ella. Energía/recuperación bajas (≤ `lowEnergyLevel`/
+  `lowRecoveryLevel`) moderan la sesión.
+- **Mapa corporal accesible** (`components/ui/BodyMap.tsx`): cuadrícula de botones con
+  etiqueta textual (sin imagen), operable por teclado/lector, con lista textual de zonas.
 
 ## Multideporte (ADR 0020)
 

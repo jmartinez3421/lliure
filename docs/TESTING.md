@@ -29,6 +29,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/content.test.ts` — el manifiesto valida sin errores y detecta contenido inválido.
 - `src/tests/persistence.test.ts` — Dexie con `fake-indexeddb`: persistencia tras reapertura, export/import con backup, import destructivo, rechazo de `schemaVersion` futuro, migraciones idempotentes y la migración **v6** (`006_session_integrity`) desde una base v5 real.
 - `src/tests/session-log.test.ts` — ejecución real: completado/parcial/saltado/sustituido, series y lados completados, segundos y motivo de salto, `completedItemSeconds` y propiedad «un estado por item».
+- `src/tests/restrictions.test.ts` — vigencia/caducidad, estrategia por defecto y filtrado de restricciones activas.
+- `src/tests/restrictions-recommendation.test.ts` — el motor excluye regiones evitadas, limita métodos intensos en zonas «reduce», ignora restricciones caducadas y modera con energía/recuperación bajas.
 - `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.
 - `src/tests/onboarding-model.test.ts` — validación por paso, frecuencia por defecto, plan inicial determinista y semana ISO.
 - `src/tests/onboarding.test.tsx` — flujo completo del wizard con repositorios reales sobre `fake-indexeddb` (crea y guarda el perfil) y prefill en modo edición.
@@ -51,8 +53,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 1): **91,27 % sentencias / 81,91 % ramas / 93,99 % funciones /
-95,05 % líneas** (39 ficheros de test, 227 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 2): **91,79 % sentencias / 82,68 % ramas / 95,02 % funciones /
+95,66 % líneas** (41 ficheros de test, 237 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 
