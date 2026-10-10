@@ -1,0 +1,279 @@
+import { describe, expect, it } from 'vitest'
+import { contentManifest } from '@/content/content-manifest'
+import { estimatePrescriptionSeconds } from '@/domain/exercise/prescription'
+import type { Restriction, UserProfile } from '@/domain/profile/types'
+import { generateRecommendation } from '@/domain/recommendation/engine'
+import type {
+  GeneratedRoutine,
+  Recommendation,
+} from '@/domain/recommendation/types'
+import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
+
+const catalog = {
+  exercises: contentManifest.exercises,
+  routines: contentManifest.routines,
+}
+const byId = new Map(
+  catalog.exercises.map((exercise) => [exercise.id, exercise]),
+)
+const NOW = new Date('2026-10-09T09:00:00.000Z')
+
+function profile(over: Partial<UserProfile> = {}): UserProfile {
+  return {
+    id: 'u1',
+    sports: ['crossfit'],
+    weeklySessions: { crossfit: 3 },
+    trainingDays: ['mon', 'wed', 'fri'],
+    doubleDays: [],
+    goals: ['general-mobility'],
+    equipment: ['none', 'wall', 'bench', 'band', 'bar'],
+    sensitiveRegions: [],
+    preferredSessionMinutes: 20,
+    locale: 'es',
+    ...over,
+  }
+}
+
+function checkIn(over: Partial<DailyCheckIn> = {}): DailyCheckIn {
+  return {
+    id: 'c1',
+    createdAt: '2026-10-09T09:00:00.000Z',
+    stiffness: 2,
+    fatigue: 3,
+    pain: 0,
+    painRegions: [],
+    domsRegions: [],
+    redFlags: [],
+    availableMinutes: 20,
+    ...over,
+  }
+}
+
+function run(
+  over: {
+    profile?: Partial<UserProfile>
+    checkIn?: Partial<DailyCheckIn>
+    restrictions?: Restriction[]
+    recentSessions?: SessionLog[]
+  } = {},
+): Recommendation {
+  return generateRecommendation(
+    {
+      checkIn: checkIn(over.checkIn),
+      profile: profile(over.profile),
+      restrictions: over.restrictions,
+      recentSessions: over.recentSessions,
+      now: NOW,
+    },
+    catalog,
+  )
+}
+
+function exerciseIds(routine: GeneratedRoutine | undefined): string[] {
+  return (routine?.items ?? [])
+    .filter((item) => item.kind === 'exercise')
+    .map((item) => item.exerciseId)
+}
+
+function routineSeconds(routine: GeneratedRoutine): number {
+  return routine.items.reduce(
+    (total, item) =>
+      total +
+      (item.prescription ? estimatePrescriptionSeconds(item.prescription) : 0),
+    0,
+  )
+}
+
+const SKIP_PRESCRIPTION = {
+  mode: 'reps' as const,
+  sets: 2,
+  value: 8,
+  unit: 'reps' as const,
+  perSide: false,
+}
+
+function skippedSession(id: string, exerciseId: string): SessionLog {
+  return {
+    id,
+    startedAt: '2026-10-08T09:00:00.000Z',
+    completedAt: '2026-10-08T09:10:00.000Z',
+    plannedItems: [{ exerciseId, prescription: SKIP_PRESCRIPTION }],
+    completedItems: [
+      {
+        exerciseId,
+        prescription: SKIP_PRESCRIPTION,
+        completedSets: 0,
+        skipped: true,
+      },
+    ],
+  }
+}
+
+describe('recommendation invariants', () => {
+  it('is deterministic for the same input and policy', () => {
+    expect(run()).toEqual(run())
+  })
+
+  it('never repeats an exercise within a routine', () => {
+    const result = run()
+    for (const routine of [result.primary, ...result.alternatives]) {
+      if (!routine) continue
+      const ids = exerciseIds(routine)
+      expect(new Set(ids).size).toBe(ids.length)
+    }
+  })
+
+  it('only uses available equipment', () => {
+    const result = run({ profile: { equipment: ['none'] } })
+    for (const routine of [result.primary, ...result.alternatives]) {
+      for (const id of exerciseIds(routine)) {
+        const exercise = byId.get(id)
+        const required = (exercise?.equipment ?? []).filter((e) => e !== 'none')
+        expect(required).toEqual([])
+      }
+    }
+  })
+
+  it('never uses an avoided region', () => {
+    const restrictions: Restriction[] = [
+      { id: 'r', region: 'thoracic-spine', reason: 'x', strategy: 'avoid' },
+    ]
+    const result = run({ restrictions })
+    for (const routine of [result.primary, ...result.alternatives]) {
+      for (const id of exerciseIds(routine)) {
+        expect(byId.get(id)?.regions ?? []).not.toContain('thoracic-spine')
+      }
+    }
+  })
+
+  it('keeps the routine within the available time (with slack)', () => {
+    const result = run({ checkIn: { availableMinutes: 12 } })
+    if (!result.primary) return
+    expect(routineSeconds(result.primary) / 60).toBeLessThanOrEqual(12 + 3)
+  })
+
+  it('exposes an explainable trace with contributions', () => {
+    const result = run()
+    expect(result.trace).toBeDefined()
+    const firstId = exerciseIds(result.primary)[0]
+    const entry = result.trace?.find((item) => item.exerciseId === firstId)
+    expect(entry?.eligible).toBe(true)
+    expect(entry?.contributions.length ?? 0).toBeGreaterThan(0)
+  })
+
+  it('marks excluded candidates with a reason', () => {
+    const restrictions: Restriction[] = [
+      { id: 'r', region: 'thoracic-spine', reason: 'x', strategy: 'avoid' },
+    ]
+    const result = run({ restrictions })
+    const excluded =
+      result.trace?.filter((item) =>
+        item.exclusionReasons.includes('recommendation.exclusion.region'),
+      ) ?? []
+    expect(excluded.length).toBeGreaterThan(0)
+    expect(excluded.every((item) => !item.eligible)).toBe(true)
+  })
+
+  it('penalises repeatedly skipped exercises (tolerance)', () => {
+    const result = run({
+      recentSessions: [
+        skippedSession('h1', 'cat-camel'),
+        skippedSession('h2', 'cat-camel'),
+      ],
+    })
+    const entry = result.trace?.find((item) => item.exerciseId === 'cat-camel')
+    expect(
+      entry?.contributions.some(
+        (contribution) =>
+          contribution.signal === 'tolerance' && contribution.delta < 0,
+      ),
+    ).toBe(true)
+  })
+
+  it('does not select documented duplicates or their canonical twice', () => {
+    const result = run()
+    const ids = exerciseIds(result.primary)
+    expect(ids).not.toContain('cat-cow')
+  })
+})
+
+describe('recommendation golden cases', () => {
+  const golden: Record<
+    string,
+    { profile?: Partial<UserProfile>; checkIn?: Partial<DailyCheckIn> }
+  > = {
+    'crossfit-neutral': {},
+    'kickboxing-imminent': {
+      profile: { sports: ['kickboxing'], weeklySessions: { kickboxing: 3 } },
+      checkIn: { nextActivity: { kind: 'kickboxing', startsInMinutes: 60 } },
+    },
+    'hiking-doms-calf': {
+      profile: { sports: ['hiking'], weeklySessions: { hiking: 2 } },
+      checkIn: { domsRegions: ['ankle-foot'] },
+    },
+  }
+
+  const expected: Record<
+    string,
+    { status: string; primary: string[]; reasons: string[] }
+  > = {
+    'crossfit-neutral': {
+      status: 'ready',
+      primary: [
+        'segmental-roll-down',
+        'bird-dog-reach',
+        'dead-bug-breathing',
+        'shadow-swing-progression',
+        'cat-camel',
+        'cross-body-posterior-shoulder-stretch',
+        'ankle-circle',
+        'assisted-deep-squat-hold',
+      ],
+      reasons: [
+        'recommendation.reason.green',
+        'recommendation.reason.duration',
+      ],
+    },
+    'kickboxing-imminent': {
+      status: 'ready',
+      primary: [
+        'hip-cars',
+        'deep-squat-pry',
+        'dynamic-hamstring-sweep',
+        'hip-90-90-switch',
+      ],
+      reasons: [
+        'recommendation.reason.imminentActivity',
+        'recommendation.reason.green',
+        'recommendation.reason.duration',
+      ],
+    },
+    'hiking-doms-calf': {
+      status: 'ready',
+      primary: [
+        'deep-squat-pry',
+        'bent-knee-soleus-mobilization',
+        'toe-yoga',
+        'change-of-direction-brake-step',
+        'ankle-circle',
+        'assisted-deep-squat-hold',
+        'cossack-squat',
+      ],
+      reasons: [
+        'recommendation.reason.green',
+        'recommendation.reason.duration',
+      ],
+    },
+  }
+
+  for (const [name, scenario] of Object.entries(golden)) {
+    it(`matches the versioned golden for ${name}`, () => {
+      const result = run(scenario)
+      expect({
+        status: result.status,
+        primary: exerciseIds(result.primary),
+        reasons: result.reasons.map((reason) => reason.key),
+      }).toEqual(expected[name])
+    })
+  }
+})
