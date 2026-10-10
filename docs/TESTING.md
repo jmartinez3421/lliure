@@ -27,7 +27,9 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/prescription.test.ts` — estimación de duración y coherencia mode/unit.
 - `src/tests/readiness.test.ts` — semáforo verde/ámbar/rojo y banderas rojas.
 - `src/tests/content.test.ts` — el manifiesto valida sin errores y detecta contenido inválido.
-- `src/tests/persistence.test.ts` — Dexie con `fake-indexeddb`: persistencia tras reapertura, export/import con backup, import destructivo, rechazo de `schemaVersion` futuro y migraciones idempotentes.
+- `src/tests/persistence.test.ts` — Dexie con `fake-indexeddb`: persistencia tras reapertura, export/import con backup, import destructivo, rechazo de `schemaVersion` futuro, migraciones idempotentes y la migración **v6** (`006_session_integrity`) desde una base v5 real.
+- `src/tests/session-log.test.ts` — ejecución real: completado/parcial/saltado/sustituido, series y lados completados, segundos y motivo de salto, `completedItemSeconds` y propiedad «un estado por item».
+- `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.
 - `src/tests/onboarding-model.test.ts` — validación por paso, frecuencia por defecto, plan inicial determinista y semana ISO.
 - `src/tests/onboarding.test.tsx` — flujo completo del wizard con repositorios reales sobre `fake-indexeddb` (crea y guarda el perfil) y prefill en modo edición.
 - `src/tests/recommendation.test.ts` — casos obligatorios del motor (bandera roja, dolor 6, dolor 4, kickboxing en 2 h + aductor, overhead, día doble, noche, DOMS de gemelo antes de montaña) y determinismo.
@@ -49,8 +51,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10): **91,36 % sentencias / 81,91 % ramas / 93,33 % funciones / 94,59 % líneas**
-(38 ficheros de test, 205 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 1): **91,27 % sentencias / 81,91 % ramas / 93,99 % funciones /
+95,05 % líneas** (39 ficheros de test, 226 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 

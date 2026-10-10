@@ -46,7 +46,7 @@ No hay umbrales bloqueantes.
 | Onboarding / Perfil / Ajustes | Implementado | `features/onboarding`, `features/profile` |
 | Hoy + recomendador | Implementado | `recommendation/engine.ts`, `features/today` |
 | Planificador diario (`planDay`) | Parcial (sin consumidor en UI) | `planning/daily-plan.ts` |
-| Player | Implementado (registro inexacto) | `features/player/usePlayer.ts` |
+| Player | Implementado (registro exacto) | `features/player/usePlayer.ts`, `domain/session/log.ts` |
 | Biblioteca / Rutinas | Implementado | `features/exercises`, `features/routines` |
 | Respiración | Implementado (sin restaurar sesión activa) | `features/breathing` |
 | Progreso / Evaluaciones | Implementado | `features/progress` |
@@ -75,3 +75,17 @@ corregidas o documentadas:
   Implementación diferida; por ahora no hay script `test:e2e`.
 - **Fixtures:** `src/tests/fixtures/` (solo tests, deterministas, anonimizados).
 - **Guía de producto:** `context/guia-movilidad.md` pasa a versionarse.
+
+## Actualización — Fase 1 (2026-10-10)
+
+Integridad del registro de sesión (ADR 0023). La tabla de arriba es la línea base de
+Fase 0; estos son los valores tras la Fase 1.
+
+- **Esquema Dexie:** v5 → **v6** (migración `006_session_integrity`, idempotente).
+- **Tests:** 39 ficheros / **226 tests** (antes 38 / 205).
+- **Cobertura (dominio+aplicación):** 91,27 % st · 81,91 % ramas · 93,99 % fn ·
+  95,05 % ln.
+- **Build:** 2427 módulos · vite 203 ms; `index-*.js` 504,91 kB (gzip 125,08).
+  Aparece el aviso de chunk > 500 kB (no bloqueante; se abordará en rendimiento).
+- **Módulos:** el Player pasa a «Implementado (registro exacto)»; el historial muestra
+  sesiones parciales. Métricas y carga reciente usan el volumen realmente completado.

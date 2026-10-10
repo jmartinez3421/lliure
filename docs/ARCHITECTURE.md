@@ -46,6 +46,8 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
   `appliedMigrations` y `contentVersion`. `initializePersistence` es idempotente.
 - Esquema **v2** (`002_active_session`) añade la tabla `activeSessions` para la sesión
   activa restaurable, tras el puerto `ActiveSessionStore` (ADR 0013).
+- Esquema **v5** (`005_breathing`) añade respiración (ADR 0022) y **v6**
+  (`006_session_integrity`) marca los logs previos como `legacy-assumed` (ADR 0023).
 - Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`); la importación es
   destructiva y permite backup previo.
 - El contenido estático no se persiste: se sirve del bundle.
@@ -158,6 +160,11 @@ pura con pasos por lado, tiempo por timestamps, auto-avance, pausa/salto/sustitu
 sesión activa persistida en `activeSessions` (esquema v2) restaurable tras cierre o
 background, y resumen que guarda un `SessionLog`. Mientras hay sesión activa (en curso o en
 pausa) mantiene la pantalla encendida (`useKeepAwake` + `@capacitor-community/keep-awake`).
+
+**Registro de ejecución (ADR 0023):** la máquina acumula `StepRecord[]` (paso →
+`completed`/`skipped` + tiempo) y `buildSessionLog` (`src/domain/session/log.ts`, puro)
+deriva los items ejecutados (`status`, series/lados/segundos completados). Métricas y carga
+reciente usan el volumen realmente completado; un salto no cuenta. Migración Dexie **v6**.
 
 ## UI reutilizable
 

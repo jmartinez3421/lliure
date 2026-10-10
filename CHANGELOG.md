@@ -4,6 +4,13 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Integridad del registro de sesión** (ADR 0023): el reproductor registra la
+  ejecución real (por serie, lado y tiempo) en lugar de marcar todo como completado.
+  Diferencia completar, saltar, sustituir y terminar antes; el historial muestra
+  sesiones parciales; las métricas y la carga reciente del motor usan el volumen
+  realmente completado (un salto ya no cuenta como adherencia). Migración Dexie
+  **v6** que marca los logs antiguos como `legacy-assumed` sin reescribirlos.
+
 - **Respiración guiada**: nueva sección con tres modos fijos (**box breathing**,
   **4-7-8** y **respiración de relajación**) y un modo **personalizable** con
   presets guardables. Reutiliza el reproductor (temporizador, play/pausa,
