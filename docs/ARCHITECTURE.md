@@ -206,6 +206,15 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
   `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
 
+## Respiración integrada (ADR 0031)
+
+- **Sesión restaurable**: `PersistedBreathing` + `ActiveBreathingStore` + tabla
+  `activeBreathing` (esquema Dexie **v10**). `useBreathingPlayer` persiste en cambios y en
+  `visibilitychange`, restaura al montar y limpia al completar/abandonar. `restore` del
+  player acepta un snapshot estructural (sirve para sesión y respiración).
+- **Aviso de parada** durante la sesión; **animación opcional** (el orbe respeta reduced
+  motion y no es necesario para seguir la práctica).
+
 ## Adherencia y recordatorios (ADR 0030)
 
 - **Objetivo semanal** (`AppSettings.weeklyGoal`, sesiones o minutos) + dominio puro

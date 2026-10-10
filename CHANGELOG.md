@@ -4,6 +4,11 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Respiración integrada** (ADR 0031): la sesión de respiración se **restaura** tras
+  background/cierre (esquema Dexie **v10**, `ActiveBreathingStore`); aviso de parada
+  (mareo/molestia/falta de aire); **animación opcional** (se puede seguir con fase,
+  temporizador y guía sonora/háptica, sin mirar la pantalla).
+
 - **Adherencia, hábitos y recordatorios** (ADR 0030): objetivo semanal flexible (sesiones o
   minutos) con control en Ajustes (migración Dexie **v9**); constancia **compasiva** sin reset
   punitivo; resumen semanal con una acción concreta; sugerencia de acortar la sesión si se

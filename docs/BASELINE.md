@@ -184,3 +184,16 @@ Adherencia, hábitos y recordatorios (ADR 0030).
   categorías desactivables.
 - **Pendiente:** snooze/«hoy no», intenciones de implementación, planes «mínimo viable» y
   no notificar tras cumplir el objetivo.
+
+## Actualización — Fase 9 (2026-10-10)
+
+Respiración integrada (ADR 0031).
+
+- **Esquema Dexie:** v9 → **v10** (migración `010_active_breathing`, tabla `activeBreathing`).
+- **Tests:** 46 ficheros / **287 tests** (antes 46 / 286).
+- **Cobertura (dominio+aplicación):** 92,12 % st · 80,58 % ramas · 94,75 % fn ·
+  95,88 % ln.
+- **Respiración:** sesión activa restaurable tras background/cierre; aviso de parada
+  (mareo/molestia/falta de aire); animación opcional.
+- **Pendiente:** propósitos explícitos por preset, recordatorios propios de respiración,
+  export/import desde la UI y ritmos personalizados.

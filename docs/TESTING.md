@@ -41,6 +41,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/program.test.ts` — progreso recalculado desde sesiones realizadas, rotación del siguiente paso, descarga, elegibilidad y conteo de sesiones del programa.
 - `src/tests/progress-metrics.test.ts` — incluye planificado vs ejecutado, tolerancia (saltos), insights con datos justificativos y separación de versiones de protocolo en las tendencias.
 - `src/tests/goals.test.ts` — objetivo semanal (sesiones/minutos), constancia compasiva (sin reset), resumen con acción y ajuste de duración.
+- `src/tests/persistence.test.ts` — incluye la tabla `activeBreathing` (guardar/cargar/limpiar) y la migración v10.
 - `src/tests/reminders.test.ts` — incluye franja de silencio (incluso cruzando medianoche) y categorías desactivadas.
 - `src/tests/today.test.tsx` — check-in verde → recomendación lista; bandera roja → parada con mensaje de seguridad.
 - `src/tests/player-machine.test.ts` — pasos por lado, tiempo por timestamps, pausa/reanudación, avance a completado y restauración con tiempo transcurrido.
@@ -60,8 +61,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 8): **92,12 % sentencias / 80,58 % ramas / 94,75 % funciones /
-95,88 % líneas** (46 ficheros de test, 286 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 9): **92,12 % sentencias / 80,58 % ramas / 94,75 % funciones /
+95,88 % líneas** (46 ficheros de test, 287 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 
