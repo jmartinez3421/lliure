@@ -31,6 +31,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/session-log.test.ts` — ejecución real: completado/parcial/saltado/sustituido, series y lados completados, segundos y motivo de salto, `completedItemSeconds` y propiedad «un estado por item».
 - `src/tests/restrictions.test.ts` — vigencia/caducidad, estrategia por defecto y filtrado de restricciones activas.
 - `src/tests/restrictions-recommendation.test.ts` — el motor excluye regiones evitadas, limita métodos intensos en zonas «reduce», ignora restricciones caducadas y modera con energía/recuperación bajas.
+- `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).
 - `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.
 - `src/tests/onboarding-model.test.ts` — validación por paso, frecuencia por defecto, plan inicial determinista y semana ISO.
 - `src/tests/onboarding.test.tsx` — flujo completo del wizard con repositorios reales sobre `fake-indexeddb` (crea y guarda el perfil) y prefill en modo edición.
@@ -53,8 +54,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 ## Cobertura
 
 `bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 2): **91,79 % sentencias / 82,68 % ramas / 95,02 % funciones /
-95,66 % líneas** (41 ficheros de test, 237 tests). Sin umbrales bloqueantes.
+(2026-10-10, tras la Fase 3): **91,8 % sentencias / 82,7 % ramas / 95 % funciones /
+95,7 % líneas** (42 ficheros de test, 245 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 

@@ -4,6 +4,12 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Tema claro/oscuro/sistema, estados defensivos y Hoy más claro** (ADR 0025): tema claro con
+  contraste AA verificado por test y control en Ajustes; esqueletos de carga en las pantallas
+  clave (nunca `null` visible); la recomendación de Hoy es una tarjeta compacta con contexto
+  («Adaptado por»), 2–3 motivos, previsualización de ejercicios y una sola acción primaria;
+  indicador de serie en el reproductor; filtros avanzados agrupados en la biblioteca.
+
 - **Check-in de baja fricción y restricciones** (ADR 0024): check-in en dos
   niveles (rápido + ampliado opcional con energía, recuperación y rigidez/agujetas
   por zona; «prefiero no responder»), y gestión de **restricciones temporales por

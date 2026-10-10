@@ -102,3 +102,16 @@ Check-in de baja fricción y restricciones (ADR 0024).
 - **Módulos:** Restricciones pasa a «Implementado» (CRUD con caducidad y estrategia);
   el check-in pasa a dos niveles y cablea `energy`/`recovery`/readiness regional; el
   motor aplica solo restricciones vigentes y modera con energía/recuperación bajas.
+
+## Actualización — Fase 3 (2026-10-10)
+
+Tema claro/oscuro/sistema, estados defensivos y claridad de Hoy (ADR 0025). Sin cambios de
+esquema (el tema vive en `AppSettings.theme`, ya existente).
+
+- **Tests:** 42 ficheros / **245 tests** (antes 41 / 237).
+- **Cobertura (dominio+aplicación):** ~91,8 % st · ~82,7 % ramas · ~95 % fn · ~95,7 % ln.
+- **Módulos:** Tema pasa a «Implementado» (dark/light/system + contraste AA por test);
+  pantallas clave con esqueleto de carga (no `null` visible); Hoy con tarjeta compacta,
+  contexto y acción primaria única.
+- **Diferido:** navegación 6→5 pestañas, calendario semanal editable y vistas de biblioteca
+  por objetivo (requieren prototipo y prueba de usabilidad).

@@ -190,6 +190,14 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
   sincroniza el borrador con el valor externo al salir del campo. No crees inputs numéricos
   a mano.
 
+## Tema y estados defensivos (ADR 0025)
+
+- **Tema** `dark`/`light`/`system`: tokens en `src/styles/lliure-theme.css` (`:root.light` y
+  `:root[data-theme='light']`). `ThemeProvider` sincroniza con `AppSettings.theme`; el control
+  está en Ajustes. Contraste AA verificado por `src/tests/theme-contrast.test.ts`.
+- **Estados de carga**: `Skeleton`/`PageSkeleton` (`src/components/ui/Skeleton.tsx`) con
+  `role="status"`; las pantallas clave no devuelven `null` mientras cargan.
+
 ## Biblioteca y rutinas
 
 - Biblioteca (`/exercises`, `/exercises/:slug`) con búsqueda/filtros y detalle; favoritos
