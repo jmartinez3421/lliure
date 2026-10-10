@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto'
 import Dexie, { type Table } from 'dexie'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { AssessmentResult } from '@/domain/assessment/types'
+import type { Restriction } from '@/domain/profile/types'
 import type { SessionLog } from '@/domain/session/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
@@ -13,6 +14,7 @@ import { initializePersistence } from '@/infrastructure/persistence/initialize'
  */
 class LegacyDatabase extends Dexie {
   sessions!: Table<SessionLog, string>
+  restrictions!: Table<Restriction, string>
   constructor(name: string) {
     super(name)
     this.version(5).stores({
@@ -168,6 +170,7 @@ describe('persistence', () => {
       '004_multisport_profile',
       '005_breathing',
       '006_session_integrity',
+      '007_restriction_strategy',
     ])
 
     const content = await db.meta.get('contentVersion')
@@ -203,5 +206,17 @@ describe('persistence', () => {
     expect((await db.sessions.get('exact-1'))?.completionConfidence).toBe(
       'exact',
     )
+  })
+
+  it('backfills the restriction strategy to avoid on upgrade', async () => {
+    const name = uniqueName()
+    const legacy = track(new LegacyDatabase(name))
+    await legacy.open()
+    await legacy.restrictions.put({ id: 'rest-1', region: 'knee', reason: 'x' })
+    legacy.close()
+
+    const db = track(new LliureDatabase(name))
+    await db.open()
+    expect((await db.restrictions.get('rest-1'))?.strategy).toBe('avoid')
   })
 })
