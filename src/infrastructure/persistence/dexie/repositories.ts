@@ -67,6 +67,9 @@ export function createSessionRepository(db: LliureDatabase): SessionRepository {
     remove: async (id) => {
       await db.sessions.delete(id)
     },
+    clear: async () => {
+      await db.sessions.clear()
+    },
   }
 }
 
@@ -77,6 +80,9 @@ export function createCheckInRepository(db: LliureDatabase): CheckInRepository {
     },
     getById: (id) => db.checkIns.get(id),
     list: () => db.checkIns.orderBy('createdAt').reverse().toArray(),
+    clear: async () => {
+      await db.checkIns.clear()
+    },
   }
 }
 
@@ -92,6 +98,9 @@ export function createAssessmentRepository(
       db.assessments.where('protocolId').equals(protocolId).toArray(),
     remove: async (id) => {
       await db.assessments.delete(id)
+    },
+    clear: async () => {
+      await db.assessments.clear()
     },
   }
 }
@@ -133,6 +142,9 @@ export function createFavoriteRepository(
     },
     remove: async (id) => {
       await db.favorites.delete(id)
+    },
+    clear: async () => {
+      await db.favorites.clear()
     },
   }
 }
@@ -244,6 +256,9 @@ export function createBreathingRepository(
     },
     removeSession: async (id) => {
       await db.breathingSessions.delete(id)
+    },
+    clearSessions: async () => {
+      await db.breathingSessions.clear()
     },
   }
 }

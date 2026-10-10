@@ -2,7 +2,7 @@ import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { useAppTheme, type AppTheme } from '@/app/providers/theme'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
@@ -414,6 +414,16 @@ export function ProfilePage() {
       <SettingsSection />
       <SetRestSection />
       <RemindersSection />
+      <Card>
+        <Card.Content>
+          <Link
+            to="/data"
+            className="text-sm text-accent underline-offset-2 hover:underline"
+          >
+            {t('data.title')}
+          </Link>
+        </Card.Content>
+      </Card>
     </section>
   )
 }

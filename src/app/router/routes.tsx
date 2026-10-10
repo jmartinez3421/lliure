@@ -4,6 +4,7 @@ import { NotFoundPage } from '@/components/feedback/NotFoundPage'
 import { RouteErrorPage } from '@/components/feedback/RouteErrorPage'
 import { BreathingPage } from '@/features/breathing/BreathingPage'
 import { BreathingSessionPage } from '@/features/breathing/BreathingSessionPage'
+import { DataPage } from '@/features/data/DataPage'
 import { ExercisesPage } from '@/features/exercises/ExercisesPage'
 import { ExerciseDetailPage } from '@/features/exercises/ExerciseDetailPage'
 import { OnboardingPage } from '@/features/onboarding/OnboardingPage'
@@ -34,6 +35,7 @@ export const routes: RouteObject[] = [
       { path: 'breathe', element: <BreathingPage /> },
       { path: 'progress', element: <ProgressPage /> },
       { path: 'profile', element: <ProfilePage /> },
+      { path: 'data', element: <DataPage /> },
     ],
   },
   {

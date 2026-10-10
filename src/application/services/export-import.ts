@@ -4,6 +4,9 @@ import {
   type ExportData,
 } from '@/application/ports/export-import'
 
+/** Máximo de filas totales que se aceptan en un import (defensa anti-abuso). */
+export const MAX_IMPORT_ROWS = 200_000
+
 const EMPTY_DATA: ExportData = {
   sessions: [],
   checkIns: [],
@@ -17,6 +20,39 @@ const EMPTY_DATA: ExportData = {
   breathingPresets: [],
   breathingSessions: [],
   programEnrollments: [],
+  reminders: [],
+}
+
+/**
+ * Valida un posible bundle **sin lanzar**. Devuelve claves i18n de error (vacío
+ * = válido). La UI la usa para previsualizar antes de importar.
+ */
+export function validateImportBundle(bundle: unknown): string[] {
+  const errors: string[] = []
+  if (!bundle || typeof bundle !== 'object') {
+    return ['import.error.notObject']
+  }
+  const candidate = bundle as Partial<ExportBundle>
+  if (candidate.app !== 'lliure') errors.push('import.error.notLliure')
+  if (
+    typeof candidate.schemaVersion !== 'number' ||
+    !Number.isFinite(candidate.schemaVersion) ||
+    candidate.schemaVersion > EXPORT_SCHEMA_VERSION
+  ) {
+    errors.push('import.error.version')
+  }
+  if (candidate.data && typeof candidate.data === 'object') {
+    let total = 0
+    for (const value of Object.values(candidate.data)) {
+      if (!Array.isArray(value)) {
+        errors.push('import.error.field')
+        break
+      }
+      total += value.length
+    }
+    if (total > MAX_IMPORT_ROWS) errors.push('import.error.size')
+  }
+  return errors
 }
 
 /**
@@ -50,6 +86,22 @@ export function normalizeImportBundle(bundle: ExportBundle): ExportBundle {
       breathingPresets: data.breathingPresets ?? [],
       breathingSessions: data.breathingSessions ?? [],
       programEnrollments: data.programEnrollments ?? [],
+      reminders: data.reminders ?? [],
     },
   }
+}
+
+/** Resumen del contenido de un bundle (para previsualización). */
+export function summarizeBundle(bundle: ExportBundle): {
+  total: number
+  counts: Partial<Record<keyof ExportData, number>>
+} {
+  const data = normalizeImportBundle(bundle).data
+  const counts: Partial<Record<keyof ExportData, number>> = {}
+  let total = 0
+  for (const [key, value] of Object.entries(data)) {
+    counts[key as keyof ExportData] = value.length
+    total += value.length
+  }
+  return { total, counts }
 }

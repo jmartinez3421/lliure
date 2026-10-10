@@ -6,7 +6,10 @@ import {
   type ImportOptions,
   type ImportResult,
 } from '@/application/ports/export-import'
-import { normalizeImportBundle } from '@/application/services/export-import'
+import {
+  normalizeImportBundle,
+  validateImportBundle,
+} from '@/application/services/export-import'
 import type { AppSettings } from '@/domain/profile/types'
 import {
   CONTENT_VERSION_KEY,
@@ -21,6 +24,10 @@ function toAppSettings(stored: StoredSettings): AppSettings {
     haptics: stored.haptics,
     sound: stored.sound,
     voice: stored.voice,
+    analyticsConsent: stored.analyticsConsent ?? false,
+    weeklyGoal: stored.weeklyGoal,
+    quietHours: stored.quietHours,
+    disabledReminderKinds: stored.disabledReminderKinds,
   }
 }
 
@@ -40,6 +47,7 @@ export function createExportImportService(
     breathingPresets: await db.breathingPresets.toArray(),
     breathingSessions: await db.breathingSessions.toArray(),
     programEnrollments: await db.programs.toArray(),
+    reminders: await db.reminders.toArray(),
   })
 
   const buildBundle = async (): Promise<ExportBundle> => {
@@ -53,14 +61,63 @@ export function createExportImportService(
     }
   }
 
+  const clearAll = async (): Promise<void> => {
+    await db.transaction(
+      'rw',
+      [
+        db.sessions,
+        db.checkIns,
+        db.assessments,
+        db.profiles,
+        db.weeklyPlans,
+        db.customRoutines,
+        db.favorites,
+        db.restrictions,
+        db.settings,
+        db.breathingPresets,
+        db.breathingSessions,
+        db.programs,
+        db.reminders,
+        db.activeSessions,
+        db.activeBreathing,
+      ],
+      async () => {
+        await Promise.all([
+          db.sessions.clear(),
+          db.checkIns.clear(),
+          db.assessments.clear(),
+          db.profiles.clear(),
+          db.weeklyPlans.clear(),
+          db.customRoutines.clear(),
+          db.favorites.clear(),
+          db.restrictions.clear(),
+          db.settings.clear(),
+          db.breathingPresets.clear(),
+          db.breathingSessions.clear(),
+          db.programs.clear(),
+          db.reminders.clear(),
+          db.activeSessions.clear(),
+          db.activeBreathing.clear(),
+        ])
+      },
+    )
+  }
+
   return {
     exportBundle: buildBundle,
     backup: buildBundle,
+    clearAll,
     importBundle: async (
       bundle: ExportBundle,
       options?: ImportOptions,
     ): Promise<ImportResult> => {
+      // Validar ANTES de tocar la base: un archivo corrupto no la modifica.
+      const errors = validateImportBundle(bundle)
+      if (errors.length > 0) {
+        throw new Error(`Import inválido: ${errors.join(', ')}`)
+      }
       const normalized = normalizeImportBundle(bundle)
+      const mode = options?.mode ?? 'replace'
       const backup = options?.createBackup ? await buildBundle() : undefined
 
       await db.transaction(
@@ -78,22 +135,28 @@ export function createExportImportService(
           db.breathingPresets,
           db.breathingSessions,
           db.programs,
+          db.reminders,
         ],
         async () => {
-          await Promise.all([
-            db.sessions.clear(),
-            db.checkIns.clear(),
-            db.assessments.clear(),
-            db.profiles.clear(),
-            db.weeklyPlans.clear(),
-            db.customRoutines.clear(),
-            db.favorites.clear(),
-            db.restrictions.clear(),
-            db.settings.clear(),
-            db.breathingPresets.clear(),
-            db.breathingSessions.clear(),
-            db.programs.clear(),
-          ])
+          // `merge` no borra: `bulkPut` es idempotente por id (importar dos
+          // veces no duplica entidades). `replace` sustituye todo.
+          if (mode === 'replace') {
+            await Promise.all([
+              db.sessions.clear(),
+              db.checkIns.clear(),
+              db.assessments.clear(),
+              db.profiles.clear(),
+              db.weeklyPlans.clear(),
+              db.customRoutines.clear(),
+              db.favorites.clear(),
+              db.restrictions.clear(),
+              db.settings.clear(),
+              db.breathingPresets.clear(),
+              db.breathingSessions.clear(),
+              db.programs.clear(),
+              db.reminders.clear(),
+            ])
+          }
 
           await db.sessions.bulkPut(normalized.data.sessions)
           await db.checkIns.bulkPut(normalized.data.checkIns)
@@ -106,6 +169,7 @@ export function createExportImportService(
           await db.breathingPresets.bulkPut(normalized.data.breathingPresets)
           await db.breathingSessions.bulkPut(normalized.data.breathingSessions)
           await db.programs.bulkPut(normalized.data.programEnrollments)
+          await db.reminders.bulkPut(normalized.data.reminders)
           const storedSettings: StoredSettings[] = normalized.data.settings.map(
             (settings) => ({ id: 'app', ...settings }),
           )

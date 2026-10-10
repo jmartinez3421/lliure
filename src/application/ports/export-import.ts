@@ -8,6 +8,7 @@ import type {
   AppSettings,
   CustomRoutine,
   Favorite,
+  Reminder,
   Restriction,
   UserProfile,
   WeeklyPlan,
@@ -29,7 +30,14 @@ export type ExportData = {
   breathingPresets: CustomBreathingPreset[]
   breathingSessions: BreathingSessionLog[]
   programEnrollments: ProgramEnrollment[]
+  reminders: Reminder[]
 }
+
+/**
+ * `replace` sustituye todo (destructivo); `merge` añade sin borrar (idempotente
+ * por id, de modo que importar dos veces no duplica entidades).
+ */
+export type ImportMode = 'replace' | 'merge'
 
 export type ExportBundle = {
   app: 'lliure'
@@ -42,6 +50,8 @@ export type ExportBundle = {
 export type ImportOptions = {
   /** Antes de importar (operación destructiva), guardar una copia de seguridad. */
   createBackup?: boolean
+  /** `replace` (por defecto) o `merge`. */
+  mode?: ImportMode
 }
 
 export type ImportResult = {
@@ -56,4 +66,6 @@ export interface ExportImportService {
     bundle: ExportBundle,
     options?: ImportOptions,
   ): Promise<ImportResult>
+  /** Borra todos los datos de usuario (no `meta`). */
+  clearAll(): Promise<void>
 }

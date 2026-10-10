@@ -12,6 +12,7 @@ export interface BreathingRepository {
   listSessions(): Promise<BreathingSessionLog[]>
   saveSession(session: BreathingSessionLog): Promise<void>
   removeSession(id: string): Promise<void>
+  clearSessions(): Promise<void>
 }
 
 /** Snapshot de una respiración activa, restaurable tras cierre/background. */

@@ -30,12 +30,14 @@ export interface SessionRepository {
   getById(id: string): Promise<SessionLog | undefined>
   list(): Promise<SessionLog[]>
   remove(id: string): Promise<void>
+  clear(): Promise<void>
 }
 
 export interface CheckInRepository {
   save(checkIn: DailyCheckIn): Promise<void>
   getById(id: string): Promise<DailyCheckIn | undefined>
   list(): Promise<DailyCheckIn[]>
+  clear(): Promise<void>
 }
 
 export interface AssessmentRepository {
@@ -43,6 +45,7 @@ export interface AssessmentRepository {
   list(): Promise<AssessmentResult[]>
   listByProtocol(protocolId: string): Promise<AssessmentResult[]>
   remove(id: string): Promise<void>
+  clear(): Promise<void>
 }
 
 export interface ProfileRepository {
@@ -61,6 +64,7 @@ export interface FavoriteRepository {
   list(): Promise<Favorite[]>
   add(favorite: Favorite): Promise<void>
   remove(id: string): Promise<void>
+  clear(): Promise<void>
 }
 
 export interface RestrictionRepository {
