@@ -122,6 +122,7 @@ export function ExercisesPage() {
   const [action, setAction] = useState<AnyFilter<MovementAction>>('all')
   const [phase, setPhase] = useState<AnyFilter<SessionPhase>>('all')
   const [impact, setImpact] = useState<AnyFilter<Impact>>('all')
+  const [showMoreFilters, setShowMoreFilters] = useState(false)
 
   const sportOptions = useMemo(
     () => unique(exercises.flatMap((exercise) => exercise.sports)),
@@ -149,6 +150,10 @@ export function ExercisesPage() {
     action !== 'all' ||
     phase !== 'all' ||
     impact !== 'all'
+
+  const advancedActive = [capacity, action, phase, impact].filter(
+    (value) => value !== 'all',
+  ).length
 
   function clearFilters() {
     setRegion('all')
@@ -252,42 +257,6 @@ export function ExercisesPage() {
           onChange={setMethod}
         />
         <FilterSelect
-          id="filter-capacity"
-          label={t('exercises.filters.capacity')}
-          value={capacity}
-          options={capacityOptions}
-          allLabel={t('exercises.filters.allCapacities')}
-          labelFor={(value) => t(`enums.capacities.${value}`)}
-          onChange={setCapacity}
-        />
-        <FilterSelect
-          id="filter-action"
-          label={t('exercises.filters.action')}
-          value={action}
-          options={actionOptions}
-          allLabel={t('exercises.filters.allActions')}
-          labelFor={(value) => t(`enums.actions.${value}`)}
-          onChange={setAction}
-        />
-        <FilterSelect
-          id="filter-phase"
-          label={t('exercises.filters.phase')}
-          value={phase}
-          options={phaseOptions}
-          allLabel={t('exercises.filters.allPhases')}
-          labelFor={(value) => t(`enums.phases.${value}`)}
-          onChange={setPhase}
-        />
-        <FilterSelect
-          id="filter-impact"
-          label={t('exercises.filters.impact')}
-          value={impact}
-          options={IMPACTS}
-          allLabel={t('exercises.filters.allImpacts')}
-          labelFor={(value) => t(`enums.impacts.${value}`)}
-          onChange={setImpact}
-        />
-        <FilterSelect
           id="filter-equipment"
           label={t('exercises.filters.equipment')}
           value={equipment}
@@ -296,6 +265,57 @@ export function ExercisesPage() {
           labelFor={(value) => t(`enums.equipment.${value}`)}
           onChange={setEquipment}
         />
+        <button
+          type="button"
+          aria-expanded={showMoreFilters}
+          onClick={() => setShowMoreFilters((current) => !current)}
+          className="rounded-md border border-field-border px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+        >
+          {showMoreFilters
+            ? t('exercises.filters.less')
+            : t('exercises.filters.more')}
+          {advancedActive > 0 ? ` (${advancedActive})` : ''}
+        </button>
+        {showMoreFilters ? (
+          <>
+            <FilterSelect
+              id="filter-capacity"
+              label={t('exercises.filters.capacity')}
+              value={capacity}
+              options={capacityOptions}
+              allLabel={t('exercises.filters.allCapacities')}
+              labelFor={(value) => t(`enums.capacities.${value}`)}
+              onChange={setCapacity}
+            />
+            <FilterSelect
+              id="filter-action"
+              label={t('exercises.filters.action')}
+              value={action}
+              options={actionOptions}
+              allLabel={t('exercises.filters.allActions')}
+              labelFor={(value) => t(`enums.actions.${value}`)}
+              onChange={setAction}
+            />
+            <FilterSelect
+              id="filter-phase"
+              label={t('exercises.filters.phase')}
+              value={phase}
+              options={phaseOptions}
+              allLabel={t('exercises.filters.allPhases')}
+              labelFor={(value) => t(`enums.phases.${value}`)}
+              onChange={setPhase}
+            />
+            <FilterSelect
+              id="filter-impact"
+              label={t('exercises.filters.impact')}
+              value={impact}
+              options={IMPACTS}
+              allLabel={t('exercises.filters.allImpacts')}
+              labelFor={(value) => t(`enums.impacts.${value}`)}
+              onChange={setImpact}
+            />
+          </>
+        ) : null}
         {hasActiveFilter ? (
           <button
             type="button"

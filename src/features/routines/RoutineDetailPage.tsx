@@ -1,5 +1,6 @@
 import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -58,7 +59,7 @@ export function RoutineDetailPage() {
   const regions = template?.regions ?? []
   const routineId = custom?.id ?? template?.id ?? ''
 
-  if (!loaded && !template) return null
+  if (!loaded && !template) return <PageSkeleton />
 
   if (!name) {
     return (

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ProgressRing } from '@/components/charts/ProgressRing'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { PageSkeleton } from '@/components/ui/Skeleton'
 import type { AssessmentResult } from '@/domain/assessment/types'
 import type { BreathingSessionLog } from '@/domain/breathing/types'
 import {
@@ -89,7 +90,7 @@ export function ProgressPage() {
     void refresh()
   }
 
-  if (!loaded) return null
+  if (!loaded) return <PageSkeleton />
 
   return (
     <section className="flex flex-col gap-5">

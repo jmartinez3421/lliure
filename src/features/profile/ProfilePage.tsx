@@ -4,7 +4,10 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { useAppTheme, type AppTheme } from '@/app/providers/theme'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { Select } from '@/components/ui/Select'
+import { PageSkeleton } from '@/components/ui/Skeleton'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
 import {
   DEFAULT_SET_REST_SECONDS,
@@ -144,6 +147,7 @@ function CheckRow({
 function SettingsSection() {
   const { t } = useTranslation()
   const repositories = useRepositoriesOrNull()
+  const { theme, setTheme } = useAppTheme()
   const [settings, setSettings] = useState<AppSettings | undefined>(undefined)
   const [loaded, setLoaded] = useState(repositories === undefined)
 
@@ -176,6 +180,22 @@ function SettingsSection() {
       </Card.Header>
       <Card.Content>
         <div className="flex flex-col gap-2 text-sm">
+          <div className="flex items-center justify-between gap-3">
+            <span>{t('theme.label')}</span>
+            <Select
+              id="theme"
+              value={theme}
+              onChange={(event) => {
+                const value = event.target.value as AppTheme
+                setTheme(value)
+                void update({ theme: value })
+              }}
+            >
+              <option value="dark">{t('theme.dark')}</option>
+              <option value="light">{t('theme.light')}</option>
+              <option value="system">{t('theme.system')}</option>
+            </Select>
+          </div>
           <div className="flex items-center justify-between gap-3">
             <span>{t('language.label')}</span>
             <LanguageSwitcher />
@@ -282,7 +302,9 @@ export function ProfilePage() {
         <p className="text-sm text-muted">{t('pages.profile.subtitle')}</p>
       </div>
 
-      {!loaded ? null : profile ? (
+      {!loaded ? (
+        <PageSkeleton />
+      ) : profile ? (
         <ProfileSummary
           profile={profile}
           onEdit={() => {

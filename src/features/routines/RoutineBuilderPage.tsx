@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { Select } from '@/components/ui/Select'
+import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { exercises, exercisesById } from '@/content'
 import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
@@ -132,7 +133,7 @@ export function RoutineBuilderPage() {
     void navigate(`/routines/${routine.id}`)
   }
 
-  if (!loaded) return null
+  if (!loaded) return <PageSkeleton />
 
   return (
     <section className="flex flex-col gap-4">

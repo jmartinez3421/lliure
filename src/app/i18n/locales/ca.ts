@@ -545,6 +545,16 @@ export const ca: Translations = {
     safety: {
       stop: 'No entrenis amb aquests símptomes. Atura la sessió i busca valoració professional. Aquesta app és educativa i no diagnòstica.',
     },
+    context: {
+      title: 'Adaptat per',
+      activity: 'Propera: {{name}}',
+      minutes: '{{count}} min',
+      fatigue: 'Fatiga alta',
+      pain: 'Dolor informat',
+    },
+    moreOptions: 'Altres opcions',
+    adjust: 'Ajusta',
+    exercises: '{{count}} exercicis',
     routine: {
       primary: 'Rutina principal',
       alternative: 'Una altra opció',
@@ -566,6 +576,7 @@ export const ca: Translations = {
     title: 'Sessió',
     progress: '{{current}} / {{total}}',
     side: { left: 'Esquerra', right: 'Dreta' },
+    set: 'Sèrie {{current}}/{{total}}',
     rest: 'Descans',
     nextUp: 'A continuació: {{name}}',
     skipRest: 'Saltar descans',
@@ -624,6 +635,8 @@ export const ca: Translations = {
       allActions: 'Totes les accions',
       allPhases: 'Totes les fases',
       allImpacts: 'Tots els impactes',
+      more: 'Més filtres',
+      less: 'Menys filtres',
       clear: 'Netejar filtres',
     },
     detail: {

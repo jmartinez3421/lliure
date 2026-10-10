@@ -539,6 +539,16 @@ export const en = {
     safety: {
       stop: 'Do not train through these symptoms. Stop the session and seek professional assessment. This app is educational and not diagnostic.',
     },
+    context: {
+      title: 'Adapted by',
+      activity: 'Next: {{name}}',
+      minutes: '{{count}} min',
+      fatigue: 'High fatigue',
+      pain: 'Reported pain',
+    },
+    moreOptions: 'Other options',
+    adjust: 'Adjust',
+    exercises: '{{count}} exercises',
     routine: {
       primary: 'Main routine',
       alternative: 'Another option',
@@ -560,6 +570,7 @@ export const en = {
     title: 'Session',
     progress: '{{current}} / {{total}}',
     side: { left: 'Left', right: 'Right' },
+    set: 'Set {{current}}/{{total}}',
     rest: 'Rest',
     nextUp: 'Next up: {{name}}',
     skipRest: 'Skip rest',
@@ -618,6 +629,8 @@ export const en = {
       allActions: 'All actions',
       allPhases: 'All phases',
       allImpacts: 'All impacts',
+      more: 'More filters',
+      less: 'Fewer filters',
       clear: 'Clear filters',
     },
     detail: {

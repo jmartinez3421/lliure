@@ -202,8 +202,18 @@ export function PlayerPage() {
                 </h1>
 
                 {currentItem.kind === 'exercise' ? (
-                  <span className="rounded-full bg-surface-tertiary px-3 py-1 text-sm tabular-nums text-foreground">
-                    {formatPrescription(currentItem.prescription, t)}
+                  <span className="flex flex-wrap items-center justify-center gap-2">
+                    <span className="rounded-full bg-surface-tertiary px-3 py-1 text-sm tabular-nums text-foreground">
+                      {formatPrescription(currentItem.prescription, t)}
+                    </span>
+                    {typeof currentStep?.setIndex === 'number' ? (
+                      <span className="rounded-full bg-surface-secondary px-3 py-1 text-sm tabular-nums text-muted">
+                        {t('player.set', {
+                          current: currentStep.setIndex + 1,
+                          total: currentItem.prescription.sets,
+                        })}
+                      </span>
+                    ) : null}
                   </span>
                 ) : null}
 

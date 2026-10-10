@@ -60,6 +60,58 @@
   --breath-exhale: #8fb8f0;
 }
 
+/* Tema claro de Lliure. Mismos tokens semánticos, contraste AA verificado por
+ * `src/tests/theme-contrast.test.ts`. */
+:root.light,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #f4f8f8;
+  --surface: #ffffff;
+  --surface-secondary: #e9f0f0;
+  --surface-tertiary: #dbe6e6;
+  --foreground: #0c1c1f;
+  --muted: #465a5e;
+  --accent: #0b6b5b;
+  --accent-foreground: #ffffff;
+  --accent-hover: #095a4c;
+  --brand-secondary: #5346a8;
+  --success: #1c6b38;
+  --warning: #7a5200;
+  --danger: #a9241d;
+  --border: #c6d3d4;
+  --field-border: #6f8285;
+  --surface-foreground: var(--foreground);
+  --default: var(--surface-tertiary);
+  --default-foreground: var(--foreground);
+  --field-background: var(--surface);
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --separator: var(--border);
+  --focus: var(--accent);
+  --link: var(--accent);
+  --success-foreground: #ffffff;
+  --warning-foreground: #ffffff;
+  --danger-foreground: #ffffff;
+
+  --gradient-accent: linear-gradient(
+    120deg,
+    #0e8a74 0%,
+    #0b6b5b 55%,
+    #5346a8 100%
+  );
+  --gradient-surface: linear-gradient(160deg, #ffffff 0%, #eef4f4 100%);
+  --gradient-glow: radial-gradient(
+    120% 80% at 50% -10%,
+    rgba(11, 107, 91, 0.1) 0%,
+    rgba(83, 70, 168, 0.05) 35%,
+    rgba(244, 248, 248, 0) 70%
+  );
+
+  --breath-inhale: #0b6b5b;
+  --breath-hold: #5346a8;
+  --breath-exhale: #2f6fd0;
+}
+
 @theme inline {
   --color-brand-secondary: var(--brand-secondary);
   --color-danger: var(--danger);

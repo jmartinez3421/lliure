@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ProgressRing } from '@/components/charts/ProgressRing'
 import { BrandMark } from '@/components/ui/BrandMark'
+import { PageSkeleton } from '@/components/ui/Skeleton'
 import { exercises, routines } from '@/content'
 import { weeklyAdherence } from '@/domain/progress/metrics'
 import type { Restriction, Weekday, WeeklyPlan } from '@/domain/profile/types'
@@ -191,8 +192,6 @@ export function TodayPage() {
         )
       : undefined
 
-  const recommended = recommendation?.primary
-
   async function handleSubmit(checkIn: DailyCheckIn) {
     if (repositories) {
       try {
@@ -216,7 +215,7 @@ export function TodayPage() {
     })
   }
 
-  if (!profileLoaded || !dataLoaded) return null
+  if (!profileLoaded || !dataLoaded) return <PageSkeleton />
 
   if (!profile) {
     return (
@@ -282,23 +281,10 @@ export function TodayPage() {
               ariaLabel={`${t('today.week.planned')}: ${weekSessions} / ${planned}`}
             />
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            {recommended ? (
-              <Button
-                variant="primary"
-                onPress={() => startSession(recommended)}
-              >
-                {t('recommendation.start')} ·{' '}
-                {t('recommendation.minutes', {
-                  count: recommended.estimatedMinutes,
-                })}
-              </Button>
-            ) : null}
-            <span className="text-xs text-muted">
-              {t('today.week.sessions')}: {weekSessions} ·{' '}
-              {t('today.week.minutes')}: {weekMinutes}
-            </span>
-          </div>
+          <span className="text-xs text-muted">
+            {t('today.week.sessions')}: {weekSessions} ·{' '}
+            {t('today.week.minutes')}: {weekMinutes}
+          </span>
         </Card.Content>
       </Card>
 
@@ -312,6 +298,8 @@ export function TodayPage() {
           <RecommendationView
             recommendation={recommendation}
             onStart={startSession}
+            checkIn={effectiveCheckIn}
+            onAdjust={() => setEditing(true)}
           />
         </div>
       ) : null}
