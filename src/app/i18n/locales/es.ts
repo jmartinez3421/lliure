@@ -567,6 +567,10 @@ export const es: Translations = {
     },
     moreOptions: 'Otras opciones',
     adjust: 'Ajustar',
+    recalculate: 'Recalcular',
+    recalculateConfirm: '¿Recalcular la rutina con tus datos actuales?',
+    recalculateYes: 'Sí, recalcular',
+    recalculateNo: 'Cancelar',
     exercises: '{{count}} ejercicios',
     trace: {
       sportDemand: 'Encaja con la demanda de tus deportes.',

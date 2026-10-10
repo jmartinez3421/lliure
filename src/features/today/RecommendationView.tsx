@@ -22,6 +22,7 @@ type RecommendationViewProps = {
   onStart?: (routine: GeneratedRoutine) => void
   checkIn?: DailyCheckIn
   onAdjust?: () => void
+  onRecalculate?: () => void
 }
 
 export function RecommendationView({
@@ -29,6 +30,7 @@ export function RecommendationView({
   onStart,
   checkIn,
   onAdjust,
+  onRecalculate,
 }: RecommendationViewProps) {
   const { t, i18n } = useTranslation()
   const track = useAnalytics()
@@ -177,6 +179,11 @@ export function RecommendationView({
               {onAdjust ? (
                 <Button size="sm" variant="tertiary" onPress={onAdjust}>
                   {t('recommendation.adjust')}
+                </Button>
+              ) : null}
+              {onRecalculate ? (
+                <Button size="sm" variant="tertiary" onPress={onRecalculate}>
+                  {t('recommendation.recalculate')}
                 </Button>
               ) : null}
             </div>

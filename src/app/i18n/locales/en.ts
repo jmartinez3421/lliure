@@ -561,6 +561,10 @@ export const en = {
     },
     moreOptions: 'Other options',
     adjust: 'Adjust',
+    recalculate: 'Recalculate',
+    recalculateConfirm: 'Recalculate the routine with your current data?',
+    recalculateYes: 'Yes, recalculate',
+    recalculateNo: 'Cancel',
     exercises: '{{count}} exercises',
     trace: {
       sportDemand: 'Fits your sports demands.',

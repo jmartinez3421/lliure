@@ -94,6 +94,51 @@ describe('today check-in', () => {
     expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
     expect(await repositories.checkIns.list()).toHaveLength(1)
   })
+
+  it('recalculates the routine after editing the check-in', async () => {
+    await renderToday()
+    await screen.findByText('Check-in rápido')
+
+    // Bandera roja → la recomendación se detiene.
+    await userEvent.click(screen.getByRole('button', { name: 'Dolor agudo' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Obtener recomendación' }),
+    )
+    expect(
+      await screen.findByText('Detente y busca valoración'),
+    ).toBeInTheDocument()
+
+    // Editar el check-in y quitar la bandera → vuelve a recomendar.
+    await userEvent.click(screen.getByRole('button', { name: 'Editar' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Dolor agudo' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Obtener recomendación' }),
+    )
+    expect(
+      await screen.findByRole('button', { name: 'Iniciar rutina' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Detente y busca valoración'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('lets you recalculate the routine with a confirmation', async () => {
+    await renderToday()
+    await screen.findByText('Check-in rápido')
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Obtener recomendación' }),
+    )
+    await screen.findByRole('button', { name: 'Iniciar rutina' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Recalcular' }))
+    expect(
+      await screen.findByText('¿Recalcular la rutina con tus datos actuales?'),
+    ).toBeInTheDocument()
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Sí, recalcular' }),
+    )
+    expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
+  })
 })
 
 describe('today program access', () => {

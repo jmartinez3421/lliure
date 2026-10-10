@@ -1,5 +1,5 @@
 import { Button, Card } from '@heroui/react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
@@ -103,13 +103,15 @@ export function TodayPage() {
   )
   const [nowMs, setNowMs] = useState(0)
   const [editing, setEditing] = useState(false)
+  const [confirmingRecalc, setConfirmingRecalc] = useState(false)
   const [dataLoaded, setDataLoaded] = useState(repositories === undefined)
 
-  useEffect(() => {
+  // Carga (o recarga) todos los datos que alimentan la recomendación. Se usa al
+  // montar y al pulsar «Recalcular», para releer el check-in y refrescar la hora.
+  const loadData = useCallback(() => {
     if (!repositories) return
-    let active = true
     const planId = `plan-${weekStartOf(new Date(nowEpochMs()))}`
-    Promise.all([
+    void Promise.all([
       repositories.sessions.list().catch(() => []),
       repositories.checkIns.list().catch(() => []),
       repositories.restrictions.list().catch(() => []),
@@ -123,7 +125,6 @@ export function TodayPage() {
         loadedPlan,
         loadedEnrollment,
       ]) => {
-        if (!active) return
         setSessions(loadedSessions)
         setCheckIns(loadedCheckIns)
         setRestrictions(loadedRestrictions)
@@ -133,10 +134,11 @@ export function TodayPage() {
         setDataLoaded(true)
       },
     )
-    return () => {
-      active = false
-    }
   }, [repositories])
+
+  useEffect(() => {
+    loadData()
+  }, [loadData])
 
   const now = nowMs ? new Date(nowMs) : undefined
   const todayCheckIn = now ? checkInForDay(checkIns, now) : undefined
@@ -267,6 +269,13 @@ export function TodayPage() {
     })
   }
 
+  // Relee los datos (check-in, sesiones, restricciones…) y refresca la hora para
+  // volver a calcular la recomendación con el estado más reciente.
+  function recalculate() {
+    setConfirmingRecalc(false)
+    loadData()
+  }
+
   if (!profileLoaded || !dataLoaded) return <PageSkeleton />
 
   if (!profile) {
@@ -386,7 +395,29 @@ export function TodayPage() {
             onStart={startSession}
             checkIn={effectiveCheckIn}
             onAdjust={() => setEditing(true)}
+            onRecalculate={() => setConfirmingRecalc(true)}
           />
+          {confirmingRecalc ? (
+            <Card>
+              <Card.Content>
+                <p className="text-sm">
+                  {t('recommendation.recalculateConfirm')}
+                </p>
+                <div className="mt-3 flex gap-2">
+                  <Button variant="primary" size="sm" onPress={recalculate}>
+                    {t('recommendation.recalculateYes')}
+                  </Button>
+                  <Button
+                    variant="tertiary"
+                    size="sm"
+                    onPress={() => setConfirmingRecalc(false)}
+                  >
+                    {t('recommendation.recalculateNo')}
+                  </Button>
+                </div>
+              </Card.Content>
+            </Card>
+          ) : null}
         </div>
       ) : null}
 

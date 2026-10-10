@@ -4,6 +4,10 @@ Todas las versiones relevantes de Lliure.
 
 ## No publicado (camino a 1.2.0)
 
+- **Recalcular la rutina desde Hoy**: botón «Recalcular» con confirmación en la tarjeta de
+  recomendación que relee el check-in y las sesiones y refresca la hora para volver a calcular
+  la rutina principal con el estado más reciente.
+
 - **La rutina diaria complementa al programa**: cuando hay un programa activo, la
   recomendación de Hoy **modera las regiones que ese programa ya trabaja** (señal de
   complemento) para dar prioridad al resto del cuerpo, con un motivo explicable.

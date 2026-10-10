@@ -567,6 +567,10 @@ export const ca: Translations = {
     },
     moreOptions: 'Altres opcions',
     adjust: 'Ajusta',
+    recalculate: 'Recalcular',
+    recalculateConfirm: 'Recalcular la rutina amb les teves dades actuals?',
+    recalculateYes: 'Sí, recalcular',
+    recalculateNo: 'Cancel·la',
     exercises: '{{count}} exercicis',
     trace: {
       sportDemand: 'Encaixa amb la demanda dels teus esports.',
