@@ -178,6 +178,7 @@ describe('persistence', () => {
       '007_restriction_strategy',
       '008_program_enrollment',
       '009_weekly_goal',
+      '010_active_breathing',
     ])
 
     const content = await db.meta.get('contentVersion')
@@ -229,6 +230,33 @@ describe('persistence', () => {
     expect(await repositories.program.get()).toEqual(enrollment)
     await repositories.program.clear()
     expect(await repositories.program.get()).toBeUndefined()
+  })
+
+  it('stores the active breathing snapshot', async () => {
+    const repositories = createRepositories(freshDb())
+    expect(await repositories.activeBreathing.load()).toBeUndefined()
+    const snapshot = {
+      plan: {
+        sessionId: 'b1',
+        mode: 'box' as const,
+        custom: false,
+        pattern: {
+          inhaleSeconds: 4,
+          holdInSeconds: 4,
+          exhaleSeconds: 4,
+          holdOutSeconds: 4,
+        },
+        cycles: 4,
+      },
+      status: 'running' as const,
+      stepIndex: 1,
+      remainingMs: 2_000,
+      savedAtMs: 1_000,
+    }
+    await repositories.activeBreathing.save(snapshot)
+    expect(await repositories.activeBreathing.load()).toEqual(snapshot)
+    await repositories.activeBreathing.clear()
+    expect(await repositories.activeBreathing.load()).toBeUndefined()
   })
 
   it('backfills the weekly goal on upgrade', async () => {
