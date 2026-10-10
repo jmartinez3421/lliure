@@ -4,6 +4,7 @@ import type { NotificationScheduler } from '@/application/ports/notifications'
 import { reconcileReminders } from '@/application/services/reminders'
 import {
   buildReminderNotificationPlans,
+  isWithinQuietHours,
   notificationId,
   toScheduledNotifications,
   type ScheduledNotification,
@@ -68,6 +69,45 @@ describe('reminder planning', () => {
     const scheduled = toScheduledNotifications(plans, (key) => `t:${key}`)
     expect(scheduled[0]?.title).toBe('t:reminders.notification.title')
     expect(scheduled[0]?.body).toBe('t:reminders.notification.morning')
+  })
+
+  it('detects quiet hours, including windows across midnight', () => {
+    expect(isWithinQuietHours(23, 0, { start: 22, end: 7 })).toBe(true)
+    expect(isWithinQuietHours(6, 30, { start: 22, end: 7 })).toBe(true)
+    expect(isWithinQuietHours(12, 0, { start: 22, end: 7 })).toBe(false)
+    expect(isWithinQuietHours(9, 0, { start: 8, end: 17 })).toBe(true)
+    expect(isWithinQuietHours(20, 0, { start: 8, end: 17 })).toBe(false)
+  })
+
+  it('skips reminders within quiet hours', () => {
+    const enabled: Reminder[] = [
+      {
+        ...reminders[0]!,
+        id: 'm',
+        time: '07:30',
+        days: ['mon'],
+        enabled: true,
+      },
+      {
+        ...reminders[1]!,
+        id: 'n',
+        time: '22:00',
+        days: ['mon'],
+        enabled: true,
+      },
+    ]
+    const plans = buildReminderNotificationPlans(enabled, {
+      quietHours: { start: 22, end: 7 },
+    })
+    expect(plans).toHaveLength(1)
+    expect(plans[0]?.hour).toBe(7)
+  })
+
+  it('skips disabled categories', () => {
+    const plans = buildReminderNotificationPlans(reminders, {
+      disabledKinds: ['morning'],
+    })
+    expect(plans).toHaveLength(0)
   })
 })
 

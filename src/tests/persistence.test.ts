@@ -5,7 +5,10 @@ import type { AssessmentResult } from '@/domain/assessment/types'
 import type { Restriction } from '@/domain/profile/types'
 import type { SessionLog } from '@/domain/session/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
-import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
+import {
+  LliureDatabase,
+  type StoredSettings,
+} from '@/infrastructure/persistence/dexie/db'
 import { initializePersistence } from '@/infrastructure/persistence/initialize'
 
 /**
@@ -15,6 +18,7 @@ import { initializePersistence } from '@/infrastructure/persistence/initialize'
 class LegacyDatabase extends Dexie {
   sessions!: Table<SessionLog, string>
   restrictions!: Table<Restriction, string>
+  settings!: Table<StoredSettings, string>
   constructor(name: string) {
     super(name)
     this.version(5).stores({
@@ -32,6 +36,7 @@ class LegacyDatabase extends Dexie {
       reminders: 'id',
       breathingPresets: 'id, updatedAt',
       breathingSessions: 'id, startedAt, mode',
+      programs: 'id',
     })
   }
 }
@@ -172,6 +177,7 @@ describe('persistence', () => {
       '006_session_integrity',
       '007_restriction_strategy',
       '008_program_enrollment',
+      '009_weekly_goal',
     ])
 
     const content = await db.meta.get('contentVersion')
@@ -223,6 +229,28 @@ describe('persistence', () => {
     expect(await repositories.program.get()).toEqual(enrollment)
     await repositories.program.clear()
     expect(await repositories.program.get()).toBeUndefined()
+  })
+
+  it('backfills the weekly goal on upgrade', async () => {
+    const name = uniqueName()
+    const legacy = track(new LegacyDatabase(name))
+    await legacy.open()
+    await legacy.settings.put({
+      id: 'app',
+      theme: 'dark',
+      locale: 'es',
+      haptics: true,
+      sound: true,
+      voice: false,
+    })
+    legacy.close()
+
+    const db = track(new LliureDatabase(name))
+    await db.open()
+    expect((await db.settings.get('app'))?.weeklyGoal).toEqual({
+      kind: 'sessions',
+      target: 3,
+    })
   })
 
   it('backfills the restriction strategy to avoid on upgrade', async () => {
