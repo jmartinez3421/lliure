@@ -12,7 +12,14 @@ El contexto de producto y las reglas de dosis, seguridad, lenguaje y evidencia e
 [`context/guia-movilidad.md`](context/guia-movilidad.md). Es la fuente de verdad del
 contenido y de las decisiones funcionales.
 
-## Estado — 1.1.0 (multideporte)
+Contenido validado en build (**v1.3.0**): **94 ejercicios**, **40 rutinas**, **11 evaluaciones**
+y **5 programas de varias semanas**, en español, catalán e inglés; y un catálogo dirigido
+por datos de **~36 deportes**. Persistencia Dexie **v12** con export/import y gestión en
+`/data`.
+
+## Estado — 1.1.0 (multideporte), camino a 1.2.0
+
+### MVP (Fases 0–13)
 
 - **Fase 0 — Auditoría**: completada.
 - **Fase 1 — Bootstrap**: completada. Shell oscuro, navegación de 6 secciones, routing,
@@ -21,7 +28,7 @@ contenido y de las decisiones funcionales.
   seguridad, ejercicios/rutinas/evaluaciones validados en build y biblioteca respaldada
   por contenido.
 - **Fase 3 — Persistencia**: completada. Puertos de repositorio, adaptador Dexie,
-  migraciones forward-only y export/import JSON con backup (esquema Dexie v5).
+  migraciones forward-only y export/import JSON con backup.
 - **Fase 4 — Onboarding**: completada. Wizard editable y prefillable, selección
   multideporte con búsqueda y familias, validación por paso y plan inicial explicable.
 - **Fase 5 — Hoy/recomendador**: completada. Check-in rápido, semáforo de seguridad y
@@ -49,6 +56,60 @@ contenido y de las decisiones funcionales.
   evaluaciones sugeridas por deporte; y analítica **local opt-in** sin datos
   sensibles (ADR 0021).
 
+### Evolución posterior al MVP
+
+Roadmap documentado en [`docs/BASELINE.md`](docs/BASELINE.md) y en los ADR (`docs/adr/`).
+
+- **Integridad del registro de sesión** (ADR 0023): el reproductor registra la ejecución
+  real (serie/lado/tiempo) y las métricas usan el volumen realmente completado; migración
+  Dexie **v6**.
+- **Check-in de baja fricción y restricciones** (ADR 0024): check-in en dos niveles y
+  restricciones temporales por zona (`avoid`/`reduce`, con caducidad); migración Dexie
+  **v7**.
+- **Tema, estados defensivos y Hoy más claro** (ADR 0025): tema `dark`/`light`/`system`
+  con contraste AA verificado por test, esqueletos de carga y una sola acción primaria en
+  Hoy.
+- **Higiene del catálogo** (ADR 0026): duplicados documentados (`Exercise.duplicateOf`),
+  validadores de grafo en `content:validate` y [`docs/CATALOG.md`](docs/CATALOG.md)
+  autogenerado (protegido por test).
+- **Motor de recomendación v2** (ADR 0027): política centralizada (v3.0.0), traza de
+  scoring (`CandidateTrace`), señales de nivel/temporada/tolerancia y composición ordenada
+  por fase de sesión.
+- **Programas de varias semanas** (ADR 0028): contenido `TrainingProgram`, dominio puro y
+  pantalla `/programs`; inscripción en la tabla `programs` (Dexie **v8**).
+- **Evaluaciones y progreso útil** (ADR 0029): métricas separadas de planificado/ejecutado/
+  tolerancia/utilidad, tendencias que no mezclan versiones de protocolo e insights
+  descriptivos.
+- **Adherencia y recordatorios** (ADR 0030): objetivo semanal flexible, constancia
+  compasiva, resumen con una acción y recordatorios con franja de silencio; migración
+  Dexie **v9**.
+- **Respiración integrada** (ADR 0031): sesión de respiración restaurable tras
+  background/cierre (tabla `activeBreathing`, Dexie **v10**), aviso de parada y animación
+  opcional.
+- **Gestión y portabilidad de datos** (ADR 0032): pantalla `/data` para exportar
+  (JSON/CSV), previsualizar e importar (reemplazar/fusionar), borrar por categoría y reset
+  total; validación antes de escribir.
+- **Analítica local** (ADR 0033): `AnalyticsProvider` con consentimiento **off por
+  defecto**, eventos saneados en `analyticsEvents` (Dexie **v11**) e informe de diagnóstico
+  sin datos personales.
+- **Accesibilidad, rendimiento y robustez** (ADR 0034): code-splitting por ruta,
+  movimiento reducido persistido (`AppSettings.reducedMotion`, Dexie **v12**) y prueba de
+  robustez con 1.500 sesiones.
+- **Sensibilidad y filtro de dolor** (ADR 0035): la rigidez general prioriza movilidad y la
+  fatiga modera desde el nivel 4; las zonas con dolor excluyen ese día los ejercicios
+  balísticos/de impacto sin dejar de trabajarlas de forma suave.
+
+### Sin publicar (camino a 1.2.0)
+
+- **Instrucciones a un toque**: en los resúmenes de rutina (Hoy y detalle) cada ejercicio
+  abre un diálogo con instrucciones, errores frecuentes y señales de parada.
+- **Cambios bajo demanda**: la recomendación muestra «Ver cambios» respecto al cálculo
+  anterior (`diffRecommendations`).
+- **Programa activo en Hoy** y **complemento** del foco del programa en la rutina diaria;
+  **recalcular** la rutina desde Hoy con confirmación.
+
+Detalle cronológico en [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Stack
 
 React 19 · TypeScript estricto · Vite 8 (Rolldown) · Tailwind CSS v4 · HeroUI v3 ·
@@ -58,35 +119,42 @@ React Router v8 · i18next (español, catalán, inglés) · Dexie (IndexedDB) ·
 ## Comandos
 
 ```bash
-bun install            # instalar dependencias
-bun run dev            # servidor de desarrollo en http://localhost:3000 (0.0.0.0)
-bun run build          # tsc -b && vite build (falla si hay errores de tipo)
-bun run preview        # sirve dist/
-bun run typecheck      # solo comprobación de tipos
-bun run lint           # oxlint
-bun run format         # prettier --write .
-bun run test           # vitest run
-bun run test:coverage  # cobertura de dominio/aplicación (V8)
+bun install             # instalar dependencias
+bun run dev             # servidor de desarrollo en http://localhost:3000 (0.0.0.0)
+bun run build           # tsc -b && content:validate && vite build (falla si hay errores)
+bun run preview         # sirve dist/
+bun run typecheck       # solo comprobación de tipos (tsc -b)
+bun run lint            # oxlint (bun run lint:fix para autofix)
+bun run format          # prettier --write .
+bun run format:check    # comprueba el formato sin escribir
+bun run test            # vitest run
+bun run test:coverage   # cobertura de dominio/aplicación (V8)
 bun run content:validate # valida el contenido (rompe el build si hay errores)
-bun run cap:sync       # build + sincronizar con el proyecto Android
-bun run android:open   # abrir el proyecto en Android Studio
+bun run content:docs    # regenera docs/CATALOG.md desde src/content
+bun run baseline        # typecheck + lint + format:check + contenido + cobertura + build
+bun run cap:sync        # build + sincronizar con el proyecto Android
+bun run android:open    # abrir el proyecto en Android Studio
 ```
 
-En Windows, `bun run android:debug` debe usar `gradlew.bat` en lugar de `./gradlew`.
+Empaquetado Android: `bun run android:run|debug|release` y `bun run android:clean`.
+Gradle exige **JDK 21** (Capacitor 8); los scripts `android:*` lo resuelven solos
+(`scripts/android.ts`), también en Windows. Ver [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
 
 ## Internacionalización
 
 Español (`es`, por defecto), catalán (`ca`) e inglés (`en`). La elección se guarda en
 `localStorage` (`lliure.lang`). Los locales están tipados contra la base inglesa en
 `src/app/i18n/locales/`, de modo que una clave que falte o sobre rompe el typecheck. El
-**contenido** (ejercicios, rutinas y evaluaciones) también está en los tres idiomas y
-`content:validate` exige las tres.
+**contenido** (ejercicios, rutinas, evaluaciones y programas) también está en los tres
+idiomas y `content:validate` exige las tres.
 
 ## Documentación
 
 - [`docs/AUDIT.md`](docs/AUDIT.md) — auditoría, alcance y plan por fases.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — capas, dependencias y flujos.
 - [`docs/SPORTS.md`](docs/SPORTS.md) — catálogo de deportes, demandas y planes.
+- [`docs/CATALOG.md`](docs/CATALOG.md) — catálogo autogenerado (ejercicios/rutinas/evaluaciones/programas).
+- [`docs/EXERCISES.md`](docs/EXERCISES.md) — índice legible de ejercicios.
 - [`docs/BRAND.md`](docs/BRAND.md) — identidad, tokens y reglas de aplicación.
 - [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) — cómo editar y validar el contenido.
 - [`docs/TESTING.md`](docs/TESTING.md) — cómo se ejecutan y organizan los tests.
@@ -94,10 +162,16 @@ Español (`es`, por defecto), catalán (`ca`) e inglés (`en`). La elección se 
 - [`docs/BASELINE.md`](docs/BASELINE.md) — línea base reproducible y matriz de estado por módulo.
 - [`docs/PRODUCT_KPIS.md`](docs/PRODUCT_KPIS.md) — KPIs locales y éxito del recomendador.
 - [`docs/adr/`](docs/adr/) — decisiones de arquitectura (ADR).
+- [`CHANGELOG.md`](CHANGELOG.md) — historial de versiones.
 
 ## Plan de fases
 
-0. Auditoría · 1. Bootstrap · 2. Dominio y contenido · 3. Persistencia · 4. Onboarding ·
-   5. Hoy/recomendador · 6. Player · 7. Biblioteca y rutinas · 8. Progreso ·
-   9. Recordatorios · 10. Calidad nativa · 11. Endurecimiento · 12. Multideporte ·
-   13. Contexto, progresión y privacidad.
+**MVP**: 0. Auditoría · 1. Bootstrap · 2. Dominio y contenido · 3. Persistencia ·
+4. Onboarding · 5. Hoy/recomendador · 6. Player · 7. Biblioteca y rutinas · 8. Progreso ·
+9. Recordatorios · 10. Calidad nativa · 11. Endurecimiento · 12. Multideporte ·
+13. Contexto, progresión y privacidad.
+
+**Evolución posterior al MVP** (roadmap en [`docs/BASELINE.md`](docs/BASELINE.md)):
+integridad del registro · check-in y restricciones · tema y estados · higiene del catálogo ·
+motor v2 · programas · progreso útil · adherencia · respiración · datos y privacidad ·
+analítica local · accesibilidad/rendimiento · sensibilidad y filtro de dolor.
