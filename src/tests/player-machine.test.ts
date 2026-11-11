@@ -126,6 +126,68 @@ describe('player machine', () => {
     ).toBe(true)
   })
 
+  it('keeps the user rest mode as the default', () => {
+    const withRest = buildSteps(
+      [
+        {
+          kind: 'exercise',
+          exerciseId: 'x',
+          prescription: {
+            mode: 'reps',
+            sets: 2,
+            value: 5,
+            unit: 'reps',
+            perSide: false,
+            restSeconds: 30,
+          },
+        },
+      ],
+      10,
+    )
+    expect(
+      withRest
+        .filter((step) => step.isRest)
+        .map((step) => step.durationMs),
+    ).toEqual([10_000])
+  })
+
+  it('uses prescribed rest in routine mode and falls back to the default', () => {
+    const withRest = buildSteps(
+      [
+        {
+          kind: 'exercise',
+          exerciseId: 'x',
+          prescription: {
+            mode: 'reps',
+            sets: 2,
+            value: 5,
+            unit: 'reps',
+            perSide: false,
+            restSeconds: 30,
+          },
+        },
+        {
+          kind: 'exercise',
+          exerciseId: 'y',
+          prescription: {
+            mode: 'reps',
+            sets: 2,
+            value: 5,
+            unit: 'reps',
+            perSide: false,
+          },
+        },
+      ],
+      10,
+      'routine',
+    )
+    expect(
+      withRest
+        .filter((step) => step.isRest)
+        .map((step) => step.durationMs),
+    ).toEqual([30_000, 30_000, 10_000])
+  })
+
   it('inserts rest between exercises too', () => {
     const two: RoutineItem[] = [
       {
