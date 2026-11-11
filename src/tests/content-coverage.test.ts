@@ -106,4 +106,10 @@ describe('content coverage', () => {
       expect(report.exercises.missingImpact).not.toContain(id)
     }
   })
+
+  it('covers the remaining multisport metadata', () => {
+    const report = buildContentCoverage(contentManifest)
+    expect(report.exercises.missingComplexity).toEqual([])
+    expect(report.exercises.missingImpact).toEqual([])
+  })
 })
