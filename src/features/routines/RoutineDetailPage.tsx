@@ -5,7 +5,7 @@ import { PageSkeleton } from '@/components/ui/Skeleton'
 import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { exercisesById, routines } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
@@ -67,6 +67,15 @@ export function RoutineDetailPage() {
   const items = custom?.items ?? template?.items ?? []
   const regions = template?.regions ?? []
   const routineId = custom?.id ?? template?.id ?? ''
+
+  if (template?.deprecated && template.replacedBy) {
+    const replacement = routines.find(
+      (routine) => routine.id === template.replacedBy,
+    )
+    if (replacement) {
+      return <Navigate to={`/routines/${replacement.id}`} replace />
+    }
+  }
 
   if (!loaded && !template) return <PageSkeleton />
 

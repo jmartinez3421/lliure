@@ -12,6 +12,7 @@ import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import type { RoutineItem, RoutineKind } from '@/domain/routine/types'
+import type { BodyRegion, Equipment, Method } from '@/domain/shared/taxonomy'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 import { customRoutineFromTemplate } from './adaptTemplate'
@@ -19,6 +20,46 @@ import { newId } from '@/lib/id'
 import { nowIso } from '@/lib/time'
 
 const UNITS: PrescriptionUnit[] = ['reps', 'seconds', 'breaths', 'meters']
+const REGIONS: BodyRegion[] = [
+  'ankle-foot',
+  'knee',
+  'hip-adductors',
+  'thoracic-spine',
+  'shoulder-scapula',
+  'wrist-elbow',
+  'neck',
+  'full-body',
+]
+const EQUIPMENT: Equipment[] = [
+  'none',
+  'wall',
+  'band',
+  'pvc',
+  'bar',
+  'bench',
+  'box',
+  'foam-roller',
+  'kettlebell',
+  'dumbbell',
+  'chair',
+  'towel',
+  'slider',
+  'mat',
+  'pull-up-bar',
+  'steps',
+]
+const METHODS: Method[] = [
+  'car',
+  'dynamic',
+  'static',
+  'pnf',
+  'isometric',
+  'loaded-rom',
+  'loaded-stretch',
+  'eccentric',
+  'foam-rolling',
+  'breathing',
+]
 
 export function RoutineBuilderPage() {
   const { id } = useParams<{ id: string }>()
@@ -52,6 +93,11 @@ export function RoutineBuilderPage() {
   const [kind, setKind] = useState<RoutineKind | undefined>(adapted?.kind)
   const [createdAt, setCreatedAt] = useState<string | undefined>(undefined)
   const [query, setQuery] = useState('')
+  const [filterRegion, setFilterRegion] = useState<BodyRegion | 'all'>('all')
+  const [filterEquipment, setFilterEquipment] = useState<Equipment | 'all'>(
+    'all',
+  )
+  const [filterMethod, setFilterMethod] = useState<Method | 'all'>('all')
   const needsLoad = Boolean(editing && repositories && id)
   const [loaded, setLoaded] = useState(!needsLoad)
   const [error, setError] = useState<string | undefined>(undefined)
@@ -84,14 +130,39 @@ export function RoutineBuilderPage() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
     return exercises
-      .filter(
-        (exercise) =>
+      .filter((exercise) => {
+        if (
+          filterRegion !== 'all' &&
+          !exercise.regions.includes(filterRegion)
+        ) {
+          return false
+        }
+        if (
+          filterEquipment !== 'all' &&
+          !exercise.equipment.includes(filterEquipment)
+        ) {
+          return false
+        }
+        if (
+          filterMethod !== 'all' &&
+          !exercise.methods.includes(filterMethod)
+        ) {
+          return false
+        }
+        return (
           !q ||
           localize(exercise.name, locale).toLowerCase().includes(q) ||
-          exercise.aliases.some((alias) => alias.toLowerCase().includes(q)),
-      )
+          exercise.aliases.some((alias) => alias.toLowerCase().includes(q))
+        )
+      })
       .slice(0, 8)
-  }, [query, locale])
+  }, [query, locale, filterRegion, filterEquipment, filterMethod])
+
+  const filtering =
+    Boolean(query.trim()) ||
+    filterRegion !== 'all' ||
+    filterEquipment !== 'all' ||
+    filterMethod !== 'all'
 
   function exerciseName(exerciseId: string): string {
     const exercise = exercisesById.get(exerciseId)
@@ -193,7 +264,51 @@ export function RoutineBuilderPage() {
           onChange={(event) => setQuery(event.target.value)}
           className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
         />
-        {query.trim() ? (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <Select
+            aria-label={t('exercises.filters.region')}
+            value={filterRegion}
+            onChange={(event) =>
+              setFilterRegion(event.target.value as BodyRegion | 'all')
+            }
+          >
+            <option value="all">{t('exercises.filters.allRegions')}</option>
+            {REGIONS.map((region) => (
+              <option key={region} value={region}>
+                {t(`enums.regions.${region}`)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label={t('exercises.filters.equipment')}
+            value={filterEquipment}
+            onChange={(event) =>
+              setFilterEquipment(event.target.value as Equipment | 'all')
+            }
+          >
+            <option value="all">{t('exercises.filters.allEquipment')}</option>
+            {EQUIPMENT.map((equipment) => (
+              <option key={equipment} value={equipment}>
+                {t(`enums.equipment.${equipment}`)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label={t('exercises.filters.method')}
+            value={filterMethod}
+            onChange={(event) =>
+              setFilterMethod(event.target.value as Method | 'all')
+            }
+          >
+            <option value="all">{t('exercises.filters.allMethods')}</option>
+            {METHODS.map((method) => (
+              <option key={method} value={method}>
+                {t(`enums.methods.${method}`)}
+              </option>
+            ))}
+          </Select>
+        </div>
+        {filtering ? (
           results.length === 0 ? (
             <p className="text-sm text-muted">{t('builder.noResults')}</p>
           ) : (
