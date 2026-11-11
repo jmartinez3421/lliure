@@ -691,6 +691,7 @@ export const ca: Translations = {
     filters: {
       favorites: 'Només preferits',
       bodyMap: 'Triar zona al mapa corporal',
+      myEquipment: 'Només el meu material',
       region: 'Regió',
       method: 'Mètode',
       equipment: 'Equip',

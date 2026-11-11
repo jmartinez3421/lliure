@@ -685,6 +685,7 @@ export const en = {
     filters: {
       favorites: 'Favorites only',
       bodyMap: 'Choose a body area on the map',
+      myEquipment: 'Only my equipment',
       region: 'Region',
       method: 'Method',
       equipment: 'Equipment',

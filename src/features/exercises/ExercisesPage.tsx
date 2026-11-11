@@ -22,6 +22,7 @@ import type {
 } from '@/domain/sports'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
 import { useFavorites } from '@/hooks/useFavorites'
+import { useProfile } from '@/hooks/useProfile'
 
 type Impact = 'none' | 'low' | 'moderate' | 'high'
 type AnyFilter<T extends string> = 'all' | T
@@ -113,6 +114,7 @@ export function ExercisesPage() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const { isFavorite, toggle } = useFavorites()
+  const { profile } = useProfile()
 
   const [query, setQuery] = useState('')
   const [region, setRegion] = useState<AnyFilter<BodyRegion>>('all')
@@ -126,6 +128,7 @@ export function ExercisesPage() {
   const [showMoreFilters, setShowMoreFilters] = useState(false)
   const [favoritesOnly, setFavoritesOnly] = useState(false)
   const [showBodyMap, setShowBodyMap] = useState(false)
+  const [onlyMyEquipment, setOnlyMyEquipment] = useState(false)
 
   // La biblioteca oculta los duplicados documentados (`duplicateOf`); siguen
   // resolviéndose por id/slug en rutinas, logs y detalle.
@@ -160,6 +163,7 @@ export function ExercisesPage() {
 
   const hasActiveFilter =
     favoritesOnly ||
+    onlyMyEquipment ||
     region !== 'all' ||
     method !== 'all' ||
     equipment !== 'all' ||
@@ -175,6 +179,7 @@ export function ExercisesPage() {
 
   function clearFilters() {
     setFavoritesOnly(false)
+    setOnlyMyEquipment(false)
     setRegion('all')
     setMethod('all')
     setEquipment('all')
@@ -189,6 +194,12 @@ export function ExercisesPage() {
     const q = query.trim().toLowerCase()
     return library.filter((exercise) => {
       if (favoritesOnly && !isFavorite('exercise', exercise.id)) return false
+      if (onlyMyEquipment && profile) {
+        const required = exercise.equipment.filter((item) => item !== 'none')
+        if (!required.every((item) => profile.equipment.includes(item))) {
+          return false
+        }
+      }
       if (region !== 'all' && !exercise.regions.includes(region)) return false
       if (method !== 'all' && !exercise.methods.includes(method)) return false
       if (equipment !== 'all' && !exercise.equipment.includes(equipment)) {
@@ -228,6 +239,8 @@ export function ExercisesPage() {
     library,
     query,
     favoritesOnly,
+    onlyMyEquipment,
+    profile,
     isFavorite,
     region,
     method,
@@ -295,6 +308,19 @@ export function ExercisesPage() {
           labelFor={(value) => t(`enums.equipment.${value}`)}
           onChange={setEquipment}
         />
+        <button
+          type="button"
+          aria-pressed={onlyMyEquipment}
+          onClick={() => setOnlyMyEquipment((current) => !current)}
+          className={[
+            'rounded-md border px-3 py-2 text-sm transition-colors',
+            onlyMyEquipment
+              ? 'border-accent bg-accent-soft text-accent'
+              : 'border-field-border text-muted hover:text-foreground',
+          ].join(' ')}
+        >
+          {t('exercises.filters.myEquipment')}
+        </button>
         <button
           type="button"
           aria-expanded={showBodyMap}

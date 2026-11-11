@@ -691,6 +691,7 @@ export const es: Translations = {
     filters: {
       favorites: 'Solo favoritos',
       bodyMap: 'Elegir zona en el mapa corporal',
+      myEquipment: 'Solo mi material',
       region: 'Región',
       method: 'Método',
       equipment: 'Equipo',
