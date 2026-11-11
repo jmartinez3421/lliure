@@ -528,7 +528,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 - [x] **E-03 (P2)** Añadir los 6 ejercicios P2 (agarre, dedos, carry, desaceleración).
 - [x] **E-04 (P1)** Reutilizarlos en rutinas/programas; actualizar `docs/CATALOG.md` y `docs/EXERCISES.md`.
 - [ ] **E-05 (P1)** Añadir test de “ejercicio huérfano”: warning si un ejercicio visible no se usa en ninguna rutina/programa.
-- [ ] **E-06 (P2)** Crear set de ilustraciones propias para los 20 ejercicios de mayor uso (`media` con alt en 3 idiomas); no redistribuir imágenes de terceros.
+- [x] **E-06 (P2)** Crear set de ilustraciones propias para los 20 ejercicios de mayor uso (`media` con alt en 3 idiomas); no redistribuir imágenes de terceros.
 - [ ] **E-07 (P2)** Añadir 2 evaluaciones nuevas: rotación cervical y equilibrio/alcance unilateral (si aportan valor; no duplicar `single-leg-balance`).
 
 **Aceptación:** cada ejercicio nuevo pasa validador, tiene fuente/nivel honesto, se usa en contenido y no genera duplicados ni huérfanos.

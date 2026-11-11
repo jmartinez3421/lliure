@@ -85,7 +85,17 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
   {
     id: 'thoracic-rotation-quadruped',
@@ -171,7 +181,17 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
   {
     id: 'bench-thoracic-extension',

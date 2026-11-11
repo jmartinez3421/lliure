@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="title desc">
+  <title id="title">Bisagra de cadera</title>
+  <desc id="desc">Figura esquemática que inclina el tronco desde la cadera y vuelve.</desc>
+  <style>
+    .bg { fill: #132125; }
+    .line { stroke: #65DEC8; stroke-width: 7; stroke-linecap: round; fill: none; }
+    .soft { stroke: #A7BCBC; stroke-width: 5; stroke-linecap: round; fill: none; }
+    .head { fill: #B9ADFA; }
+    .torso { transform-origin: 150px 132px; animation: hinge 3s ease-in-out infinite; }
+    @keyframes hinge { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(55deg); } }
+    @media (prefers-reduced-motion: reduce) { .torso { animation: none; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="318" height="198" rx="18"/>
+  <line class="soft" x1="60" y1="165" x2="270" y2="165"/>
+  <g class="torso">
+    <line class="line" x1="150" y1="132" x2="150" y2="82"/>
+    <circle class="head" cx="150" cy="64" r="16"/>
+    <line class="line" x1="150" y1="96" x2="195" y2="108"/>
+  </g>
+  <line class="line" x1="150" y1="132" x2="132" y2="164"/>
+  <line class="line" x1="150" y1="132" x2="170" y2="164"/>
+</svg>

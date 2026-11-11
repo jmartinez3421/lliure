@@ -56,6 +56,17 @@ export const evidenceBasedExercises = [
     sports: ['football', 'running', 'basketball', 'handball', 'rugby'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
     movements: ['hinge'],
     capacities: ['eccentric-control', 'hamstring-length'],
     actions: ['hinge'],
@@ -185,6 +196,17 @@ export const evidenceBasedExercises = [
     sports: ['basketball', 'volleyball', 'football', 'hiking', 'mtb'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/balance.svg',
+        alt: {
+          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
+          ca: 'Equilibri: mantén el suport a una cama amb control.',
+          en: 'Balance: stay on one leg with control.',
+        },
+      },
+    ],
     capacities: ['unilateral-balance', 'proprioception', 'knee-alignment'],
     actions: ['balance'],
     phases: ['potentiate', 'main'],
@@ -248,6 +270,17 @@ export const evidenceBasedExercises = [
     sports: ['running', 'basketball', 'hiking', 'football'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
     capacities: ['foot-ankle-dorsiflexion', 'proprioception'],
     actions: ['balance'],
     phases: ['activate'],
@@ -311,6 +344,17 @@ export const evidenceBasedExercises = [
     sports: ['swimming', 'volleyball', 'tennis', 'padel', 'crossfit'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     movements: ['rotation'],
     capacities: ['rotator-cuff', 'shoulder-rotation', 'scapular-control'],
     actions: ['pull'],
@@ -375,6 +419,17 @@ export const evidenceBasedExercises = [
     sports: ['swimming', 'volleyball', 'tennis', 'climbing'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     movements: ['pull'],
     capacities: ['posterior-shoulder-endurance', 'scapular-control'],
     actions: ['pull'],
@@ -439,6 +494,17 @@ export const evidenceBasedExercises = [
     sports: ['crossfit', 'weightlifting', 'swimming', 'gymnastics', 'climbing'],
     timing: ['morning', 'pre-workout'],
     equipment: ['wall'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     movements: ['overhead'],
     capacities: ['shoulder-flexion', 'thoracic-extension', 'scapular-control'],
     actions: ['overhead'],
@@ -502,6 +568,17 @@ export const evidenceBasedExercises = [
     sports: ['boxing', 'kickboxing', 'mma', 'road-cycling', 'general'],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/neck.svg',
+        alt: {
+          es: 'Cuello: gira la cabeza suavemente sin forzar.',
+          ca: 'Coll: gira el cap suaument sense forçar.',
+          en: 'Neck: turn the head gently without forcing.',
+        },
+      },
+    ],
     capacities: ['neck-control', 'lumbo-pelvic-control'],
     actions: [],
     phases: ['activate'],
@@ -564,6 +641,17 @@ export const evidenceBasedExercises = [
     sports: ['golf', 'road-cycling', 'mtb', 'general'],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     movements: ['rotation'],
     capacities: ['thoracic-rotation', 'spinal-extension'],
     actions: ['rotation'],
@@ -627,6 +715,17 @@ export const evidenceBasedExercises = [
     sports: ['general', 'running', 'crossfit'],
     timing: ['night', 'dedicated'],
     equipment: ['chair'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/breathing.svg',
+        alt: {
+          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
+          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
+          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
+        },
+      },
+    ],
     movements: ['breathing'],
     capacities: ['lumbo-pelvic-control'],
     actions: ['breathing'],

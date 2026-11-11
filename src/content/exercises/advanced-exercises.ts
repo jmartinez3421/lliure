@@ -55,6 +55,17 @@ export const advancedExercises = [
     sports: ['running', 'football', 'basketball', 'hiking'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
     movements: ['hinge'],
     capacities: [
       'hamstring-length',
@@ -307,6 +318,17 @@ export const advancedExercises = [
     sports: ['skiing', 'volleyball', 'basketball', 'football'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     movements: ['squat'],
     capacities: ['knee-alignment', 'end-range-strength'],
     actions: ['squat'],
@@ -433,6 +455,17 @@ export const advancedExercises = [
     sports: ['climbing', 'tennis', 'padel', 'golf'],
     timing: ['dedicated'],
     equipment: ['dumbbell'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
     movements: ['rotation'],
     capacities: ['wrist-hand', 'elbow-forearm'],
     actions: ['grab'],
@@ -495,6 +528,17 @@ export const advancedExercises = [
     sports: ['climbing', 'judo', 'bjj', 'strength-training'],
     timing: ['dedicated'],
     equipment: ['dumbbell'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/carry.svg',
+        alt: {
+          es: 'Paseo con carga: camina con un peso en cada mano.',
+          ca: 'Passeig amb càrrega: camina amb un pes a cada mà.',
+          en: 'Loaded carry: walk with a weight in each hand.',
+        },
+      },
+    ],
     movements: ['carry'],
     capacities: ['wrist-hand', 'finger-tendon', 'anti-rotation'],
     actions: ['carry', 'grab'],

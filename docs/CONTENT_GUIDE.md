@@ -67,9 +67,11 @@ Contenido inválido **rompe el build**.
 
 ## Media (opcional)
 
-El campo `media` queda disponible para futuros assets propios (imagen/vídeo) del ejercicio.
-Ahora mismo está vacío: la app no muestra imagen y los visuales se resuelven con los
-**recursos externos** enlazados (ver abajo), que no se redistribuyen.
+El campo `media` admite assets propios. La app incluye **10 SVG animados** de patrones
+(bisagra, sentadilla, rotación, hombro, tobillo, respiración, muñeca, cuello, equilibrio
+y carga) en `public/media/exercises/`, reutilizados por 63 ejercicios. Son ligeros,
+offline y respetan `prefers-reduced-motion`. Los recursos externos siguen disponibles
+para vídeos/artículos que no se redistribuyen.
 
 ```ts
 media: [{ type: 'image', url: '/media/exercises/<slug>.svg', alt: { es, ca, en } }]

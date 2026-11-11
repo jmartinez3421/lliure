@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="title desc">
+  <title id="title">Muñeca y antebrazo</title>
+  <desc id="desc">Mano que flexiona y extiende la muñeca de forma controlada.</desc>
+  <style>
+    .bg { fill: #132125; }
+    .line { stroke: #65DEC8; stroke-width: 7; stroke-linecap: round; fill: none; }
+    .soft { stroke: #A7BCBC; stroke-width: 5; stroke-linecap: round; fill: none; }
+    .hand { fill: #B9ADFA; transform-origin: 200px 100px; animation: wrist 3s ease-in-out infinite; }
+    @keyframes wrist { 0%,100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
+    @media (prefers-reduced-motion: reduce) { .hand { animation: none; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="318" height="198" rx="18"/>
+  <line class="soft" x1="60" y1="150" x2="260" y2="150"/>
+  <line class="line" x1="90" y1="100" x2="200" y2="100"/>
+  <g class="hand">
+    <rect class="hand" x="200" y="88" width="54" height="24" rx="12"/>
+    <line class="line" x1="200" y1="100" x2="252" y2="100"/>
+  </g>
+</svg>

@@ -102,6 +102,17 @@ export const multisportSpineExercises = [
     sports: ['crossfit', 'golf', 'swimming', 'kickboxing', 'general'],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['open-book', 'thoracic-rotation-quadruped'],
     complexity: 2,
     impact: 'none',
@@ -395,6 +406,17 @@ export const multisportSpineExercises = [
     sports: ['general', 'running', 'weightlifting', 'other'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/breathing.svg',
+        alt: {
+          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
+          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
+          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
+        },
+      },
+    ],
     alternatives: ['breathing-360', 'crocodile-breathing'],
     complexity: 2,
     impact: 'none',

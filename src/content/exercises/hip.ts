@@ -85,7 +85,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
   {
     id: 'hip-90-90-lift-off',
@@ -360,7 +370,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
   },
   {
     id: 'couch-stretch',
@@ -535,7 +555,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/balance.svg',
+        alt: {
+          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
+          ca: 'Equilibri: mantén el suport a una cama amb control.',
+          en: 'Balance: stay on one leg with control.',
+        },
+      },
+    ],
   },
   {
     id: 'piriformis-stretch',
@@ -683,7 +713,17 @@ export const hipExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
   },
   {
     id: 'adductor-sumo-stretch',

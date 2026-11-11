@@ -118,6 +118,15 @@ export function ExerciseDetailPage() {
         ))}
       </div>
 
+      {exercise.media[0] ? (
+        <img
+          src={exercise.media[0].url}
+          alt={localize(exercise.media[0].alt ?? exercise.name, locale)}
+          loading="lazy"
+          className="max-h-64 w-full rounded-lg border border-border bg-surface object-contain"
+        />
+      ) : null}
+
       <ExerciseInstructions exercise={exercise} locale={relatedLocale} />
 
       <Card>

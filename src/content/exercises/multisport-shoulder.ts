@@ -55,6 +55,17 @@ export const multisportShoulderExercises = [
     ],
     timing: ['morning', 'pre-workout', 'dedicated'],
     equipment: ['wall'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['thoracic-windmill', 'scapular-push-up'],
     complexity: 2,
     impact: 'none',
@@ -235,6 +246,17 @@ export const multisportShoulderExercises = [
     ],
     timing: ['dedicated', 'pre-workout'],
     equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['band-external-rotation', 'wall-slide-liftoff'],
     impact: 'none',
     movements: ['pull'],
@@ -421,6 +443,17 @@ export const multisportShoulderExercises = [
     sports: ['swimming', 'gymnastics', 'crossfit', 'volleyball'],
     timing: ['dedicated'],
     equipment: ['wall'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['wall-slide-liftoff', 'serratus-wall-slide'],
     impact: 'none',
     movements: ['overhead', 'push'],
@@ -536,6 +569,17 @@ export const multisportShoulderExercises = [
     sports: ['crossfit', 'weightlifting', 'general', 'bodybuilding', 'judo'],
     timing: ['dedicated'],
     equipment: ['kettlebell', 'dumbbell'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/carry.svg',
+        alt: {
+          es: 'Paseo con carga: camina con un peso en cada mano.',
+          ca: 'Passeig amb càrrega: camina amb un pes a cada mà.',
+          en: 'Loaded carry: walk with a weight in each hand.',
+        },
+      },
+    ],
     alternatives: ['overhead-carry', 'wall-slide-liftoff'],
     impact: 'none',
     movements: ['carry', 'overhead'],
@@ -600,6 +644,17 @@ export const multisportShoulderExercises = [
     ],
     timing: ['dedicated'],
     equipment: ['dumbbell', 'kettlebell'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/carry.svg',
+        alt: {
+          es: 'Paseo con carga: camina con un peso en cada mano.',
+          ca: 'Passeig amb càrrega: camina amb un pes a cada mà.',
+          en: 'Loaded carry: walk with a weight in each hand.',
+        },
+      },
+    ],
     alternatives: ['bottoms-up-carry', 'wall-slide-liftoff'],
     impact: 'none',
     movements: ['carry', 'overhead'],

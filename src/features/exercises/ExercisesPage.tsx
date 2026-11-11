@@ -452,6 +452,17 @@ export function ExercisesPage() {
                     </Card.Description>
                   </Card.Header>
                   <Card.Content>
+                    {exercise.media[0] ? (
+                      <img
+                        src={exercise.media[0].url}
+                        alt={localize(
+                          exercise.media[0].alt ?? exercise.name,
+                          locale,
+                        )}
+                        loading="lazy"
+                        className="mb-2 h-28 w-full rounded-md bg-surface-secondary object-contain"
+                      />
+                    ) : null}
                     <div className="flex flex-wrap gap-1">
                       {exercise.regions.map((item) => (
                         <span

@@ -236,6 +236,17 @@ export const multisportWristExercises = [
     ],
     timing: ['morning', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/neck.svg',
+        alt: {
+          es: 'Cuello: gira la cabeza suavemente sin forzar.',
+          ca: 'Coll: gira el cap suaument sense forçar.',
+          en: 'Neck: turn the head gently without forcing.',
+        },
+      },
+    ],
     alternatives: ['ankle-circle', 'forearm-pronation-supination'],
     complexity: 1,
     impact: 'none',
@@ -293,6 +304,17 @@ export const multisportWristExercises = [
     sports: ['boxing', 'mma', 'rugby', 'general', 'judo', 'wrestling'],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/neck.svg',
+        alt: {
+          es: 'Cuello: gira la cabeza suavemente sin forzar.',
+          ca: 'Coll: gira el cap suaument sense forçar.',
+          en: 'Neck: turn the head gently without forcing.',
+        },
+      },
+    ],
     alternatives: ['chin-tuck', 'hip-90-90-lift-off'],
     impact: 'none',
     movements: ['anti-rotation'],

@@ -180,6 +180,17 @@ export const multisportDynamicExercises = [
     ],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/balance.svg',
+        alt: {
+          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
+          ca: 'Equilibri: mantén el suport a una cama amb control.',
+          en: 'Balance: stay on one leg with control.',
+        },
+      },
+    ],
     alternatives: ['hip-airplane', 'single-leg-balance-reach'],
     movements: ['landing', 'jump'],
     capacities: ['landing-control', 'change-of-direction', 'knee-alignment'],

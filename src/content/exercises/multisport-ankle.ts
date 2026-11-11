@@ -57,6 +57,17 @@ export const multisportAnkleExercises = [
     ],
     timing: ['morning', 'pre-workout', 'pre-crossfit'],
     equipment: ['wall'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
     alternatives: ['knee-to-wall', 'ankle-dorsiflexion-rock'],
     complexity: 2,
     impact: 'none',
@@ -435,6 +446,17 @@ export const multisportAnkleExercises = [
     ],
     timing: ['morning', 'pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/balance.svg',
+        alt: {
+          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
+          ca: 'Equilibri: mantén el suport a una cama amb control.',
+          en: 'Balance: stay on one leg with control.',
+        },
+      },
+    ],
     alternatives: ['hip-airplane', 'snap-down-to-stick'],
     impact: 'none',
     movements: ['landing'],
@@ -503,6 +525,17 @@ export const multisportAnkleExercises = [
     ],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
     alternatives: ['cossack-squat', 'tibialis-raises'],
     impact: 'none',
     movements: ['gait'],

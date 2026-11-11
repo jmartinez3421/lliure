@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="title desc">
+  <title id="title">Rotación</title>
+  <desc id="desc">Figura esquemática que gira el tronco a un lado y al otro.</desc>
+  <style>
+    .bg { fill: #132125; }
+    .line { stroke: #65DEC8; stroke-width: 7; stroke-linecap: round; fill: none; }
+    .soft { stroke: #A7BCBC; stroke-width: 5; stroke-linecap: round; fill: none; }
+    .head { fill: #B9ADFA; }
+    .upper { transform-origin: 160px 120px; animation: twist 3s ease-in-out infinite; }
+    @keyframes twist { 0%,100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+    @media (prefers-reduced-motion: reduce) { .upper { animation: none; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="318" height="198" rx="18"/>
+  <line class="soft" x1="70" y1="170" x2="250" y2="170"/>
+  <g class="upper">
+    <line class="line" x1="160" y1="120" x2="160" y2="74"/>
+    <circle class="head" cx="160" cy="56" r="16"/>
+    <line class="line" x1="160" y1="92" x2="112" y2="82"/>
+    <line class="line" x1="160" y1="92" x2="208" y2="82"/>
+  </g>
+  <line class="line" x1="160" y1="120" x2="132" y2="168"/>
+  <line class="line" x1="160" y1="120" x2="188" y2="168"/>
+</svg>

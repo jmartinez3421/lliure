@@ -50,6 +50,17 @@ export const multisportHipExercises = [
     sports: ['crossfit', 'weightlifting', 'running', 'hiking', 'general'],
     timing: ['morning', 'pre-workout', 'pre-crossfit'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-switch', 'hip-airplane'],
     complexity: 2,
     impact: 'none',
@@ -169,6 +180,17 @@ export const multisportHipExercises = [
     sports: ['crossfit', 'bjj', 'kickboxing', 'mma', 'hockey'],
     timing: ['morning', 'pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-switch', 'hip-airplane'],
     complexity: 2,
     impact: 'none',
@@ -296,6 +318,17 @@ export const multisportHipExercises = [
     ],
     timing: ['morning', 'pre-workout'],
     equipment: ['wall'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['couch-stretch', 'ankle-circle'],
     impact: 'none',
     movements: ['rotation'],
@@ -484,6 +517,17 @@ export const multisportHipExercises = [
     ],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
     alternatives: ['cossack-squat', 'reverse-nordic'],
     impact: 'none',
     movements: ['hinge', 'landing'],
@@ -553,6 +597,17 @@ export const multisportHipExercises = [
     ],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-lift-off', 'glute-bridge-march'],
     impact: 'none',
     movements: ['squat'],
@@ -680,6 +735,17 @@ export const multisportHipExercises = [
     ],
     timing: ['dedicated', 'morning'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-lift-off', 'cossack-squat'],
     impact: 'none',
     movements: ['hinge'],
@@ -801,6 +867,17 @@ export const multisportHipExercises = [
     sports: ['running', 'football', 'basketball', 'skiing'],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
     alternatives: ['reverse-nordic', 'single-leg-rdl-reach'],
     impact: 'none',
     movements: ['hinge'],
