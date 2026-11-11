@@ -132,6 +132,13 @@ export function ExercisesPage() {
     [],
   )
 
+  const methodOptions = useMemo(
+    () =>
+      METHODS.filter((method) =>
+        library.some((exercise) => exercise.methods.includes(method)),
+      ),
+    [library],
+  )
   const sportOptions = useMemo(
     () => unique(library.flatMap((exercise) => exercise.sports)),
     [library],
@@ -272,7 +279,7 @@ export function ExercisesPage() {
           id="filter-method"
           label={t('exercises.filters.method')}
           value={method}
-          options={METHODS}
+          options={methodOptions}
           allLabel={t('exercises.filters.allMethods')}
           labelFor={(value) => t(`enums.methods.${value}`)}
           onChange={setMethod}

@@ -90,6 +90,13 @@ export function RoutineDetailPage() {
 
   return (
     <section className="flex flex-col gap-4">
+      <button
+        type="button"
+        onClick={() => void navigate(-1)}
+        className="self-start text-sm text-muted"
+      >
+        ← {t('nav.back')}
+      </button>
       <div className="flex items-start justify-between gap-2">
         <div>
           <h1 className="text-2xl font-semibold">{name}</h1>

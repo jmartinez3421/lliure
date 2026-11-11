@@ -2,7 +2,7 @@ import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { exercises, sources } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
 import type { SupportedLocale } from '@/domain/shared/locales'
@@ -50,6 +50,7 @@ export function ExerciseDetailPage() {
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const { isFavorite, toggle } = useFavorites()
   const startSession = useStartSession()
+  const navigate = useNavigate()
 
   const exercise = exercises.find((item) => item.slug === slug)
 
@@ -69,6 +70,13 @@ export function ExerciseDetailPage() {
 
   return (
     <section className="flex flex-col gap-4">
+      <button
+        type="button"
+        onClick={() => void navigate(-1)}
+        className="self-start text-sm text-muted"
+      >
+        ← {t('nav.back')}
+      </button>
       <div className="flex items-start justify-between gap-2">
         <div>
           <h1 className="text-2xl font-semibold">
