@@ -248,7 +248,7 @@ export const shoulderExercises: Exercise[] = [
       ca: ['Separar el colze.', 'Fer servir massa tensió.'],
       en: ['Letting the elbow drift.', 'Using too much tension.'],
     },
-    regressions: ['band-pull-apart'],
+    regressions: ['band-pull-apart', 'upper-trap-stretch'],
     progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor en la parte delantera del hombro.'],
@@ -344,7 +344,14 @@ export const shoulderExercises: Exercise[] = [
       ca: ['Doblegar els colzes.', 'Encorbar les espatlles cap a les orelles.'],
       en: ['Bending the elbows.', 'Shrugging the shoulders to the ears.'],
     },
-    regressions: ['wall-slide-liftoff'],
+    regressions: [
+      'wall-slide-liftoff',
+      'prone-y-raise',
+      'scapular-push-up',
+      'prone-y-t-w',
+      'prone-external-rotation',
+      'serratus-press-up',
+    ],
     progressions: [],
     stopSignals: {
       es: ['Dolor en el hombro o en el codo.'],

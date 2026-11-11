@@ -431,7 +431,12 @@ export const multisportHipExercises = [
       },
     ],
     alternatives: ['hip-90-90-lift-off', 'piriformis-stretch'],
-    regressions: ['adductor-sumo-stretch'],
+    regressions: [
+      'adductor-sumo-stretch',
+      'piriformis-stretch',
+      'hamstring-hinge-stretch',
+      'assisted-deep-squat-hold',
+    ],
     progressions: ['hip-airplane'],
     complexity: 2,
     impact: 'none',

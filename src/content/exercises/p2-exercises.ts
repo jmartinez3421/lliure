@@ -145,7 +145,12 @@ export const p2Exercises = [
     unilateral: false,
     prescription: hold(3, 35, false, 45, [4, 6]),
     alternatives: ['overhead-carry', 'bottoms-up-carry'],
-    regressions: ['finger-extension-band'],
+    regressions: [
+      'finger-extension-band',
+      'forearm-pronation-supination',
+      'wrist-flexion-rock',
+      'finger-tendon-glides',
+    ],
     progressions: ['bottoms-up-carry'],
     evidenceLevel: 'expert-practice',
   }),

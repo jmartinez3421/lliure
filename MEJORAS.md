@@ -489,7 +489,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 - [x] **C-03 (P0)** Backfill `impact` en los 85 que faltan; usar `'none'` explícito para los que no son balísticos.
 - [ ] **C-04 (P1)** Revisar que los 9 ejercicios con impacto declarado sean coherentes (`snap-down`, `pogo`, `lateral-bound`, `drop-landing`, `change-of-direction`, etc.).
 - [x] **C-05 (P1)** Añadir `alternatives` a los 94 ejercicios (mínimo 1–3 equivalentes por región/material). Validar que resuelven, no se autorreferencian y no forman ciclos.
-- [ ] **C-06 (P1)** Completar `regressions`/`progressions` en las familias principales (tobillo, rodilla, cadera, tórax, hombro, muñeca, cuello) hasta ≥80% de cobertura. _(Actual: 83/118 regresiones y 93/118 progresiones; faltan enlaces donde no hay un escalón de complejidad claro)._
+- [ ] **C-06 (P1)** Completar `regressions`/`progressions` en las familias principales (tobillo, rodilla, cadera, tórax, hombro, muñeca, cuello) hasta ≥80% de cobertura. _(Actual: 85/118 regresiones y 93/118 progresiones; faltan enlaces donde no hay un escalón de complejidad claro)._
 - [x] **C-07 (P1)** Revisar `sports` y completar los 10 deportes a 0 (ver §7).
 - [x] **C-08 (P1)** Ocultar o resolver los filtros de métodos vacíos (`pnf`, `loaded-stretch`) en biblioteca.
 

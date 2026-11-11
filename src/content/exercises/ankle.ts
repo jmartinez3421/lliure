@@ -56,7 +56,7 @@ export const ankleExercises: Exercise[] = [
       ca: ['Aixecar el taló.', 'Girar el peu cap enfora per guanyar rang.'],
       en: ['Lifting the heel.', 'Turning the foot out to gain range.'],
     },
-    regressions: [],
+    regressions: ['ankle-dorsiflexion-rock'],
     progressions: ['ankle-dorsiflexion-isometric'],
     stopSignals: {
       es: ['Dolor punzante en la parte delantera del tobillo.'],
@@ -248,7 +248,7 @@ export const ankleExercises: Exercise[] = [
       ca: ['Bloquejar la respiració.', "Arrodonir l'esquena."],
       en: ['Holding your breath.', 'Rounding the back.'],
     },
-    regressions: [],
+    regressions: ['soleus-stretch'],
     progressions: ['ankle-knee-to-wall'],
     stopSignals: {
       es: ['Dolor agudo en el tendón de Aquiles.'],
@@ -440,7 +440,7 @@ export const ankleExercises: Exercise[] = [
       ca: ['Aixecar el taló.', 'Girar el peu cap enfora.'],
       en: ['Lifting the heel.', 'Turning the foot out.'],
     },
-    regressions: ['ankle-dorsiflexion-isometric'],
+    regressions: ['ankle-dorsiflexion-isometric', 'ankle-circle'],
     progressions: ['knee-to-wall'],
     stopSignals: {
       es: ['Dolor en el frontal del tobillo o en el tendón.'],

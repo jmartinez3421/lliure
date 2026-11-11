@@ -59,7 +59,11 @@ export const kneeExercises: Exercise[] = [
       ca: ['Trencar la línia de maluc.', 'Baixar més del que pots controlar.'],
       en: ['Breaking the hip line.', 'Going lower than you can control.'],
     },
-    regressions: ['deceleration-step-down'],
+    regressions: [
+      'deceleration-step-down',
+      'terminal-knee-extension',
+      'step-down-slow',
+    ],
     progressions: [],
     stopSignals: {
       es: ['Dolor en la rodilla o en el tendón rotuliano.'],

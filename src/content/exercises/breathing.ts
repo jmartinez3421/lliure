@@ -152,7 +152,7 @@ export const breathingExercises: Exercise[] = [
       ca: ['Forçar la retenció.', 'Elevar les espatlles en inhalar.'],
       en: ['Forcing the holds.', 'Shrugging the shoulders on the inhale.'],
     },
-    regressions: ['breathing-360'],
+    regressions: ['breathing-360', 'crocodile-breathing'],
     progressions: ['dead-bug-breathing'],
     stopSignals: {
       es: ['Mareo o sensación de falta de aire.'],
