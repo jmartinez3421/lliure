@@ -176,7 +176,7 @@ Contenido v1.5.0 (2026-11-11).
 | `single-leg-balance` | Equilibrio a una pierna | seconds | both |
 | `adductor-squeeze` | Squeeze de aductores | score | none |
 
-## Programas (5)
+## Programas (7)
 
 | id | nombre (es) | semanas | sesiones/semana | bloques |
 | --- | --- | --- | --- | --- |
@@ -185,6 +185,8 @@ Contenido v1.5.0 (2026-11-11).
 | `program-hip-rotation` | Cadera y rotación | 6 | 3 | 2 |
 | `program-morning-sleep` | Mañana y antes de dormir | 4 | 4 | 1 |
 | `program-travel` | Viaje sin material | 4 | 3 | 1 |
+| `program-posterior-chain` | Cadena posterior y control | 6 | 3 | 2 |
+| `program-overhead-neck` | Overhead y cuello | 6 | 3 | 2 |
 
 ## Cobertura de metadatos (ejercicios)
 
