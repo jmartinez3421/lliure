@@ -744,6 +744,14 @@ export const en = {
     delete: 'Delete',
     deleteConfirm: 'Confirm delete',
     items: 'Items',
+    detail: {
+      summary: 'Summary',
+      goal: 'Goal',
+      level: 'Level',
+      equipment: 'Equipment',
+      safety: 'Safety',
+      evidence: 'Evidence',
+    },
   },
   builder: {
     title: 'New routine',

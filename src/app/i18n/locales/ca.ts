@@ -750,6 +750,14 @@ export const ca: Translations = {
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminació',
     items: 'Elements',
+    detail: {
+      summary: 'Resum',
+      goal: 'Objectiu',
+      level: 'Nivell',
+      equipment: 'Material',
+      safety: 'Seguretat',
+      evidence: 'Evidència',
+    },
   },
   builder: {
     title: 'Nova rutina',

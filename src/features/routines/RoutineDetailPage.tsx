@@ -10,8 +10,13 @@ import { exercisesById, routines } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
+import {
+  groupRoutineByPhase,
+  routineGoalFor,
+  routineLevelFor,
+} from '@/domain/routine/structure'
 import type { SupportedLocale } from '@/domain/shared/locales'
-import { localize } from '@/domain/shared/localized'
+import { localize, localizeList } from '@/domain/shared/localized'
 import { useFavorites } from '@/hooks/useFavorites'
 import { formatPrescription } from '@/lib/prescription'
 
@@ -119,53 +124,129 @@ export function RoutineDetailPage() {
         </div>
       ) : null}
 
+      {template ? (
+        <Card>
+          <Card.Header>
+            <SectionTitle>{t('routines.detail.summary')}</SectionTitle>
+          </Card.Header>
+          <Card.Content className="flex flex-col gap-2 text-sm">
+            <p>{localize(template.summary, locale)}</p>
+            <p>
+              <span className="text-muted">{t('routines.detail.goal')}: </span>
+              {t(`enums.goals.${routineGoalFor(template)}`)}
+            </p>
+            <p>
+              <span className="text-muted">{t('routines.detail.level')}: </span>
+              {t(`enums.levels.${routineLevelFor(template)}`)}
+            </p>
+            <p>
+              <span className="text-muted">
+                {t('routines.detail.equipment')}:{' '}
+              </span>
+              {template.equipment
+                .map((equipment) => t(`enums.equipment.${equipment}`))
+                .join(', ')}
+            </p>
+          </Card.Content>
+        </Card>
+      ) : null}
+
       <Card>
         <Card.Header>
           <SectionTitle>{t('routines.items')}</SectionTitle>
         </Card.Header>
-        <Card.Content>
-          <ul className="flex flex-col gap-2 text-sm">
-            {items.map((item, index) => {
-              if (item.kind === 'label') {
-                return (
-                  <li key={`${index}-label`}>
-                    {localize(item.label, locale)}
-                    {item.prescription
-                      ? ` · ${formatPrescription(item.prescription, t)}`
-                      : ''}
-                  </li>
-                )
-              }
-              const exercise = exercisesById.get(item.exerciseId)
-              const name = exercise
-                ? localize(exercise.name, locale)
-                : item.exerciseId
-              return (
-                <li
-                  key={`${index}-${item.exerciseId}`}
-                  className="flex justify-between gap-3"
-                >
-                  {exercise ? (
-                    <button
-                      type="button"
-                      onClick={() => setOpenExerciseId(item.exerciseId)}
-                      aria-label={t('exercises.dialog.open', { name })}
-                      className="min-w-0 text-left decoration-dotted underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+        <Card.Content className="flex flex-col gap-4">
+          {groupRoutineByPhase(
+            items,
+            exercisesById,
+            template?.kind ?? 'focus',
+          ).map((group, groupIndex) => (
+            <section key={`${groupIndex}-${group.phase}`}>
+              <h3 className="text-xs font-medium uppercase tracking-wide text-muted">
+                {t(`enums.phases.${group.phase}`)}
+              </h3>
+              <ul className="mt-1 flex flex-col gap-2 text-sm">
+                {group.items.map((item, index) => {
+                  if (item.kind === 'label') {
+                    return (
+                      <li key={`${group.phase}-${index}-label`}>
+                        <span>{localize(item.label, locale)}</span>
+                        {item.prescription ? (
+                          <span className="text-muted">
+                            {' · '}
+                            {formatPrescription(item.prescription, t)}
+                          </span>
+                        ) : null}
+                        {item.note ? (
+                          <span className="block text-xs text-muted">
+                            {localize(item.note, locale)}
+                          </span>
+                        ) : null}
+                      </li>
+                    )
+                  }
+                  const exercise = exercisesById.get(item.exerciseId)
+                  const name = exercise
+                    ? localize(exercise.name, locale)
+                    : item.exerciseId
+                  return (
+                    <li
+                      key={`${group.phase}-${index}-${item.exerciseId}`}
+                      className="flex justify-between gap-3"
                     >
-                      {name}
-                    </button>
-                  ) : (
-                    <span>{name}</span>
-                  )}
-                  <span className="shrink-0 text-muted">
-                    {formatPrescription(item.prescription, t)}
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
+                      <span className="min-w-0">
+                        {exercise ? (
+                          <button
+                            type="button"
+                            onClick={() => setOpenExerciseId(item.exerciseId)}
+                            aria-label={t('exercises.dialog.open', { name })}
+                            className="text-left decoration-dotted underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+                          >
+                            {name}
+                          </button>
+                        ) : (
+                          <span>{name}</span>
+                        )}
+                        {item.note ? (
+                          <span className="block text-xs text-muted">
+                            {localize(item.note, locale)}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="shrink-0 text-muted">
+                        {formatPrescription(item.prescription, t)}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
         </Card.Content>
       </Card>
+
+      {template ? (
+        <Card>
+          <Card.Header>
+            <SectionTitle>{t('routines.detail.safety')}</SectionTitle>
+          </Card.Header>
+          <Card.Content>
+            <ul className="list-disc pl-5 text-sm text-muted">
+              {localizeList(template.safetyNotes, locale).map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+            {template.evidence.length > 0 ? (
+              <p className="mt-3 text-xs text-muted">
+                {t('routines.detail.evidence')}:{' '}
+                {template.evidence
+                  .map((reference) => t(`enums.evidence.${reference.level}`))
+                  .join(', ')}
+              </p>
+            ) : null}
+          </Card.Content>
+        </Card>
+      ) : null}
 
       <div className="flex flex-col gap-2">
         <Button

@@ -750,6 +750,14 @@ export const es: Translations = {
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminación',
     items: 'Elementos',
+    detail: {
+      summary: 'Resumen',
+      goal: 'Objetivo',
+      level: 'Nivel',
+      equipment: 'Material',
+      safety: 'Seguridad',
+      evidence: 'Evidencia',
+    },
   },
   builder: {
     title: 'Nueva rutina',
