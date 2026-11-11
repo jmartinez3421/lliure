@@ -615,6 +615,7 @@ export function TodayPage() {
         <CheckInForm
           availableMinutesDefault={profile.preferredSessionMinutes}
           initial={todayCheckIn}
+          compact={!todayCheckIn}
           onSubmit={(checkIn) => {
             void handleSubmit(checkIn)
           }}

@@ -167,6 +167,8 @@ type CheckInFormProps = {
   initial?: DailyCheckIn
   onSubmit: (checkIn: DailyCheckIn) => void
   onCancel?: () => void
+  /** Modo de 20 s: solo lo esencial; el resto se despliega. */
+  compact?: boolean
 }
 
 export function CheckInForm({
@@ -174,6 +176,7 @@ export function CheckInForm({
   initial,
   onSubmit,
   onCancel,
+  compact = false,
 }: CheckInFormProps) {
   const { t } = useTranslation()
   const track = useAnalytics()
@@ -337,14 +340,16 @@ export function CheckInForm({
         />
       ) : null}
 
-      <BodyMap
-        label={t('checkIn.painRegions')}
-        selected={painRegions}
-        onToggle={(region, selected) =>
-          setPainRegions((current) => toggleRegion(current, region, selected))
-        }
-        tone="danger"
-      />
+      {!compact || showDetails ? (
+        <BodyMap
+          label={t('checkIn.painRegions')}
+          selected={painRegions}
+          onToggle={(region, selected) =>
+            setPainRegions((current) => toggleRegion(current, region, selected))
+          }
+          tone="danger"
+        />
+      ) : null}
 
       <fieldset className="flex flex-col gap-2">
         <legend className="text-sm font-medium">{t('checkIn.redFlags')}</legend>

@@ -133,6 +133,17 @@ describe('today check-in', () => {
     ).toBeInTheDocument()
   })
 
+  it('starts with a compact check-in and reveals details on demand', async () => {
+    await renderToday()
+    await screen.findByText('Check-in rápido')
+    expect(screen.queryByText('Zonas con dolor')).not.toBeInTheDocument()
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Más detalles (opcional)' }),
+    )
+    expect(await screen.findByText('Zonas con dolor')).toBeInTheDocument()
+  })
+
   it('lets you adjust duration and focus without editing the full check-in', async () => {
     await renderToday()
     expect(
