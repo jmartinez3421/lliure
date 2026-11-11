@@ -192,6 +192,7 @@ export const en = {
       title: "Today's plan",
       empty: 'No sessions planned for today.',
       rest: 'Rest day',
+      routines: '{{count}} routine(s) planned',
     },
     program: {
       manage: 'View program',

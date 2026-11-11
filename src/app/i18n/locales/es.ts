@@ -194,6 +194,7 @@ export const es: Translations = {
       title: 'Plan de hoy',
       empty: 'Sin sesiones planificadas para hoy.',
       rest: 'Día de descanso',
+      routines: '{{count}} rutina(s) prevista(s)',
     },
     program: {
       manage: 'Ver programa',

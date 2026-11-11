@@ -22,6 +22,7 @@ import type {
   Weekday,
   WeeklyPlan,
 } from '@/domain/profile/types'
+import { planDay } from '@/domain/planning/daily-plan'
 import { selectTodaySession } from '@/domain/planning/today-session'
 import type { PersistedPlayer } from '@/domain/session/player'
 import {
@@ -214,6 +215,17 @@ export function TodayPage() {
   const activeActivities = todayActivities.filter(
     (activity) => activity !== 'rest',
   )
+  const dailyPlan =
+    profile && weekday && now
+      ? planDay({
+          profile,
+          day: weekday,
+          activities: todayActivities,
+          recentSessions: sessions,
+          catalog: { exercises, routines },
+          now,
+        })
+      : undefined
 
   // Un único check-in efectivo: real si existe, base neutra con la agenda si no.
   const effectiveCheckIn =
@@ -459,6 +471,11 @@ export function TodayPage() {
             {weeklyGoal.kind === 'minutes'
               ? t('progress.goal.kindMinutes')
               : t('progress.goal.kindSessions')}
+            {dailyPlan && dailyPlan.routines.length > 0
+              ? ` · ${t('today.plan.routines', {
+                  count: dailyPlan.routines.length,
+                })}`
+              : ''}
           </span>
         </Card.Content>
       </Card>

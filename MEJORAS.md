@@ -578,7 +578,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 **Objetivo:** conectar el contenido curado con la recomendación diaria y dar control útil al usuario sin romper la seguridad.
 
 - [x] **P-01 (P0)** Integrar rutinas curadas en el motor: si una plantilla encaja por goal/regiones/tiempo/material/momento, devolverla como `primary` (`origin: 'template'`); si no, generar. Añadir política `preferTemplates`, `templateMatchThreshold`, `templateTimeTolerance` y tests golden.
-- [ ] **P-02 (P0)** Usar `planDay` en la home para construir el plan del día (agenda + carga reciente + rutina curada/generada); rellenar `WeeklyPlan.routineIds` o dejar de declararlo.
+- [x] **P-02 (P0)** Usar `planDay` en la home para construir el plan del día (agenda + carga reciente + rutina curada/generada); rellenar `WeeklyPlan.routineIds` o dejar de declararlo.
 - [x] **P-03 (P0)** Crear un selector puro `todaySession` con prioridad:
   1. sesión activa → reanudar;
   2. programa activo no pausado → siguiente rutina;

@@ -194,6 +194,7 @@ export const ca: Translations = {
       title: "Pla d'avui",
       empty: 'Sense sessions planificades per a avui.',
       rest: 'Dia de descans',
+      routines: '{{count}} rutina(es) prevista(es)',
     },
     program: {
       manage: 'Veure programa',
