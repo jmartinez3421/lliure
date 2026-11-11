@@ -740,6 +740,7 @@ export const en = {
     minutes: '~{{count}} min',
     notFound: 'Routine not found.',
     execute: 'Start session',
+    adapt: 'Adapt this routine',
     edit: 'Edit',
     delete: 'Delete',
     deleteConfirm: 'Confirm delete',

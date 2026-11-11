@@ -1,12 +1,12 @@
 import { Button } from '@heroui/react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { exercises, exercisesById } from '@/content'
+import { exercises, exercisesById, routines } from '@/content'
 import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
@@ -24,9 +24,21 @@ export function RoutineBuilderPage() {
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const repositories = useRepositoriesOrNull()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const fromId = searchParams.get('from')
+  const fromTemplate =
+    !editing && fromId
+      ? routines.find(
+          (routine) => routine.id === fromId || routine.slug === fromId,
+        )
+      : undefined
 
-  const [name, setName] = useState('')
-  const [items, setItems] = useState<RoutineItem[]>([])
+  const [name, setName] = useState(
+    fromTemplate ? localize(fromTemplate.name, locale) : '',
+  )
+  const [items, setItems] = useState<RoutineItem[]>(
+    fromTemplate ? structuredClone(fromTemplate.items) : [],
+  )
   const [createdAt, setCreatedAt] = useState<string | undefined>(undefined)
   const [query, setQuery] = useState('')
   const needsLoad = Boolean(editing && repositories && id)

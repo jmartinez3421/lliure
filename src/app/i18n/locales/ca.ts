@@ -746,6 +746,7 @@ export const ca: Translations = {
     minutes: '~{{count}} min',
     notFound: 'Rutina no trobada.',
     execute: 'Comença la sessió',
+    adapt: 'Adaptar aquesta rutina',
     edit: 'Editar',
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminació',

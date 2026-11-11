@@ -262,6 +262,15 @@ export function RoutineDetailPage() {
           {t('routines.execute')}
         </Button>
 
+        {template ? (
+          <Link
+            to={`/routines/new?from=${template.id}`}
+            className="rounded-md border border-field-border px-3 py-2 text-center text-sm text-muted"
+          >
+            {t('routines.adapt')}
+          </Link>
+        ) : null}
+
         {custom ? (
           <>
             <Link
