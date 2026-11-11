@@ -12,6 +12,7 @@ src/content/
   exercises/index.ts           # agrega y exporta exercisesById
   routines/routines.ts         # RoutineTemplate[] base (28)
   routines/multisport-plans.ts # planes por deporte/familia
+  routines/evidence-plans.ts   # 2 rutinas que usan los ejercicios nuevos
   programs/programs.ts         # TrainingProgram[] (5)
   assessments/assessments.ts   # AssessmentProtocol[] (11)
   sources/sources.ts           # Source[] (registro de fuentes, S1–S19)
