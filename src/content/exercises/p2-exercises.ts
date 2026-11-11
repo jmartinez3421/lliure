@@ -71,6 +71,7 @@ export const p2Exercises = [
     unilateral: true,
     prescription: reps(2, 12, true, 20, [2, 4]),
     alternatives: ['finger-tendon-glides', 'wrist-extension-rock'],
+    progressions: ['bottoms-up-carry'],
     evidenceLevel: 'expert-practice',
   }),
 
@@ -144,6 +145,8 @@ export const p2Exercises = [
     unilateral: false,
     prescription: hold(3, 35, false, 45, [4, 6]),
     alternatives: ['overhead-carry', 'bottoms-up-carry'],
+    regressions: ['finger-extension-band'],
+    progressions: ['bottoms-up-carry'],
     evidenceLevel: 'expert-practice',
   }),
 
@@ -217,6 +220,7 @@ export const p2Exercises = [
     unilateral: false,
     prescription: breaths(1, 6),
     alternatives: ['breathing-360', '90-90-breathing'],
+    progressions: ['dead-bug-breathing'],
     evidenceLevel: 'limited',
     sourceId: 'S17',
   }),
@@ -291,6 +295,7 @@ export const p2Exercises = [
     unilateral: false,
     prescription: reps(3, 5, false, 45, [4, 6]),
     alternatives: ['lateral-bound-stick', 'deceleration-step-down'],
+    regressions: ['pogo-hop-low'],
     evidenceLevel: 'limited',
     sourceId: 'S11',
   }),
@@ -438,6 +443,7 @@ export const p2Exercises = [
     unilateral: false,
     prescription: reps(3, 20, false, 30, [2, 4]),
     alternatives: ['tibialis-raises', 'toe-yoga'],
+    progressions: ['cossack-squat'],
     evidenceLevel: 'expert-practice',
   }),
 ]

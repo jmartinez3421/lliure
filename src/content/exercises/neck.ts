@@ -253,7 +253,7 @@ export const neckExercises: Exercise[] = [
       en: ['Pulling the head hard.', 'Lifting the opposite shoulder.'],
     },
     regressions: ['chin-tuck'],
-    progressions: [],
+    progressions: ['band-external-rotation'],
     stopSignals: {
       es: ['Mareo, hormigueo o dolor irradiado al brazo.'],
       ca: ['Mareig, formigueig o dolor irradiat al braç.'],

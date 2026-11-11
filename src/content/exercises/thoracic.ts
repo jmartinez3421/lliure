@@ -152,7 +152,7 @@ export const thoracicExercises: Exercise[] = [
       ca: ['Moure el maluc en excés.', 'Anar de pressa sense control.'],
       en: ['Over-moving the hips.', 'Rushing without control.'],
     },
-    regressions: [],
+    regressions: ['open-book'],
     progressions: ['bench-thoracic-extension'],
     stopSignals: {
       es: ['Dolor en la columna o el hombro.'],
@@ -248,8 +248,8 @@ export const thoracicExercises: Exercise[] = [
       ca: ['Arquejar tota la columna.', 'Forçar el coll.'],
       en: ['Arching the whole spine.', 'Forcing the neck.'],
     },
-    regressions: [],
-    progressions: [],
+    regressions: ['cat-camel'],
+    progressions: ['overhead-carry'],
     stopSignals: {
       es: ['Dolor en la columna o mareo.'],
       ca: ['Dolor a la columna o mareig.'],
@@ -485,7 +485,7 @@ export const thoracicExercises: Exercise[] = [
       en: ['Arching the low back.', 'Rolling fast without control.'],
     },
     regressions: ['bench-thoracic-extension'],
-    progressions: [],
+    progressions: ['wall-thoracic-extension'],
     stopSignals: {
       es: ['Dolor agudo en la columna o mareo.'],
       ca: ['Dolor agut a la columna o mareig.'],

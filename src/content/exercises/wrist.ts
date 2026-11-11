@@ -57,7 +57,7 @@ export const wristExercises: Exercise[] = [
       en: ['Rushing.', 'Moving the elbow instead of the wrist.'],
     },
     regressions: [],
-    progressions: [],
+    progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor o pinchazo en la muñeca.'],
       ca: ['Dolor o punxada al canell.'],
@@ -151,7 +151,7 @@ export const wristExercises: Exercise[] = [
       en: ['Holding the breath.', 'Forcing range into pain.'],
     },
     regressions: ['wrist-car'],
-    progressions: [],
+    progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor punzante en muñeca o codo.'],
       ca: ['Dolor punxant al canell o al colze.'],
@@ -235,7 +235,7 @@ export const wristExercises: Exercise[] = [
       en: ['Lifting the shoulder.', 'Pushing beyond a stretch.'],
     },
     regressions: ['wrist-car'],
-    progressions: [],
+    progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor agudo en la cara externa del codo.'],
       ca: ['Dolor agut a la cara externa del colze.'],
@@ -319,7 +319,7 @@ export const wristExercises: Exercise[] = [
       en: ['Moving the elbow.', 'Going fast with momentum.'],
     },
     regressions: ['wrist-car'],
-    progressions: [],
+    progressions: ['farmer-carry'],
     stopSignals: {
       es: ['Dolor en codo o muñeca durante la rotación.'],
       ca: ['Dolor al colze o al canell durant la rotació.'],

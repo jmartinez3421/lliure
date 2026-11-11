@@ -56,7 +56,7 @@ export const hipExercises: Exercise[] = [
       ca: ['Impulsar-se amb les mans.', "Col·lapsar l'esquena."],
       en: ['Pushing off with the hands.', 'Collapsing the back.'],
     },
-    regressions: [],
+    regressions: ['adductor-rock-back'],
     progressions: ['hip-90-90-lift-off'],
     stopSignals: {
       es: ['Pinzamiento doloroso en la cadera.'],
@@ -159,7 +159,7 @@ export const hipExercises: Exercise[] = [
       ],
     },
     regressions: ['hip-90-90-switch'],
-    progressions: [],
+    progressions: ['copenhagen-adduction-long-lever'],
     stopSignals: {
       es: ['Pinzamiento o dolor agudo en la cadera.'],
       ca: ['Impingement o dolor agut al maluc.'],
@@ -437,8 +437,8 @@ export const hipExercises: Exercise[] = [
       ca: ['Arquejar la lumbar.', 'Buscar dolor al genoll.'],
       en: ['Arching the low back.', 'Chasing knee pain.'],
     },
-    regressions: [],
-    progressions: [],
+    regressions: ['adductor-sumo-stretch'],
+    progressions: ['hip-airplane'],
     stopSignals: {
       es: ['Dolor en la rodilla o en la parte baja de la espalda.'],
       ca: ["Dolor al genoll o a la part baixa de l'esquena."],
@@ -526,7 +526,7 @@ export const hipExercises: Exercise[] = [
       ca: ['Girar tot el cos.', "Perdre l'equilibri per anar de pressa."],
       en: ['Rotating the whole body.', 'Losing balance by rushing.'],
     },
-    regressions: [],
+    regressions: ['deep-squat-pry'],
     progressions: [],
     stopSignals: {
       es: ['Dolor agudo en rodilla o cadera.'],
@@ -623,7 +623,7 @@ export const hipExercises: Exercise[] = [
       en: ['Pulling hard.', 'Lifting the head off the floor.'],
     },
     regressions: ['hip-90-90-switch'],
-    progressions: [],
+    progressions: ['half-kneeling-hip-flexor-glute-squeeze'],
     stopSignals: {
       es: ['Pinzamiento o dolor en la cadera.'],
       ca: ['Pinçament o dolor al maluc.'],
@@ -697,7 +697,7 @@ export const hipExercises: Exercise[] = [
       en: ['Rounding the back.', 'Locking the knee hard.'],
     },
     regressions: ['couch-stretch'],
-    progressions: [],
+    progressions: ['half-kneeling-hip-flexor-glute-squeeze'],
     stopSignals: {
       es: ['Dolor agudo detrás del muslo o en la lumbar.'],
       ca: ['Dolor agut darrere de la cuixa o a la lumbar.'],

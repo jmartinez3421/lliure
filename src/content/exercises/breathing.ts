@@ -57,7 +57,7 @@ export const breathingExercises: Exercise[] = [
       en: ['Elevating the shoulders.', 'Holding the breath.'],
     },
     regressions: [],
-    progressions: [],
+    progressions: ['dead-bug-breathing'],
     stopSignals: {
       es: ['Mareo o dificultad para respirar.'],
       ca: ['Mareig o dificultat per respirar.'],
@@ -153,7 +153,7 @@ export const breathingExercises: Exercise[] = [
       en: ['Forcing the holds.', 'Shrugging the shoulders on the inhale.'],
     },
     regressions: ['breathing-360'],
-    progressions: [],
+    progressions: ['dead-bug-breathing'],
     stopSignals: {
       es: ['Mareo o sensación de falta de aire.'],
       ca: ['Mareig o sensació de falta d’aire.'],

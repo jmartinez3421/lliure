@@ -249,7 +249,7 @@ export const ankleExercises: Exercise[] = [
       en: ['Holding your breath.', 'Rounding the back.'],
     },
     regressions: [],
-    progressions: [],
+    progressions: ['ankle-knee-to-wall'],
     stopSignals: {
       es: ['Dolor agudo en el tendón de Aquiles.'],
       ca: ["Dolor agut al tendó d'Aquil·les."],
@@ -345,7 +345,7 @@ export const ankleExercises: Exercise[] = [
       en: ['Holding your breath.', 'Going for maximum effort.'],
     },
     regressions: ['knee-to-wall'],
-    progressions: [],
+    progressions: ['short-foot-hold'],
     stopSignals: {
       es: ['Dolor punzante o sensación de bloqueo.'],
       ca: ['Dolor punxant o sensació de bloqueig.'],
