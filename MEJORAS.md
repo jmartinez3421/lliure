@@ -637,9 +637,9 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 - [x] **UX-04 (P1)** Añadir filtro de favoritos y sección “Recomendados para ti”.
 - [x] **UX-05 (P1)** Ampliar búsqueda a resumen, goal, región, capacidad y acción.
-- [ ] **UX-06 (P1)** Usar el material del perfil como filtro por defecto (“solo lo que tengo”).
+- [x] **UX-06 (P1)** Usar el material del perfil como filtro por defecto (“solo lo que tengo”).
 - [ ] **UX-07 (P1)** Mostrar complejidad, impacto y material en la tarjeta; no solo región/método.
-- [ ] **UX-08 (P1)** Añadir filtro por `BodyMap` o chips de región accesibles.
+- [x] **UX-08 (P1)** Añadir filtro por `BodyMap` o chips de región accesibles.
 - [ ] **UX-09 (P1)** Detalle: material, nivel, impacto, fuente de evidencia, alternativas y “añadir a rutina”.
 - [ ] **UX-10 (P2)** Ordenar por relevancia/nombre y recordar filtros en la sesión.
 - [ ] **UX-11 (P2)** Empty state con acción (“quitar filtros”, “ver todo”).
