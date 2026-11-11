@@ -23,6 +23,11 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'night', 'pre-combat'],
     equipment: ['none'],
+    capacities: ['thoracic-rotation'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate de lado con las rodillas flexionadas y los brazos juntos.',
@@ -103,6 +108,11 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['none'],
+    capacities: ['thoracic-rotation', 'scapular-control'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'En cuadrupedia, lleva un brazo por debajo del cuerpo.',
@@ -183,6 +193,11 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing'],
     timing: ['dedicated', 'pre-crossfit'],
     equipment: ['bench'],
+    capacities: ['thoracic-extension', 'spinal-extension'],
+    actions: ['overhead'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya la parte media de la espalda sobre el banco con las manos detrás de la cabeza.',
@@ -263,6 +278,11 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'dedicated', 'post-workout'],
     equipment: ['none'],
+    capacities: ['spinal-flexion', 'spinal-extension', 'thoracic-extension'],
+    actions: [],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'A cuatro patas, alterna redondear y arquear la columna.',
@@ -332,6 +352,11 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'dedicated'],
     equipment: ['none'],
+    capacities: ['thoracic-rotation', 'shoulder-flexion'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate de lado con las rodillas y caderas a 90°.',
@@ -401,6 +426,11 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'dedicated'],
     equipment: ['foam-roller'],
+    capacities: ['thoracic-extension', 'spinal-extension'],
+    actions: ['overhead'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Coloca el rulo a la altura de los omóplatos.',

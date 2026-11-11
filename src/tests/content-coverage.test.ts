@@ -60,4 +60,25 @@ describe('content coverage', () => {
       expect(report.exercises.missingImpact).not.toContain(id)
     }
   })
+
+  it('covers thoracic and breathing metadata', () => {
+    const report = buildContentCoverage(contentManifest)
+    const ids = [
+      'open-book',
+      'thoracic-rotation-quadruped',
+      'bench-thoracic-extension',
+      'cat-camel',
+      'thoracic-windmill',
+      'foam-roller-thoracic',
+      'breathing-360',
+      'box-breathing',
+      'crocodile-breathing',
+    ]
+    for (const id of ids) {
+      expect(report.exercises.missingCapacities).not.toContain(id)
+      expect(report.exercises.missingPhases).not.toContain(id)
+      expect(report.exercises.missingComplexity).not.toContain(id)
+      expect(report.exercises.missingImpact).not.toContain(id)
+    }
+  })
 })

@@ -23,6 +23,11 @@ export const breathingExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'night', 'post-workout'],
     equipment: ['none'],
+    capacities: ['lumbo-pelvic-control'],
+    actions: ['breathing'],
+    phases: ['recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Coloca una mano en el pecho y otra en el abdomen.',
@@ -103,6 +108,11 @@ export const breathingExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['night', 'post-workout', 'dedicated'],
     equipment: ['chair'],
+    capacities: ['lumbo-pelvic-control'],
+    actions: ['breathing'],
+    phases: ['recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate cómodo con la espalda apoyada.',
@@ -172,6 +182,11 @@ export const breathingExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['night', 'post-workout', 'dedicated', 'morning'],
     equipment: ['none'],
+    capacities: ['lumbo-pelvic-control'],
+    actions: ['breathing'],
+    phases: ['recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate boca abajo con la frente apoyada en las manos.',
