@@ -1,21 +1,67 @@
-import { Button } from '@heroui/react'
+import { Button, Card } from '@heroui/react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { NumberInput } from '@/components/ui/NumberInput'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { exercises, exercisesById } from '@/content'
+import { exercises, exercisesById, routines } from '@/content'
 import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
-import type { RoutineItem } from '@/domain/routine/types'
+import type { RoutineItem, RoutineKind } from '@/domain/routine/types'
+import type { BodyRegion, Equipment, Method } from '@/domain/shared/taxonomy'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
+import { customRoutineFromTemplate } from './adaptTemplate'
 import { newId } from '@/lib/id'
+import { formatPrescription } from '@/lib/prescription'
+import { nowIso } from '@/lib/time'
 
 const UNITS: PrescriptionUnit[] = ['reps', 'seconds', 'breaths', 'meters']
+const REGIONS: BodyRegion[] = [
+  'ankle-foot',
+  'knee',
+  'hip-adductors',
+  'thoracic-spine',
+  'shoulder-scapula',
+  'wrist-elbow',
+  'neck',
+  'full-body',
+]
+const EQUIPMENT: Equipment[] = [
+  'none',
+  'wall',
+  'band',
+  'pvc',
+  'bar',
+  'bench',
+  'box',
+  'foam-roller',
+  'kettlebell',
+  'dumbbell',
+  'chair',
+  'towel',
+  'slider',
+  'mat',
+  'pull-up-bar',
+  'steps',
+]
+const METHODS: Method[] = [
+  'car',
+  'dynamic',
+  'static',
+  'pnf',
+  'isometric',
+  'loaded-rom',
+  'loaded-stretch',
+  'eccentric',
+  'foam-rolling',
+  'breathing',
+]
 
 export function RoutineBuilderPage() {
   const { id } = useParams<{ id: string }>()
@@ -24,11 +70,36 @@ export function RoutineBuilderPage() {
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const repositories = useRepositoriesOrNull()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const fromId = searchParams.get('from')
+  const fromTemplate =
+    !editing && fromId
+      ? routines.find(
+          (routine) => routine.id === fromId || routine.slug === fromId,
+        )
+      : undefined
 
-  const [name, setName] = useState('')
-  const [items, setItems] = useState<RoutineItem[]>([])
+  const [adapted] = useState(() =>
+    fromTemplate
+      ? customRoutineFromTemplate(fromTemplate, {
+          id: newId(),
+          now: nowIso(),
+        })
+      : undefined,
+  )
+  const [name, setName] = useState(
+    adapted ? localize(adapted.name, locale) : '',
+  )
+  const [nameLocales, setNameLocales] = useState(adapted?.name)
+  const [items, setItems] = useState<RoutineItem[]>(adapted?.items ?? [])
+  const [kind, setKind] = useState<RoutineKind | undefined>(adapted?.kind)
   const [createdAt, setCreatedAt] = useState<string | undefined>(undefined)
   const [query, setQuery] = useState('')
+  const [filterRegion, setFilterRegion] = useState<BodyRegion | 'all'>('all')
+  const [filterEquipment, setFilterEquipment] = useState<Equipment | 'all'>(
+    'all',
+  )
+  const [filterMethod, setFilterMethod] = useState<Method | 'all'>('all')
   const needsLoad = Boolean(editing && repositories && id)
   const [loaded, setLoaded] = useState(!needsLoad)
   const [error, setError] = useState<string | undefined>(undefined)
@@ -43,7 +114,9 @@ export function RoutineBuilderPage() {
         const existing = list.find((routine) => routine.id === id)
         if (existing) {
           setName(localize(existing.name, locale))
+          setNameLocales(existing.name)
           setItems(existing.items)
+          setKind(existing.kind)
           setCreatedAt(existing.createdAt)
         }
         setLoaded(true)
@@ -59,14 +132,39 @@ export function RoutineBuilderPage() {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
     return exercises
-      .filter(
-        (exercise) =>
+      .filter((exercise) => {
+        if (
+          filterRegion !== 'all' &&
+          !exercise.regions.includes(filterRegion)
+        ) {
+          return false
+        }
+        if (
+          filterEquipment !== 'all' &&
+          !exercise.equipment.includes(filterEquipment)
+        ) {
+          return false
+        }
+        if (
+          filterMethod !== 'all' &&
+          !exercise.methods.includes(filterMethod)
+        ) {
+          return false
+        }
+        return (
           !q ||
           localize(exercise.name, locale).toLowerCase().includes(q) ||
-          exercise.aliases.some((alias) => alias.toLowerCase().includes(q)),
-      )
+          exercise.aliases.some((alias) => alias.toLowerCase().includes(q))
+        )
+      })
       .slice(0, 8)
-  }, [query, locale])
+  }, [query, locale, filterRegion, filterEquipment, filterMethod])
+
+  const filtering =
+    Boolean(query.trim()) ||
+    filterRegion !== 'all' ||
+    filterEquipment !== 'all' ||
+    filterMethod !== 'all'
 
   function exerciseName(exerciseId: string): string {
     const exercise = exercisesById.get(exerciseId)
@@ -121,13 +219,19 @@ export function RoutineBuilderPage() {
       setError(t('builder.errors'))
       return
     }
-    const now = new Date().toISOString()
+    const now = nowIso()
+    const trimmed = name.trim()
+    const preservedName =
+      nameLocales && localize(nameLocales, locale) === trimmed
+        ? nameLocales
+        : { es: trimmed }
     const routine: CustomRoutine = {
       id: id ?? newId(),
-      name: { es: name.trim() },
+      name: preservedName,
       items,
       createdAt: createdAt ?? now,
       updatedAt: now,
+      kind,
     }
     await repositories.routines.saveCustom(routine).catch(() => undefined)
     void navigate(`/routines/${routine.id}`)
@@ -137,9 +241,10 @@ export function RoutineBuilderPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">
-        {editing ? t('builder.editTitle') : t('builder.title')}
-      </h1>
+      <PageHeader
+        title={editing ? t('builder.editTitle') : t('builder.title')}
+        backTo="/routines"
+      />
 
       <label className="flex flex-col gap-1 text-sm" htmlFor="routine-name">
         <span>{t('builder.name')}</span>
@@ -161,7 +266,51 @@ export function RoutineBuilderPage() {
           onChange={(event) => setQuery(event.target.value)}
           className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
         />
-        {query.trim() ? (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <Select
+            aria-label={t('exercises.filters.region')}
+            value={filterRegion}
+            onChange={(event) =>
+              setFilterRegion(event.target.value as BodyRegion | 'all')
+            }
+          >
+            <option value="all">{t('exercises.filters.allRegions')}</option>
+            {REGIONS.map((region) => (
+              <option key={region} value={region}>
+                {t(`enums.regions.${region}`)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label={t('exercises.filters.equipment')}
+            value={filterEquipment}
+            onChange={(event) =>
+              setFilterEquipment(event.target.value as Equipment | 'all')
+            }
+          >
+            <option value="all">{t('exercises.filters.allEquipment')}</option>
+            {EQUIPMENT.map((equipment) => (
+              <option key={equipment} value={equipment}>
+                {t(`enums.equipment.${equipment}`)}
+              </option>
+            ))}
+          </Select>
+          <Select
+            aria-label={t('exercises.filters.method')}
+            value={filterMethod}
+            onChange={(event) =>
+              setFilterMethod(event.target.value as Method | 'all')
+            }
+          >
+            <option value="all">{t('exercises.filters.allMethods')}</option>
+            {METHODS.map((method) => (
+              <option key={method} value={method}>
+                {t(`enums.methods.${method}`)}
+              </option>
+            ))}
+          </Select>
+        </div>
+        {filtering ? (
           results.length === 0 ? (
             <p className="text-sm text-muted">{t('builder.noResults')}</p>
           ) : (
@@ -273,6 +422,32 @@ export function RoutineBuilderPage() {
                         ))}
                       </Select>
                     </label>
+                    <label className="flex flex-col gap-1">
+                      <span>{t('builder.rest')}</span>
+                      <NumberInput
+                        min={0}
+                        max={120}
+                        value={item.prescription.restSeconds ?? 0}
+                        onChange={(value) =>
+                          patchItem(index, {
+                            restSeconds: Math.max(0, value),
+                          })
+                        }
+                        className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1">
+                      <span>{t('builder.tempo')}</span>
+                      <input
+                        value={item.prescription.tempo ?? ''}
+                        onChange={(event) =>
+                          patchItem(index, {
+                            tempo: event.target.value || undefined,
+                          })
+                        }
+                        className="w-24 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                      />
+                    </label>
                     <label className="flex items-center gap-2">
                       <input
                         type="checkbox"
@@ -291,6 +466,38 @@ export function RoutineBuilderPage() {
           </ul>
         )}
       </div>
+
+      <Card>
+        <Card.Header>
+          <SectionTitle>{t('builder.previewTitle')}</SectionTitle>
+          <Card.Description>{t('builder.previewHint')}</Card.Description>
+        </Card.Header>
+        <Card.Content>
+          {items.length === 0 ? (
+            <p className="text-sm text-muted">{t('builder.emptyItems')}</p>
+          ) : (
+            <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm">
+              {items.map((item, index) => {
+                const label =
+                  item.kind === 'exercise'
+                    ? exerciseName(item.exerciseId)
+                    : localize(item.label, locale)
+                return (
+                  <li key={`${index}-preview`}>
+                    <span>{label}</span>
+                    {item.prescription ? (
+                      <span className="text-muted">
+                        {' · '}
+                        {formatPrescription(item.prescription, t)}
+                      </span>
+                    ) : null}
+                  </li>
+                )
+              })}
+            </ol>
+          )}
+        </Card.Content>
+      </Card>
 
       <p className="text-sm text-muted">
         {t('builder.estimated', {

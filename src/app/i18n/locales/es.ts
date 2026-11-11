@@ -15,6 +15,7 @@ export const es: Translations = {
     breathing: 'Respirar',
     progress: 'Progreso',
     profile: 'Perfil',
+    back: 'Volver',
   },
   actions: {
     close: 'Cerrar',
@@ -150,6 +151,16 @@ export const es: Translations = {
     },
   },
   today: {
+    adjust: {
+      title: 'Ajustar la recomendación',
+      minutes: '{{count}} min',
+    },
+    resume: {
+      title: 'Tienes una sesión en curso',
+      body: 'Puedes continuar donde lo dejaste o descartarla.',
+      resume: 'Continuar sesión',
+      discard: 'Descartar',
+    },
     noProfile: {
       body: 'Configura tu perfil para obtener un plan de partida.',
     },
@@ -183,6 +194,7 @@ export const es: Translations = {
       title: 'Plan de hoy',
       empty: 'Sin sesiones planificadas para hoy.',
       rest: 'Día de descanso',
+      routines: '{{count}} rutina(s) prevista(s)',
     },
     program: {
       manage: 'Ver programa',
@@ -190,6 +202,9 @@ export const es: Translations = {
     quick: {
       title: 'Rutinas rápidas',
       body: 'Sesiones cortas para empezar ya.',
+      five: '5 minutos',
+      breathe: 'Respirar',
+      progress: 'Progreso',
     },
     checkIn: {
       title: 'Check-in de hoy',
@@ -452,6 +467,10 @@ export const es: Translations = {
     breaths: 'respiraciones',
     meters: 'm',
   },
+  prescription: {
+    tempo: 'Tempo',
+    rpe: 'RPE {{min}}–{{max}}',
+  },
   checkIn: {
     title: 'Check-in rápido',
     help: 'Menos de 20 segundos.',
@@ -611,6 +630,7 @@ export const es: Translations = {
     },
     routine: {
       primary: 'Rutina principal',
+      curated: 'Rutina de la biblioteca',
       alternative: 'Otra opción',
       alternativeShorter: 'Alternativa: más corta',
       alternativeDifferent: 'Alternativa: otro enfoque',
@@ -646,6 +666,7 @@ export const es: Translations = {
     showMore: 'Ver más',
     showLess: 'Ver menos',
     previous: 'Anterior',
+    swapExercise: 'Cambiar ejercicio',
     noSession: 'No hay sesión activa.',
     goToday: 'Ir a Hoy',
     completed: 'Sesión completada',
@@ -673,6 +694,9 @@ export const es: Translations = {
     results: '{{count}} ejercicios',
     empty: 'Ningún ejercicio coincide con los filtros.',
     filters: {
+      favorites: 'Solo favoritos',
+      bodyMap: 'Elegir zona en el mapa corporal',
+      myEquipment: 'Solo mi material',
       region: 'Región',
       method: 'Método',
       equipment: 'Equipo',
@@ -739,13 +763,27 @@ export const es: Translations = {
     mine: 'Mis rutinas',
     templates: 'Plantillas',
     emptyMine: 'Todavía no tienes rutinas propias.',
+    search: 'Buscar rutina',
+    kindFilter: 'Tipo de rutina',
+    allKinds: 'Todos los tipos',
+    noMatches: 'No hay rutinas que coincidan con el filtro.',
     minutes: '~{{count}} min',
     notFound: 'Rutina no encontrada.',
     execute: 'Empezar sesión',
+    adapt: 'Adaptar esta rutina',
+    usePrescribedRest: 'Usar los descansos de la rutina',
     edit: 'Editar',
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminación',
     items: 'Elementos',
+    detail: {
+      summary: 'Resumen',
+      goal: 'Objetivo',
+      level: 'Nivel',
+      equipment: 'Material',
+      safety: 'Seguridad',
+      evidence: 'Evidencia',
+    },
   },
   builder: {
     title: 'Nueva rutina',
@@ -764,8 +802,12 @@ export const es: Translations = {
     sets: 'Series',
     value: 'Valor',
     unit: 'Unidad',
+    rest: 'Descanso (s)',
+    tempo: 'Tempo',
     perSide: 'Por lado',
     estimated: 'Estimado: {{count}} min',
+    previewTitle: 'Vista previa',
+    previewHint: 'Así se verá la sesión en el reproductor.',
     errors: 'Hacen falta un nombre y al menos un ejercicio.',
   },
   programs: {
@@ -1025,8 +1067,12 @@ export const es: Translations = {
     voice: 'Voz',
     setRest: 'Descanso entre series',
     weeklyGoal: 'Objetivo semanal',
+    weeklyGoalKind: 'Tipo de objetivo semanal',
+    weeklyGoalTarget: 'Cantidad del objetivo semanal',
     weeklyGoalHelp: 'Sesiones o minutos por semana; flexible y sin castigos.',
     quietHours: 'Horas de silencio',
+    quietStart: 'Hora de inicio del silencio',
+    quietEnd: 'Hora de fin del silencio',
     quietHoursHelp: 'No se envían recordatorios en esta franja.',
     reducedMotion: 'Reducir movimiento',
     analytics: 'Analítica local',

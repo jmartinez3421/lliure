@@ -30,6 +30,8 @@ type RecommendationViewProps = {
   onRecalculate?: () => void
   /** Cambios respecto al cálculo anterior (se muestran bajo demanda). */
   changes?: RecommendationChange
+  /** Variante del CTA de inicio; permite una sola acción primaria en Hoy. */
+  startVariant?: 'primary' | 'secondary'
 }
 
 export function RecommendationView({
@@ -39,6 +41,7 @@ export function RecommendationView({
   onAdjust,
   onRecalculate,
   changes,
+  startVariant = 'primary',
 }: RecommendationViewProps) {
   const { t, i18n } = useTranslation()
   const track = useAnalytics()
@@ -94,7 +97,11 @@ export function RecommendationView({
       {primary ? (
         <Card className="bg-gradient-surface">
           <Card.Header>
-            <SectionTitle>{t(primary.titleKey)}</SectionTitle>
+            <SectionTitle>
+              {primary.title
+                ? localize(primary.title, locale)
+                : t(primary.titleKey)}
+            </SectionTitle>
             <Card.Description>
               {t('recommendation.minutes', {
                 count: primary.estimatedMinutes,
@@ -189,7 +196,7 @@ export function RecommendationView({
 
             {onStart ? (
               <Button
-                variant="primary"
+                variant={startVariant}
                 className="mt-1"
                 onPress={() => onStart(primary)}
               >
@@ -326,7 +333,9 @@ export function RecommendationView({
             >
               <div className="min-w-0">
                 <p className="truncate text-sm text-foreground">
-                  {t(alternative.titleKey)}
+                  {alternative.title
+                    ? localize(alternative.title, locale)
+                    : t(alternative.titleKey)}
                 </p>
                 <span className="text-xs text-muted">
                   {t('recommendation.minutes', {

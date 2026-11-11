@@ -23,6 +23,12 @@ export const neckExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['neck-isometric-four-way', 'cervical-rotation'],
+    capacities: ['neck-control'],
+    actions: [],
+    phases: ['activate'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate o túmbate con la mirada al frente.',
@@ -88,7 +94,17 @@ export const neckExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/neck.svg',
+        alt: {
+          es: 'Cuello: gira la cabeza suavemente sin forzar.',
+          ca: 'Coll: gira el cap suaument sense forçar.',
+          en: 'Neck: turn the head gently without forcing.',
+        },
+      },
+    ],
   },
   {
     id: 'cervical-rotation',
@@ -112,6 +128,12 @@ export const neckExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-combat', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['hip-90-90-switch', 'cat-camel'],
+    capacities: ['neck-control'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate con el tronco alto y los hombros relajados.',
@@ -163,7 +185,17 @@ export const neckExercises: Exercise[] = [
       targetRpe: [1, 3],
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/neck.svg',
+        alt: {
+          es: 'Cuello: gira la cabeza suavemente sin forzar.',
+          ca: 'Coll: gira el cap suaument sense forçar.',
+          en: 'Neck: turn the head gently without forcing.',
+        },
+      },
+    ],
   },
   {
     id: 'upper-trap-stretch',
@@ -187,6 +219,12 @@ export const neckExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'post-workout', 'dedicated'],
     equipment: ['chair'],
+    alternatives: ['chin-tuck', 'cervical-rotation'],
+    capacities: ['neck-control'],
+    actions: [],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate con el tronco alto y una mano bajo el glúteo o el asiento.',
@@ -215,7 +253,7 @@ export const neckExercises: Exercise[] = [
       en: ['Pulling the head hard.', 'Lifting the opposite shoulder.'],
     },
     regressions: ['chin-tuck'],
-    progressions: [],
+    progressions: ['band-external-rotation'],
     stopSignals: {
       es: ['Mareo, hormigueo o dolor irradiado al brazo.'],
       ca: ['Mareig, formigueig o dolor irradiat al braç.'],
@@ -231,6 +269,16 @@ export const neckExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/neck.svg',
+        alt: {
+          es: 'Cuello: gira la cabeza suavemente sin forzar.',
+          ca: 'Coll: gira el cap suaument sense forçar.',
+          en: 'Neck: turn the head gently without forcing.',
+        },
+      },
+    ],
   },
 ]

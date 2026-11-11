@@ -23,6 +23,12 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'night', 'pre-combat'],
     equipment: ['none'],
+    alternatives: ['thoracic-rotation-quadruped', 'thoracic-windmill'],
+    capacities: ['thoracic-rotation'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate de lado con las rodillas flexionadas y los brazos juntos.',
@@ -79,7 +85,17 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
   {
     id: 'thoracic-rotation-quadruped',
@@ -103,6 +119,12 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['none'],
+    alternatives: ['open-book', 'thoracic-windmill'],
+    capacities: ['thoracic-rotation', 'scapular-control'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'En cuadrupedia, lleva un brazo por debajo del cuerpo.',
@@ -130,7 +152,7 @@ export const thoracicExercises: Exercise[] = [
       ca: ['Moure el maluc en excés.', 'Anar de pressa sense control.'],
       en: ['Over-moving the hips.', 'Rushing without control.'],
     },
-    regressions: [],
+    regressions: ['open-book', 'thoracic-windmill'],
     progressions: ['bench-thoracic-extension'],
     stopSignals: {
       es: ['Dolor en la columna o el hombro.'],
@@ -159,7 +181,17 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
   {
     id: 'bench-thoracic-extension',
@@ -183,6 +215,12 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing'],
     timing: ['dedicated', 'pre-crossfit'],
     equipment: ['bench'],
+    alternatives: ['wall-thoracic-extension', 'cat-camel'],
+    capacities: ['thoracic-extension', 'spinal-extension'],
+    actions: ['overhead'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya la parte media de la espalda sobre el banco con las manos detrás de la cabeza.',
@@ -210,8 +248,8 @@ export const thoracicExercises: Exercise[] = [
       ca: ['Arquejar tota la columna.', 'Forçar el coll.'],
       en: ['Arching the whole spine.', 'Forcing the neck.'],
     },
-    regressions: [],
-    progressions: [],
+    regressions: ['cat-camel', 'thoracic-rotation-quadruped'],
+    progressions: ['overhead-carry'],
     stopSignals: {
       es: ['Dolor en la columna o mareo.'],
       ca: ['Dolor a la columna o mareig.'],
@@ -239,7 +277,17 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
   },
   {
     id: 'cat-camel',
@@ -260,9 +308,15 @@ export const thoracicExercises: Exercise[] = [
     movements: ['rotation'],
     methods: ['dynamic'],
     goals: ['general-mobility', 'thoracic-extension'],
-    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking', 'other'],
     timing: ['morning', 'dedicated', 'post-workout'],
     equipment: ['none'],
+    alternatives: ['segmental-roll-down', 'shadow-swing-progression'],
+    capacities: ['spinal-flexion', 'spinal-extension', 'thoracic-extension'],
+    actions: [],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'A cuatro patas, alterna redondear y arquear la columna.',
@@ -308,7 +362,17 @@ export const thoracicExercises: Exercise[] = [
       targetRpe: [1, 3],
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
   {
     id: 'thoracic-windmill',
@@ -332,6 +396,12 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['open-book', 'thoracic-rotation-quadruped'],
+    capacities: ['thoracic-rotation', 'shoulder-flexion'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate de lado con las rodillas y caderas a 90°.',
@@ -377,7 +447,17 @@ export const thoracicExercises: Exercise[] = [
       targetRpe: [2, 3],
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'foam-roller-thoracic',
@@ -401,6 +481,12 @@ export const thoracicExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'dedicated'],
     equipment: ['foam-roller'],
+    alternatives: ['wall-thoracic-extension', 'bench-thoracic-extension'],
+    capacities: ['thoracic-extension', 'spinal-extension'],
+    actions: ['overhead'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Coloca el rulo a la altura de los omóplatos.',
@@ -429,7 +515,7 @@ export const thoracicExercises: Exercise[] = [
       en: ['Arching the low back.', 'Rolling fast without control.'],
     },
     regressions: ['bench-thoracic-extension'],
-    progressions: [],
+    progressions: ['wall-thoracic-extension'],
     stopSignals: {
       es: ['Dolor agudo en la columna o mareo.'],
       ca: ['Dolor agut a la columna o mareig.'],
@@ -445,6 +531,16 @@ export const thoracicExercises: Exercise[] = [
       restSeconds: 20,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
 ]

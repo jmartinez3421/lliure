@@ -9,6 +9,7 @@ import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
 import type { ProgramEnrollment } from '@/domain/program/types'
 import type { UserProfile } from '@/domain/profile/types'
+import type { PersistedPlayer } from '@/domain/session/player'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
 
@@ -39,11 +40,15 @@ afterEach(async () => {
   await Promise.all(databases.splice(0).map((db) => db.delete()))
 })
 
-async function renderToday(enrollment?: ProgramEnrollment) {
+async function renderToday(
+  enrollment?: ProgramEnrollment,
+  activeSession?: PersistedPlayer,
+) {
   await i18n.changeLanguage('es')
   const repositories = makeRepositories()
   await repositories.profile.save(profile)
   if (enrollment) await repositories.program.save(enrollment)
+  if (activeSession) await repositories.activeSession.save(activeSession)
   const router = createMemoryRouter(routes, { initialEntries: ['/today'] })
   render(
     <AppProviders repositories={repositories}>
@@ -128,6 +133,34 @@ describe('today check-in', () => {
     ).toBeInTheDocument()
   })
 
+  it('starts with a compact check-in and reveals details on demand', async () => {
+    await renderToday()
+    await screen.findByText('Check-in rápido')
+    expect(screen.queryByText('Zonas con dolor')).not.toBeInTheDocument()
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Más detalles (opcional)' }),
+    )
+    expect(await screen.findByText('Zonas con dolor')).toBeInTheDocument()
+  })
+
+  it('lets you adjust duration and focus without editing the full check-in', async () => {
+    await renderToday()
+    expect(
+      await screen.findByText('Ajustar la recomendación'),
+    ).toBeInTheDocument()
+
+    const tenMinutes = screen.getByRole('button', { name: '10 min' })
+    await userEvent.click(tenMinutes)
+    expect(tenMinutes).toHaveAttribute('aria-pressed', 'true')
+
+    const mobility = screen.getByRole('button', {
+      name: 'Movilidad general',
+    })
+    await userEvent.click(mobility)
+    expect(mobility).toHaveAttribute('aria-pressed', 'true')
+  })
+
   it('opens the exercise instructions from the routine summary', async () => {
     await renderToday()
     await screen.findByText('Check-in rápido')
@@ -163,6 +196,40 @@ describe('today check-in', () => {
       screen.getByRole('button', { name: 'Sí, recalcular' }),
     )
     expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
+  })
+})
+
+describe('today active session', () => {
+  it('offers to resume a persisted session', async () => {
+    await renderToday(undefined, {
+      plan: {
+        sessionId: 'active-1',
+        items: [
+          {
+            kind: 'exercise',
+            exerciseId: 'cat-camel',
+            prescription: {
+              mode: 'reps',
+              sets: 1,
+              value: 6,
+              unit: 'reps',
+              perSide: false,
+            },
+          },
+        ],
+      },
+      status: 'paused',
+      stepIndex: 0,
+      remainingMs: 5_000,
+      savedAtMs: 0,
+    })
+
+    expect(
+      await screen.findByText('Tienes una sesión en curso'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Continuar sesión' }),
+    ).toBeInTheDocument()
   })
 })
 

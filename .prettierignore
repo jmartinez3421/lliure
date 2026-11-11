@@ -7,3 +7,4 @@ ios
 .codegraph
 bun.lock
 *.md
+opencode.jsonc

@@ -1,6 +1,7 @@
 import { Button, Card } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 import { ProgressRing } from '@/components/charts/ProgressRing'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { programs, routines } from '@/content'
@@ -145,10 +146,11 @@ export function ProgramsPage() {
 
   return (
     <section className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-2xl font-semibold">{t('pages.programs.title')}</h1>
-        <p className="text-sm text-muted">{t('pages.programs.subtitle')}</p>
-      </div>
+      <PageHeader
+        title={t('pages.programs.title')}
+        description={t('pages.programs.subtitle')}
+        backTo="/routines"
+      />
 
       {enrollment && enrolledProgram ? (
         <ActiveProgramCard

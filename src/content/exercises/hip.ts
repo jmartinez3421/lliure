@@ -23,6 +23,12 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['none'],
+    alternatives: ['hip-airplane', 'deep-squat-pry'],
+    capacities: ['hip-rotation', 'hip-flexion'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate con una pierna delante a 90° y la otra al lado a 90°.',
@@ -50,7 +56,7 @@ export const hipExercises: Exercise[] = [
       ca: ['Impulsar-se amb les mans.', "Col·lapsar l'esquena."],
       en: ['Pushing off with the hands.', 'Collapsing the back.'],
     },
-    regressions: [],
+    regressions: ['adductor-rock-back'],
     progressions: ['hip-90-90-lift-off'],
     stopSignals: {
       es: ['Pinzamiento doloroso en la cadera.'],
@@ -79,7 +85,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
   },
   {
     id: 'hip-90-90-lift-off',
@@ -103,6 +119,15 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['dedicated'],
     equipment: ['none'],
+    alternatives: [
+      'half-kneeling-hip-flexor-glute-squeeze',
+      'split-squat-isometric',
+    ],
+    capacities: ['hip-rotation', 'end-range-strength', 'lumbo-pelvic-control'],
+    actions: ['rotation'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Desde la posición 90/90, levanta la rodilla del suelo unos centímetros.',
@@ -134,7 +159,7 @@ export const hipExercises: Exercise[] = [
       ],
     },
     regressions: ['hip-90-90-switch'],
-    progressions: [],
+    progressions: ['copenhagen-adduction-long-lever'],
     stopSignals: {
       es: ['Pinzamiento o dolor agudo en la cadera.'],
       ca: ['Impingement o dolor agut al maluc.'],
@@ -162,7 +187,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
   },
   {
     id: 'adductor-rock-back',
@@ -186,6 +221,12 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-combat', 'pre-crossfit'],
     equipment: ['none'],
+    alternatives: ['lateral-lunge-shift', 'shadow-kick-progression'],
+    capacities: ['adductor-length', 'hip-rotation'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'En cuadrupedia, extiende una pierna hacia el lado con la rodilla estirada.',
@@ -242,7 +283,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
   },
   {
     id: 'cossack-squat',
@@ -263,9 +314,26 @@ export const hipExercises: Exercise[] = [
     movements: ['squat'],
     methods: ['loaded-rom'],
     goals: ['adductor-length', 'end-range-strength'],
-    sports: ['crossfit', 'kickboxing', 'mma'],
+    sports: [
+      'crossfit',
+      'kickboxing',
+      'mma',
+      'strength-training',
+      'powerlifting',
+      'wrestling',
+    ],
     timing: ['dedicated', 'pre-crossfit'],
     equipment: ['none'],
+    alternatives: ['single-leg-rdl-reach', 'lateral-lunge-shift'],
+    capacities: [
+      'adductor-length',
+      'knee-alignment',
+      'foot-ankle-dorsiflexion',
+    ],
+    actions: ['squat'],
+    phases: ['main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'Separa mucho los pies y desplaza el peso hacia un lado.',
@@ -293,7 +361,18 @@ export const hipExercises: Exercise[] = [
       ca: ['Col·lapsar el genoll cap endins.', 'Aixecar el taló.'],
       en: ['Letting the knee cave in.', 'Lifting the heel.'],
     },
-    regressions: ['adductor-rock-back'],
+    regressions: [
+      'adductor-rock-back',
+      'adductor-sumo-stretch',
+      'tibialis-raises',
+      'short-foot-hold',
+      'toe-yoga',
+      'controlled-calf-raise',
+      'lateral-lunge-shift',
+      'glute-bridge-march',
+      'side-lying-hip-abduction',
+      'heel-walk',
+    ],
     progressions: [],
     stopSignals: {
       es: ['Dolor agudo en rodilla o aductor.'],
@@ -310,7 +389,7 @@ export const hipExercises: Exercise[] = [
       restSeconds: 45,
       targetRpe: [4, 7],
     },
-    evidence: [{ level: 'moderate' }],
+    evidence: [{ level: 'moderate', sourceId: 'S9' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=gfod3jiMgl4&vl=es',
@@ -322,7 +401,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
   },
   {
     id: 'couch-stretch',
@@ -346,6 +435,12 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['wall'],
+    alternatives: ['piriformis-stretch', 'hamstring-hinge-stretch'],
+    capacities: ['hip-flexion', 'adductor-length'],
+    actions: ['squat'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya el pie de atrás con el empeine en el suelo cerca de una pared.',
@@ -373,8 +468,8 @@ export const hipExercises: Exercise[] = [
       ca: ['Arquejar la lumbar.', 'Buscar dolor al genoll.'],
       en: ['Arching the low back.', 'Chasing knee pain.'],
     },
-    regressions: [],
-    progressions: [],
+    regressions: ['adductor-sumo-stretch'],
+    progressions: ['hip-airplane'],
     stopSignals: {
       es: ['Dolor en la rodilla o en la parte baja de la espalda.'],
       ca: ["Dolor al genoll o a la part baixa de l'esquena."],
@@ -402,7 +497,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
   },
   {
     id: 'hip-airplane',
@@ -423,9 +528,15 @@ export const hipExercises: Exercise[] = [
     movements: ['rotation', 'anti-rotation'],
     methods: ['dynamic'],
     goals: ['hip-rotation', 'knee-control'],
-    sports: ['crossfit', 'kickboxing', 'mma'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'triathlon'],
     timing: ['pre-combat', 'pre-crossfit'],
     equipment: ['none'],
+    alternatives: ['hip-90-90-switch', 'single-leg-balance-reach'],
+    capacities: ['hip-rotation', 'unilateral-balance', 'lumbo-pelvic-control'],
+    actions: ['balance'],
+    phases: ['activate', 'main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'Apóyate en una pierna con la cadera en bisagra.',
@@ -456,7 +567,15 @@ export const hipExercises: Exercise[] = [
       ca: ['Girar tot el cos.', "Perdre l'equilibri per anar de pressa."],
       en: ['Rotating the whole body.', 'Losing balance by rushing.'],
     },
-    regressions: [],
+    regressions: [
+      'deep-squat-pry',
+      'couch-stretch',
+      'ninety-ninety-hip-switch',
+      'hip-cars',
+      'half-kneeling-hip-flexor-glute-squeeze',
+      'dynamic-hamstring-sweep',
+      'practice-swing-progression',
+    ],
     progressions: [],
     stopSignals: {
       es: ['Dolor agudo en rodilla o cadera.'],
@@ -485,7 +604,17 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/balance.svg',
+        alt: {
+          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
+          ca: 'Equilibri: mantén el suport a una cama amb control.',
+          en: 'Balance: stay on one leg with control.',
+        },
+      },
+    ],
   },
   {
     id: 'piriformis-stretch',
@@ -509,6 +638,12 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['post-workout', 'dedicated', 'night'],
     equipment: ['none'],
+    alternatives: ['hamstring-hinge-stretch', 'adductor-sumo-stretch'],
+    capacities: ['hip-rotation'],
+    actions: ['rotation'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate boca arriba con las rodillas flexionadas.',
@@ -537,7 +672,7 @@ export const hipExercises: Exercise[] = [
       en: ['Pulling hard.', 'Lifting the head off the floor.'],
     },
     regressions: ['hip-90-90-switch'],
-    progressions: [],
+    progressions: ['half-kneeling-hip-flexor-glute-squeeze'],
     stopSignals: {
       es: ['Pinzamiento o dolor en la cadera.'],
       ca: ['Pinçament o dolor al maluc.'],
@@ -553,7 +688,17 @@ export const hipExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
   },
   {
     id: 'hamstring-hinge-stretch',
@@ -577,6 +722,12 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['post-workout', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['piriformis-stretch', 'assisted-deep-squat-hold'],
+    capacities: ['hamstring-length', 'hip-extension'],
+    actions: ['hinge'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'De pie con un pie algo adelantado y la rodilla casi recta.',
@@ -605,7 +756,7 @@ export const hipExercises: Exercise[] = [
       en: ['Rounding the back.', 'Locking the knee hard.'],
     },
     regressions: ['couch-stretch'],
-    progressions: [],
+    progressions: ['half-kneeling-hip-flexor-glute-squeeze'],
     stopSignals: {
       es: ['Dolor agudo detrás del muslo o en la lumbar.'],
       ca: ['Dolor agut darrere de la cuixa o a la lumbar.'],
@@ -621,7 +772,17 @@ export const hipExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
   },
   {
     id: 'adductor-sumo-stretch',
@@ -645,6 +806,12 @@ export const hipExercises: Exercise[] = [
     sports: ['kickboxing', 'mma', 'crossfit'],
     timing: ['post-workout', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['piriformis-stretch', 'assisted-deep-squat-hold'],
+    capacities: ['adductor-length', 'hip-rotation'],
+    actions: ['squat'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'De pie con los pies anchos y las puntas ligeramente hacia fuera.',
@@ -689,6 +856,16 @@ export const hipExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
   },
 ]

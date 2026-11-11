@@ -309,15 +309,16 @@ describe('recommendation golden cases', () => {
   > = {
     'crossfit-neutral': {
       status: 'ready',
+      // El backfill de `phases` (Iteración 1) coloca raise/mobilise al inicio.
       primary: [
+        'cat-camel',
+        'seated-thoracic-rotation',
         'segmental-roll-down',
         'bird-dog-reach',
         'dead-bug-breathing',
         'shadow-swing-progression',
-        'cat-camel',
         'cross-body-posterior-shoulder-stretch',
-        'ankle-circle',
-        'assisted-deep-squat-hold',
+        'side-lying-breathing',
       ],
       reasons: [
         'recommendation.reason.green',
@@ -340,12 +341,13 @@ describe('recommendation golden cases', () => {
     },
     'hiking-doms-calf': {
       status: 'ready',
+      // `ankle-circle` declara `raise`/`mobilise`; el resto mantiene su orden.
       primary: [
+        'ankle-circle',
         'deep-squat-pry',
         'bent-knee-soleus-mobilization',
         'toe-yoga',
         'change-of-direction-brake-step',
-        'ankle-circle',
         'assisted-deep-squat-hold',
         'cossack-squat',
       ],

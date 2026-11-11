@@ -2,9 +2,9 @@
 
 > Generado automáticamente desde `src/content` con `bun run content:docs`. No editar a mano.
 
-Contenido v1.3.0 (2026-10-10).
+Contenido v1.5.0 (2026-11-11).
 
-## Ejercicios (94)
+## Ejercicios (118)
 
 | id | nombre (es) | regiones | métodos | dosis | duplicado de |
 | --- | --- | --- | --- | --- | --- |
@@ -102,8 +102,32 @@ Contenido v1.3.0 (2026-10-10).
 | `shadow-swing-progression` | Progresión de swing en sombra | shoulder-scapula, thoracic-spine | dynamic | 3 × 6 reps por lado, descanso 30s |  |
 | `shadow-kick-progression` | Progresión de patada en sombra | hip-adductors, ankle-foot | dynamic | 3 × 6 reps por lado, descanso 30s |  |
 | `practice-swing-progression` | Progresión de swing específico | thoracic-spine, hip-adductors, shoulder-scapula | dynamic | 3 × 8 reps, descanso 30s |  |
+| `nordic-hamstring-curl-assisted` | Curl nórdico asistido | knee, hip-adductors | eccentric | 3 × 5 reps, descanso 60s |  |
+| `copenhagen-adduction-long-lever` | Copenhagen pierna larga | hip-adductors | isometric, loaded-rom | 2 × 18 seconds por lado, descanso 40s |  |
+| `single-leg-balance-y-reach` | Equilibrio a una pierna con alcance en Y | ankle-foot, knee | dynamic | 2 × 5 reps por lado, descanso 30s |  |
+| `ankle-eversion-isometric` | Isométrico de eversión de tobillo | ankle-foot | isometric | 3 × 25 seconds por lado, descanso 20s |  |
+| `prone-external-rotation` | Rotación externa en prono | shoulder-scapula | loaded-rom | 3 × 10 reps por lado, descanso 30s |  |
+| `band-face-pull` | Face pull con banda | shoulder-scapula, thoracic-spine | loaded-rom | 3 × 12 reps, descanso 30s |  |
+| `wall-angel` | Ángel en pared | shoulder-scapula, thoracic-spine | dynamic | 2 × 8 reps, descanso 20s |  |
+| `deep-neck-flexor-hold` | Sostén de flexores profundos del cuello | neck | isometric | 3 × 15 seconds, descanso 20s |  |
+| `seated-thoracic-rotation` | Rotación torácica sentado | thoracic-spine | dynamic | 2 × 8 reps por lado, descanso 15s |  |
+| `90-90-breathing` | Respiración 90/90 | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
+| `single-leg-hamstring-bridge` | Puente de isquios a una pierna | knee, hip-adductors | eccentric, loaded-rom | 3 × 6 reps por lado, descanso 30s |  |
+| `adductor-squeeze-isometric` | Squeeze de aductores | hip-adductors | isometric | 3 × 25 seconds, descanso 30s |  |
+| `lateral-band-walk` | Paseo lateral con banda | hip-adductors, knee | loaded-rom | 3 × 10 reps, descanso 30s |  |
+| `side-lying-hip-abduction` | Abducción de cadera tumbado | hip-adductors | loaded-rom | 3 × 12 reps por lado, descanso 30s |  |
+| `spanish-squat-isometric` | Sentadilla española isométrica | knee | isometric | 3 × 35 seconds, descanso 45s |  |
+| `serratus-press-up` | Press-up de serrato | shoulder-scapula, thoracic-spine | loaded-rom | 3 × 8 reps, descanso 30s |  |
+| `eccentric-wrist-extension` | Extensión excéntrica de muñeca | wrist-elbow | eccentric | 3 × 10 reps por lado, descanso 30s |  |
+| `grip-carry` | Paseo de agarre | wrist-elbow, full-body | loaded-rom | 3 × 25 seconds por lado, descanso 45s |  |
+| `finger-extension-band` | Extensión de dedos con banda | wrist-elbow | loaded-rom | 2 × 12 reps por lado, descanso 20s |  |
+| `farmer-carry` | Paseo del granjero | full-body, wrist-elbow | loaded-rom | 3 × 35 seconds, descanso 45s |  |
+| `side-lying-breathing` | Respiración tumbado de lado | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
+| `lateral-shuffle-brake` | Desplazamiento lateral con frenado | knee, ankle-foot | dynamic | 3 × 5 reps, descanso 45s |  |
+| `levator-scapulae-stretch` | Estiramiento del elevador de la escápula | neck | static | 2 × 30 seconds por lado, descanso 15s |  |
+| `heel-walk` | Caminata de talones | ankle-foot | loaded-rom | 3 × 20 reps, descanso 30s |  |
 
-## Rutinas (40)
+## Rutinas (45)
 
 | id | nombre (es) | tipo | min | items |
 | --- | --- | --- | --- | --- |
@@ -147,6 +171,11 @@ Contenido v1.3.0 (2026-10-10).
 | `post-hiking` | Recuperación de montaña | post-workout | 12 | 5 |
 | `pre-gymnastics` | Pre-gimnasia / calistenia | pre-workout | 12 | 6 |
 | `pre-ski` | Pre-esquí / snowboard | pre-workout | 12 | 5 |
+| `posterior-chain-resilience-20` | Cadena posterior resiliente | focus | 20 | 5 |
+| `overhead-neck-reset-10` | Hombro overhead y cuello | focus | 10 | 6 |
+| `hip-knee-control-25` | Cadera y rodilla con control | focus | 26 | 6 |
+| `daily-essentials-15` | Esenciales diarios | focus | 15 | 6 |
+| `wrist-grip-20` | Muñeca y agarre | focus | 21 | 5 |
 
 ## Evaluaciones (11)
 
@@ -164,7 +193,7 @@ Contenido v1.3.0 (2026-10-10).
 | `single-leg-balance` | Equilibrio a una pierna | seconds | both |
 | `adductor-squeeze` | Squeeze de aductores | score | none |
 
-## Programas (5)
+## Programas (8)
 
 | id | nombre (es) | semanas | sesiones/semana | bloques |
 | --- | --- | --- | --- | --- |
@@ -173,18 +202,21 @@ Contenido v1.3.0 (2026-10-10).
 | `program-hip-rotation` | Cadera y rotación | 6 | 3 | 2 |
 | `program-morning-sleep` | Mañana y antes de dormir | 4 | 4 | 1 |
 | `program-travel` | Viaje sin material | 4 | 3 | 1 |
+| `program-posterior-chain` | Cadena posterior y control | 6 | 3 | 2 |
+| `program-overhead-neck` | Overhead y cuello | 6 | 3 | 2 |
+| `program-racket-rotation` | Raqueta: hombro y rotación | 6 | 3 | 2 |
 
 ## Cobertura de metadatos (ejercicios)
 
-- regiones: 94/94
-- métodos: 94/94
-- objetivos: 94/94
-- capacidades: 54/94
-- acciones: 54/94
-- fases: 54/94
-- complejidad: 34/94
-- impacto: 9/94
-- alternativas: 0/94
-- media: 0/94
-- evidencia: 94/94
-- duplicados documentados: 6/94
+- regiones: 118/118
+- métodos: 118/118
+- objetivos: 118/118
+- capacidades: 118/118
+- acciones: 113/118
+- fases: 118/118
+- complejidad: 118/118
+- impacto: 118/118
+- alternativas: 118/118
+- media: 118/118
+- evidencia: 118/118
+- duplicados documentados: 6/118

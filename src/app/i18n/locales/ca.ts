@@ -15,6 +15,7 @@ export const ca: Translations = {
     breathing: 'Respirar',
     progress: 'Progrés',
     profile: 'Perfil',
+    back: 'Tornar',
   },
   actions: {
     close: 'Tanca',
@@ -150,6 +151,16 @@ export const ca: Translations = {
     },
   },
   today: {
+    adjust: {
+      title: 'Ajustar la recomanació',
+      minutes: '{{count}} min',
+    },
+    resume: {
+      title: 'Tens una sessió en curs',
+      body: 'Pots continuar on ho vas deixar o descartar-la.',
+      resume: 'Continuar sessió',
+      discard: 'Descartar',
+    },
     noProfile: {
       body: 'Configura el teu perfil per obtenir un pla de partida.',
     },
@@ -183,6 +194,7 @@ export const ca: Translations = {
       title: "Pla d'avui",
       empty: 'Sense sessions planificades per a avui.',
       rest: 'Dia de descans',
+      routines: '{{count}} rutina(es) prevista(es)',
     },
     program: {
       manage: 'Veure programa',
@@ -190,6 +202,9 @@ export const ca: Translations = {
     quick: {
       title: 'Rutines ràpides',
       body: 'Sessions curtes per començar ara.',
+      five: '5 minuts',
+      breathe: 'Respirar',
+      progress: 'Progrés',
     },
     checkIn: {
       title: "Check-in d'avui",
@@ -451,6 +466,10 @@ export const ca: Translations = {
     breaths: 'respiracions',
     meters: 'm',
   },
+  prescription: {
+    tempo: 'Tempo',
+    rpe: 'RPE {{min}}–{{max}}',
+  },
   checkIn: {
     title: 'Check-in ràpid',
     help: 'Menys de 20 segons.',
@@ -611,6 +630,7 @@ export const ca: Translations = {
     },
     routine: {
       primary: 'Rutina principal',
+      curated: 'Rutina de la biblioteca',
       alternative: 'Una altra opció',
       alternativeShorter: 'Alternativa: més curta',
       alternativeDifferent: 'Alternativa: altre enfocament',
@@ -646,6 +666,7 @@ export const ca: Translations = {
     showMore: 'Veure més',
     showLess: 'Veure menys',
     previous: 'Anterior',
+    swapExercise: 'Canviar exercici',
     noSession: 'No hi ha cap sessió activa.',
     goToday: 'Ves a Avui',
     completed: 'Sessió completada',
@@ -673,6 +694,9 @@ export const ca: Translations = {
     results: '{{count}} exercicis',
     empty: 'Cap exercici coincideix amb els filtres.',
     filters: {
+      favorites: 'Només preferits',
+      bodyMap: 'Triar zona al mapa corporal',
+      myEquipment: 'Només el meu material',
       region: 'Regió',
       method: 'Mètode',
       equipment: 'Equip',
@@ -739,13 +763,27 @@ export const ca: Translations = {
     mine: 'Les meves rutines',
     templates: 'Plantilles',
     emptyMine: 'Encara no tens rutines pròpies.',
+    search: 'Cercar rutina',
+    kindFilter: 'Tipus de rutina',
+    allKinds: 'Tots els tipus',
+    noMatches: 'No hi ha rutines que coincideixin amb el filtre.',
     minutes: '~{{count}} min',
     notFound: 'Rutina no trobada.',
     execute: 'Comença la sessió',
+    adapt: 'Adaptar aquesta rutina',
+    usePrescribedRest: 'Usar els descansos de la rutina',
     edit: 'Editar',
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminació',
     items: 'Elements',
+    detail: {
+      summary: 'Resum',
+      goal: 'Objectiu',
+      level: 'Nivell',
+      equipment: 'Material',
+      safety: 'Seguretat',
+      evidence: 'Evidència',
+    },
   },
   builder: {
     title: 'Nova rutina',
@@ -764,8 +802,12 @@ export const ca: Translations = {
     sets: 'Sèries',
     value: 'Valor',
     unit: 'Unitat',
+    rest: 'Descans (s)',
+    tempo: 'Tempo',
     perSide: 'Per costat',
     estimated: 'Estimat: {{count}} min',
+    previewTitle: 'Vista prèvia',
+    previewHint: 'Així es veurà la sessió al reproductor.',
     errors: 'Cal un nom i almenys un exercici.',
   },
   programs: {
@@ -1023,8 +1065,12 @@ export const ca: Translations = {
     voice: 'Veu',
     setRest: 'Descans entre sèries',
     weeklyGoal: 'Objectiu setmanal',
+    weeklyGoalKind: 'Tipus d’objectiu setmanal',
+    weeklyGoalTarget: 'Quantitat de l’objectiu setmanal',
     weeklyGoalHelp: 'Sessions o minuts per setmana; flexible i sense càstigs.',
     quietHours: 'Hores de silenci',
+    quietStart: 'Hora d’inici del silenci',
+    quietEnd: 'Hora de fi del silenci',
     quietHoursHelp: 'No s’envien recordatoris en aquesta franja.',
     reducedMotion: 'Reduir moviment',
     analytics: 'Analítica local',

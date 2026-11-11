@@ -1,6 +1,8 @@
 import type { Exercise } from '../../domain/exercise/types'
+import { advancedExercises } from './advanced-exercises'
 import { ankleExercises } from './ankle'
 import { breathingExercises } from './breathing'
+import { evidenceBasedExercises } from './evidence-based'
 import { hipExercises } from './hip'
 import { kneeExercises } from './knee'
 import { multisportAnkleExercises } from './multisport-ankle'
@@ -10,6 +12,7 @@ import { multisportShoulderExercises } from './multisport-shoulder'
 import { multisportSpineExercises } from './multisport-spine'
 import { multisportWristExercises } from './multisport-wrist'
 import { neckExercises } from './neck'
+import { p2Exercises } from './p2-exercises'
 import { shoulderExercises } from './shoulder'
 import { thoracicExercises } from './thoracic'
 import { wristExercises } from './wrist'
@@ -29,6 +32,9 @@ export const exercises: Exercise[] = [
   ...multisportShoulderExercises,
   ...multisportWristExercises,
   ...multisportDynamicExercises,
+  ...evidenceBasedExercises,
+  ...advancedExercises,
+  ...p2Exercises,
 ]
 
 export const exercisesById: Map<string, Exercise> = new Map(

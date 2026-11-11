@@ -1,17 +1,23 @@
 import { Button, Card } from '@heroui/react'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { exercisesById, routines } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
+import {
+  groupRoutineByPhase,
+  routineGoalFor,
+  routineLevelFor,
+} from '@/domain/routine/structure'
 import type { SupportedLocale } from '@/domain/shared/locales'
-import { localize } from '@/domain/shared/localized'
+import { localize, localizeList } from '@/domain/shared/localized'
 import { useFavorites } from '@/hooks/useFavorites'
 import { formatPrescription } from '@/lib/prescription'
 
@@ -29,6 +35,7 @@ export function RoutineDetailPage() {
   const [loaded, setLoaded] = useState(!needsLoad)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [openExerciseId, setOpenExerciseId] = useState<string | null>(null)
+  const [usePrescribedRest, setUsePrescribedRest] = useState(false)
 
   useEffect(() => {
     if (!needsLoad || !repositories || !id) return
@@ -61,6 +68,15 @@ export function RoutineDetailPage() {
   const regions = template?.regions ?? []
   const routineId = custom?.id ?? template?.id ?? ''
 
+  if (template?.deprecated && template.replacedBy) {
+    const replacement = routines.find(
+      (routine) => routine.id === template.replacedBy,
+    )
+    if (replacement) {
+      return <Navigate to={`/routines/${replacement.id}`} replace />
+    }
+  }
+
   if (!loaded && !template) return <PageSkeleton />
 
   if (!name) {
@@ -84,15 +100,12 @@ export function RoutineDetailPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">{name}</h1>
-          <p className="text-sm text-muted">
-            {t('routines.minutes', {
-              count: estimateRoutineMinutes(items),
-            })}
-          </p>
-        </div>
+      <PageHeader
+        title={name}
+        description={t('routines.minutes', {
+          count: estimateRoutineMinutes(items),
+        })}
+      >
         <button
           type="button"
           aria-pressed={favorite}
@@ -104,7 +117,7 @@ export function RoutineDetailPage() {
         >
           {favorite ? '★' : '☆'}
         </button>
-      </div>
+      </PageHeader>
 
       {regions.length > 0 ? (
         <div className="flex flex-wrap gap-1">
@@ -119,67 +132,164 @@ export function RoutineDetailPage() {
         </div>
       ) : null}
 
+      {template ? (
+        <Card>
+          <Card.Header>
+            <SectionTitle>{t('routines.detail.summary')}</SectionTitle>
+          </Card.Header>
+          <Card.Content className="flex flex-col gap-2 text-sm">
+            <p>{localize(template.summary, locale)}</p>
+            <p>
+              <span className="text-muted">{t('routines.detail.goal')}: </span>
+              {t(`enums.goals.${routineGoalFor(template)}`)}
+            </p>
+            <p>
+              <span className="text-muted">{t('routines.detail.level')}: </span>
+              {t(`enums.levels.${routineLevelFor(template)}`)}
+            </p>
+            <p>
+              <span className="text-muted">
+                {t('routines.detail.equipment')}:{' '}
+              </span>
+              {template.equipment
+                .map((equipment) => t(`enums.equipment.${equipment}`))
+                .join(', ')}
+            </p>
+          </Card.Content>
+        </Card>
+      ) : null}
+
       <Card>
         <Card.Header>
           <SectionTitle>{t('routines.items')}</SectionTitle>
         </Card.Header>
-        <Card.Content>
-          <ul className="flex flex-col gap-2 text-sm">
-            {items.map((item, index) => {
-              if (item.kind === 'label') {
-                return (
-                  <li key={`${index}-label`}>
-                    {localize(item.label, locale)}
-                    {item.prescription
-                      ? ` · ${formatPrescription(item.prescription, t)}`
-                      : ''}
-                  </li>
-                )
-              }
-              const exercise = exercisesById.get(item.exerciseId)
-              const name = exercise
-                ? localize(exercise.name, locale)
-                : item.exerciseId
-              return (
-                <li
-                  key={`${index}-${item.exerciseId}`}
-                  className="flex justify-between gap-3"
-                >
-                  {exercise ? (
-                    <button
-                      type="button"
-                      onClick={() => setOpenExerciseId(item.exerciseId)}
-                      aria-label={t('exercises.dialog.open', { name })}
-                      className="min-w-0 text-left decoration-dotted underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+        <Card.Content className="flex flex-col gap-4">
+          {groupRoutineByPhase(
+            items,
+            exercisesById,
+            custom?.kind ?? template?.kind ?? 'focus',
+          ).map((group, groupIndex) => (
+            <section key={`${groupIndex}-${group.phase}`}>
+              <h3 className="text-xs font-medium uppercase tracking-wide text-muted">
+                {t(`enums.phases.${group.phase}`)}
+              </h3>
+              <ul className="mt-1 flex flex-col gap-2 text-sm">
+                {group.items.map((item, index) => {
+                  if (item.kind === 'label') {
+                    return (
+                      <li key={`${group.phase}-${index}-label`}>
+                        <span>{localize(item.label, locale)}</span>
+                        {item.prescription ? (
+                          <span className="text-muted">
+                            {' · '}
+                            {formatPrescription(item.prescription, t)}
+                          </span>
+                        ) : null}
+                        {item.note &&
+                        localize(item.note, locale) !==
+                          localize(item.label, locale) ? (
+                          <span className="block text-xs text-muted">
+                            {localize(item.note, locale)}
+                          </span>
+                        ) : null}
+                      </li>
+                    )
+                  }
+                  const exercise = exercisesById.get(item.exerciseId)
+                  const name = exercise
+                    ? localize(exercise.name, locale)
+                    : item.exerciseId
+                  return (
+                    <li
+                      key={`${group.phase}-${index}-${item.exerciseId}`}
+                      className="flex justify-between gap-3"
                     >
-                      {name}
-                    </button>
-                  ) : (
-                    <span>{name}</span>
-                  )}
-                  <span className="shrink-0 text-muted">
-                    {formatPrescription(item.prescription, t)}
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
+                      <span className="min-w-0">
+                        {exercise ? (
+                          <button
+                            type="button"
+                            onClick={() => setOpenExerciseId(item.exerciseId)}
+                            aria-label={t('exercises.dialog.open', { name })}
+                            className="text-left decoration-dotted underline-offset-2 hover:underline focus-visible:underline focus-visible:outline-none"
+                          >
+                            {name}
+                          </button>
+                        ) : (
+                          <span>{name}</span>
+                        )}
+                        {item.note ? (
+                          <span className="block text-xs text-muted">
+                            {localize(item.note, locale)}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="shrink-0 text-muted">
+                        {formatPrescription(item.prescription, t)}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
         </Card.Content>
       </Card>
 
+      {template ? (
+        <Card>
+          <Card.Header>
+            <SectionTitle>{t('routines.detail.safety')}</SectionTitle>
+          </Card.Header>
+          <Card.Content>
+            <ul className="list-disc pl-5 text-sm text-muted">
+              {localizeList(template.safetyNotes, locale).map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+            {template.evidence.length > 0 ? (
+              <p className="mt-3 text-xs text-muted">
+                {t('routines.detail.evidence')}:{' '}
+                {template.evidence
+                  .map((reference) => t(`enums.evidence.${reference.level}`))
+                  .join(', ')}
+              </p>
+            ) : null}
+          </Card.Content>
+        </Card>
+      ) : null}
+
       <div className="flex flex-col gap-2">
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={usePrescribedRest}
+            onChange={(event) => setUsePrescribedRest(event.target.checked)}
+            style={{ accentColor: 'var(--accent)' }}
+          />
+          <span>{t('routines.usePrescribedRest')}</span>
+        </label>
         <Button
           variant="primary"
           onPress={() =>
             startSession({
               templateId: template?.id,
               titleKey: 'player.title',
+              restMode: usePrescribedRest ? 'routine' : 'user',
               items,
             })
           }
         >
           {t('routines.execute')}
         </Button>
+
+        {template ? (
+          <Link
+            to={`/routines/new?from=${template.id}`}
+            className="rounded-md border border-field-border px-3 py-2 text-center text-sm text-muted"
+          >
+            {t('routines.adapt')}
+          </Link>
+        ) : null}
 
         {custom ? (
           <>

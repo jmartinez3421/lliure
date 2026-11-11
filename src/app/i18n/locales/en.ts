@@ -13,6 +13,7 @@ export const en = {
     breathing: 'Breathe',
     progress: 'Progress',
     profile: 'Profile',
+    back: 'Back',
   },
   actions: {
     close: 'Close',
@@ -148,6 +149,16 @@ export const en = {
     },
   },
   today: {
+    adjust: {
+      title: 'Adjust the recommendation',
+      minutes: '{{count}} min',
+    },
+    resume: {
+      title: 'You have a session in progress',
+      body: 'Continue where you left off or discard it.',
+      resume: 'Continue session',
+      discard: 'Discard',
+    },
     noProfile: {
       body: 'Set up your profile to get a starting plan.',
     },
@@ -181,6 +192,7 @@ export const en = {
       title: "Today's plan",
       empty: 'No sessions planned for today.',
       rest: 'Rest day',
+      routines: '{{count}} routine(s) planned',
     },
     program: {
       manage: 'View program',
@@ -188,6 +200,9 @@ export const en = {
     quick: {
       title: 'Quick routines',
       body: 'Short sessions to get started now.',
+      five: '5 minutes',
+      breathe: 'Breathe',
+      progress: 'Progress',
     },
     checkIn: {
       title: "Today's check-in",
@@ -449,6 +464,10 @@ export const en = {
     breaths: 'breaths',
     meters: 'm',
   },
+  prescription: {
+    tempo: 'Tempo',
+    rpe: 'RPE {{min}}–{{max}}',
+  },
   checkIn: {
     title: 'Quick check-in',
     help: 'Takes less than 20 seconds.',
@@ -605,6 +624,7 @@ export const en = {
     },
     routine: {
       primary: 'Main routine',
+      curated: 'Library routine',
       alternative: 'Another option',
       alternativeShorter: 'Alternative: shorter',
       alternativeDifferent: 'Alternative: different focus',
@@ -640,6 +660,7 @@ export const en = {
     showMore: 'Show more',
     showLess: 'Show less',
     previous: 'Previous',
+    swapExercise: 'Swap exercise',
     noSession: 'No active session.',
     goToday: 'Go to Today',
     completed: 'Session completed',
@@ -667,6 +688,9 @@ export const en = {
     results: '{{count}} exercises',
     empty: 'No exercises match these filters.',
     filters: {
+      favorites: 'Favorites only',
+      bodyMap: 'Choose a body area on the map',
+      myEquipment: 'Only my equipment',
       region: 'Region',
       method: 'Method',
       equipment: 'Equipment',
@@ -733,13 +757,27 @@ export const en = {
     mine: 'My routines',
     templates: 'Templates',
     emptyMine: 'You have no custom routines yet.',
+    search: 'Search routine',
+    kindFilter: 'Routine type',
+    allKinds: 'All types',
+    noMatches: 'No routines match the filter.',
     minutes: '~{{count}} min',
     notFound: 'Routine not found.',
     execute: 'Start session',
+    adapt: 'Adapt this routine',
+    usePrescribedRest: 'Use the routine rests',
     edit: 'Edit',
     delete: 'Delete',
     deleteConfirm: 'Confirm delete',
     items: 'Items',
+    detail: {
+      summary: 'Summary',
+      goal: 'Goal',
+      level: 'Level',
+      equipment: 'Equipment',
+      safety: 'Safety',
+      evidence: 'Evidence',
+    },
   },
   builder: {
     title: 'New routine',
@@ -758,8 +796,12 @@ export const en = {
     sets: 'Sets',
     value: 'Value',
     unit: 'Unit',
+    rest: 'Rest (s)',
+    tempo: 'Tempo',
     perSide: 'Per side',
     estimated: 'Estimated: {{count}} min',
+    previewTitle: 'Preview',
+    previewHint: 'This is how the session will look in the player.',
     errors: 'A name and at least one exercise are required.',
   },
   programs: {
@@ -1013,8 +1055,12 @@ export const en = {
     voice: 'Voice',
     setRest: 'Rest between sets',
     weeklyGoal: 'Weekly goal',
+    weeklyGoalKind: 'Weekly goal type',
+    weeklyGoalTarget: 'Weekly goal amount',
     weeklyGoalHelp: 'Sessions or minutes per week; flexible, no penalties.',
     quietHours: 'Quiet hours',
+    quietStart: 'Quiet hours start',
+    quietEnd: 'Quiet hours end',
     quietHoursHelp: 'No reminders are sent during this window.',
     reducedMotion: 'Reduce motion',
     analytics: 'Local analytics',

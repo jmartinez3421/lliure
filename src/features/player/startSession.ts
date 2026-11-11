@@ -10,6 +10,7 @@ export type SessionSource = {
   templateId?: string
   titleKey?: string
   restSeconds?: number
+  restMode?: PlayerPlan['restMode']
   items: RoutineItem[]
 }
 
@@ -20,6 +21,7 @@ export function buildPlayerPlan(source: SessionSource): PlayerPlan {
     templateId: source.templateId,
     titleKey: source.titleKey,
     restSeconds: source.restSeconds,
+    restMode: source.restMode,
     items: source.items,
   }
 }

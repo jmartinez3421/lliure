@@ -1,5 +1,6 @@
 import { Card } from '@heroui/react'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
+import { BodyMap } from '@/components/ui/BodyMap'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { useMemo, useState } from 'react'
@@ -21,6 +22,7 @@ import type {
 } from '@/domain/sports'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
 import { useFavorites } from '@/hooks/useFavorites'
+import { useProfile } from '@/hooks/useProfile'
 
 type Impact = 'none' | 'low' | 'moderate' | 'high'
 type AnyFilter<T extends string> = 'all' | T
@@ -112,6 +114,7 @@ export function ExercisesPage() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const { isFavorite, toggle } = useFavorites()
+  const { profile } = useProfile()
 
   const [query, setQuery] = useState('')
   const [region, setRegion] = useState<AnyFilter<BodyRegion>>('all')
@@ -123,6 +126,9 @@ export function ExercisesPage() {
   const [phase, setPhase] = useState<AnyFilter<SessionPhase>>('all')
   const [impact, setImpact] = useState<AnyFilter<Impact>>('all')
   const [showMoreFilters, setShowMoreFilters] = useState(false)
+  const [favoritesOnly, setFavoritesOnly] = useState(false)
+  const [showBodyMap, setShowBodyMap] = useState(false)
+  const [onlyMyEquipment, setOnlyMyEquipment] = useState(false)
 
   // La biblioteca oculta los duplicados documentados (`duplicateOf`); siguen
   // resolviéndose por id/slug en rutinas, logs y detalle.
@@ -131,6 +137,13 @@ export function ExercisesPage() {
     [],
   )
 
+  const methodOptions = useMemo(
+    () =>
+      METHODS.filter((method) =>
+        library.some((exercise) => exercise.methods.includes(method)),
+      ),
+    [library],
+  )
   const sportOptions = useMemo(
     () => unique(library.flatMap((exercise) => exercise.sports)),
     [library],
@@ -149,6 +162,8 @@ export function ExercisesPage() {
   )
 
   const hasActiveFilter =
+    favoritesOnly ||
+    onlyMyEquipment ||
     region !== 'all' ||
     method !== 'all' ||
     equipment !== 'all' ||
@@ -163,6 +178,8 @@ export function ExercisesPage() {
   ).length
 
   function clearFilters() {
+    setFavoritesOnly(false)
+    setOnlyMyEquipment(false)
     setRegion('all')
     setMethod('all')
     setEquipment('all')
@@ -176,6 +193,13 @@ export function ExercisesPage() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return library.filter((exercise) => {
+      if (favoritesOnly && !isFavorite('exercise', exercise.id)) return false
+      if (onlyMyEquipment && profile) {
+        const required = exercise.equipment.filter((item) => item !== 'none')
+        if (!required.every((item) => profile.equipment.includes(item))) {
+          return false
+        }
+      }
       if (region !== 'all' && !exercise.regions.includes(region)) return false
       if (method !== 'all' && !exercise.methods.includes(method)) return false
       if (equipment !== 'all' && !exercise.equipment.includes(equipment)) {
@@ -196,17 +220,28 @@ export function ExercisesPage() {
       }
       if (impact !== 'all' && exercise.impact !== impact) return false
       if (q) {
-        const name = localize(exercise.name, locale).toLowerCase()
-        const aliasMatch = exercise.aliases.some((alias) =>
-          alias.toLowerCase().includes(q),
-        )
-        if (!name.includes(q) && !aliasMatch) return false
+        const haystack = [
+          localize(exercise.name, locale),
+          localize(exercise.summary, locale),
+          ...exercise.aliases,
+          ...exercise.goals,
+          ...exercise.regions,
+          ...(exercise.capacities ?? []),
+          ...(exercise.actions ?? []),
+        ]
+          .join(' ')
+          .toLowerCase()
+        if (!haystack.includes(q)) return false
       }
       return true
     })
   }, [
     library,
     query,
+    favoritesOnly,
+    onlyMyEquipment,
+    profile,
+    isFavorite,
     region,
     method,
     equipment,
@@ -259,7 +294,7 @@ export function ExercisesPage() {
           id="filter-method"
           label={t('exercises.filters.method')}
           value={method}
-          options={METHODS}
+          options={methodOptions}
           allLabel={t('exercises.filters.allMethods')}
           labelFor={(value) => t(`enums.methods.${value}`)}
           onChange={setMethod}
@@ -273,6 +308,40 @@ export function ExercisesPage() {
           labelFor={(value) => t(`enums.equipment.${value}`)}
           onChange={setEquipment}
         />
+        <button
+          type="button"
+          aria-pressed={onlyMyEquipment}
+          onClick={() => setOnlyMyEquipment((current) => !current)}
+          className={[
+            'rounded-md border px-3 py-2 text-sm transition-colors',
+            onlyMyEquipment
+              ? 'border-accent bg-accent-soft text-accent'
+              : 'border-field-border text-muted hover:text-foreground',
+          ].join(' ')}
+        >
+          {t('exercises.filters.myEquipment')}
+        </button>
+        <button
+          type="button"
+          aria-expanded={showBodyMap}
+          onClick={() => setShowBodyMap((current) => !current)}
+          className="rounded-md border border-field-border px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+        >
+          {t('exercises.filters.bodyMap')}
+        </button>
+        <button
+          type="button"
+          aria-pressed={favoritesOnly}
+          onClick={() => setFavoritesOnly((current) => !current)}
+          className={[
+            'rounded-md border px-3 py-2 text-sm transition-colors',
+            favoritesOnly
+              ? 'border-accent bg-accent-soft text-accent'
+              : 'border-field-border text-muted hover:text-foreground',
+          ].join(' ')}
+        >
+          {t('exercises.filters.favorites')}
+        </button>
         <button
           type="button"
           aria-expanded={showMoreFilters}
@@ -335,6 +404,14 @@ export function ExercisesPage() {
         ) : null}
       </div>
 
+      {showBodyMap ? (
+        <BodyMap
+          label={t('exercises.filters.bodyMap')}
+          selected={region === 'all' ? [] : [region]}
+          onToggle={(value, selected) => setRegion(selected ? value : 'all')}
+        />
+      ) : null}
+
       <p className="text-xs text-muted">{t('library.disclaimer')}</p>
 
       {filtered.length === 0 ? (
@@ -375,6 +452,17 @@ export function ExercisesPage() {
                     </Card.Description>
                   </Card.Header>
                   <Card.Content>
+                    {exercise.media[0] ? (
+                      <img
+                        src={exercise.media[0].url}
+                        alt={localize(
+                          exercise.media[0].alt ?? exercise.name,
+                          locale,
+                        )}
+                        loading="lazy"
+                        className="mb-2 h-28 w-full rounded-md bg-surface-secondary object-contain"
+                      />
+                    ) : null}
                     <div className="flex flex-wrap gap-1">
                       {exercise.regions.map((item) => (
                         <span

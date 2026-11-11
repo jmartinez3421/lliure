@@ -23,6 +23,12 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['wall'],
+    alternatives: ['ankle-dorsiflexion-rock', 'ankle-knee-to-wall'],
+    capacities: ['foot-ankle-dorsiflexion', 'gastrocnemius-soleus'],
+    actions: ['squat'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Coloca el pie en la pared con el talón apoyado en el suelo.',
@@ -50,7 +56,7 @@ export const ankleExercises: Exercise[] = [
       ca: ['Aixecar el taló.', 'Girar el peu cap enfora per guanyar rang.'],
       en: ['Lifting the heel.', 'Turning the foot out to gain range.'],
     },
-    regressions: [],
+    regressions: ['ankle-dorsiflexion-rock'],
     progressions: ['ankle-dorsiflexion-isometric'],
     stopSignals: {
       es: ['Dolor punzante en la parte delantera del tobillo.'],
@@ -67,7 +73,7 @@ export const ankleExercises: Exercise[] = [
       restSeconds: 15,
       targetRpe: [2, 4],
     },
-    evidence: [{ level: 'moderate' }],
+    evidence: [{ level: 'limited' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
@@ -79,7 +85,17 @@ export const ankleExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
   {
     id: 'soleus-stretch',
@@ -103,6 +119,12 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['wall'],
+    alternatives: ['gastrocnemius-stretch', 'knee-to-wall'],
+    capacities: ['gastrocnemius-soleus', 'foot-ankle-dorsiflexion'],
+    actions: ['gait'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya las manos en la pared y da un paso atrás.',
@@ -147,7 +169,7 @@ export const ankleExercises: Exercise[] = [
       restSeconds: 15,
       targetRpe: [2, 4],
     },
-    evidence: [{ level: 'high' }],
+    evidence: [{ level: 'moderate', sourceId: 'S8' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
@@ -159,7 +181,17 @@ export const ankleExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
   {
     id: 'gastrocnemius-stretch',
@@ -183,6 +215,12 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['wall'],
+    alternatives: ['soleus-stretch', 'knee-to-wall'],
+    capacities: ['gastrocnemius-soleus', 'foot-ankle-dorsiflexion'],
+    actions: ['gait'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya las manos en la pared y da un paso atrás.',
@@ -210,8 +248,8 @@ export const ankleExercises: Exercise[] = [
       ca: ['Bloquejar la respiració.', "Arrodonir l'esquena."],
       en: ['Holding your breath.', 'Rounding the back.'],
     },
-    regressions: [],
-    progressions: [],
+    regressions: ['soleus-stretch'],
+    progressions: ['ankle-knee-to-wall'],
     stopSignals: {
       es: ['Dolor agudo en el tendón de Aquiles.'],
       ca: ["Dolor agut al tendó d'Aquil·les."],
@@ -227,7 +265,7 @@ export const ankleExercises: Exercise[] = [
       restSeconds: 15,
       targetRpe: [2, 4],
     },
-    evidence: [{ level: 'high' }],
+    evidence: [{ level: 'moderate', sourceId: 'S8' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
@@ -239,7 +277,17 @@ export const ankleExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
   {
     id: 'ankle-dorsiflexion-isometric',
@@ -263,6 +311,12 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['dedicated'],
     equipment: ['wall'],
+    alternatives: ['short-foot-hold', 'knee-to-wall'],
+    capacities: ['foot-ankle-dorsiflexion', 'end-range-strength'],
+    actions: ['gait'],
+    phases: ['activate'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Con el pie apoyado, empuja el empeine contra una resistencia fija.',
@@ -291,7 +345,7 @@ export const ankleExercises: Exercise[] = [
       en: ['Holding your breath.', 'Going for maximum effort.'],
     },
     regressions: ['knee-to-wall'],
-    progressions: [],
+    progressions: ['short-foot-hold'],
     stopSignals: {
       es: ['Dolor punzante o sensación de bloqueo.'],
       ca: ['Dolor punxant o sensació de bloqueig.'],
@@ -319,7 +373,17 @@ export const ankleExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
   {
     id: 'ankle-dorsiflexion-rock',
@@ -343,6 +407,12 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'dedicated'],
     equipment: ['wall'],
+    alternatives: ['knee-to-wall', 'ankle-knee-to-wall'],
+    capacities: ['foot-ankle-dorsiflexion'],
+    actions: ['squat'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya el pie a un palmo de la pared con el talón en el suelo.',
@@ -370,7 +440,7 @@ export const ankleExercises: Exercise[] = [
       ca: ['Aixecar el taló.', 'Girar el peu cap enfora.'],
       en: ['Lifting the heel.', 'Turning the foot out.'],
     },
-    regressions: ['ankle-dorsiflexion-isometric'],
+    regressions: ['ankle-dorsiflexion-isometric', 'ankle-circle'],
     progressions: ['knee-to-wall'],
     stopSignals: {
       es: ['Dolor en el frontal del tobillo o en el tendón.'],
@@ -388,7 +458,17 @@ export const ankleExercises: Exercise[] = [
       targetRpe: [2, 4],
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
   {
     id: 'ankle-circle',
@@ -412,6 +492,12 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['toe-yoga', 'forearm-pronation-supination'],
+    capacities: ['foot-ankle-dorsiflexion', 'foot-intrinsic'],
+    actions: ['balance'],
+    phases: ['raise', 'mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Sentado o de pie, levanta ligeramente un pie.',
@@ -457,6 +543,16 @@ export const ankleExercises: Exercise[] = [
       targetRpe: [1, 3],
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
 ]

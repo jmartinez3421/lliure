@@ -5,12 +5,17 @@ import type { SubstitutionRecord } from './types'
 
 export type PlayerSide = 'left' | 'right'
 
+/** Preferencia de descanso: ajuste del usuario o prescripción del contenido. */
+export type RestMode = 'user' | 'routine'
+
 export type PlayerPlan = {
   sessionId: string
   templateId?: string
   titleKey?: string
   /** Descanso entre series (segundos). */
   restSeconds?: number
+  /** `user` respeta el ajuste global; `routine` usa el descanso prescrito. */
+  restMode?: RestMode
   items: RoutineItem[]
 }
 
@@ -80,18 +85,39 @@ export function prescriptionDurationMs(seconds: number): number {
   return Math.max(0, Math.round(seconds * 1000))
 }
 
+/**
+ * Resuelve el descanso de un item. Por defecto manda el ajuste del usuario
+ * (`user`); el modo `routine` usa el descanso prescrito por el contenido y cae
+ * al ajuste global cuando el item no lo declara.
+ */
+export function resolveRestSeconds(
+  item: RoutineItem,
+  defaultRestSeconds: number,
+  mode: RestMode = 'user',
+): number {
+  if (mode === 'routine') {
+    const prescribed = item.prescription?.restSeconds
+    if (typeof prescribed === 'number') return Math.max(0, prescribed)
+  }
+  return Math.max(0, defaultRestSeconds)
+}
+
 export function buildSteps(
   items: RoutineItem[],
   restSeconds = 0,
+  restMode: RestMode = 'user',
 ): PlayerStep[] {
   const steps: PlayerStep[] = []
-  const restMs = Math.max(0, Math.round(restSeconds * 1000))
   items.forEach((item, itemIndex) => {
     const prescription = item.prescription
     if (!prescription) {
       steps.push({ itemIndex, durationMs: 0 })
       return
     }
+    const restMs = Math.max(
+      0,
+      Math.round(resolveRestSeconds(item, restSeconds, restMode) * 1000),
+    )
     // Un paso por serie y lado: así el contador dura exactamente los segundos
     // prescritos (sin sumar el descanso al tiempo de trabajo).
     const perSetMs = singleStepDurationMs(prescription)

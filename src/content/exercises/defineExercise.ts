@@ -1,4 +1,8 @@
-import type { Exercise, Prescription } from '../../domain/exercise/types'
+import type {
+  Exercise,
+  MediaAsset,
+  Prescription,
+} from '../../domain/exercise/types'
 import type { LocalizedText } from '../../domain/shared/localized'
 import type {
   BodyRegion,
@@ -61,8 +65,11 @@ export type ExerciseSeed = {
   impact?: Exercise['impact']
   complexity?: Exercise['complexity']
   evidenceLevel?: EvidenceLevel
+  sourceId?: string
+  evidenceNote?: Trio
   contraindicationTags?: string[]
   aliases?: string[]
+  media?: MediaAsset[]
 }
 
 function toList(value: string | string[]): string[] {
@@ -134,8 +141,14 @@ export function defineExercise(seed: ExerciseSeed): Exercise {
     stopSignals: toStopSignals(seed.stopSignals),
     contraindicationTags: seed.contraindicationTags ?? [],
     defaultPrescription: seed.prescription,
-    evidence: [{ level: seed.evidenceLevel ?? 'expert-practice' }],
-    media: [],
+    evidence: [
+      {
+        level: seed.evidenceLevel ?? 'expert-practice',
+        sourceId: seed.sourceId,
+        note: seed.evidenceNote ? toText(seed.evidenceNote) : undefined,
+      },
+    ],
+    media: seed.media ?? [],
   }
 }
 

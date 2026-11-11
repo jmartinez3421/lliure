@@ -82,7 +82,7 @@ export function usePlayer(): PlayerController {
   useKeepAwake(state.status === 'running' || state.status === 'paused')
 
   const steps = useMemo(
-    () => (plan ? buildSteps(plan.items, plan.restSeconds) : []),
+    () => (plan ? buildSteps(plan.items, plan.restSeconds, plan.restMode) : []),
     [plan],
   )
 
@@ -237,7 +237,11 @@ export function usePlayer(): PlayerController {
       .load()
       .catch(() => undefined)
     if (!persisted) return false
-    const rebuilt = buildSteps(persisted.plan.items, persisted.plan.restSeconds)
+    const rebuilt = buildSteps(
+      persisted.plan.items,
+      persisted.plan.restSeconds,
+      persisted.plan.restMode,
+    )
     const restored = restoreState(persisted, rebuilt, clock(), Date.now())
     feedbackStepRef.current =
       restored.status === 'running' ? restored.stepIndex : -1
@@ -341,7 +345,11 @@ export function usePlayer(): PlayerController {
       prescription: regression.defaultPrescription,
     }
     const nextPlan = { ...currentPlan, items }
-    const nextSteps = buildSteps(items, currentPlan.restSeconds)
+    const nextSteps = buildSteps(
+      items,
+      currentPlan.restSeconds,
+      currentPlan.restMode,
+    )
     const firstStep = Math.max(
       0,
       nextSteps.findIndex(

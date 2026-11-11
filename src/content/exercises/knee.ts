@@ -23,6 +23,12 @@ export const kneeExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['dedicated'],
     equipment: ['none'],
+    alternatives: ['single-leg-rdl-reach', 'hamstring-walkout'],
+    capacities: ['eccentric-control', 'knee-alignment'],
+    actions: ['squat'],
+    phases: ['main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'De rodillas, con el cuerpo recto desde la rodilla.',
@@ -53,7 +59,11 @@ export const kneeExercises: Exercise[] = [
       ca: ['Trencar la línia de maluc.', 'Baixar més del que pots controlar.'],
       en: ['Breaking the hip line.', 'Going lower than you can control.'],
     },
-    regressions: [],
+    regressions: [
+      'deceleration-step-down',
+      'terminal-knee-extension',
+      'step-down-slow',
+    ],
     progressions: [],
     stopSignals: {
       es: ['Dolor en la rodilla o en el tendón rotuliano.'],
@@ -71,7 +81,7 @@ export const kneeExercises: Exercise[] = [
       tempo: '3-1-1',
       targetRpe: [4, 6],
     },
-    evidence: [{ level: 'moderate' }],
+    evidence: [{ level: 'limited' }],
     externalResources: [
       {
         url: 'https://www.rehabhero.ca/exercise/category/Strength+Training',
@@ -81,7 +91,17 @@ export const kneeExercises: Exercise[] = [
         note: { es: 'Categoría de fuerza con ejercicios como reverse nordic.' },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
   },
   {
     id: 'terminal-knee-extension',
@@ -105,6 +125,12 @@ export const kneeExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['dedicated', 'morning'],
     equipment: ['band'],
+    alternatives: ['split-squat-isometric', 'glute-bridge-march'],
+    capacities: ['knee-alignment', 'end-range-strength'],
+    actions: ['squat'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Fija la banda por detrás de la rodilla, con el otro extremo anclado.',
@@ -149,8 +175,18 @@ export const kneeExercises: Exercise[] = [
       restSeconds: 30,
       targetRpe: [3, 5],
     },
-    evidence: [{ level: 'moderate' }],
-    media: [],
+    evidence: [{ level: 'moderate', sourceId: 'S19' }],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
   },
   {
     id: 'step-down-slow',
@@ -174,6 +210,12 @@ export const kneeExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['dedicated'],
     equipment: ['box'],
+    alternatives: ['reverse-nordic', 'single-leg-rdl-reach'],
+    capacities: ['knee-alignment', 'eccentric-control', 'unilateral-balance'],
+    actions: ['gait'],
+    phases: ['main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Sube a un escalón bajo con una pierna de apoyo.',
@@ -219,7 +261,17 @@ export const kneeExercises: Exercise[] = [
       tempo: '3-1-1',
       targetRpe: [4, 6],
     },
-    evidence: [{ level: 'moderate' }],
-    media: [],
+    evidence: [{ level: 'limited' }],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
   },
 ]

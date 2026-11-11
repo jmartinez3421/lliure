@@ -1,0 +1,608 @@
+import { defineExercise, hold, reps } from './defineExercise'
+
+/**
+ * Ejercicios P1 de la Iteración 2. La evidencia se declara de forma honesta:
+ * cuando no hay una fuente directa se usa `expert-practice`.
+ */
+export const advancedExercises = [
+  defineExercise({
+    id: 'single-leg-hamstring-bridge',
+    name: {
+      es: 'Puente de isquios a una pierna',
+      ca: 'Pont d’isquios a una cama',
+      en: 'Single-leg hamstring bridge',
+    },
+    summary: {
+      es: 'Puente unilateral con control excéntrico de isquios.',
+      ca: 'Pont unilateral amb control excèntric d’isquios.',
+      en: 'Single-leg bridge with hamstring eccentric control.',
+    },
+    instructions: {
+      es: [
+        'Túmbate boca arriba con una rodilla flexionada y el pie apoyado.',
+        'Empuja con el talón para elevar la cadera.',
+        'Baja controlado sin apoyar del todo.',
+      ],
+      ca: [
+        'Estira’t de bocaterrosa amb un genoll flexionat i el peu recolzat.',
+        'Empeny amb el taló per elevar el maluc.',
+        'Baixa controlat sense recolzar del tot.',
+      ],
+      en: [
+        'Lie on your back with one knee bent and the foot down.',
+        'Push through the heel to lift the hips.',
+        'Lower under control without fully resting.',
+      ],
+    },
+    cues: {
+      es: ['Cadera nivelada.', 'Talón firme.'],
+      ca: ['Maluc anivellat.', 'Taló ferm.'],
+      en: ['Keep the hips level.', 'Keep the heel firm.'],
+    },
+    mistakes: {
+      es: ['Arquear la lumbar.', 'Rotar la cadera.'],
+      ca: ['Arquejar la lumbar.', 'Rotar el maluc.'],
+      en: ['Arching the low back.', 'Rotating the hip.'],
+    },
+    stopSignals: {
+      es: 'Dolor en el isquio o calambre persistente.',
+      ca: 'Dolor a l’isquio o rampa persistent.',
+      en: 'Hamstring pain or persistent cramp.',
+    },
+    regions: ['knee', 'hip-adductors'],
+    methods: ['eccentric', 'loaded-rom'],
+    goals: ['knee-control', 'end-range-strength'],
+    sports: ['running', 'football', 'basketball', 'hiking'],
+    timing: ['pre-workout', 'dedicated'],
+    equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
+    movements: ['hinge'],
+    capacities: [
+      'hamstring-length',
+      'eccentric-control',
+      'lumbo-pelvic-control',
+    ],
+    actions: ['hinge'],
+    phases: ['main'],
+    complexity: 3,
+    impact: 'none',
+    unilateral: true,
+    prescription: reps(3, 6, true, 30, [3, 5]),
+    alternatives: ['glute-bridge-march', 'hamstring-walkout'],
+    regressions: ['glute-bridge-march'],
+    evidenceLevel: 'limited',
+    sourceId: 'S10',
+  }),
+
+  defineExercise({
+    id: 'adductor-squeeze-isometric',
+    name: {
+      es: 'Squeeze de aductores',
+      ca: 'Squeeze d’adductors',
+      en: 'Adductor squeeze',
+    },
+    summary: {
+      es: 'Isométrico de aductores con una pelota o puño entre las rodillas.',
+      ca: 'Isomètric d’adductors amb una pilota o puny entre els genolls.',
+      en: 'Adductor isometric with a ball or fist between the knees.',
+    },
+    instructions: {
+      es: [
+        'Túmbate o siéntate con las rodillas separadas.',
+        'Coloca una pelota o el puño entre ellas.',
+        'Aprieta de forma progresiva y mantén sin dolor.',
+      ],
+      ca: [
+        'Estira’t o seu amb els genolls separats.',
+        'Col·loca una pilota o el puny entre ells.',
+        'Prem de forma progressiva i mantén sense dolor.',
+      ],
+      en: [
+        'Lie or sit with the knees apart.',
+        'Place a ball or your fist between them.',
+        'Squeeze progressively and hold without pain.',
+      ],
+    },
+    cues: {
+      es: ['Aprieta sin bloquear la respiración.', 'Cadera neutra.'],
+      ca: ['Prem sense bloquejar la respiració.', 'Maluc neutre.'],
+      en: ['Squeeze without holding your breath.', 'Keep the hips neutral.'],
+    },
+    mistakes: {
+      es: ['Apretar de golpe.', 'Compensar con la lumbar.'],
+      ca: ['Prémer de cop.', 'Compensar amb la lumbar.'],
+      en: ['Squeezing abruptly.', 'Compensating with the low back.'],
+    },
+    stopSignals: {
+      es: 'Dolor en la ingle o en el aductor.',
+      ca: 'Dolor a l’engonal o a l’adductor.',
+      en: 'Groin or adductor pain.',
+    },
+    regions: ['hip-adductors'],
+    methods: ['isometric'],
+    goals: ['adductor-length', 'end-range-strength'],
+    sports: ['football', 'futsal', 'hockey', 'rugby', 'handball'],
+    timing: ['pre-workout', 'dedicated'],
+    equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
+    capacities: ['adductor-length', 'lumbo-pelvic-control'],
+    actions: ['rotation'],
+    phases: ['activate', 'main'],
+    complexity: 1,
+    impact: 'none',
+    unilateral: false,
+    prescription: hold(3, 25, false, 30, [3, 5]),
+    alternatives: ['adductor-rock-back', 'copenhagen-plank-short-lever'],
+    progressions: ['glute-bridge-march'],
+    evidenceLevel: 'limited',
+    sourceId: 'S7',
+  }),
+
+  defineExercise({
+    id: 'lateral-band-walk',
+    name: {
+      es: 'Paseo lateral con banda',
+      ca: 'Passeig lateral amb banda',
+      en: 'Lateral band walk',
+    },
+    summary: {
+      es: 'Activación de glúteo medio con pasos laterales.',
+      ca: 'Activació de gluti mitjà amb passos laterals.',
+      en: 'Glute med activation with lateral steps.',
+    },
+    instructions: {
+      es: [
+        'Coloca una banda por encima de las rodillas o en los tobillos.',
+        'Da pasos laterales manteniendo la tensión.',
+        'Mantén las rodillas alineadas y el tronco estable.',
+      ],
+      ca: [
+        'Col·loca una banda per sobre dels genolls o als turmells.',
+        'Fes passos laterals mantenint la tensió.',
+        'Mantén els genolls alineats i el tronc estable.',
+      ],
+      en: [
+        'Place a band above the knees or around the ankles.',
+        'Take lateral steps keeping tension.',
+        'Keep the knees aligned and the trunk stable.',
+      ],
+    },
+    cues: {
+      es: ['Pasos cortos.', 'No arrastres los pies.'],
+      ca: ['Passos curts.', 'No arrossegues els peus.'],
+      en: ['Short steps.', 'Do not drag the feet.'],
+    },
+    mistakes: {
+      es: ['Juntar las rodillas.', 'Inclinar el tronco.'],
+      ca: ['Ajuntar els genolls.', 'Inclinar el tronc.'],
+      en: ['Letting the knees collapse.', 'Leaning the trunk.'],
+    },
+    stopSignals: {
+      es: 'Dolor en la cadera o en la rodilla.',
+      ca: 'Dolor al maluc o al genoll.',
+      en: 'Hip or knee pain.',
+    },
+    regions: ['hip-adductors', 'knee'],
+    methods: ['loaded-rom'],
+    goals: ['knee-control', 'end-range-strength'],
+    sports: ['running', 'basketball', 'football', 'hiking'],
+    timing: ['pre-workout', 'dedicated'],
+    equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
+    movements: ['gait'],
+    capacities: ['hip-abduction', 'knee-alignment', 'unilateral-balance'],
+    actions: ['gait'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
+    unilateral: false,
+    prescription: reps(3, 10, false, 30, [3, 5]),
+    alternatives: ['side-lying-hip-abduction', 'single-leg-balance-y-reach'],
+    regressions: ['side-lying-hip-abduction'],
+    progressions: ['copenhagen-adduction-long-lever'],
+    evidenceLevel: 'expert-practice',
+  }),
+
+  defineExercise({
+    id: 'side-lying-hip-abduction',
+    name: {
+      es: 'Abducción de cadera tumbado',
+      ca: 'Abducció de maluc estirat',
+      en: 'Side-lying hip abduction',
+    },
+    summary: {
+      es: 'Glúteo medio sin material, controlando la cadera.',
+      ca: 'Gluti mitjà sense material, controlant el maluc.',
+      en: 'No-equipment glute med work with hip control.',
+    },
+    instructions: {
+      es: [
+        'Túmbate de lado con la pierna de abajo ligeramente flexionada.',
+        'Eleva la pierna de arriba sin rotar la cadera.',
+        'Baja despacio sin dejar caer la pierna.',
+      ],
+      ca: [
+        'Estira’t de costat amb la cama de baix lleugerament flexionada.',
+        'Eleva la cama de dalt sense rotar el maluc.',
+        'Baixa a poc a poc sense deixar caure la cama.',
+      ],
+      en: [
+        'Lie on your side with the bottom leg slightly bent.',
+        'Lift the top leg without rotating the hip.',
+        'Lower slowly without dropping the leg.',
+      ],
+    },
+    cues: {
+      es: ['Talón hacia delante.', 'Movimiento pequeño y limpio.'],
+      ca: ['Taló endavant.', 'Moviment petit i net.'],
+      en: ['Heel slightly forward.', 'Small, clean movement.'],
+    },
+    mistakes: {
+      es: ['Rotar la cadera hacia atrás.', 'Usar impulso.'],
+      ca: ['Rotar el maluc cap enrere.', 'Fer servir impuls.'],
+      en: ['Rolling the hip back.', 'Using momentum.'],
+    },
+    stopSignals: {
+      es: 'Dolor en la cadera o en la zona lumbar.',
+      ca: 'Dolor al maluc o a la zona lumbar.',
+      en: 'Hip or low-back pain.',
+    },
+    regions: ['hip-adductors'],
+    methods: ['loaded-rom'],
+    goals: ['hip-rotation', 'end-range-strength'],
+    sports: ['running', 'hiking', 'basketball'],
+    timing: ['pre-workout', 'dedicated'],
+    equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
+    capacities: ['hip-abduction', 'lumbo-pelvic-control'],
+    actions: ['rotation'],
+    phases: ['activate', 'main'],
+    complexity: 1,
+    impact: 'none',
+    unilateral: true,
+    prescription: reps(3, 12, true, 30, [3, 5]),
+    alternatives: ['lateral-band-walk', 'glute-bridge-march'],
+    progressions: ['cossack-squat'],
+    evidenceLevel: 'expert-practice',
+  }),
+
+  defineExercise({
+    id: 'spanish-squat-isometric',
+    name: {
+      es: 'Sentadilla española isométrica',
+      ca: 'Esquat espanyol isomètric',
+      en: 'Spanish squat isometric',
+    },
+    summary: {
+      es: 'Isométrico de cuádriceps con banda y espalda apoyada.',
+      ca: 'Isomètric de quàdriceps amb banda i esquena recolzada.',
+      en: 'Quadriceps isometric with a band and back support.',
+    },
+    instructions: {
+      es: [
+        'Coloca una banda detrás de las rodillas y fíjala delante.',
+        'Baja hasta unos 60–70° de rodilla con la espalda apoyada.',
+        'Mantén sin dolor y respira.',
+      ],
+      ca: [
+        'Col·loca una banda darrere dels genolls i fixa-la davant.',
+        'Baixa fins a uns 60–70° de genoll amb l’esquena recolzada.',
+        'Mantén sense dolor i respira.',
+      ],
+      en: [
+        'Place a band behind the knees and anchor it in front.',
+        'Lower to about 60–70° of knee bend with the back supported.',
+        'Hold without pain and breathe.',
+      ],
+    },
+    cues: {
+      es: ['Rodillas alineadas.', 'Peso repartido.'],
+      ca: ['Genolls alineats.', 'Pes repartit.'],
+      en: ['Knees aligned.', 'Weight evenly distributed.'],
+    },
+    mistakes: {
+      es: ['Juntar las rodillas.', 'Bajar demasiado y perder el control.'],
+      ca: ['Ajuntar els genolls.', 'Baixar massa i perdre el control.'],
+      en: ['Letting the knees collapse.', 'Going too low and losing control.'],
+    },
+    stopSignals: {
+      es: 'Dolor en la rodilla o sensación de inestabilidad.',
+      ca: 'Dolor al genoll o sensació d’inestabilitat.',
+      en: 'Knee pain or a feeling of instability.',
+    },
+    regions: ['knee'],
+    methods: ['isometric'],
+    goals: ['knee-control', 'end-range-strength'],
+    sports: ['skiing', 'volleyball', 'basketball', 'football'],
+    timing: ['pre-workout', 'dedicated'],
+    equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
+    movements: ['squat'],
+    capacities: ['knee-alignment', 'end-range-strength'],
+    actions: ['squat'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
+    unilateral: false,
+    prescription: hold(3, 35, false, 45, [4, 6]),
+    alternatives: ['split-squat-isometric', 'terminal-knee-extension'],
+    progressions: ['change-of-direction-brake-step'],
+    evidenceLevel: 'limited',
+    sourceId: 'S19',
+  }),
+
+  defineExercise({
+    id: 'serratus-press-up',
+    name: {
+      es: 'Press-up de serrato',
+      ca: 'Press-up de serrat',
+      en: 'Serratus press-up',
+    },
+    summary: {
+      es: 'Control escapular en apoyo, empujando el suelo.',
+      ca: 'Control escapular en suport, empenyent el terra.',
+      en: 'Scapular control in support, pushing the floor away.',
+    },
+    instructions: {
+      es: [
+        'Colócate en cuadrupedia o plancha alta.',
+        'Empuja el suelo separando las escápulas.',
+        'Vuelve sin colapsar los hombros.',
+      ],
+      ca: [
+        'Col·loca’t en quadrupèdia o planxa alta.',
+        'Empeny el terra separant les escàpules.',
+        'Torna sense col·lapsar les espatlles.',
+      ],
+      en: [
+        'Set up in quadruped or a high plank.',
+        'Push the floor away spreading the shoulder blades.',
+        'Return without letting the shoulders collapse.',
+      ],
+    },
+    cues: {
+      es: ['Codos rectos.', 'Cuello largo.'],
+      ca: ['Colzes rectes.', 'Coll llarg.'],
+      en: ['Keep the elbows straight.', 'Keep the neck long.'],
+    },
+    mistakes: {
+      es: ['Doblar los codos.', 'Hundir el pecho.'],
+      ca: ['Doblegar els colzes.', 'Enfonsar el pit.'],
+      en: ['Bending the elbows.', 'Sinking the chest.'],
+    },
+    stopSignals: {
+      es: 'Dolor en el hombro o en la muñeca.',
+      ca: 'Dolor a l’espatlla o al turmell.',
+      en: 'Shoulder or wrist pain.',
+    },
+    regions: ['shoulder-scapula', 'thoracic-spine'],
+    methods: ['loaded-rom'],
+    goals: ['scapular-control', 'shoulder-flexion'],
+    sports: ['swimming', 'volleyball', 'tennis', 'crossfit'],
+    timing: ['pre-workout', 'dedicated'],
+    equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
+    movements: ['push'],
+    capacities: ['serratus-control', 'scapular-control'],
+    actions: ['push'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
+    unilateral: false,
+    prescription: reps(3, 8, false, 30, [3, 5]),
+    alternatives: ['scapular-push-up', 'serratus-wall-slide'],
+    regressions: ['band-pull-apart'],
+    progressions: ['scapular-pull-up'],
+    evidenceLevel: 'limited',
+    sourceId: 'S14',
+  }),
+
+  defineExercise({
+    id: 'eccentric-wrist-extension',
+    name: {
+      es: 'Extensión excéntrica de muñeca',
+      ca: 'Extensió excèntrica de canell',
+      en: 'Eccentric wrist extension',
+    },
+    summary: {
+      es: 'Trabajo excéntrico del extensor de muñeca.',
+      ca: 'Treball excèntric de l’extensor del canell.',
+      en: 'Eccentric work for the wrist extensor.',
+    },
+    instructions: {
+      es: [
+        'Apoya el antebrazo en una mesa con la mano fuera.',
+        'Sube la mano con ayuda y baja muy despacio.',
+        'Controla el descenso de 3 a 4 segundos.',
+      ],
+      ca: [
+        'Recolza l’avantbraç en una taula amb la mà fora.',
+        'Puja la mà amb ajuda i baixa molt a poc a poc.',
+        'Controla el descens de 3 a 4 segons.',
+      ],
+      en: [
+        'Rest the forearm on a table with the hand off the edge.',
+        'Lift the hand with help and lower very slowly.',
+        'Control the descent for 3–4 seconds.',
+      ],
+    },
+    cues: {
+      es: ['Muñeca neutra.', 'Sin dolor en el codo.'],
+      ca: ['Canell neutre.', 'Sense dolor al colze.'],
+      en: ['Keep the wrist neutral.', 'No elbow pain.'],
+    },
+    mistakes: {
+      es: ['Bajar rápido.', 'Mover todo el brazo.'],
+      ca: ['Baixar ràpid.', 'Moure tot el braç.'],
+      en: ['Lowering fast.', 'Moving the whole arm.'],
+    },
+    stopSignals: {
+      es: 'Dolor en el codo o en la muñeca.',
+      ca: 'Dolor al colze o al canell.',
+      en: 'Elbow or wrist pain.',
+    },
+    regions: ['wrist-elbow'],
+    methods: ['eccentric'],
+    goals: ['wrist-extension', 'end-range-strength'],
+    sports: ['climbing', 'tennis', 'padel', 'golf'],
+    timing: ['dedicated'],
+    equipment: ['dumbbell'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
+    movements: ['rotation'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['grab'],
+    phases: ['main'],
+    complexity: 1,
+    impact: 'none',
+    unilateral: true,
+    prescription: reps(3, 10, true, 30, [3, 5]),
+    alternatives: ['wrist-extension-rock', 'wrist-extensor-stretch'],
+    progressions: ['bottoms-up-carry'],
+    evidenceLevel: 'expert-practice',
+  }),
+
+  defineExercise({
+    id: 'grip-carry',
+    name: {
+      es: 'Paseo de agarre',
+      ca: 'Passeig d’agarre',
+      en: 'Grip carry',
+    },
+    summary: {
+      es: 'Agarre y estabilidad del tronco caminando con peso.',
+      ca: 'Agarre i estabilitat del tronc caminant amb pes.',
+      en: 'Grip and trunk stability while walking with weight.',
+    },
+    instructions: {
+      es: [
+        'Coge una mancuerna o botella pesada en cada mano.',
+        'Camina erguido con los hombros estables.',
+        'Mantén el agarre firme y respira.',
+      ],
+      ca: [
+        'Agafa una manuella o ampolla pesada a cada mà.',
+        'Camina dret amb les espatlles estables.',
+        'Mantén l’agarre ferm i respira.',
+      ],
+      en: [
+        'Hold a dumbbell or heavy bottle in each hand.',
+        'Walk tall with stable shoulders.',
+        'Keep a firm grip and breathe.',
+      ],
+    },
+    cues: {
+      es: ['Hombros lejos de las orejas.', 'Pasos cortos.'],
+      ca: ['Espatlles lluny de les orelles.', 'Passos curts.'],
+      en: ['Shoulders away from the ears.', 'Short steps.'],
+    },
+    mistakes: {
+      es: ['Inclinar el tronco.', 'Aguantar la respiración.'],
+      ca: ['Inclinar el tronc.', 'Aguantar la respiració.'],
+      en: ['Leaning the trunk.', 'Holding the breath.'],
+    },
+    stopSignals: {
+      es: 'Dolor en la muñeca, el codo o la espalda.',
+      ca: 'Dolor al canell, al colze o a l’esquena.',
+      en: 'Wrist, elbow or back pain.',
+    },
+    regions: ['wrist-elbow', 'full-body'],
+    methods: ['loaded-rom'],
+    goals: ['end-range-strength', 'general-mobility'],
+    sports: ['climbing', 'judo', 'bjj', 'strength-training'],
+    timing: ['dedicated'],
+    equipment: ['dumbbell'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/carry.svg',
+        alt: {
+          es: 'Paseo con carga: camina con un peso en cada mano.',
+          ca: 'Passeig amb càrrega: camina amb un pes a cada mà.',
+          en: 'Loaded carry: walk with a weight in each hand.',
+        },
+      },
+    ],
+    movements: ['carry'],
+    capacities: ['wrist-hand', 'finger-tendon', 'anti-rotation'],
+    actions: ['carry', 'grab'],
+    phases: ['main'],
+    complexity: 2,
+    impact: 'none',
+    unilateral: true,
+    prescription: hold(3, 25, true, 45, [4, 6]),
+    alternatives: ['bottoms-up-carry', 'overhead-carry'],
+    regressions: ['finger-extension-band'],
+    progressions: ['bottoms-up-carry'],
+    evidenceLevel: 'expert-practice',
+  }),
+]

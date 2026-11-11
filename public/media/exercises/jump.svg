@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="title desc">
+  <title id="title">Salto y aterrizaje</title>
+  <desc id="desc">Figura que salta y aterriza con las rodillas alineadas.</desc>
+  <style>
+    .bg { fill: #132125; }
+    .line { stroke: #65DEC8; stroke-width: 7; stroke-linecap: round; fill: none; }
+    .soft { stroke: #A7BCBC; stroke-width: 5; stroke-linecap: round; fill: none; }
+    .head { fill: #B9ADFA; }
+    .body { animation: jump 2.8s ease-in-out infinite; }
+    @keyframes jump { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-30px); } }
+    @media (prefers-reduced-motion: reduce) { .body { animation: none; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="318" height="198" rx="18"/>
+  <line class="soft" x1="60" y1="170" x2="260" y2="170"/>
+  <g class="body">
+    <line class="line" x1="160" y1="110" x2="160" y2="72"/>
+    <circle class="head" cx="160" cy="54" r="16"/>
+    <line class="line" x1="160" y1="92" x2="116" y2="104"/>
+    <line class="line" x1="160" y1="92" x2="204" y2="104"/>
+    <line class="line" x1="160" y1="110" x2="134" y2="148"/>
+    <line class="line" x1="134" y1="148" x2="126" y2="170"/>
+    <line class="line" x1="160" y1="110" x2="186" y2="148"/>
+    <line class="line" x1="186" y1="148" x2="194" y2="170"/>
+  </g>
+</svg>

@@ -23,6 +23,12 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['none'],
+    alternatives: ['thoracic-windmill', 'prone-y-raise'],
+    capacities: ['shoulder-flexion', 'shoulder-rotation', 'scapular-control'],
+    actions: ['overhead'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Dibuja el círculo más amplio posible con el brazo, lento.',
@@ -79,7 +85,17 @@ export const shoulderExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'wall-slide-liftoff',
@@ -103,6 +119,12 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-crossfit', 'dedicated'],
     equipment: ['wall'],
+    alternatives: ['serratus-wall-slide', 'wall-shoulder-flexion-lift-off'],
+    capacities: ['shoulder-flexion', 'scapular-control', 'serratus-control'],
+    actions: ['overhead'],
+    phases: ['activate'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya antebrazos y manos en la pared frente a ti.',
@@ -159,7 +181,17 @@ export const shoulderExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'band-external-rotation',
@@ -183,6 +215,12 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-crossfit', 'dedicated'],
     equipment: ['band'],
+    alternatives: ['band-pull-apart', 'wall-slide-liftoff'],
+    capacities: ['shoulder-rotation', 'rotator-cuff'],
+    actions: ['rotation'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Con el codo pegado al cuerpo a 90°, sujeta la banda.',
@@ -210,8 +248,8 @@ export const shoulderExercises: Exercise[] = [
       ca: ['Separar el colze.', 'Fer servir massa tensió.'],
       en: ['Letting the elbow drift.', 'Using too much tension.'],
     },
-    regressions: [],
-    progressions: [],
+    regressions: ['band-pull-apart', 'upper-trap-stretch'],
+    progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor en la parte delantera del hombro.'],
       ca: ["Dolor a la part davantera de l'espatlla."],
@@ -239,7 +277,17 @@ export const shoulderExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'scapular-pull-up',
@@ -263,6 +311,12 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-crossfit', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['scapular-push-up', 'prone-y-t-w'],
+    capacities: ['scapular-control', 'posterior-shoulder-endurance'],
+    actions: ['pull'],
+    phases: ['activate', 'main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'Cuélgate de la barra con los brazos estirados.',
@@ -290,7 +344,14 @@ export const shoulderExercises: Exercise[] = [
       ca: ['Doblegar els colzes.', 'Encorbar les espatlles cap a les orelles.'],
       en: ['Bending the elbows.', 'Shrugging the shoulders to the ears.'],
     },
-    regressions: ['wall-slide-liftoff'],
+    regressions: [
+      'wall-slide-liftoff',
+      'prone-y-raise',
+      'scapular-push-up',
+      'prone-y-t-w',
+      'prone-external-rotation',
+      'serratus-press-up',
+    ],
     progressions: [],
     stopSignals: {
       es: ['Dolor en el hombro o en el codo.'],
@@ -317,7 +378,17 @@ export const shoulderExercises: Exercise[] = [
         note: { es: 'Categoría de escápula con drills específicos.' },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'prone-y-raise',
@@ -341,6 +412,12 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['dedicated', 'morning'],
     equipment: ['none'],
+    alternatives: ['bird-dog-reach', 'prone-y-t-w'],
+    capacities: ['scapular-control', 'posterior-shoulder-endurance'],
+    actions: ['overhead'],
+    phases: ['activate'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate boca abajo con la frente apoyada.',
@@ -386,7 +463,17 @@ export const shoulderExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'sleeper-stretch',
@@ -410,6 +497,12 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'mma', 'kickboxing'],
     timing: ['post-workout', 'dedicated'],
     equipment: ['none'],
+    alternatives: ['shoulder-car', 'prone-y-t-w'],
+    capacities: ['shoulder-rotation'],
+    actions: ['rotation'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate de lado con el hombro de abajo y el codo a 90°.',
@@ -438,7 +531,7 @@ export const shoulderExercises: Exercise[] = [
       en: ['Forcing range.', 'Cranking into pain.'],
     },
     regressions: ['wrist-car'],
-    progressions: [],
+    progressions: ['prone-external-rotation'],
     stopSignals: {
       es: ['Dolor o pinzamiento en el hombro.'],
       ca: ['Dolor o pinçament a l’espatlla.'],
@@ -454,6 +547,16 @@ export const shoulderExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
   },
 ]

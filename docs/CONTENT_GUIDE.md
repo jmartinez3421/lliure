@@ -7,11 +7,17 @@ hardcodees ejercicios, rutinas o evaluaciones dentro de un componente.
 
 ```text
 src/content/
-  exercises/{ankle,hip,thoracic,shoulder,wrist,neck,knee}.ts   # Exercise[]
+  exercises/{ankle,hip,thoracic,shoulder,wrist,neck,knee}.ts   # Exercise[] base
+  exercises/multisport-*.ts    # Exercise[] por familia deportiva
   exercises/index.ts           # agrega y exporta exercisesById
-  routines/routines.ts         # RoutineTemplate[] (8)
-  assessments/assessments.ts   # AssessmentProtocol[] (9)
-  sources/sources.ts           # Source[] (registro de fuentes)
+  routines/routines.ts         # RoutineTemplate[] base (28)
+  routines/multisport-plans.ts # planes por deporte/familia
+  routines/evidence-plans.ts   # 2 rutinas que usan los ejercicios nuevos
+  routines/advanced-plans.ts   # 2 rutinas P1 de cadera/rodilla y muñeca
+  programs/programs.ts         # TrainingProgram[] (8)
+  assessments/assessments.ts   # AssessmentProtocol[] (11)
+  sources/sources.ts           # Source[] (registro de fuentes, S1–S19)
+  coverage.ts                  # reporte derivado de cobertura
   content-manifest.ts          # ContentManifest (agrega todo + version)
   validation.ts                # validateContent(manifest)
 ```
@@ -20,6 +26,8 @@ src/content/
 
 ```bash
 bun run content:validate   # valida el manifiesto; sale con código 1 si hay errores
+bun run content:report     # cobertura de metadata, deportes, rutinas y métodos
+bun run content:docs       # regenera docs/CATALOG.md
 bun run build              # tsc -b && content:validate && vite build
 ```
 
@@ -59,9 +67,11 @@ Contenido inválido **rompe el build**.
 
 ## Media (opcional)
 
-El campo `media` queda disponible para futuros assets propios (imagen/vídeo) del ejercicio.
-Ahora mismo está vacío: la app no muestra imagen y los visuales se resuelven con los
-**recursos externos** enlazados (ver abajo), que no se redistribuyen.
+El campo `media` admite assets propios. La app incluye **12 SVG animados** de patrones
+(bisagra, sentadilla, rotación, hombro, tobillo, respiración, muñeca, cuello, equilibrio,
+carga, salto y estiramiento) en `public/media/exercises/`, reutilizados por los 118
+ejercicios. Son ligeros, offline y respetan `prefers-reduced-motion`. Los recursos externos siguen disponibles
+para vídeos/artículos que no se redistribuyen.
 
 ```ts
 media: [{ type: 'image', url: '/media/exercises/<slug>.svg', alt: { es, ca, en } }]
@@ -88,3 +98,44 @@ externalResources: [
 - Usa «puede ayudar» cuando la evidencia sea indirecta.
 - Cada ejercicio incluye `stopSignals` (cuándo parar) y `evidence` (`EvidenceLevel`).
 - No inventes fuentes: si citas una, regístrala antes en `sources/sources.ts`.
+
+## Modelo de rutina v2
+
+`RoutineTemplate` admite, además de los campos históricos:
+
+- `goal?: Goal`: objetivo principal (dorsiflexión, rotación de cadera, etc.).
+- `level?: 'beginner' | 'intermediate' | 'advanced'`.
+- `deprecated?: boolean` y `replacedBy?: string`: retiran una rutina de las listas sin
+  romper ids antiguos.
+- `RoutineItem.phase?: SessionPhase`: fase explícita. Si falta, se deriva de las fases
+  del ejercicio; los labels usan un fallback por tipo de rutina
+  (`src/domain/routine/structure.ts`).
+
+La UI agrupa por fases consecutivas y muestra resumen, objetivo, nivel, material,
+seguridad, evidencia y notas. No dupliques esa lógica: usa `groupRoutineByPhase`,
+`routineGoalFor` y `routineLevelFor`.
+
+## Evidencia y fuentes
+
+- Cada `evidence` puede llevar `sourceId` y `note`.
+- Las fuentes viven en `sources/sources.ts` con `doi`, `pmid`, `year`, `kind` y `url`.
+- `content:validate` comprueba que el `sourceId` exista y avisa si una evidencia
+  `moderate`/`high` no declara fuente.
+- No se sube un nivel para que parezca más científico: si no hay fuente que lo apoye,
+  se usa `limited`/`expert-practice` con una nota honesta.
+- El metaanálisis de Copenhagen PMID 40827942 está retractado (PMID 41975640): no se
+  usa como evidencia principal.
+
+## Metadata V2 de ejercicios
+
+Además de `regions`/`methods`/`goals`, cada ejercicio debe declarar:
+
+- `capacities`: capacidades que trabaja.
+- `actions`: acción dominante cuando exista; puede quedar vacío en drills de movilidad.
+- `phases`: fases de sesión en las que encaja.
+- `complexity` (1–5) e `impact` (`none`/`low`/`moderate`/`high`).
+- `alternatives`: ids equivalentes por material/región. Hoy es 0/94 y queda como
+  deuda de la Iteración 2; el campo existe y el motor lo usará cuando se complete.
+
+`bun run content:report` muestra los huecos; el test de cobertura impide que vuelvan a
+crecer en `capacities`, `phases`, `complexity` e `impact`.

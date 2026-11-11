@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
 import { tapScale } from '@/components/motion/variants'
 import {
-  WaveIcon,
   ExercisesIcon,
   ProfileIcon,
   ProgressIcon,
@@ -15,7 +14,6 @@ const items = [
   { to: '/today', labelKey: 'nav.today', Icon: TodayIcon },
   { to: '/routines', labelKey: 'nav.routines', Icon: RoutinesIcon },
   { to: '/exercises', labelKey: 'nav.exercises', Icon: ExercisesIcon },
-  { to: '/breathe', labelKey: 'nav.breathing', Icon: WaveIcon },
   { to: '/progress', labelKey: 'nav.progress', Icon: ProgressIcon },
   { to: '/profile', labelKey: 'nav.profile', Icon: ProfileIcon },
 ] as const

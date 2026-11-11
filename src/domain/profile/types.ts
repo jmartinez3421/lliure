@@ -1,5 +1,5 @@
 import type { Prescription } from '../exercise/types'
-import type { RoutineItem } from '../routine/types'
+import type { RoutineItem, RoutineKind } from '../routine/types'
 import type { ActivityKind } from '../session/types'
 import type { UserSportProfile } from '../sports/types'
 import type { LocalizedText } from '../shared/localized'
@@ -93,6 +93,8 @@ export type CustomRoutine = {
   items: RoutineItem[]
   createdAt: string
   updatedAt: string
+  /** Contexto heredado al adaptar una plantilla (opcional). */
+  kind?: RoutineKind
 }
 
 export type AppTheme = 'dark' | 'light' | 'system'

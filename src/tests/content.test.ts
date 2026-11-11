@@ -17,9 +17,16 @@ describe('content manifest', () => {
     expect(errors).toEqual([])
   })
 
+  it('has no validation warnings', () => {
+    const warnings = validateContent(contentManifest).filter(
+      (issue) => issue.level === 'warning',
+    )
+    expect(warnings).toEqual([])
+  })
+
   it('ships the expected exercise and routine counts', () => {
-    expect(contentManifest.exercises).toHaveLength(94)
-    expect(contentManifest.routines).toHaveLength(40)
+    expect(contentManifest.exercises).toHaveLength(118)
+    expect(contentManifest.routines).toHaveLength(45)
   })
 
   it('flags a routine that references a missing exercise', () => {
@@ -161,5 +168,116 @@ describe('content manifest', () => {
     expect(validateContent(faulty).map((issue) => issue.code)).toContain(
       'alias-collision',
     )
+  })
+
+  it('flags a routine replacedBy that does not resolve', () => {
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        {
+          ...first(contentManifest.routines),
+          deprecated: true,
+          replacedBy: 'does-not-exist',
+        },
+        ...contentManifest.routines.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'unknown-replaced-by',
+    )
+  })
+
+  it('flags a replacement cycle between routines', () => {
+    const a = first(contentManifest.routines)
+    const b = contentManifest.routines[1]
+    if (!b) throw new Error('Expected two routines')
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        { ...a, deprecated: true, replacedBy: b.id },
+        { ...b, deprecated: true, replacedBy: a.id },
+        ...contentManifest.routines.slice(2),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'replacement-cycle',
+    )
+  })
+
+  it('warns when a moderate exercise has no source', () => {
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        {
+          ...first(contentManifest.exercises),
+          evidence: [{ level: 'moderate' as const }],
+        },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'missing-evidence-source',
+    )
+  })
+
+  it('warns when a routine omits goal or level', () => {
+    const routine = first(contentManifest.routines)
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        { ...routine, goal: undefined, level: undefined },
+        ...contentManifest.routines.slice(1),
+      ],
+    }
+    const codes = validateContent(faulty).map((issue) => issue.code)
+    expect(codes).toContain('missing-routine-goal')
+    expect(codes).toContain('missing-routine-level')
+  })
+
+  it('flags an unknown evidence source', () => {
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        {
+          ...first(contentManifest.exercises),
+          evidence: [{ level: 'moderate' as const, sourceId: 'S404' }],
+        },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'unknown-source',
+    )
+  })
+
+  it('flags a routine that replaces itself', () => {
+    const routine = first(contentManifest.routines)
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        { ...routine, deprecated: true, replacedBy: routine.id },
+        ...contentManifest.routines.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'replaced-self',
+    )
+  })
+
+  it('flags an alternative that does not resolve or points to itself', () => {
+    const exercise = first(contentManifest.exercises)
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        {
+          ...exercise,
+          alternatives: ['does-not-exist', exercise.id],
+        },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    const codes = validateContent(faulty).map((issue) => issue.code)
+    expect(codes).toContain('unknown-alternative-ref')
+    expect(codes).toContain('alternative-self')
   })
 })

@@ -225,4 +225,164 @@ export const programs: TrainingProgram[] = [
     progressionRules: [],
     outcomeMeasures: [],
   },
+  {
+    id: 'program-posterior-chain',
+    version: 1,
+    title: {
+      es: 'Cadena posterior y control',
+      ca: 'Cadena posterior i control',
+      en: 'Posterior chain and control',
+    },
+    summary: {
+      es: 'Seis semanas de isquios, aductores y tobillo con control.',
+      ca: 'Sis setmanes d’isquios, adductors i turmell amb control.',
+      en: 'Six weeks of hamstrings, adductors and ankle control.',
+    },
+    goal: 'knee-control',
+    durationWeeks: 6,
+    sessionsPerWeek: 3,
+    eligibility: {
+      sports: ['football', 'running', 'basketball', 'hiking', 'rugby'],
+    },
+    blocks: [
+      {
+        id: 'posterior-base',
+        focusKey: 'programs.focus.hipBase',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: [
+          'posterior-chain-resilience-20',
+          'posterior-chain-13',
+          'ramp-universal',
+        ],
+      },
+      {
+        id: 'posterior-strength',
+        focusKey: 'programs.focus.hipStrength',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: ['strength-lower', 'pre-running', 'post-run'],
+      },
+    ],
+    progressionRules: [
+      {
+        variable: 'volume',
+        reasonKey: 'programs.progression.volume',
+        everySessions: 6,
+      },
+    ],
+    deloadAfterWeeks: 6,
+    outcomeMeasures: ['knee-to-wall', 'single-leg-balance'],
+  },
+  {
+    id: 'program-overhead-neck',
+    version: 1,
+    title: {
+      es: 'Overhead y cuello',
+      ca: 'Overhead i coll',
+      en: 'Overhead and neck',
+    },
+    summary: {
+      es: 'Seis semanas de escápula, manguito y control cervical.',
+      ca: 'Sis setmanes d’escàpula, manegot i control cervical.',
+      en: 'Six weeks of scapula, cuff and cervical control.',
+    },
+    goal: 'shoulder-flexion',
+    durationWeeks: 6,
+    sessionsPerWeek: 3,
+    eligibility: {
+      sports: [
+        'swimming',
+        'volleyball',
+        'tennis',
+        'padel',
+        'climbing',
+        'crossfit',
+      ],
+    },
+    blocks: [
+      {
+        id: 'overhead-base',
+        focusKey: 'programs.focus.overheadBase',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: [
+          'overhead-neck-reset-10',
+          'overhead-shoulder',
+          'ramp-universal',
+        ],
+      },
+      {
+        id: 'overhead-strength',
+        focusKey: 'programs.focus.overheadStrength',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: [
+          'overhead-front-rack-12',
+          'swim-dryland',
+          'shoulder-posterior-12',
+        ],
+      },
+    ],
+    progressionRules: [
+      {
+        variable: 'active-range',
+        reasonKey: 'programs.progression.range',
+        everySessions: 6,
+      },
+    ],
+    deloadAfterWeeks: 6,
+    outcomeMeasures: ['shoulder-flexion-wall'],
+  },
+  {
+    id: 'program-racket-rotation',
+    version: 1,
+    title: {
+      es: 'Raqueta: hombro y rotación',
+      ca: 'Raqueta: espatlla i rotació',
+      en: 'Racket: shoulder and rotation',
+    },
+    summary: {
+      es: 'Seis semanas de hombro, tórax y muñeca para tenis, pádel o bádminton.',
+      ca: 'Sis setmanes d’espatlla, tòrax i canell per a tennis, pàdel o bàdminton.',
+      en: 'Six weeks of shoulder, thorax and wrist for tennis, padel or badminton.',
+    },
+    goal: 'shoulder-external-rotation',
+    durationWeeks: 6,
+    sessionsPerWeek: 3,
+    eligibility: {
+      sports: ['tennis', 'padel', 'badminton', 'golf'],
+    },
+    blocks: [
+      {
+        id: 'racket-base',
+        focusKey: 'programs.focus.overheadBase',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: ['overhead-neck-reset-10', 'pre-racket', 'ramp-universal'],
+      },
+      {
+        id: 'racket-strength',
+        focusKey: 'programs.focus.overheadStrength',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: ['shoulder-posterior-12', 'wrist-grip-20', 'pre-golf'],
+      },
+    ],
+    progressionRules: [
+      {
+        variable: 'active-range',
+        reasonKey: 'programs.progression.range',
+        everySessions: 6,
+      },
+    ],
+    deloadAfterWeeks: 6,
+    outcomeMeasures: ['shoulder-external-rotation', 'shoulder-flexion-wall'],
+  },
 ]

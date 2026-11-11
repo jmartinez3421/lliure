@@ -20,9 +20,15 @@ export const breathingExercises: Exercise[] = [
     movements: ['breathing'],
     methods: ['breathing'],
     goals: ['recovery', 'general-mobility'],
-    sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
+    sports: ['crossfit', 'kickboxing', 'mma', 'hiking', 'other'],
     timing: ['morning', 'night', 'post-workout'],
     equipment: ['none'],
+    alternatives: ['crocodile-breathing', 'dead-bug-breathing'],
+    capacities: ['lumbo-pelvic-control'],
+    actions: ['breathing'],
+    phases: ['recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Coloca una mano en el pecho y otra en el abdomen.',
@@ -51,7 +57,7 @@ export const breathingExercises: Exercise[] = [
       en: ['Elevating the shoulders.', 'Holding the breath.'],
     },
     regressions: [],
-    progressions: [],
+    progressions: ['dead-bug-breathing'],
     stopSignals: {
       es: ['Mareo o dificultad para respirar.'],
       ca: ['Mareig o dificultat per respirar.'],
@@ -79,7 +85,17 @@ export const breathingExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/breathing.svg',
+        alt: {
+          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
+          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
+          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
+        },
+      },
+    ],
   },
   {
     id: 'box-breathing',
@@ -103,6 +119,12 @@ export const breathingExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['night', 'post-workout', 'dedicated'],
     equipment: ['chair'],
+    alternatives: ['breathing-360', 'crocodile-breathing'],
+    capacities: ['lumbo-pelvic-control'],
+    actions: ['breathing'],
+    phases: ['recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate cómodo con la espalda apoyada.',
@@ -130,8 +152,8 @@ export const breathingExercises: Exercise[] = [
       ca: ['Forçar la retenció.', 'Elevar les espatlles en inhalar.'],
       en: ['Forcing the holds.', 'Shrugging the shoulders on the inhale.'],
     },
-    regressions: ['breathing-360'],
-    progressions: [],
+    regressions: ['breathing-360', 'crocodile-breathing'],
+    progressions: ['dead-bug-breathing'],
     stopSignals: {
       es: ['Mareo o sensación de falta de aire.'],
       ca: ['Mareig o sensació de falta d’aire.'],
@@ -148,7 +170,17 @@ export const breathingExercises: Exercise[] = [
       targetRpe: [1, 2],
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/breathing.svg',
+        alt: {
+          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
+          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
+          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
+        },
+      },
+    ],
   },
   {
     id: 'crocodile-breathing',
@@ -172,6 +204,12 @@ export const breathingExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['night', 'post-workout', 'dedicated', 'morning'],
     equipment: ['none'],
+    alternatives: ['breathing-360', 'dead-bug-breathing'],
+    capacities: ['lumbo-pelvic-control'],
+    actions: ['breathing'],
+    phases: ['recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate boca abajo con la frente apoyada en las manos.',
@@ -217,6 +255,16 @@ export const breathingExercises: Exercise[] = [
       targetRpe: [1, 2],
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/breathing.svg',
+        alt: {
+          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
+          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
+          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
+        },
+      },
+    ],
   },
 ]

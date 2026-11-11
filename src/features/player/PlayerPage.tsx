@@ -323,10 +323,12 @@ export function PlayerPage() {
             <PlayerControls
               isPaused={isPaused}
               canPrevious={player.canGoPrevious}
+              canSubstitute={Boolean(currentExercise?.regressions[0])}
               onPlay={player.play}
               onPause={player.pause}
               onPrevious={player.previous}
               onSkip={handleSkip}
+              onSubstitute={player.substitute}
               onFinish={player.complete}
               onAbandon={() => setConfirmingAbandon(true)}
             />

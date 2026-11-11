@@ -187,6 +187,7 @@ function SettingsSection() {
             <span>{t('theme.label')}</span>
             <Select
               id="theme"
+              aria-label={t('theme.label')}
               value={theme}
               onChange={(event) => {
                 const value = event.target.value as AppTheme
@@ -208,6 +209,7 @@ function SettingsSection() {
             <div className="flex items-center gap-2">
               <Select
                 id="weekly-goal-kind"
+                aria-label={t('settings.weeklyGoalKind')}
                 value={current.weeklyGoal?.kind ?? 'sessions'}
                 onChange={(event) =>
                   void update({
@@ -227,6 +229,7 @@ function SettingsSection() {
               </Select>
               <NumberInput
                 id="weekly-goal-target"
+                aria-label={t('settings.weeklyGoalTarget')}
                 min={1}
                 max={30}
                 value={current.weeklyGoal?.target ?? 3}
@@ -249,6 +252,7 @@ function SettingsSection() {
             <div className="flex items-center gap-2">
               <NumberInput
                 id="quiet-start"
+                aria-label={t('settings.quietStart')}
                 min={0}
                 max={23}
                 value={current.quietHours?.start ?? 22}
@@ -265,6 +269,7 @@ function SettingsSection() {
               <span aria-hidden>–</span>
               <NumberInput
                 id="quiet-end"
+                aria-label={t('settings.quietEnd')}
                 min={0}
                 max={23}
                 value={current.quietHours?.end ?? 7}

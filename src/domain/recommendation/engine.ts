@@ -39,6 +39,7 @@ import {
   type RecommendationPolicy,
 } from './policy'
 import { GOAL_REGIONS } from './goal-regions'
+import { matchRoutineTemplate } from './template'
 import { DEFAULT_SCORING_WEIGHTS, type ScoringWeights } from './weights'
 import type {
   CandidateTrace,
@@ -1037,15 +1038,39 @@ export function generateRecommendation(
   )
 
   const phaseOrder = phaseOrderFor(context.moment)
-  const primary = buildGeneratedRoutine(
-    pool,
-    targetMinutes,
-    volumeMultiplier,
-    'recommendation.routine.primary',
-    'generated-primary',
-    policy,
-    phaseOrder,
-  )
+  const matchedTemplate = policy.preferTemplates
+    ? matchRoutineTemplate({
+        templates: catalog.routines,
+        eligibleExerciseIds: new Set(pool.map((exercise) => exercise.id)),
+        primaryGoal,
+        targetRegions,
+        targetMinutes,
+        moment: context.moment,
+        level: primaryUserSport?.level ?? 'intermediate',
+        policy,
+        hasActivity: Boolean(activitySport),
+        preferredTemplateIds: new Set(activitySport?.defaultPlanIds ?? []),
+      })
+    : undefined
+  const primary: GeneratedRoutine = matchedTemplate
+    ? {
+        id: `template-${matchedTemplate.id}`,
+        titleKey: 'recommendation.routine.curated',
+        title: matchedTemplate.name,
+        items: matchedTemplate.items,
+        estimatedMinutes: matchedTemplate.estimatedMinutes,
+        origin: 'template',
+        templateId: matchedTemplate.id,
+      }
+    : buildGeneratedRoutine(
+        pool,
+        targetMinutes,
+        volumeMultiplier,
+        'recommendation.routine.primary',
+        'generated-primary',
+        policy,
+        phaseOrder,
+      )
 
   const primaryIds = new Set(
     primary.items

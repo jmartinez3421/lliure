@@ -23,6 +23,12 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['morning', 'pre-crossfit'],
     equipment: ['none'],
+    alternatives: ['forearm-pronation-supination', 'wrist-flexor-stretch'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['grab'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Con el brazo apoyado, dibuja círculos lentos con la muñeca.',
@@ -51,7 +57,7 @@ export const wristExercises: Exercise[] = [
       en: ['Rushing.', 'Moving the elbow instead of the wrist.'],
     },
     regressions: [],
-    progressions: [],
+    progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor o pinchazo en la muñeca.'],
       ca: ['Dolor o punxada al canell.'],
@@ -77,7 +83,17 @@ export const wristExercises: Exercise[] = [
         note: { es: 'La playlist lista “Wrist CARs”; enlace provisional.' },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
   },
   {
     id: 'wrist-flexor-stretch',
@@ -101,6 +117,12 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['dedicated', 'post-workout'],
     equipment: ['none'],
+    alternatives: ['wrist-extensor-stretch', 'wrist-car'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['grab'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Extiende el brazo con la palma hacia arriba.',
@@ -129,7 +151,7 @@ export const wristExercises: Exercise[] = [
       en: ['Holding the breath.', 'Forcing range into pain.'],
     },
     regressions: ['wrist-car'],
-    progressions: [],
+    progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor punzante en muñeca o codo.'],
       ca: ['Dolor punxant al canell o al colze.'],
@@ -145,7 +167,17 @@ export const wristExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
   },
   {
     id: 'wrist-extensor-stretch',
@@ -169,6 +201,12 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['dedicated', 'post-workout'],
     equipment: ['none'],
+    alternatives: ['wrist-flexor-stretch', 'wrist-car'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['grab'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Extiende el brazo con la palma hacia abajo.',
@@ -197,7 +235,7 @@ export const wristExercises: Exercise[] = [
       en: ['Lifting the shoulder.', 'Pushing beyond a stretch.'],
     },
     regressions: ['wrist-car'],
-    progressions: [],
+    progressions: ['bottoms-up-carry'],
     stopSignals: {
       es: ['Dolor agudo en la cara externa del codo.'],
       ca: ['Dolor agut a la cara externa del colze.'],
@@ -213,7 +251,17 @@ export const wristExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
   },
   {
     id: 'forearm-pronation-supination',
@@ -237,6 +285,12 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma', 'kickboxing'],
     timing: ['morning', 'pre-crossfit'],
     equipment: ['none'],
+    alternatives: ['wrist-car', 'finger-tendon-glides'],
+    capacities: ['elbow-forearm', 'wrist-hand'],
+    actions: ['grab'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Con el codo a 90° y pegado al cuerpo, gira la palma hacia arriba y hacia abajo.',
@@ -265,7 +319,7 @@ export const wristExercises: Exercise[] = [
       en: ['Moving the elbow.', 'Going fast with momentum.'],
     },
     regressions: ['wrist-car'],
-    progressions: [],
+    progressions: ['farmer-carry'],
     stopSignals: {
       es: ['Dolor en codo o muñeca durante la rotación.'],
       ca: ['Dolor al colze o al canell durant la rotació.'],
@@ -281,6 +335,16 @@ export const wristExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
   },
 ]

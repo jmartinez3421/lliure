@@ -9,10 +9,12 @@ const spring = { type: 'spring', stiffness: 500, damping: 30 } as const
 type PlayerControlsProps = {
   isPaused: boolean
   canPrevious: boolean
+  canSubstitute?: boolean
   onPlay: () => void
   onPause: () => void
   onPrevious: () => void
   onSkip: () => void
+  onSubstitute?: () => void
   onFinish: () => void
   onAbandon: () => void
 }
@@ -109,10 +111,12 @@ function CloseIcon() {
 export function PlayerControls({
   isPaused,
   canPrevious,
+  canSubstitute = false,
   onPlay,
   onPause,
   onPrevious,
   onSkip,
+  onSubstitute,
   onFinish,
   onAbandon,
 }: PlayerControlsProps) {
@@ -169,7 +173,19 @@ export function PlayerControls({
         </motion.div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {canSubstitute && onSubstitute ? (
+          <motion.div whileTap={tapSmall} transition={spring}>
+            <Button
+              size="sm"
+              variant="secondary"
+              aria-label={t('player.swapExercise')}
+              onPress={onSubstitute}
+            >
+              {t('player.swapExercise')}
+            </Button>
+          </motion.div>
+        ) : null}
         <motion.div whileTap={tapSmall} transition={spring}>
           <Button size="sm" variant="tertiary" onPress={onFinish}>
             <span className="flex items-center gap-2">

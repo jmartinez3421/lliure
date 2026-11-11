@@ -48,6 +48,20 @@ export const multisportDynamicExercises = [
     sports: ['basketball', 'football', 'volleyball', 'skiing', 'handball'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
+    alternatives: ['hip-airplane', 'single-leg-balance-reach'],
+    regressions: ['ankle-dorsiflexion-rock'],
+    progressions: ['change-of-direction-brake-step'],
     movements: ['landing', 'jump'],
     capacities: ['landing-control', 'knee-alignment', 'reactivity'],
     actions: ['landing', 'jump'],
@@ -56,7 +70,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 2,
     prescription: reps(3, 6, false, 30, [3, 5]),
-    evidenceLevel: 'moderate',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -105,6 +119,20 @@ export const multisportDynamicExercises = [
     sports: ['running', 'basketball', 'volleyball', 'football', 'skiing'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
+    alternatives: ['single-leg-balance-reach', 'lateral-bound-stick'],
+    regressions: ['controlled-calf-raise'],
+    progressions: ['lateral-bound-stick'],
     movements: ['jump', 'landing'],
     capacities: ['reactivity', 'gastrocnemius-soleus', 'landing-control'],
     actions: ['jump', 'landing'],
@@ -113,7 +141,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 2,
     prescription: reps(3, 12, false, 30, [4, 6]),
-    evidenceLevel: 'moderate',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -168,9 +196,29 @@ export const multisportDynamicExercises = [
     regions: ['knee', 'ankle-foot'],
     methods: ['dynamic'],
     goals: ['knee-control', 'end-range-strength'],
-    sports: ['basketball', 'football', 'volleyball', 'skiing'],
+    sports: [
+      'basketball',
+      'football',
+      'volleyball',
+      'skiing',
+      'futsal',
+      'badminton',
+    ],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/balance.svg',
+        alt: {
+          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
+          ca: 'Equilibri: mantén el suport a una cama amb control.',
+          en: 'Balance: stay on one leg with control.',
+        },
+      },
+    ],
+    alternatives: ['hip-airplane', 'single-leg-balance-reach'],
+    regressions: ['pogo-hop-low'],
     movements: ['landing', 'jump'],
     capacities: ['landing-control', 'change-of-direction', 'knee-alignment'],
     actions: ['jump', 'landing', 'change-of-direction'],
@@ -179,7 +227,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 3,
     prescription: reps(3, 6, true, 30, [4, 6]),
-    evidenceLevel: 'moderate',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -228,6 +276,20 @@ export const multisportDynamicExercises = [
     sports: ['running', 'basketball', 'football', 'skiing'],
     timing: ['dedicated'],
     equipment: ['steps'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
+    alternatives: ['reverse-nordic', 'step-down-slow'],
+    regressions: ['adductor-squeeze-isometric'],
+    progressions: ['hamstring-walkout'],
     movements: ['landing', 'squat'],
     capacities: ['eccentric-control', 'knee-alignment', 'landing-control'],
     actions: ['landing'],
@@ -236,7 +298,7 @@ export const multisportDynamicExercises = [
     impact: 'low',
     complexity: 2,
     prescription: reps(3, 8, true, 30, [4, 6]),
-    evidenceLevel: 'moderate',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -285,6 +347,19 @@ export const multisportDynamicExercises = [
     sports: ['basketball', 'volleyball', 'football', 'skiing'],
     timing: ['dedicated'],
     equipment: ['box'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
+    alternatives: ['hip-airplane', 'single-leg-balance-reach'],
+    regressions: ['single-leg-balance-reach'],
     movements: ['landing', 'jump'],
     capacities: ['landing-control', 'knee-alignment', 'eccentric-control'],
     actions: ['landing'],
@@ -293,7 +368,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 3,
     prescription: reps(3, 5, false, 45, [4, 6]),
-    evidenceLevel: 'moderate',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -339,9 +414,38 @@ export const multisportDynamicExercises = [
     regions: ['knee', 'ankle-foot'],
     methods: ['dynamic'],
     goals: ['knee-control'],
-    sports: ['football', 'basketball', 'tennis', 'handball', 'rugby'],
+    sports: [
+      'football',
+      'basketball',
+      'tennis',
+      'handball',
+      'rugby',
+      'futsal',
+      'badminton',
+    ],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
+    alternatives: ['hip-airplane', 'single-leg-balance-reach'],
+    regressions: [
+      'single-leg-balance-reach',
+      'ankle-knee-to-wall',
+      'bent-knee-soleus-mobilization',
+      'straight-knee-calf-mobilization',
+      'snap-down-to-stick',
+      'single-leg-balance-y-reach',
+      'spanish-squat-isometric',
+    ],
     movements: ['landing', 'gait'],
     capacities: ['change-of-direction', 'landing-control', 'reactivity'],
     actions: ['change-of-direction', 'sprint'],
@@ -350,7 +454,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 3,
     prescription: reps(3, 5, true, 45, [4, 6]),
-    evidenceLevel: 'moderate',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -399,6 +503,28 @@ export const multisportDynamicExercises = [
     sports: ['boxing', 'kickboxing', 'mma', 'tennis'],
     timing: ['pre-combat', 'pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
+    alternatives: ['segmental-roll-down', 'cat-camel'],
+    regressions: [
+      'cat-camel',
+      'quadruped-thoracic-rotation',
+      'open-book-rotation',
+      'half-kneeling-thoracic-rotation',
+      'segmental-roll-down',
+      'dead-bug-breathing',
+      'shoulder-cars',
+      'cross-body-posterior-shoulder-stretch',
+    ],
     movements: ['rotation'],
     capacities: ['reactivity', 'thoracic-rotation', 'shoulder-rotation'],
     actions: ['strike', 'rotation'],
@@ -456,6 +582,19 @@ export const multisportDynamicExercises = [
     sports: ['kickboxing', 'mma', 'boxing'],
     timing: ['pre-combat', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
+    alternatives: ['hip-90-90-switch', 'hip-airplane'],
+    regressions: ['adductor-rock-back'],
     movements: ['kick'],
     capacities: ['hip-rotation', 'adductor-length', 'unilateral-balance'],
     actions: ['kick'],
@@ -513,6 +652,20 @@ export const multisportDynamicExercises = [
     sports: ['golf', 'tennis', 'padel'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
+    alternatives: ['hip-90-90-switch', 'hip-airplane'],
+    regressions: ['open-book'],
+    progressions: ['hip-airplane'],
     movements: ['rotation'],
     capacities: ['thoracic-rotation', 'hip-rotation', 'reactivity'],
     actions: ['swing', 'rotation'],
@@ -521,6 +674,6 @@ export const multisportDynamicExercises = [
     impact: 'low',
     complexity: 2,
     prescription: reps(3, 8, false, 30, [3, 5]),
-    evidenceLevel: 'moderate',
+    evidenceLevel: 'limited',
   }),
 ]
