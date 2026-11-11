@@ -14,7 +14,7 @@ src/content/
   routines/multisport-plans.ts # planes por deporte/familia
   routines/evidence-plans.ts   # 2 rutinas que usan los ejercicios nuevos
   routines/advanced-plans.ts   # 2 rutinas P1 de cadera/rodilla y muñeca
-  programs/programs.ts         # TrainingProgram[] (7)
+  programs/programs.ts         # TrainingProgram[] (8)
   assessments/assessments.ts   # AssessmentProtocol[] (11)
   sources/sources.ts           # Source[] (registro de fuentes, S1–S19)
   coverage.ts                  # reporte derivado de cobertura

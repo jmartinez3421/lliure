@@ -75,7 +75,7 @@ La app está en verde. El único rojo es de higiene de configuración, no de có
 | Ejercicios | 118 | 112 visibles + 6 duplicados documentados |
 | Rutinas | 45 | 14 con bloques `label`; 18 no referenciadas por ningún deporte |
 | Evaluaciones | 11 | Sin evaluación específica de cuello |
-| Programas | 7 | 4–6 semanas, reutilizan rutinas |
+| Programas | 8 | 4–6 semanas, reutilizan rutinas |
 | Deportes en catálogo | 36 | 10 sin ningún ejercicio etiquetado |
 | Regiones corporales | 8 | `neck`, `shoulder-scapula`, `thoracic-spine`, `wrist-elbow`, `hip-adductors`, `knee`, `ankle-foot`, `full-body` |
 | Métodos | 10 | 2 sin ningún ejercicio (`pnf`, `loaded-stretch`) |
@@ -409,7 +409,7 @@ Verificadas en PubMed/Europe PMC el 2026-11-11. Se registran en `src/content/sou
 **Objetivo:** que los datos, docs y gates reflejen la realidad antes de tocar contenido.
 
 - [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.5.0, Dexie v12, 55 archivos/339 tests, bundle actual.
-- [x] **H-02 (P0)** Actualizar `docs/CONTENT_GUIDE.md`: 118 ejercicios, 45 rutinas, 11 evaluaciones, 7 programas, metadata V2, registro de fuentes y reglas de evidencia.
+- [x] **H-02 (P0)** Actualizar `docs/CONTENT_GUIDE.md`: 118 ejercicios, 45 rutinas, 11 evaluaciones, 8 programas, metadata V2, registro de fuentes y reglas de evidencia.
 - [x] **H-03 (P0)** Actualizar `docs/BRAND.md`: dark/light/system, no “dark-only”.
 - [x] **H-04 (P0)** Actualizar `docs/SPORTS.md`: planes universales reales y relación con `defaultPlanIds`.
 - [x] **H-05 (P1)** Añadir `bun run content:report` (script puro) que imprima: cobertura de metadata, deportes con 0 ejercicios, rutinas no referenciadas, ejercicios no usados, métodos vacíos, distribución de evidencia y alternativas.

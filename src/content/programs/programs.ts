@@ -338,4 +338,51 @@ export const programs: TrainingProgram[] = [
     deloadAfterWeeks: 6,
     outcomeMeasures: ['shoulder-flexion-wall'],
   },
+  {
+    id: 'program-racket-rotation',
+    version: 1,
+    title: {
+      es: 'Raqueta: hombro y rotación',
+      ca: 'Raqueta: espatlla i rotació',
+      en: 'Racket: shoulder and rotation',
+    },
+    summary: {
+      es: 'Seis semanas de hombro, tórax y muñeca para tenis, pádel o bádminton.',
+      ca: 'Sis setmanes d’espatlla, tòrax i canell per a tennis, pàdel o bàdminton.',
+      en: 'Six weeks of shoulder, thorax and wrist for tennis, padel or badminton.',
+    },
+    goal: 'shoulder-external-rotation',
+    durationWeeks: 6,
+    sessionsPerWeek: 3,
+    eligibility: {
+      sports: ['tennis', 'padel', 'badminton', 'golf'],
+    },
+    blocks: [
+      {
+        id: 'racket-base',
+        focusKey: 'programs.focus.overheadBase',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: ['overhead-neck-reset-10', 'pre-racket', 'ramp-universal'],
+      },
+      {
+        id: 'racket-strength',
+        focusKey: 'programs.focus.overheadStrength',
+        weeks: 3,
+        sessionsPerWeek: 3,
+        kind: 'main',
+        routineIds: ['shoulder-posterior-12', 'wrist-grip-20', 'pre-golf'],
+      },
+    ],
+    progressionRules: [
+      {
+        variable: 'active-range',
+        reasonKey: 'programs.progression.range',
+        everySessions: 6,
+      },
+    ],
+    deloadAfterWeeks: 6,
+    outcomeMeasures: ['shoulder-external-rotation', 'shoulder-flexion-wall'],
+  },
 ]
