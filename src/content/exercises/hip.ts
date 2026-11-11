@@ -23,6 +23,11 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['none'],
+    capacities: ['hip-rotation', 'hip-flexion'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate con una pierna delante a 90° y la otra al lado a 90°.',
@@ -103,6 +108,11 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['dedicated'],
     equipment: ['none'],
+    capacities: ['hip-rotation', 'end-range-strength', 'lumbo-pelvic-control'],
+    actions: ['rotation'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Desde la posición 90/90, levanta la rodilla del suelo unos centímetros.',
@@ -186,6 +196,11 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-combat', 'pre-crossfit'],
     equipment: ['none'],
+    capacities: ['adductor-length', 'hip-rotation'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'En cuadrupedia, extiende una pierna hacia el lado con la rodilla estirada.',
@@ -266,6 +281,15 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['dedicated', 'pre-crossfit'],
     equipment: ['none'],
+    capacities: [
+      'adductor-length',
+      'knee-alignment',
+      'foot-ankle-dorsiflexion',
+    ],
+    actions: ['squat'],
+    phases: ['main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'Separa mucho los pies y desplaza el peso hacia un lado.',
@@ -346,6 +370,11 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['wall'],
+    capacities: ['hip-flexion', 'adductor-length'],
+    actions: ['squat'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya el pie de atrás con el empeine en el suelo cerca de una pared.',
@@ -426,6 +455,11 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-combat', 'pre-crossfit'],
     equipment: ['none'],
+    capacities: ['hip-rotation', 'unilateral-balance', 'lumbo-pelvic-control'],
+    actions: ['balance'],
+    phases: ['activate', 'main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'Apóyate en una pierna con la cadera en bisagra.',
@@ -509,6 +543,11 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['post-workout', 'dedicated', 'night'],
     equipment: ['none'],
+    capacities: ['hip-rotation'],
+    actions: ['rotation'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate boca arriba con las rodillas flexionadas.',
@@ -577,6 +616,11 @@ export const hipExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['post-workout', 'dedicated'],
     equipment: ['none'],
+    capacities: ['hamstring-length', 'hip-extension'],
+    actions: ['hinge'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'De pie con un pie algo adelantado y la rodilla casi recta.',
@@ -645,6 +689,11 @@ export const hipExercises: Exercise[] = [
     sports: ['kickboxing', 'mma', 'crossfit'],
     timing: ['post-workout', 'dedicated'],
     equipment: ['none'],
+    capacities: ['adductor-length', 'hip-rotation'],
+    actions: ['squat'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'De pie con los pies anchos y las puntas ligeramente hacia fuera.',

@@ -39,4 +39,25 @@ describe('content coverage', () => {
       expect(report.exercises.missingImpact).not.toContain(id)
     }
   })
+
+  it('covers hip metadata', () => {
+    const report = buildContentCoverage(contentManifest)
+    const ids = [
+      'hip-90-90-switch',
+      'hip-90-90-lift-off',
+      'adductor-rock-back',
+      'cossack-squat',
+      'couch-stretch',
+      'hip-airplane',
+      'piriformis-stretch',
+      'hamstring-hinge-stretch',
+      'adductor-sumo-stretch',
+    ]
+    for (const id of ids) {
+      expect(report.exercises.missingCapacities).not.toContain(id)
+      expect(report.exercises.missingPhases).not.toContain(id)
+      expect(report.exercises.missingComplexity).not.toContain(id)
+      expect(report.exercises.missingImpact).not.toContain(id)
+    }
+  })
 })
