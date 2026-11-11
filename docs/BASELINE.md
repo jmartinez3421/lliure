@@ -236,3 +236,19 @@ Accesibilidad, rendimiento y robustez (ADR 0034).
   fallback de carga accesible; prueba con **1.500 sesiones** en IndexedDB.
 - **Pendiente (dispositivo/CI):** axe en navegador real, TalkBack, LCP/INP y presupuestos de
   rendimiento, y pruebas en API Android mínima/reciente.
+
+## Actualización — Iteración 1 (2026-11-11)
+
+Modelo de rutina v2 y cierre P0 de metadata/evidencia. Sin cambios de esquema Dexie.
+
+- **Versión:** app 1.1.0 · contenido **v1.3.0** · Dexie **v12**.
+- **Tests:** 53 ficheros / **325 tests**.
+- **Contenido:** 94 ejercicios / 40 rutinas / 11 evaluaciones / 5 programas.
+- **Cobertura de metadata:** `capacities`, `phases`, `complexity` e `impact` 94/94;
+  `actions` puede quedar vacío en drills sin acción dominante; `alternatives` sigue 0/94
+  (Iteración 2).
+- **Evidencia:** registro S1–S19 y `sourceId` en las evidencias `moderate`/`high`;
+  `content:validate` avisa si falta.
+- **Rutinas:** campos v2 (`goal`, `level`, `phase`, `deprecated`, `replacedBy`), detalle
+  con resumen/material/seguridad/fases/evidencia y acción “adaptar plantilla”.
+- **Nuevo comando:** `bun run content:report` (cobertura derivada, sin persistencia).

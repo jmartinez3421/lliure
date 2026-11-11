@@ -64,7 +64,8 @@ No se toca el motor ni sus políticas.
 ## Planes
 
 - **Universales** (`universalPlans` en `content/routines/multisport-plans.ts`):
-  matinal breve/completa, reset, pre-dormir, RAMP universal y viaje sin material.
+  matinal breve, reset, pre-dormir, RAMP universal y viaje sin material. Las variantes
+  de mayor duración viven en `routines/routines.ts` y se conectan por `defaultPlanIds`.
 - **Por deporte** (`sportPlans`): preparación y recuperación por familia.
 - Los calentamientos usan la estructura **RAMP** (Raise, Activate, Mobilise,
   Potentiate) con **ratios de partida configurables** de producto (no leyes

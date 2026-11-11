@@ -1,7 +1,7 @@
 # Brand — Lliure
 
-Guía de aplicación de la identidad. **Dark-only** por ahora: no se anuncia tema claro
-hasta definirlo y probarlo.
+Guía de aplicación de la identidad. La app soporta **dark (por defecto), light y system**;
+los tres se prueban con contraste AA (`theme-contrast.test.ts`) y el control vive en Ajustes.
 
 ## Concepto
 

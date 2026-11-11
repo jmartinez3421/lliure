@@ -179,11 +179,11 @@ Contenido v1.3.0 (2026-10-10).
 - regiones: 94/94
 - métodos: 94/94
 - objetivos: 94/94
-- capacidades: 54/94
-- acciones: 54/94
-- fases: 54/94
-- complejidad: 34/94
-- impacto: 9/94
+- capacidades: 94/94
+- acciones: 91/94
+- fases: 94/94
+- complejidad: 94/94
+- impacto: 94/94
 - alternativas: 0/94
 - media: 0/94
 - evidencia: 94/94
