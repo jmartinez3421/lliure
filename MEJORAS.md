@@ -491,7 +491,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 - [x] **C-05 (P1)** Añadir `alternatives` a los 94 ejercicios (mínimo 1–3 equivalentes por región/material). Validar que resuelven, no se autorreferencian y no forman ciclos.
 - [ ] **C-06 (P1)** Completar `regressions`/`progressions` en las familias principales (tobillo, rodilla, cadera, tórax, hombro, muñeca, cuello) hasta ≥80% de cobertura.
 - [x] **C-07 (P1)** Revisar `sports` y completar los 10 deportes a 0 (ver §7).
-- [ ] **C-08 (P1)** Ocultar o resolver los filtros de métodos vacíos (`pnf`, `loaded-stretch`) en biblioteca.
+- [x] **C-08 (P1)** Ocultar o resolver los filtros de métodos vacíos (`pnf`, `loaded-stretch`) en biblioteca.
 
 **2.2 Registro de fuentes**
 
@@ -524,8 +524,8 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 **Backlog priorizado:** ver §6. Empezar por los 10 P0, no por los 24.
 
 - [x] **E-01 (P0)** Añadir los 10 ejercicios P0 del backlog (isquios, aductores, equilibrio/tobillo, escápula/hombro, cuello).
-- [ ] **E-02 (P1)** Añadir los 8 ejercicios P1 (cadera, rodilla, tórax, muñeca, respiración).
-- [ ] **E-03 (P2)** Añadir los 6 ejercicios P2 (agarre, dedos, carry, desaceleración).
+- [x] **E-02 (P1)** Añadir los 8 ejercicios P1 (cadera, rodilla, tórax, muñeca, respiración).
+- [x] **E-03 (P2)** Añadir los 6 ejercicios P2 (agarre, dedos, carry, desaceleración).
 - [x] **E-04 (P1)** Reutilizarlos en rutinas/programas; actualizar `docs/CATALOG.md` y `docs/EXERCISES.md`.
 - [ ] **E-05 (P1)** Añadir test de “ejercicio huérfano”: warning si un ejercicio visible no se usa en ninguna rutina/programa.
 - [ ] **E-06 (P2)** Crear set de ilustraciones propias para los 20 ejercicios de mayor uso (`media` con alt en 3 idiomas); no redistribuir imágenes de terceros.
@@ -560,7 +560,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **4.3 Programas**
 
-- [ ] **T-12 (P1)** Añadir 3 programas nuevos que reutilicen rutinas:
+- [x] **T-12 (P1)** Añadir 3 programas nuevos que reutilicen rutinas:
   - `program-running-resilience` (6 semanas): tobillo/sóleo → isquios/hip → carga; evalúa `knee-to-wall`, `single-leg-balance`.
   - `program-racket-rotation` (6 semanas): hombro/tórax/muñeca; evalúa `shoulder-flexion-wall`, `shoulder-external-rotation`.
   - `program-combat-base` (6 semanas): cadera/tobillo/cuello; evalúa `hip-90-90-active-rotation` y una evaluación cervical nueva.
@@ -629,7 +629,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **7.1 Navegación y shell**
 
-- [ ] **UX-01 (P1)** Crear `PageHeader` reutilizable con atrás, título y acciones; usarlo en detalle de ejercicio/rutina, builder y programas.
+- [ ] **UX-01 (P1)** Crear `PageHeader` reutilizable con atrás, título y acciones; usarlo en detalle de ejercicio/rutina, builder y programas. _(Iteración 4: botón de volver en detalle; componente común pendiente)._
 - [ ] **UX-02 (P1)** Probar `BottomNav` a 320/360/430 px; decidir 5 vs 6 items. Recomendación: 5 (Hoy, Rutinas, Ejercicios, Progreso, Perfil) y respiración desde Hoy/Rutinas.
 - [ ] **UX-03 (P2)** Mostrar estado global de sesión activa (indicador discreto) en el shell.
 
@@ -646,8 +646,8 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **7.3 Rutinas y builder**
 
-- [ ] **UX-12 (P1)** Lista: búsqueda, filtros (intención, región, material, nivel, duración), agrupación y “recomendadas para tus deportes”.
-- [ ] **UX-13 (P1)** Detalle: resumen, objetivo, nivel, material, seguridad, evidencia, fases, notas y dosis completa.
+- [x] **UX-12 (P1)** Lista: búsqueda, filtros (intención, región, material, nivel, duración), agrupación y “recomendadas para tus deportes”.
+- [x] **UX-13 (P1)** Detalle: resumen, objetivo, nivel, material, seguridad, evidencia, fases, notas y dosis completa.
 - [ ] **UX-14 (P1)** Acciones “Adaptar”, “Duplicar”, “Editar” y “Empezar” con una jerarquía clara.
 - [ ] **UX-15 (P1)** Builder 2.0:
   - nombre, resumen y objetivo;
@@ -692,9 +692,9 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 - [ ] **Q-02 (P0)** Golden/invariantes del motor actualizados con política nueva; sin regresiones de seguridad.
 - [ ] **Q-03 (P0)** `content:validate` con reglas nuevas (evidencia, alternativas, deprecación, fases, impacto, estático pre-entreno).
 - [ ] **Q-04 (P0)** `content:report` + test de deriva de `docs/CATALOG.md`.
-- [ ] **Q-05 (P1)** Tests de accesibilidad (axe) para home, biblioteca, detalle, builder y reproductor.
+- [x] **Q-05 (P1)** Tests de accesibilidad (axe) para home, biblioteca, detalle, builder y reproductor.
 - [ ] **Q-06 (P1)** Cobertura de dominio/aplicación ≥90% (mantener la línea actual) y sin `any` nuevos.
-- [ ] **Q-07 (P1)** Bundle inicial <500 kB; media lazy; comprobar que las nuevas pantallas no engordan el entry.
+- [x] **Q-07 (P1)** Bundle inicial <500 kB; media lazy; comprobar que las nuevas pantallas no engordan el entry.
 - [ ] **Q-08 (P1)** Prueba manual Android: sesión restaurada, back, keep-awake, offline, háptica, notificaciones.
 - [ ] **Q-09 (P1)** Actualizar `docs/ARCHITECTURE.md`, `docs/CONTENT_GUIDE.md`, `docs/CATALOG.md`, `docs/EXERCISES.md`, `docs/SPORTS.md`, `docs/BRAND.md`, `docs/BASELINE.md`.
 - [ ] **Q-10 (P1)** Actualizar `CHANGELOG.md` y versión (1.2.0 o 1.3.0 según alcance).
