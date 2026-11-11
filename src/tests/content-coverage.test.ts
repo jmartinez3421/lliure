@@ -5,10 +5,10 @@ import { buildContentCoverage } from '@/content/coverage'
 describe('content coverage', () => {
   it('summarises the catalogue without inventing counts', () => {
     const report = buildContentCoverage(contentManifest)
-    expect(report.exercises.total).toBe(104)
-    expect(report.exercises.visible).toBe(98)
+    expect(report.exercises.total).toBe(112)
+    expect(report.exercises.visible).toBe(106)
     expect(report.exercises.duplicates).toBe(6)
-    expect(report.routines.total).toBe(42)
+    expect(report.routines.total).toBe(44)
     expect(report.sports).toHaveLength(36)
     expect(report.methods.map((method) => method.id)).toContain('pnf')
   })

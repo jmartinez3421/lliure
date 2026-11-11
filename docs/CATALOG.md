@@ -4,7 +4,7 @@
 
 Contenido v1.5.0 (2026-11-11).
 
-## Ejercicios (104)
+## Ejercicios (112)
 
 | id | nombre (es) | regiones | métodos | dosis | duplicado de |
 | --- | --- | --- | --- | --- | --- |
@@ -112,8 +112,16 @@ Contenido v1.5.0 (2026-11-11).
 | `deep-neck-flexor-hold` | Sostén de flexores profundos del cuello | neck | isometric | 3 × 15 seconds, descanso 20s |  |
 | `seated-thoracic-rotation` | Rotación torácica sentado | thoracic-spine | dynamic | 2 × 8 reps por lado, descanso 15s |  |
 | `90-90-breathing` | Respiración 90/90 | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
+| `single-leg-hamstring-bridge` | Puente de isquios a una pierna | knee, hip-adductors | eccentric, loaded-rom | 3 × 6 reps por lado, descanso 30s |  |
+| `adductor-squeeze-isometric` | Squeeze de aductores | hip-adductors | isometric | 3 × 25 seconds, descanso 30s |  |
+| `lateral-band-walk` | Paseo lateral con banda | hip-adductors, knee | loaded-rom | 3 × 10 reps, descanso 30s |  |
+| `side-lying-hip-abduction` | Abducción de cadera tumbado | hip-adductors | loaded-rom | 3 × 12 reps por lado, descanso 30s |  |
+| `spanish-squat-isometric` | Sentadilla española isométrica | knee | isometric | 3 × 35 seconds, descanso 45s |  |
+| `serratus-press-up` | Press-up de serrato | shoulder-scapula, thoracic-spine | loaded-rom | 3 × 8 reps, descanso 30s |  |
+| `eccentric-wrist-extension` | Extensión excéntrica de muñeca | wrist-elbow | eccentric | 3 × 10 reps por lado, descanso 30s |  |
+| `grip-carry` | Paseo de agarre | wrist-elbow, full-body | loaded-rom | 3 × 25 seconds por lado, descanso 45s |  |
 
-## Rutinas (42)
+## Rutinas (44)
 
 | id | nombre (es) | tipo | min | items |
 | --- | --- | --- | --- | --- |
@@ -159,6 +167,8 @@ Contenido v1.5.0 (2026-11-11).
 | `pre-ski` | Pre-esquí / snowboard | pre-workout | 12 | 5 |
 | `posterior-chain-resilience-20` | Cadena posterior resiliente | focus | 20 | 5 |
 | `overhead-neck-reset-10` | Hombro overhead y cuello | focus | 10 | 6 |
+| `hip-knee-control-25` | Cadera y rodilla con control | focus | 26 | 6 |
+| `wrist-grip-20` | Muñeca y agarre | focus | 21 | 5 |
 
 ## Evaluaciones (11)
 
@@ -190,15 +200,15 @@ Contenido v1.5.0 (2026-11-11).
 
 ## Cobertura de metadatos (ejercicios)
 
-- regiones: 104/104
-- métodos: 104/104
-- objetivos: 104/104
-- capacidades: 104/104
-- acciones: 100/104
-- fases: 104/104
-- complejidad: 104/104
-- impacto: 104/104
-- alternativas: 104/104
-- media: 0/104
-- evidencia: 104/104
-- duplicados documentados: 6/104
+- regiones: 112/112
+- métodos: 112/112
+- objetivos: 112/112
+- capacidades: 112/112
+- acciones: 108/112
+- fases: 112/112
+- complejidad: 112/112
+- impacto: 112/112
+- alternativas: 112/112
+- media: 0/112
+- evidencia: 112/112
+- duplicados documentados: 6/112

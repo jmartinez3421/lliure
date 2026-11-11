@@ -1,6 +1,6 @@
 # Ejercicios
 
-Catálogo de Lliure (104 ejercicios), en español/catalán/inglés.
+Catálogo de Lliure (112 ejercicios), en español/catalán/inglés.
 Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-doc.ts`.
 
 ## Índice
@@ -111,6 +111,14 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 | 102 | **Sostén de flexores profundos del cuello** | `deep-neck-flexor-hold` | Cuello | Isométrico | 3 × 15 s, descanso 20s |
 | 103 | **Rotación torácica sentado** | `seated-thoracic-rotation` | Columna torácica | Dinámico | 2 × 8 reps por lado, descanso 15s |
 | 104 | **Respiración 90/90** | `90-90-breathing` | Cuerpo completo, Columna torácica | Respiración | 1 × 6 respiraciones |
+| 105 | **Puente de isquios a una pierna** | `single-leg-hamstring-bridge` | Rodilla, Cadera y aductores | Excéntrico, Rango con carga | 3 × 6 reps por lado, descanso 30s |
+| 106 | **Squeeze de aductores** | `adductor-squeeze-isometric` | Cadera y aductores | Isométrico | 3 × 25 s, descanso 30s |
+| 107 | **Paseo lateral con banda** | `lateral-band-walk` | Cadera y aductores, Rodilla | Rango con carga | 3 × 10 reps, descanso 30s |
+| 108 | **Abducción de cadera tumbado** | `side-lying-hip-abduction` | Cadera y aductores | Rango con carga | 3 × 12 reps por lado, descanso 30s |
+| 109 | **Sentadilla española isométrica** | `spanish-squat-isometric` | Rodilla | Isométrico | 3 × 35 s, descanso 45s |
+| 110 | **Press-up de serrato** | `serratus-press-up` | Hombro y escápula, Columna torácica | Rango con carga | 3 × 8 reps, descanso 30s |
+| 111 | **Extensión excéntrica de muñeca** | `eccentric-wrist-extension` | Muñeca y codo | Excéntrico | 3 × 10 reps por lado, descanso 30s |
+| 112 | **Paseo de agarre** | `grip-carry` | Muñeca y codo, Cuerpo completo | Rango con carga | 3 × 25 s por lado, descanso 45s |
 
 ## Detalle
 
@@ -1413,3 +1421,99 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Dosis por defecto:** 1 × 6 respiraciones
 - **Resumen:** Respiración con piernas en 90/90 para bajar el tono.
 - **Evidencia:** limited
+
+### 105. Puente de isquios a una pierna  `single-leg-hamstring-bridge`
+
+- **Regiones:** Rodilla, Cadera y aductores
+- **Métodos:** Excéntrico, Rango con carga
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Running, Fútbol, Baloncesto, Senderismo / trekking
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 6 reps por lado, descanso 30s
+- **Resumen:** Puente unilateral con control excéntrico de isquios.
+- **Evidencia:** limited
+
+### 106. Squeeze de aductores  `adductor-squeeze-isometric`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Isométrico
+- **Objetivos:** Longitud de aductores, Fuerza de final de rango
+- **Deportes:** Fútbol, Fútbol sala, Hockey, Rugby, Balonmano
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 25 s, descanso 30s
+- **Resumen:** Isométrico de aductores con una pelota o puño entre las rodillas.
+- **Evidencia:** limited
+
+### 107. Paseo lateral con banda  `lateral-band-walk`
+
+- **Regiones:** Cadera y aductores, Rodilla
+- **Métodos:** Rango con carga
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Running, Baloncesto, Fútbol, Senderismo / trekking
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Banda
+- **Dosis por defecto:** 3 × 10 reps, descanso 30s
+- **Resumen:** Activación de glúteo medio con pasos laterales.
+- **Evidencia:** expert-practice
+
+### 108. Abducción de cadera tumbado  `side-lying-hip-abduction`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Rango con carga
+- **Objetivos:** Rotación de cadera, Fuerza de final de rango
+- **Deportes:** Running, Senderismo / trekking, Baloncesto
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 12 reps por lado, descanso 30s
+- **Resumen:** Glúteo medio sin material, controlando la cadera.
+- **Evidencia:** expert-practice
+
+### 109. Sentadilla española isométrica  `spanish-squat-isometric`
+
+- **Regiones:** Rodilla
+- **Métodos:** Isométrico
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Esquí / snowboard, Voleibol, Baloncesto, Fútbol
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Banda
+- **Dosis por defecto:** 3 × 35 s, descanso 45s
+- **Resumen:** Isométrico de cuádriceps con banda y espalda apoyada.
+- **Evidencia:** limited
+
+### 110. Press-up de serrato  `serratus-press-up`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** Rango con carga
+- **Objetivos:** Control escapular, Flexión de hombro
+- **Deportes:** Natación, Voleibol, Tenis, CrossFit / functional fitness
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 8 reps, descanso 30s
+- **Resumen:** Control escapular en apoyo, empujando el suelo.
+- **Evidencia:** limited
+
+### 111. Extensión excéntrica de muñeca  `eccentric-wrist-extension`
+
+- **Regiones:** Muñeca y codo
+- **Métodos:** Excéntrico
+- **Objetivos:** Extensión de muñeca, Fuerza de final de rango
+- **Deportes:** Escalada / boulder, Tenis, Pádel, Golf
+- **Momento:** dedicated
+- **Equipo:** Mancuerna
+- **Dosis por defecto:** 3 × 10 reps por lado, descanso 30s
+- **Resumen:** Trabajo excéntrico del extensor de muñeca.
+- **Evidencia:** expert-practice
+
+### 112. Paseo de agarre  `grip-carry`
+
+- **Regiones:** Muñeca y codo, Cuerpo completo
+- **Métodos:** Rango con carga
+- **Objetivos:** Fuerza de final de rango, Movilidad general
+- **Deportes:** Escalada / boulder, Judo, BJJ / grappling, Entrenamiento de fuerza
+- **Momento:** dedicated
+- **Equipo:** Mancuerna
+- **Dosis por defecto:** 3 × 25 s por lado, descanso 45s
+- **Resumen:** Agarre y estabilidad del tronco caminando con peso.
+- **Evidencia:** expert-practice

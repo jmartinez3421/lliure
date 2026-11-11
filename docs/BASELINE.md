@@ -237,16 +237,15 @@ Accesibilidad, rendimiento y robustez (ADR 0034).
 - **Pendiente (dispositivo/CI):** axe en navegador real, TalkBack, LCP/INP y presupuestos de
   rendimiento, y pruebas en API Android mínima/reciente.
 
-## Actualización — Iteración 1 (2026-11-11)
+## Actualización — Iteraciones 1–4 (2026-11-11)
 
-Modelo de rutina v2 y cierre P0 de metadata/evidencia. Sin cambios de esquema Dexie.
+Modelo de rutina v2, rutinas curadas en el motor, metadata/evidencia y ampliación del catálogo. Sin cambios de esquema Dexie.
 
 - **Versión:** app 1.1.0 · contenido **v1.5.0** · Dexie **v12**.
 - **Tests:** 55 ficheros / **339 tests**.
-- **Contenido:** 104 ejercicios / 42 rutinas / 11 evaluaciones / 7 programas.
-- **Cobertura de metadata:** `capacities`, `phases`, `complexity` e `impact` 94/94;
-  `actions` puede quedar vacío en drills sin acción dominante; `alternatives` sigue 0/94
-  (Iteración 2).
+- **Contenido:** 112 ejercicios / 44 rutinas / 11 evaluaciones / 7 programas.
+- **Cobertura de metadata:** `capacities`, `phases`, `complexity` e `impact` 112/112;
+  `actions` puede quedar vacío en drills sin acción dominante; `alternatives` 112/112.
 - **Evidencia:** registro S1–S19 y `sourceId` en las evidencias `moderate`/`high`;
   `content:validate` avisa si falta.
 - **Rutinas:** campos v2 (`goal`, `level`, `phase`, `deprecated`, `replacedBy`), detalle
