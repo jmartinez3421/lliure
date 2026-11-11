@@ -9,6 +9,7 @@ import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
 import type { ProgramEnrollment } from '@/domain/program/types'
 import type { UserProfile } from '@/domain/profile/types'
+import type { PersistedPlayer } from '@/domain/session/player'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
 
@@ -39,11 +40,15 @@ afterEach(async () => {
   await Promise.all(databases.splice(0).map((db) => db.delete()))
 })
 
-async function renderToday(enrollment?: ProgramEnrollment) {
+async function renderToday(
+  enrollment?: ProgramEnrollment,
+  activeSession?: PersistedPlayer,
+) {
   await i18n.changeLanguage('es')
   const repositories = makeRepositories()
   await repositories.profile.save(profile)
   if (enrollment) await repositories.program.save(enrollment)
+  if (activeSession) await repositories.activeSession.save(activeSession)
   const router = createMemoryRouter(routes, { initialEntries: ['/today'] })
   render(
     <AppProviders repositories={repositories}>
@@ -163,6 +168,40 @@ describe('today check-in', () => {
       screen.getByRole('button', { name: 'Sí, recalcular' }),
     )
     expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
+  })
+})
+
+describe('today active session', () => {
+  it('offers to resume a persisted session', async () => {
+    await renderToday(undefined, {
+      plan: {
+        sessionId: 'active-1',
+        items: [
+          {
+            kind: 'exercise',
+            exerciseId: 'cat-camel',
+            prescription: {
+              mode: 'reps',
+              sets: 1,
+              value: 6,
+              unit: 'reps',
+              perSide: false,
+            },
+          },
+        ],
+      },
+      status: 'paused',
+      stepIndex: 0,
+      remainingMs: 5_000,
+      savedAtMs: 0,
+    })
+
+    expect(
+      await screen.findByText('Tienes una sesión en curso'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Continuar sesión' }),
+    ).toBeInTheDocument()
   })
 })
 

@@ -1,10 +1,12 @@
 # Plan de mejoras de Lliure
 
 > **Estado:** análisis y roadmap propuesto · **Fecha:** 2026-11-11
-> **Base analizada:** app 1.1.0 · contenido v1.4.0 · Dexie v12
+> **Base analizada:** app 1.1.0 · contenido v1.5.0 · Dexie v12
 > **Ámbito:** catálogo de ejercicios, configuración de rutinas, rutinas predefinidas, evidencia científica, motor de recomendación, pantalla inicial y UI/UX.
 >
 > Este documento es la fuente de verdad del plan. Cada fase tiene objetivos, tareas marcables, archivos implicados y criterios de aceptación. Al empezar una fase, se convertirá en un plan de ejecución detallado en `docs/superpowers/plans/` y se implementará con TDD.
+>
+> **Estado tras Iteración 2:** 104 ejercicios, 42 rutinas, alternativas 104/104, 0 deportes sin ejercicios, 10 ejercicios nuevos con fuente y rutinas curadas conectadas al motor cuando hay actividad próxima. El diagnóstico de §1 conserva las cifras iniciales como referencia histórica.
 
 ---
 
@@ -70,8 +72,8 @@ La app está en verde. El único rojo es de higiene de configuración, no de có
 
 | Elemento | Cantidad | Notas |
 |---|---:|---|
-| Ejercicios | 94 | 88 visibles + 6 duplicados documentados |
-| Rutinas | 40 | 14 con bloques `label` (34 en total); 13 no referenciadas por ningún deporte |
+| Ejercicios | 104 | 98 visibles + 6 duplicados documentados |
+| Rutinas | 42 | 14 con bloques `label`; 15 no referenciadas por ningún deporte |
 | Evaluaciones | 11 | Sin evaluación específica de cuello |
 | Programas | 5 | 4–6 semanas, reutilizan rutinas |
 | Deportes en catálogo | 36 | 10 sin ningún ejercicio etiquetado |
@@ -406,12 +408,12 @@ Verificadas en PubMed/Europe PMC el 2026-11-11. Se registran en `src/content/sou
 
 **Objetivo:** que los datos, docs y gates reflejen la realidad antes de tocar contenido.
 
-- [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.4.0, Dexie v12, 53 archivos/334 tests, bundle actual.
+- [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.5.0, Dexie v12, 55 archivos/339 tests, bundle actual.
 - [x] **H-02 (P0)** Actualizar `docs/CONTENT_GUIDE.md`: 94 ejercicios, 40 rutinas, 11 evaluaciones, 5 programas, metadata V2, registro de fuentes y reglas de evidencia.
 - [x] **H-03 (P0)** Actualizar `docs/BRAND.md`: dark/light/system, no “dark-only”.
 - [x] **H-04 (P0)** Actualizar `docs/SPORTS.md`: planes universales reales y relación con `defaultPlanIds`.
 - [x] **H-05 (P1)** Añadir `bun run content:report` (script puro) que imprima: cobertura de metadata, deportes con 0 ejercicios, rutinas no referenciadas, ejercicios no usados, métodos vacíos, distribución de evidencia y alternativas.
-- [ ] **H-06 (P1)** Añadir test de cobertura de contenido: falla si baja la cobertura de `capacities`/`actions`/`phases`/`complexity`/`impact`/`alternatives`, si un deporte queda a 0 o si una rutina referencia un id inexistente/deprecado. _(Iteración 1: gate P0 de `capacities`/`phases`/`complexity`/`impact`; `actions`/`alternatives`/deportes en Iteración 2)._
+- [x] **H-06 (P1)** Añadir test de cobertura de contenido: falla si baja la cobertura de `capacities`/`actions`/`phases`/`complexity`/`impact`/`alternatives`, si un deporte queda a 0 o si una rutina referencia un id inexistente/deprecado. _(Iteración 1: gate P0 de `capacities`/`phases`/`complexity`/`impact`; `actions`/`alternatives`/deportes en Iteración 2)._
 - [x] **H-07 (P1)** Añadir ADR 0036 “Modelo de rutina v2” y ADR 0037 “Registro de fuentes y evidencia”.
 - [x] **H-08 (P2)** Arreglar `format:check` (excluir `opencode.jsonc` o formatearlo) para que el gate completo sea verde.
 - [ ] **H-09 (P2)** Eliminar o usar `EmptyState`/`ErrorState`; no mantener componentes muertos.
@@ -486,17 +488,17 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 - [x] **C-02 (P0)** Backfill `complexity` en los 60 que faltan (1–5, criterio editorial documentado).
 - [x] **C-03 (P0)** Backfill `impact` en los 85 que faltan; usar `'none'` explícito para los que no son balísticos.
 - [ ] **C-04 (P1)** Revisar que los 9 ejercicios con impacto declarado sean coherentes (`snap-down`, `pogo`, `lateral-bound`, `drop-landing`, `change-of-direction`, etc.).
-- [ ] **C-05 (P1)** Añadir `alternatives` a los 94 ejercicios (mínimo 1–3 equivalentes por región/material). Validar que resuelven, no se autorreferencian y no forman ciclos.
+- [x] **C-05 (P1)** Añadir `alternatives` a los 94 ejercicios (mínimo 1–3 equivalentes por región/material). Validar que resuelven, no se autorreferencian y no forman ciclos.
 - [ ] **C-06 (P1)** Completar `regressions`/`progressions` en las familias principales (tobillo, rodilla, cadera, tórax, hombro, muñeca, cuello) hasta ≥80% de cobertura.
-- [ ] **C-07 (P1)** Revisar `sports` y completar los 10 deportes a 0 (ver §7).
+- [x] **C-07 (P1)** Revisar `sports` y completar los 10 deportes a 0 (ver §7).
 - [ ] **C-08 (P1)** Ocultar o resolver los filtros de métodos vacíos (`pnf`, `loaded-stretch`) en biblioteca.
 
 **2.2 Registro de fuentes**
 
 - [x] **C-09 (P0)** Extender `Source` con `doi?`, `pmid?`, `year?`, `kind?` y `notes?`; registrar S1–S19.
 - [ ] **C-10 (P0)** Añadir `sourceId` y `note` a la evidencia de los ejercicios existentes que ya declaran `moderate`/`high`; no dejar niveles altos sin fuente. _(SourceId hecho y validado sin avisos; notas editoriales específicas pendientes de revisión)._
-- [ ] **C-11 (P1)** Validar en build: `sourceId` existente, DOI/PMID con formato, y `note` obligatoria cuando `level` es `moderate`/`high`.
-- [ ] **C-12 (P1)** Mostrar en el detalle la fuente (título/enlace) y la nota de evidencia, no solo el nivel.
+- [x] **C-11 (P1)** Validar en build: `sourceId` existente, DOI/PMID con formato, y `note` obligatoria cuando `level` es `moderate`/`high`.
+- [x] **C-12 (P1)** Mostrar en el detalle la fuente (título/enlace) y la nota de evidencia, no solo el nivel.
 - [ ] **C-13 (P2)** Añadir `externalResources` validados a los 20–30 ejercicios de mayor uso; priorizar vídeo o artículo de fuente reconocida.
 
 **Aceptación:** `content:report` muestra 94/94 en metadata clave, 94/94 alternativas, 0 deportes vacíos, 100% de `moderate`/`high` con fuente registrada, y el detalle muestra la fuente.
@@ -521,10 +523,10 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **Backlog priorizado:** ver §6. Empezar por los 10 P0, no por los 24.
 
-- [ ] **E-01 (P0)** Añadir los 10 ejercicios P0 del backlog (isquios, aductores, equilibrio/tobillo, escápula/hombro, cuello).
+- [x] **E-01 (P0)** Añadir los 10 ejercicios P0 del backlog (isquios, aductores, equilibrio/tobillo, escápula/hombro, cuello).
 - [ ] **E-02 (P1)** Añadir los 8 ejercicios P1 (cadera, rodilla, tórax, muñeca, respiración).
 - [ ] **E-03 (P2)** Añadir los 6 ejercicios P2 (agarre, dedos, carry, desaceleración).
-- [ ] **E-04 (P1)** Reutilizarlos en rutinas/programas; actualizar `docs/CATALOG.md` y `docs/EXERCISES.md`.
+- [x] **E-04 (P1)** Reutilizarlos en rutinas/programas; actualizar `docs/CATALOG.md` y `docs/EXERCISES.md`.
 - [ ] **E-05 (P1)** Añadir test de “ejercicio huérfano”: warning si un ejercicio visible no se usa en ninguna rutina/programa.
 - [ ] **E-06 (P2)** Crear set de ilustraciones propias para los 20 ejercicios de mayor uso (`media` con alt en 3 idiomas); no redistribuir imágenes de terceros.
 - [ ] **E-07 (P2)** Añadir 2 evaluaciones nuevas: rotación cervical y equilibrio/alcance unilateral (si aportan valor; no duplicar `single-leg-balance`).
@@ -575,7 +577,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **Objetivo:** conectar el contenido curado con la recomendación diaria y dar control útil al usuario sin romper la seguridad.
 
-- [ ] **P-01 (P0)** Integrar rutinas curadas en el motor: si una plantilla encaja por goal/regiones/tiempo/material/momento, devolverla como `primary` (`origin: 'template'`); si no, generar. Añadir política `preferTemplates`, `templateMatchThreshold`, `templateTimeTolerance` y tests golden.
+- [x] **P-01 (P0)** Integrar rutinas curadas en el motor: si una plantilla encaja por goal/regiones/tiempo/material/momento, devolverla como `primary` (`origin: 'template'`); si no, generar. Añadir política `preferTemplates`, `templateMatchThreshold`, `templateTimeTolerance` y tests golden.
 - [ ] **P-02 (P0)** Usar `planDay` en la home para construir el plan del día (agenda + carga reciente + rutina curada/generada); rellenar `WeeklyPlan.routineIds` o dejar de declararlo.
 - [ ] **P-03 (P0)** Crear un selector puro `todaySession` con prioridad:
   1. sesión activa → reanudar;
@@ -583,10 +585,10 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
   3. actividad programada hoy → rutina recomendada/curada;
   4. descanso → recuperación/respiración.
 - [ ] **P-04 (P1)** Usar `alternatives` antes de excluir por material: si falta equipo, intentar un equivalente; si no hay, excluir. Tests.
-- [ ] **P-05 (P1)** Añadir “cambiar por” en el reproductor usando `usePlayer.substitute`; registrar motivo y mostrar el cambio en el resumen.
+- [x] **P-05 (P1)** Añadir “cambiar por” en el reproductor usando `usePlayer.substitute`; registrar motivo y mostrar el cambio en el resumen.
 - [ ] **P-06 (P1)** Añadir un foco elegible para hoy (“movilidad”, “recuperación”, “preparar X”, “fuerza suave”) que module el motor; función pura + política versionada.
 - [ ] **P-07 (P1)** Añadir chips de duración (5/10/15/20) que recalculen sin abrir el check-in completo.
-- [ ] **P-08 (P1)** Usar `weeklyGoalProgress` también en la home; una sola definición de objetivo semanal.
+- [x] **P-08 (P1)** Usar `weeklyGoalProgress` también en la home; una sola definición de objetivo semanal.
 - [ ] **P-09 (P1)** Exponer “¿por qué este ejercicio?” a partir de `CandidateTrace` en el detalle de la recomendación, con texto humano y sin números.
 - [ ] **P-10 (P2)** Añadir override rápido de material (“hoy solo tengo…”) en el check-in, alineado con `profile.equipment`.
 - [ ] **P-11 (P2)** Conectar la utilidad post-sesión (`usefulness`) y la tolerancia histórica para ajustar duración/intensidad; sin promesas clínicas.
@@ -603,12 +605,12 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 **Objetivo:** una home clara, con una sola acción primaria, continuidad y contexto real.
 
 - [ ] **UI-01 (P0)** Implementar `todaySession` y renderizar **una** CTA primaria.
-- [ ] **UI-02 (P0)** Tarjeta “Continuar sesión” si hay `activeSessions`; acciones “Reanudar” y “Descartar” con confirmación.
+- [x] **UI-02 (P0)** Tarjeta “Continuar sesión” si hay `activeSessions`; acciones “Reanudar” y “Descartar” con confirmación.
 - [ ] **UI-03 (P0)** Mover el check-in a una tarjeta compacta antes de la recomendación; si ya existe, mostrar resumen y “Ajustar”.
 - [ ] **UI-04 (P1)** Añadir modo **check-in rápido** (dolor, fatiga, rigidez, minutos, actividad) que guarde con 3–4 controles; el ampliado queda opcional.
-- [ ] **UI-05 (P1)** Usar `weeklyGoalProgress` en el anillo: sesiones o minutos según el objetivo, con racha compasiva.
+- [x] **UI-05 (P1)** Usar `weeklyGoalProgress` en el anillo: sesiones o minutos según el objetivo, con racha compasiva.
 - [ ] **UI-06 (P1)** Añadir “Tu plan de hoy” con actividad, rutina y programa; integrar el programa activo sin una segunda CTA primaria.
-- [ ] **UI-07 (P1)** Añadir 3 accesos rápidos: “5 min”, “Respirar”, “Favoritos” (o “Biblioteca”).
+- [x] **UI-07 (P1)** Añadir 3 accesos rápidos: “5 min”, “Respirar”, “Favoritos” (o “Biblioteca”).
 - [ ] **UI-08 (P1)** Mostrar la última sesión y una acción para repetir la rutina.
 - [ ] **UI-09 (P1)** Estado de descanso con acción de recuperación/respiración, no solo texto.
 - [ ] **UI-10 (P2)** Reducir los botones secundarios de la recomendación a un menú “Más opciones” (por qué, alternativas, cambios, recalcular).
@@ -633,8 +635,8 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **7.2 Biblioteca**
 
-- [ ] **UX-04 (P1)** Añadir filtro de favoritos y sección “Recomendados para ti”.
-- [ ] **UX-05 (P1)** Ampliar búsqueda a resumen, goal, región, capacidad y acción.
+- [x] **UX-04 (P1)** Añadir filtro de favoritos y sección “Recomendados para ti”.
+- [x] **UX-05 (P1)** Ampliar búsqueda a resumen, goal, región, capacidad y acción.
 - [ ] **UX-06 (P1)** Usar el material del perfil como filtro por defecto (“solo lo que tengo”).
 - [ ] **UX-07 (P1)** Mostrar complejidad, impacto y material en la tarjeta; no solo región/método.
 - [ ] **UX-08 (P1)** Añadir filtro por `BodyMap` o chips de región accesibles.
@@ -665,7 +667,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 **7.4 Reproductor**
 
 - [ ] **UX-19 (P1)** Mostrar el nombre real de la rutina al iniciar desde plantilla/programa (no el genérico “Reproductor”).
-- [ ] **UX-20 (P1)** Botón “Cambiar” con alternativas/regresiones y motivo.
+- [x] **UX-20 (P1)** Botón “Cambiar” con alternativas/regresiones y motivo.
 - [ ] **UX-21 (P1)** Mostrar descanso prescrito y tempo cuando existan.
 - [ ] **UX-22 (P2)** Previsualizar siguiente ejercicio/descanso con más contexto.
 - [ ] **UX-23 (P2)** Añadir “salir y continuar luego” explícito, sin perder la sesión.

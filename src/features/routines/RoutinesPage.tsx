@@ -1,7 +1,7 @@
 import { Card } from '@heroui/react'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
 import { SectionTitle } from '@/components/ui/SectionTitle'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
@@ -60,6 +60,8 @@ export function RoutinesPage() {
   const repositories = useRepositoriesOrNull()
   const { isFavorite, toggle } = useFavorites()
   const [customs, setCustoms] = useState<CustomRoutine[]>([])
+  const [query, setQuery] = useState('')
+  const [kind, setKind] = useState<string>('all')
 
   useEffect(() => {
     if (!repositories) return
@@ -74,6 +76,35 @@ export function RoutinesPage() {
       active = false
     }
   }, [repositories])
+
+  const filteredTemplates = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return routines.filter((routine) => {
+      if (routine.deprecated) return false
+      if (kind !== 'all' && routine.kind !== kind) return false
+      return !q || localize(routine.name, locale).toLowerCase().includes(q)
+    })
+  }, [query, kind, locale])
+
+  const filteredCustoms = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return customs.filter(
+      (routine) =>
+        !q || localize(routine.name, locale).toLowerCase().includes(q),
+    )
+  }, [customs, query, locale])
+
+  const kinds = useMemo(
+    () =>
+      [
+        ...new Set(
+          routines
+            .filter((routine) => !routine.deprecated)
+            .map((routine) => routine.kind),
+        ),
+      ].sort(),
+    [],
+  )
 
   return (
     <section className="flex flex-col gap-4">
@@ -95,13 +126,37 @@ export function RoutinesPage() {
         </div>
       </div>
 
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input
+          type="search"
+          value={query}
+          placeholder={t('routines.search')}
+          aria-label={t('routines.search')}
+          onChange={(event) => setQuery(event.target.value)}
+          className="min-w-0 flex-1 rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
+        />
+        <select
+          value={kind}
+          aria-label={t('routines.kindFilter')}
+          onChange={(event) => setKind(event.target.value)}
+          className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
+        >
+          <option value="all">{t('routines.allKinds')}</option>
+          {kinds.map((option) => (
+            <option key={option} value={option}>
+              {t(`enums.routineKinds.${option}`)}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium">{t('routines.mine')}</h2>
-        {customs.length === 0 ? (
+        {filteredCustoms.length === 0 ? (
           <p className="text-sm text-muted">{t('routines.emptyMine')}</p>
         ) : (
           <StaggerList className="flex flex-col gap-2">
-            {customs.map((routine) => (
+            {filteredCustoms.map((routine) => (
               <StaggerItem key={routine.id}>
                 <RoutineCard
                   to={`/routines/${routine.id}`}
@@ -122,24 +177,28 @@ export function RoutinesPage() {
 
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-medium">{t('routines.templates')}</h2>
-        <StaggerList className="flex flex-col gap-2">
-          {routines.map((routine) => (
-            <StaggerItem key={routine.id}>
-              <RoutineCard
-                to={`/routines/${routine.id}`}
-                name={localize(routine.name, locale)}
-                meta={`${t(`enums.routineKinds.${routine.kind}`)} · ${t(
-                  'routines.minutes',
-                  { count: estimateRoutineMinutes(routine.items) },
-                )}`}
-                favorite={isFavorite('routine', routine.id)}
-                onToggleFavorite={() => {
-                  void toggle('routine', routine.id)
-                }}
-              />
-            </StaggerItem>
-          ))}
-        </StaggerList>
+        {filteredTemplates.length === 0 ? (
+          <p className="text-sm text-muted">{t('routines.noMatches')}</p>
+        ) : (
+          <StaggerList className="flex flex-col gap-2">
+            {filteredTemplates.map((routine) => (
+              <StaggerItem key={routine.id}>
+                <RoutineCard
+                  to={`/routines/${routine.id}`}
+                  name={localize(routine.name, locale)}
+                  meta={`${t(`enums.routineKinds.${routine.kind}`)} · ${t(
+                    'routines.minutes',
+                    { count: estimateRoutineMinutes(routine.items) },
+                  )}`}
+                  favorite={isFavorite('routine', routine.id)}
+                  onToggleFavorite={() => {
+                    void toggle('routine', routine.id)
+                  }}
+                />
+              </StaggerItem>
+            ))}
+          </StaggerList>
+        )}
       </section>
     </section>
   )

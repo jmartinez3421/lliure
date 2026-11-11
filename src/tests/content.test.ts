@@ -25,8 +25,8 @@ describe('content manifest', () => {
   })
 
   it('ships the expected exercise and routine counts', () => {
-    expect(contentManifest.exercises).toHaveLength(94)
-    expect(contentManifest.routines).toHaveLength(40)
+    expect(contentManifest.exercises).toHaveLength(104)
+    expect(contentManifest.routines).toHaveLength(42)
   })
 
   it('flags a routine that references a missing exercise', () => {
@@ -262,5 +262,22 @@ describe('content manifest', () => {
     expect(validateContent(faulty).map((issue) => issue.code)).toContain(
       'replaced-self',
     )
+  })
+
+  it('flags an alternative that does not resolve or points to itself', () => {
+    const exercise = first(contentManifest.exercises)
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        {
+          ...exercise,
+          alternatives: ['does-not-exist', exercise.id],
+        },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    const codes = validateContent(faulty).map((issue) => issue.code)
+    expect(codes).toContain('unknown-alternative-ref')
+    expect(codes).toContain('alternative-self')
   })
 })

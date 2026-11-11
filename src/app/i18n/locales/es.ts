@@ -150,6 +150,12 @@ export const es: Translations = {
     },
   },
   today: {
+    resume: {
+      title: 'Tienes una sesión en curso',
+      body: 'Puedes continuar donde lo dejaste o descartarla.',
+      resume: 'Continuar sesión',
+      discard: 'Descartar',
+    },
     noProfile: {
       body: 'Configura tu perfil para obtener un plan de partida.',
     },
@@ -190,6 +196,9 @@ export const es: Translations = {
     quick: {
       title: 'Rutinas rápidas',
       body: 'Sesiones cortas para empezar ya.',
+      five: '5 minutos',
+      breathe: 'Respirar',
+      progress: 'Progreso',
     },
     checkIn: {
       title: 'Check-in de hoy',
@@ -615,6 +624,7 @@ export const es: Translations = {
     },
     routine: {
       primary: 'Rutina principal',
+      curated: 'Rutina de la biblioteca',
       alternative: 'Otra opción',
       alternativeShorter: 'Alternativa: más corta',
       alternativeDifferent: 'Alternativa: otro enfoque',
@@ -650,6 +660,7 @@ export const es: Translations = {
     showMore: 'Ver más',
     showLess: 'Ver menos',
     previous: 'Anterior',
+    swapExercise: 'Cambiar ejercicio',
     noSession: 'No hay sesión activa.',
     goToday: 'Ir a Hoy',
     completed: 'Sesión completada',
@@ -677,6 +688,7 @@ export const es: Translations = {
     results: '{{count}} ejercicios',
     empty: 'Ningún ejercicio coincide con los filtros.',
     filters: {
+      favorites: 'Solo favoritos',
       region: 'Región',
       method: 'Método',
       equipment: 'Equipo',
@@ -743,6 +755,10 @@ export const es: Translations = {
     mine: 'Mis rutinas',
     templates: 'Plantillas',
     emptyMine: 'Todavía no tienes rutinas propias.',
+    search: 'Buscar rutina',
+    kindFilter: 'Tipo de rutina',
+    allKinds: 'Todos los tipos',
+    noMatches: 'No hay rutinas que coincidan con el filtro.',
     minutes: '~{{count}} min',
     notFound: 'Rutina no encontrada.',
     execute: 'Empezar sesión',
@@ -778,6 +794,8 @@ export const es: Translations = {
     sets: 'Series',
     value: 'Valor',
     unit: 'Unidad',
+    rest: 'Descanso (s)',
+    tempo: 'Tempo',
     perSide: 'Por lado',
     estimated: 'Estimado: {{count}} min',
     errors: 'Hacen falta un nombre y al menos un ejercicio.',

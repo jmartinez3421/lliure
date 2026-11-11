@@ -148,6 +148,12 @@ export const en = {
     },
   },
   today: {
+    resume: {
+      title: 'You have a session in progress',
+      body: 'Continue where you left off or discard it.',
+      resume: 'Continue session',
+      discard: 'Discard',
+    },
     noProfile: {
       body: 'Set up your profile to get a starting plan.',
     },
@@ -188,6 +194,9 @@ export const en = {
     quick: {
       title: 'Quick routines',
       body: 'Short sessions to get started now.',
+      five: '5 minutes',
+      breathe: 'Breathe',
+      progress: 'Progress',
     },
     checkIn: {
       title: "Today's check-in",
@@ -609,6 +618,7 @@ export const en = {
     },
     routine: {
       primary: 'Main routine',
+      curated: 'Library routine',
       alternative: 'Another option',
       alternativeShorter: 'Alternative: shorter',
       alternativeDifferent: 'Alternative: different focus',
@@ -644,6 +654,7 @@ export const en = {
     showMore: 'Show more',
     showLess: 'Show less',
     previous: 'Previous',
+    swapExercise: 'Swap exercise',
     noSession: 'No active session.',
     goToday: 'Go to Today',
     completed: 'Session completed',
@@ -671,6 +682,7 @@ export const en = {
     results: '{{count}} exercises',
     empty: 'No exercises match these filters.',
     filters: {
+      favorites: 'Favorites only',
       region: 'Region',
       method: 'Method',
       equipment: 'Equipment',
@@ -737,6 +749,10 @@ export const en = {
     mine: 'My routines',
     templates: 'Templates',
     emptyMine: 'You have no custom routines yet.',
+    search: 'Search routine',
+    kindFilter: 'Routine type',
+    allKinds: 'All types',
+    noMatches: 'No routines match the filter.',
     minutes: '~{{count}} min',
     notFound: 'Routine not found.',
     execute: 'Start session',
@@ -772,6 +788,8 @@ export const en = {
     sets: 'Sets',
     value: 'Value',
     unit: 'Unit',
+    rest: 'Rest (s)',
+    tempo: 'Tempo',
     perSide: 'Per side',
     estimated: 'Estimated: {{count}} min',
     errors: 'A name and at least one exercise are required.',

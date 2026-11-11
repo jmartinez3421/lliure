@@ -123,6 +123,7 @@ export function ExercisesPage() {
   const [phase, setPhase] = useState<AnyFilter<SessionPhase>>('all')
   const [impact, setImpact] = useState<AnyFilter<Impact>>('all')
   const [showMoreFilters, setShowMoreFilters] = useState(false)
+  const [favoritesOnly, setFavoritesOnly] = useState(false)
 
   // La biblioteca oculta los duplicados documentados (`duplicateOf`); siguen
   // resolviéndose por id/slug en rutinas, logs y detalle.
@@ -149,6 +150,7 @@ export function ExercisesPage() {
   )
 
   const hasActiveFilter =
+    favoritesOnly ||
     region !== 'all' ||
     method !== 'all' ||
     equipment !== 'all' ||
@@ -163,6 +165,7 @@ export function ExercisesPage() {
   ).length
 
   function clearFilters() {
+    setFavoritesOnly(false)
     setRegion('all')
     setMethod('all')
     setEquipment('all')
@@ -176,6 +179,7 @@ export function ExercisesPage() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return library.filter((exercise) => {
+      if (favoritesOnly && !isFavorite('exercise', exercise.id)) return false
       if (region !== 'all' && !exercise.regions.includes(region)) return false
       if (method !== 'all' && !exercise.methods.includes(method)) return false
       if (equipment !== 'all' && !exercise.equipment.includes(equipment)) {
@@ -196,17 +200,26 @@ export function ExercisesPage() {
       }
       if (impact !== 'all' && exercise.impact !== impact) return false
       if (q) {
-        const name = localize(exercise.name, locale).toLowerCase()
-        const aliasMatch = exercise.aliases.some((alias) =>
-          alias.toLowerCase().includes(q),
-        )
-        if (!name.includes(q) && !aliasMatch) return false
+        const haystack = [
+          localize(exercise.name, locale),
+          localize(exercise.summary, locale),
+          ...exercise.aliases,
+          ...exercise.goals,
+          ...exercise.regions,
+          ...(exercise.capacities ?? []),
+          ...(exercise.actions ?? []),
+        ]
+          .join(' ')
+          .toLowerCase()
+        if (!haystack.includes(q)) return false
       }
       return true
     })
   }, [
     library,
     query,
+    favoritesOnly,
+    isFavorite,
     region,
     method,
     equipment,
@@ -273,6 +286,19 @@ export function ExercisesPage() {
           labelFor={(value) => t(`enums.equipment.${value}`)}
           onChange={setEquipment}
         />
+        <button
+          type="button"
+          aria-pressed={favoritesOnly}
+          onClick={() => setFavoritesOnly((current) => !current)}
+          className={[
+            'rounded-md border px-3 py-2 text-sm transition-colors',
+            favoritesOnly
+              ? 'border-accent bg-accent-soft text-accent'
+              : 'border-field-border text-muted hover:text-foreground',
+          ].join(' ')}
+        >
+          {t('exercises.filters.favorites')}
+        </button>
         <button
           type="button"
           aria-expanded={showMoreFilters}

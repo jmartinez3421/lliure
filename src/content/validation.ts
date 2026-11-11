@@ -279,6 +279,24 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
         )
       }
     }
+    for (const alternativeId of exercise.alternatives ?? []) {
+      if (!exerciseIds.has(alternativeId)) {
+        add(
+          'error',
+          'unknown-alternative-ref',
+          `Alternativa inexistente: ${alternativeId}`,
+          ref,
+        )
+      }
+      if (alternativeId === exercise.id) {
+        add(
+          'error',
+          'alternative-self',
+          'Un ejercicio no puede ser alternativa de sí mismo',
+          ref,
+        )
+      }
+    }
   }
 
   // Higiene del grafo de ejercicios: duplicados documentados, alias y ciclos.

@@ -77,6 +77,12 @@ export type RecommendationPolicy = {
   seasonVolumeFactors: Record<SeasonPhase, number>
   /** Si se adjunta la traza de scoring (explicabilidad). */
   includeTrace: boolean
+  /** Si se prefieren rutinas curadas cuando encajan con el contexto. */
+  preferTemplates: boolean
+  /** Puntuación mínima para aceptar una rutina curada. */
+  templateMatchMinScore: number
+  /** Tolerancia de duración de una plantilla respecto al objetivo (fracción). */
+  templateTimeTolerance: number
 }
 
 /**
@@ -84,7 +90,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '3.2.0',
+  version: '3.3.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -129,4 +135,7 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
     recovery: 0.7,
   },
   includeTrace: true,
+  preferTemplates: true,
+  templateMatchMinScore: 5,
+  templateTimeTolerance: 0.35,
 }

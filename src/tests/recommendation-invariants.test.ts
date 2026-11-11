@@ -313,12 +313,12 @@ describe('recommendation golden cases', () => {
       primary: [
         'ankle-circle',
         'cat-camel',
+        'seated-thoracic-rotation',
         'segmental-roll-down',
         'bird-dog-reach',
         'dead-bug-breathing',
         'shadow-swing-progression',
         'cross-body-posterior-shoulder-stretch',
-        'assisted-deep-squat-hold',
       ],
       reasons: [
         'recommendation.reason.green',

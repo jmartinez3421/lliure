@@ -5,10 +5,10 @@ import { buildContentCoverage } from '@/content/coverage'
 describe('content coverage', () => {
   it('summarises the catalogue without inventing counts', () => {
     const report = buildContentCoverage(contentManifest)
-    expect(report.exercises.total).toBe(94)
-    expect(report.exercises.visible).toBe(88)
+    expect(report.exercises.total).toBe(104)
+    expect(report.exercises.visible).toBe(98)
     expect(report.exercises.duplicates).toBe(6)
-    expect(report.routines.total).toBe(40)
+    expect(report.routines.total).toBe(42)
     expect(report.sports).toHaveLength(36)
     expect(report.methods.map((method) => method.id)).toContain('pnf')
   })
@@ -16,10 +16,10 @@ describe('content coverage', () => {
   it('reports missing metadata and empty sports', () => {
     const report = buildContentCoverage(contentManifest)
     expect(report.exercises.missingPhases).toBeInstanceOf(Array)
-    expect(report.exercises.missingAlternatives).toHaveLength(94)
+    expect(report.exercises.missingAlternatives).toEqual([])
     expect(
       report.sports.filter((sport) => sport.exerciseCount === 0),
-    ).toHaveLength(10)
+    ).toHaveLength(0)
   })
 
   it('covers ankle and knee metadata', () => {

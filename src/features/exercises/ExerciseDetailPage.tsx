@@ -3,7 +3,7 @@ import { SectionTitle } from '@/components/ui/SectionTitle'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
-import { exercises } from '@/content'
+import { exercises, sources } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
@@ -192,12 +192,31 @@ export function ExerciseDetailPage() {
         </section>
       ) : null}
 
-      <p className="text-xs text-muted">
-        {t('exercises.detail.evidence')}:{' '}
-        {exercise.evidence
-          .map((reference) => t(`enums.evidence.${reference.level}`))
-          .join(', ')}
-      </p>
+      <div className="flex flex-col gap-1 text-xs text-muted">
+        <p>
+          {t('exercises.detail.evidence')}:{' '}
+          {exercise.evidence
+            .map((reference) => t(`enums.evidence.${reference.level}`))
+            .join(', ')}
+        </p>
+        {exercise.evidence.map((reference) => {
+          const source = reference.sourceId
+            ? sources.find((item) => item.id === reference.sourceId)
+            : undefined
+          if (!source) return null
+          return (
+            <a
+              key={source.id}
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent underline-offset-2 hover:underline"
+            >
+              {localize(source.label, locale)}
+            </a>
+          )
+        })}
+      </div>
       <p className="text-xs text-muted">{t('library.disclaimer')}</p>
     </section>
   )

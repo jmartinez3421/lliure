@@ -1,6 +1,7 @@
 import type { Exercise } from '../../domain/exercise/types'
 import { ankleExercises } from './ankle'
 import { breathingExercises } from './breathing'
+import { evidenceBasedExercises } from './evidence-based'
 import { hipExercises } from './hip'
 import { kneeExercises } from './knee'
 import { multisportAnkleExercises } from './multisport-ankle'
@@ -29,6 +30,7 @@ export const exercises: Exercise[] = [
   ...multisportShoulderExercises,
   ...multisportWristExercises,
   ...multisportDynamicExercises,
+  ...evidenceBasedExercises,
 ]
 
 export const exercisesById: Map<string, Exercise> = new Map(

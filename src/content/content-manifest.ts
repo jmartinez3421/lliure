@@ -19,7 +19,7 @@ export type ContentManifest = {
 }
 
 export const contentManifest: ContentManifest = {
-  version: '1.4.0',
+  version: '1.5.0',
   updatedAt: '2026-11-11',
   exercises,
   routines,

@@ -3,6 +3,7 @@ import type { RoutineItem, RoutineTemplate } from '../routine/types'
 import type { Restriction, UserProfile } from '../profile/types'
 import type { DailyCheckIn, SessionLog } from '../session/types'
 import type { BodyRegion, Method } from '../shared/taxonomy'
+import type { LocalizedText } from '../shared/localized'
 
 export type RecommendationStatus = 'ready' | 'modify' | 'stop'
 
@@ -16,6 +17,8 @@ export type GeneratedRoutine = {
   id: string
   /** Clave i18n del título (el dominio no devuelve texto traducido). */
   titleKey: string
+  /** Título localizado cuando la rutina viene del contenido curado. */
+  title?: LocalizedText
   items: RoutineItem[]
   estimatedMinutes: number
   origin: 'template' | 'generated'

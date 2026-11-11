@@ -94,7 +94,11 @@ export function RecommendationView({
       {primary ? (
         <Card className="bg-gradient-surface">
           <Card.Header>
-            <SectionTitle>{t(primary.titleKey)}</SectionTitle>
+            <SectionTitle>
+              {primary.title
+                ? localize(primary.title, locale)
+                : t(primary.titleKey)}
+            </SectionTitle>
             <Card.Description>
               {t('recommendation.minutes', {
                 count: primary.estimatedMinutes,
@@ -326,7 +330,9 @@ export function RecommendationView({
             >
               <div className="min-w-0">
                 <p className="truncate text-sm text-foreground">
-                  {t(alternative.titleKey)}
+                  {alternative.title
+                    ? localize(alternative.title, locale)
+                    : t(alternative.titleKey)}
                 </p>
                 <span className="text-xs text-muted">
                   {t('recommendation.minutes', {

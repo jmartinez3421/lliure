@@ -150,6 +150,12 @@ export const ca: Translations = {
     },
   },
   today: {
+    resume: {
+      title: 'Tens una sessió en curs',
+      body: 'Pots continuar on ho vas deixar o descartar-la.',
+      resume: 'Continuar sessió',
+      discard: 'Descartar',
+    },
     noProfile: {
       body: 'Configura el teu perfil per obtenir un pla de partida.',
     },
@@ -190,6 +196,9 @@ export const ca: Translations = {
     quick: {
       title: 'Rutines ràpides',
       body: 'Sessions curtes per començar ara.',
+      five: '5 minuts',
+      breathe: 'Respirar',
+      progress: 'Progrés',
     },
     checkIn: {
       title: "Check-in d'avui",
@@ -615,6 +624,7 @@ export const ca: Translations = {
     },
     routine: {
       primary: 'Rutina principal',
+      curated: 'Rutina de la biblioteca',
       alternative: 'Una altra opció',
       alternativeShorter: 'Alternativa: més curta',
       alternativeDifferent: 'Alternativa: altre enfocament',
@@ -650,6 +660,7 @@ export const ca: Translations = {
     showMore: 'Veure més',
     showLess: 'Veure menys',
     previous: 'Anterior',
+    swapExercise: 'Canviar exercici',
     noSession: 'No hi ha cap sessió activa.',
     goToday: 'Ves a Avui',
     completed: 'Sessió completada',
@@ -677,6 +688,7 @@ export const ca: Translations = {
     results: '{{count}} exercicis',
     empty: 'Cap exercici coincideix amb els filtres.',
     filters: {
+      favorites: 'Només preferits',
       region: 'Regió',
       method: 'Mètode',
       equipment: 'Equip',
@@ -743,6 +755,10 @@ export const ca: Translations = {
     mine: 'Les meves rutines',
     templates: 'Plantilles',
     emptyMine: 'Encara no tens rutines pròpies.',
+    search: 'Cercar rutina',
+    kindFilter: 'Tipus de rutina',
+    allKinds: 'Tots els tipus',
+    noMatches: 'No hi ha rutines que coincideixin amb el filtre.',
     minutes: '~{{count}} min',
     notFound: 'Rutina no trobada.',
     execute: 'Comença la sessió',
@@ -778,6 +794,8 @@ export const ca: Translations = {
     sets: 'Sèries',
     value: 'Valor',
     unit: 'Unitat',
+    rest: 'Descans (s)',
+    tempo: 'Tempo',
     perSide: 'Per costat',
     estimated: 'Estimat: {{count}} min',
     errors: 'Cal un nom i almenys un exercici.',

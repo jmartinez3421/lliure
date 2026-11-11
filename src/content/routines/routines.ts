@@ -1,4 +1,5 @@
 import type { RoutineTemplate } from '../../domain/routine/types'
+import { evidencePlans } from './evidence-plans'
 import { multisportPlans } from './multisport-plans'
 
 const baseRoutines: RoutineTemplate[] = [
@@ -1668,4 +1669,8 @@ const baseRoutines: RoutineTemplate[] = [
   },
 ]
 
-export const routines: RoutineTemplate[] = [...baseRoutines, ...multisportPlans]
+export const routines: RoutineTemplate[] = [
+  ...baseRoutines,
+  ...multisportPlans,
+  ...evidencePlans,
+]

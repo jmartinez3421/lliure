@@ -303,6 +303,32 @@ export function RoutineBuilderPage() {
                         ))}
                       </Select>
                     </label>
+                    <label className="flex flex-col gap-1">
+                      <span>{t('builder.rest')}</span>
+                      <NumberInput
+                        min={0}
+                        max={120}
+                        value={item.prescription.restSeconds ?? 0}
+                        onChange={(value) =>
+                          patchItem(index, {
+                            restSeconds: Math.max(0, value),
+                          })
+                        }
+                        className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-1">
+                      <span>{t('builder.tempo')}</span>
+                      <input
+                        value={item.prescription.tempo ?? ''}
+                        onChange={(event) =>
+                          patchItem(index, {
+                            tempo: event.target.value || undefined,
+                          })
+                        }
+                        className="w-24 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                      />
+                    </label>
                     <label className="flex items-center gap-2">
                       <input
                         type="checkbox"

@@ -2,9 +2,9 @@
 
 > Generado automáticamente desde `src/content` con `bun run content:docs`. No editar a mano.
 
-Contenido v1.4.0 (2026-11-11).
+Contenido v1.5.0 (2026-11-11).
 
-## Ejercicios (94)
+## Ejercicios (104)
 
 | id | nombre (es) | regiones | métodos | dosis | duplicado de |
 | --- | --- | --- | --- | --- | --- |
@@ -102,8 +102,18 @@ Contenido v1.4.0 (2026-11-11).
 | `shadow-swing-progression` | Progresión de swing en sombra | shoulder-scapula, thoracic-spine | dynamic | 3 × 6 reps por lado, descanso 30s |  |
 | `shadow-kick-progression` | Progresión de patada en sombra | hip-adductors, ankle-foot | dynamic | 3 × 6 reps por lado, descanso 30s |  |
 | `practice-swing-progression` | Progresión de swing específico | thoracic-spine, hip-adductors, shoulder-scapula | dynamic | 3 × 8 reps, descanso 30s |  |
+| `nordic-hamstring-curl-assisted` | Curl nórdico asistido | knee, hip-adductors | eccentric | 3 × 5 reps, descanso 60s |  |
+| `copenhagen-adduction-long-lever` | Copenhagen pierna larga | hip-adductors | isometric, loaded-rom | 2 × 18 seconds por lado, descanso 40s |  |
+| `single-leg-balance-y-reach` | Equilibrio a una pierna con alcance en Y | ankle-foot, knee | dynamic | 2 × 5 reps por lado, descanso 30s |  |
+| `ankle-eversion-isometric` | Isométrico de eversión de tobillo | ankle-foot | isometric | 3 × 25 seconds por lado, descanso 20s |  |
+| `prone-external-rotation` | Rotación externa en prono | shoulder-scapula | loaded-rom | 3 × 10 reps por lado, descanso 30s |  |
+| `band-face-pull` | Face pull con banda | shoulder-scapula, thoracic-spine | loaded-rom | 3 × 12 reps, descanso 30s |  |
+| `wall-angel` | Ángel en pared | shoulder-scapula, thoracic-spine | dynamic | 2 × 8 reps, descanso 20s |  |
+| `deep-neck-flexor-hold` | Sostén de flexores profundos del cuello | neck | isometric | 3 × 15 seconds, descanso 20s |  |
+| `seated-thoracic-rotation` | Rotación torácica sentado | thoracic-spine | dynamic | 2 × 8 reps por lado, descanso 15s |  |
+| `90-90-breathing` | Respiración 90/90 | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
 
-## Rutinas (40)
+## Rutinas (42)
 
 | id | nombre (es) | tipo | min | items |
 | --- | --- | --- | --- | --- |
@@ -147,6 +157,8 @@ Contenido v1.4.0 (2026-11-11).
 | `post-hiking` | Recuperación de montaña | post-workout | 12 | 5 |
 | `pre-gymnastics` | Pre-gimnasia / calistenia | pre-workout | 12 | 6 |
 | `pre-ski` | Pre-esquí / snowboard | pre-workout | 12 | 5 |
+| `posterior-chain-resilience-20` | Cadena posterior resiliente | focus | 20 | 5 |
+| `overhead-neck-reset-10` | Hombro overhead y cuello | focus | 10 | 6 |
 
 ## Evaluaciones (11)
 
@@ -176,15 +188,15 @@ Contenido v1.4.0 (2026-11-11).
 
 ## Cobertura de metadatos (ejercicios)
 
-- regiones: 94/94
-- métodos: 94/94
-- objetivos: 94/94
-- capacidades: 94/94
-- acciones: 91/94
-- fases: 94/94
-- complejidad: 94/94
-- impacto: 94/94
-- alternativas: 0/94
-- media: 0/94
-- evidencia: 94/94
-- duplicados documentados: 6/94
+- regiones: 104/104
+- métodos: 104/104
+- objetivos: 104/104
+- capacidades: 104/104
+- acciones: 100/104
+- fases: 104/104
+- complejidad: 104/104
+- impacto: 104/104
+- alternativas: 104/104
+- media: 0/104
+- evidencia: 104/104
+- duplicados documentados: 6/104
