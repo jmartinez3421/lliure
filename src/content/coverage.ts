@@ -155,20 +155,17 @@ export function formatContentCoverage(report: ContentCoverage): string {
     ),
     ...formatList('Ejercicios sin actions', report.exercises.missingActions),
     ...formatList('Ejercicios sin phases', report.exercises.missingPhases),
-    ...formatList('Ejercicios sin complexity', report.exercises.missingComplexity),
+    ...formatList(
+      'Ejercicios sin complexity',
+      report.exercises.missingComplexity,
+    ),
     ...formatList('Ejercicios sin impact', report.exercises.missingImpact),
     ...formatList(
       'Ejercicios sin alternatives',
       report.exercises.missingAlternatives,
     ),
-    ...formatList(
-      'Rutinas sin goal',
-      report.routines.missingGoal,
-    ),
-    ...formatList(
-      'Rutinas sin level',
-      report.routines.missingLevel,
-    ),
+    ...formatList('Rutinas sin goal', report.routines.missingGoal),
+    ...formatList('Rutinas sin level', report.routines.missingLevel),
     ...formatList(
       'Rutinas sin defaultPlanIds',
       report.routines.unreferencedBySport,

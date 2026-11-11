@@ -1,12 +1,7 @@
 import type { Prescription } from '../exercise/types'
 import type { EvidenceReference } from '../shared/evidence'
 import type { LocalizedList, LocalizedText } from '../shared/localized'
-import type {
-  BodyRegion,
-  Equipment,
-  Goal,
-  Timing,
-} from '../shared/taxonomy'
+import type { BodyRegion, Equipment, Goal, Timing } from '../shared/taxonomy'
 import type { SessionPhase } from '../sports/types'
 
 export type RoutineKind =

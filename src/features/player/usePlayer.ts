@@ -82,10 +82,7 @@ export function usePlayer(): PlayerController {
   useKeepAwake(state.status === 'running' || state.status === 'paused')
 
   const steps = useMemo(
-    () =>
-      plan
-        ? buildSteps(plan.items, plan.restSeconds, plan.restMode)
-        : [],
+    () => (plan ? buildSteps(plan.items, plan.restSeconds, plan.restMode) : []),
     [plan],
   )
 

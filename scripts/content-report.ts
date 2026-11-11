@@ -4,4 +4,6 @@ import {
   formatContentCoverage,
 } from '../src/content/coverage'
 
-process.stdout.write(formatContentCoverage(buildContentCoverage(contentManifest)))
+process.stdout.write(
+  formatContentCoverage(buildContentCoverage(contentManifest)),
+)

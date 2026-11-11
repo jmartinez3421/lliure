@@ -17,9 +17,9 @@ describe('content coverage', () => {
     const report = buildContentCoverage(contentManifest)
     expect(report.exercises.missingPhases).toBeInstanceOf(Array)
     expect(report.exercises.missingAlternatives).toHaveLength(94)
-    expect(report.sports.filter((sport) => sport.exerciseCount === 0)).toHaveLength(
-      10,
-    )
+    expect(
+      report.sports.filter((sport) => sport.exerciseCount === 0),
+    ).toHaveLength(10)
   })
 
   it('covers ankle and knee metadata', () => {

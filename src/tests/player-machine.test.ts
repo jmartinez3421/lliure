@@ -145,9 +145,7 @@ describe('player machine', () => {
       10,
     )
     expect(
-      withRest
-        .filter((step) => step.isRest)
-        .map((step) => step.durationMs),
+      withRest.filter((step) => step.isRest).map((step) => step.durationMs),
     ).toEqual([10_000])
   })
 
@@ -182,9 +180,7 @@ describe('player machine', () => {
       'routine',
     )
     expect(
-      withRest
-        .filter((step) => step.isRest)
-        .map((step) => step.durationMs),
+      withRest.filter((step) => step.isRest).map((step) => step.durationMs),
     ).toEqual([30_000, 30_000, 10_000])
   })
 
