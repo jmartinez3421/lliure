@@ -23,6 +23,11 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['wall'],
+    capacities: ['foot-ankle-dorsiflexion', 'gastrocnemius-soleus'],
+    actions: ['squat'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Coloca el pie en la pared con el talón apoyado en el suelo.',
@@ -103,6 +108,11 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['wall'],
+    capacities: ['gastrocnemius-soleus', 'foot-ankle-dorsiflexion'],
+    actions: ['gait'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya las manos en la pared y da un paso atrás.',
@@ -183,6 +193,11 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['wall'],
+    capacities: ['gastrocnemius-soleus', 'foot-ankle-dorsiflexion'],
+    actions: ['gait'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya las manos en la pared y da un paso atrás.',
@@ -263,6 +278,11 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['dedicated'],
     equipment: ['wall'],
+    capacities: ['foot-ankle-dorsiflexion', 'end-range-strength'],
+    actions: ['gait'],
+    phases: ['activate'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Con el pie apoyado, empuja el empeine contra una resistencia fija.',
@@ -343,6 +363,11 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'dedicated'],
     equipment: ['wall'],
+    capacities: ['foot-ankle-dorsiflexion'],
+    actions: ['squat'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya el pie a un palmo de la pared con el talón en el suelo.',
@@ -412,6 +437,11 @@ export const ankleExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'dedicated'],
     equipment: ['none'],
+    capacities: ['foot-ankle-dorsiflexion', 'foot-intrinsic'],
+    actions: ['balance'],
+    phases: ['raise', 'mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Sentado o de pie, levanta ligeramente un pie.',

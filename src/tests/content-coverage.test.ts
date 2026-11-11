@@ -21,4 +21,22 @@ describe('content coverage', () => {
       10,
     )
   })
+
+  it('covers ankle and knee metadata', () => {
+    const report = buildContentCoverage(contentManifest)
+    const ids = [
+      'knee-to-wall',
+      'soleus-stretch',
+      'gastrocnemius-stretch',
+      'reverse-nordic',
+      'terminal-knee-extension',
+      'step-down-slow',
+    ]
+    for (const id of ids) {
+      expect(report.exercises.missingCapacities).not.toContain(id)
+      expect(report.exercises.missingPhases).not.toContain(id)
+      expect(report.exercises.missingComplexity).not.toContain(id)
+      expect(report.exercises.missingImpact).not.toContain(id)
+    }
+  })
 })

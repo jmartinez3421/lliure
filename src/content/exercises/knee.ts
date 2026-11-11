@@ -23,6 +23,11 @@ export const kneeExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['dedicated'],
     equipment: ['none'],
+    capacities: ['eccentric-control', 'knee-alignment'],
+    actions: ['squat'],
+    phases: ['main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'De rodillas, con el cuerpo recto desde la rodilla.',
@@ -105,6 +110,11 @@ export const kneeExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['dedicated', 'morning'],
     equipment: ['band'],
+    capacities: ['knee-alignment', 'end-range-strength'],
+    actions: ['squat'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Fija la banda por detrás de la rodilla, con el otro extremo anclado.',
@@ -174,6 +184,11 @@ export const kneeExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['dedicated'],
     equipment: ['box'],
+    capacities: ['knee-alignment', 'eccentric-control', 'unilateral-balance'],
+    actions: ['gait'],
+    phases: ['main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Sube a un escalón bajo con una pierna de apoyo.',
