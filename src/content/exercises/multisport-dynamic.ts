@@ -56,8 +56,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 2,
     prescription: reps(3, 6, false, 30, [3, 5]),
-    evidenceLevel: 'moderate',
-    sourceId: 'S11',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -114,8 +113,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 2,
     prescription: reps(3, 12, false, 30, [4, 6]),
-    evidenceLevel: 'moderate',
-    sourceId: 'S11',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -181,8 +179,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 3,
     prescription: reps(3, 6, true, 30, [4, 6]),
-    evidenceLevel: 'moderate',
-    sourceId: 'S11',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -239,8 +236,7 @@ export const multisportDynamicExercises = [
     impact: 'low',
     complexity: 2,
     prescription: reps(3, 8, true, 30, [4, 6]),
-    evidenceLevel: 'moderate',
-    sourceId: 'S11',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -297,8 +293,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 3,
     prescription: reps(3, 5, false, 45, [4, 6]),
-    evidenceLevel: 'moderate',
-    sourceId: 'S11',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -355,8 +350,7 @@ export const multisportDynamicExercises = [
     impact: 'moderate',
     complexity: 3,
     prescription: reps(3, 5, true, 45, [4, 6]),
-    evidenceLevel: 'moderate',
-    sourceId: 'S11',
+    evidenceLevel: 'limited',
   }),
 
   defineExercise({
@@ -527,7 +521,6 @@ export const multisportDynamicExercises = [
     impact: 'low',
     complexity: 2,
     prescription: reps(3, 8, false, 30, [3, 5]),
-    evidenceLevel: 'moderate',
-    sourceId: 'S12',
+    evidenceLevel: 'limited',
   }),
 ]

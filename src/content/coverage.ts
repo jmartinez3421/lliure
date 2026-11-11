@@ -35,6 +35,7 @@ export type ContentCoverage = {
     missingComplexity: string[]
     missingImpact: string[]
     missingAlternatives: string[]
+    unused: string[]
     evidence: Record<EvidenceLevel, number>
   }
   sports: Array<{ id: SportId; exerciseCount: number }>
@@ -70,6 +71,13 @@ export function buildContentCoverage(
   const referencedBySport = new Set(
     sportCatalog.sports.flatMap((sport) => sport.defaultPlanIds),
   )
+  const referencedExercises = new Set(
+    manifest.routines.flatMap((routine) =>
+      routine.items.flatMap((item) =>
+        item.kind === 'exercise' ? [item.exerciseId] : [],
+      ),
+    ),
+  )
 
   return {
     exercises: {
@@ -93,6 +101,9 @@ export function buildContentCoverage(
         .map((exercise) => exercise.id),
       missingAlternatives: exercises
         .filter((exercise) => !exercise.alternatives?.length)
+        .map((exercise) => exercise.id),
+      unused: visible
+        .filter((exercise) => !referencedExercises.has(exercise.id))
         .map((exercise) => exercise.id),
       evidence,
     },
@@ -164,6 +175,7 @@ export function formatContentCoverage(report: ContentCoverage): string {
       'Ejercicios sin alternatives',
       report.exercises.missingAlternatives,
     ),
+    ...formatList('Ejercicios sin rutina', report.exercises.unused),
     ...formatList('Rutinas sin goal', report.routines.missingGoal),
     ...formatList('Rutinas sin level', report.routines.missingLevel),
     ...formatList(

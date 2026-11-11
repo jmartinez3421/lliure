@@ -10,7 +10,7 @@ src/content/
   exercises/{ankle,hip,thoracic,shoulder,wrist,neck,knee}.ts   # Exercise[] base
   exercises/multisport-*.ts    # Exercise[] por familia deportiva
   exercises/index.ts           # agrega y exporta exercisesById
-  routines/routines.ts         # RoutineTemplate[] (40)
+  routines/routines.ts         # RoutineTemplate[] base (28)
   routines/multisport-plans.ts # planes por deporte/familia
   programs/programs.ts         # TrainingProgram[] (5)
   assessments/assessments.ts   # AssessmentProtocol[] (11)
@@ -130,7 +130,8 @@ Además de `regions`/`methods`/`goals`, cada ejercicio debe declarar:
 - `actions`: acción dominante cuando exista; puede quedar vacío en drills de movilidad.
 - `phases`: fases de sesión en las que encaja.
 - `complexity` (1–5) e `impact` (`none`/`low`/`moderate`/`high`).
-- `alternatives`: ids equivalentes por material/región cuando existan.
+- `alternatives`: ids equivalentes por material/región. Hoy es 0/94 y queda como
+  deuda de la Iteración 2; el campo existe y el motor lo usará cuando se complete.
 
 `bun run content:report` muestra los huecos; el test de cobertura impide que vuelvan a
 crecer en `capacities`, `phases`, `complexity` e `impact`.

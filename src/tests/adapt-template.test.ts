@@ -15,6 +15,7 @@ describe('adapt routine template', () => {
     expect(custom.items).toEqual(template.items)
     expect(custom.createdAt).toBe('2026-11-11T00:00:00.000Z')
     expect(custom.updatedAt).toBe('2026-11-11T00:00:00.000Z')
+    expect(custom.kind).toBe(template.kind)
     expect(custom.items).not.toBe(template.items)
   })
 })

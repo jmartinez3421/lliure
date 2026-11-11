@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { exercisesById, routines } from '@/content'
 import type { Exercise } from '@/domain/exercise/types'
 import type { RoutineTemplate } from '@/domain/routine/types'
 import {
@@ -59,6 +60,25 @@ describe('routine structure', () => {
     }
     expect(routinePhaseForItem(label, byId, 'pre-workout')).toBe('mobilise')
     expect(routinePhaseForItem(label, byId, 'night')).toBe('cooldown')
+    expect(routinePhaseForItem(label, byId, 'morning')).toBe('raise')
+    expect(routinePhaseForItem(label, byId, 'post-workout')).toBe('cooldown')
+  })
+
+  it('chooses the exercise phase that fits the routine context', () => {
+    const multi = {
+      id: 'cat-cow',
+      phases: ['raise', 'mobilise'],
+    } as unknown as Exercise
+    const multiById = new Map([['cat-cow', multi]])
+    const item = {
+      kind: 'exercise' as const,
+      exerciseId: 'cat-cow',
+      prescription,
+    }
+    expect(routinePhaseForItem(item, multiById, 'morning')).toBe('raise')
+    expect(routinePhaseForItem(item, multiById, 'post-workout')).toBe(
+      'mobilise',
+    )
   })
 
   it('groups consecutive phases and never reorders', () => {
@@ -102,5 +122,22 @@ describe('routine structure', () => {
     expect(routineGoalFor(template)).toBe('ankle-dorsiflexion')
     expect(routineLevelFor(template)).toBe('intermediate')
     expect(routineLevelFor({ ...template, kind: 'night' })).toBe('beginner')
+  })
+
+  it('groups real routines coherently enough for the detail UI', () => {
+    const phasesOf = (id: string) => {
+      const routine = routines.find((item) => item.id === id)
+      if (!routine) throw new Error(`Missing routine ${id}`)
+      return groupRoutineByPhase(
+        routine.items,
+        exercisesById,
+        routine.kind,
+      ).map((group) => group.phase)
+    }
+
+    expect(phasesOf('morning-7')[0]).toBe('raise')
+    expect(phasesOf('pre-crossfit-8')[0]).toBe('raise')
+    expect(phasesOf('pre-crossfit-8')).toContain('potentiate')
+    expect(phasesOf('post-run')).not.toContain('raise')
   })
 })

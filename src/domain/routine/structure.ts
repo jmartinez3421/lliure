@@ -32,11 +32,78 @@ const WARMUP_KINDS: RoutineKind[] = [
   'pre-combat',
 ]
 
-const COOLDOWN_KINDS: RoutineKind[] = ['night', 'recovery']
+const COOLDOWN_KINDS: RoutineKind[] = ['night', 'recovery', 'post-workout']
 
 /**
- * Fase efectiva de un item. El contenido puede declararla; si no, se usa la
- * primera fase del ejercicio o un fallback conservador por tipo de rutina.
+ * Orden de preferencia de fases según el contexto de la rutina. Se usa para
+ * elegir una fase coherente cuando el ejercicio declara varias; no reordena
+ * la rutina.
+ */
+const PHASE_PREFERENCES: Record<RoutineKind, SessionPhase[]> = {
+  morning: ['raise', 'mobilise', 'activate', 'main', 'cooldown', 'recovery'],
+  night: ['cooldown', 'recovery', 'mobilise', 'main', 'raise'],
+  'pre-workout': [
+    'raise',
+    'activate',
+    'mobilise',
+    'potentiate',
+    'main',
+    'cooldown',
+    'recovery',
+  ],
+  'pre-crossfit': [
+    'raise',
+    'activate',
+    'mobilise',
+    'potentiate',
+    'main',
+    'cooldown',
+    'recovery',
+  ],
+  'pre-combat': [
+    'raise',
+    'activate',
+    'mobilise',
+    'potentiate',
+    'main',
+    'cooldown',
+    'recovery',
+  ],
+  'post-workout': ['cooldown', 'recovery', 'mobilise', 'main', 'raise'],
+  focus: [
+    'mobilise',
+    'main',
+    'activate',
+    'potentiate',
+    'cooldown',
+    'recovery',
+    'raise',
+  ],
+  recovery: ['recovery', 'cooldown', 'mobilise', 'main', 'raise'],
+  mobility: [
+    'mobilise',
+    'raise',
+    'main',
+    'cooldown',
+    'recovery',
+    'activate',
+    'potentiate',
+  ],
+  universal: [
+    'mobilise',
+    'raise',
+    'main',
+    'cooldown',
+    'recovery',
+    'activate',
+    'potentiate',
+  ],
+}
+
+/**
+ * Fase efectiva de un item. El contenido puede declararla; si no, se elige la
+ * fase del ejercicio que mejor encaja con el contexto de la rutina. Si el
+ * ejercicio no declara fases, se usa un fallback conservador por tipo.
  * Nunca devuelve `undefined`: el reproductor y el detalle necesitan agrupar.
  */
 export function routinePhaseForItem(
@@ -47,9 +114,16 @@ export function routinePhaseForItem(
   if (item.phase) return item.phase
   if (item.kind === 'exercise') {
     const exercise = exerciseById.get(item.exerciseId)
-    const phase = exercise?.phases?.[0]
-    if (phase) return phase
+    const phases = exercise?.phases ?? []
+    if (phases.length > 0) {
+      const preferred = PHASE_PREFERENCES[kind].find((phase) =>
+        phases.includes(phase),
+      )
+      return preferred ?? phases[0]
+    }
   }
+  if (kind === 'morning') return 'raise'
+  if (kind === 'mobility' || kind === 'universal') return 'mobilise'
   if (WARMUP_KINDS.includes(kind)) return 'mobilise'
   if (COOLDOWN_KINDS.includes(kind)) return 'cooldown'
   return 'main'

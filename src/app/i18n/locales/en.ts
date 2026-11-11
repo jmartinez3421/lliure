@@ -741,6 +741,7 @@ export const en = {
     notFound: 'Routine not found.',
     execute: 'Start session',
     adapt: 'Adapt this routine',
+    usePrescribedRest: 'Use the routine rests',
     edit: 'Edit',
     delete: 'Delete',
     deleteConfirm: 'Confirm delete',

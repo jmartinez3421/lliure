@@ -10,10 +10,12 @@ import { exercises, exercisesById, routines } from '@/content'
 import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
-import type { RoutineItem } from '@/domain/routine/types'
+import type { RoutineItem, RoutineKind } from '@/domain/routine/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
+import { customRoutineFromTemplate } from './adaptTemplate'
 import { newId } from '@/lib/id'
+import { nowIso } from '@/lib/time'
 
 const UNITS: PrescriptionUnit[] = ['reps', 'seconds', 'breaths', 'meters']
 
@@ -33,12 +35,20 @@ export function RoutineBuilderPage() {
         )
       : undefined
 
+  const [adapted] = useState(() =>
+    fromTemplate
+      ? customRoutineFromTemplate(fromTemplate, {
+          id: newId(),
+          now: nowIso(),
+        })
+      : undefined,
+  )
   const [name, setName] = useState(
-    fromTemplate ? localize(fromTemplate.name, locale) : '',
+    adapted ? localize(adapted.name, locale) : '',
   )
-  const [items, setItems] = useState<RoutineItem[]>(
-    fromTemplate ? structuredClone(fromTemplate.items) : [],
-  )
+  const [nameLocales, setNameLocales] = useState(adapted?.name)
+  const [items, setItems] = useState<RoutineItem[]>(adapted?.items ?? [])
+  const [kind, setKind] = useState<RoutineKind | undefined>(adapted?.kind)
   const [createdAt, setCreatedAt] = useState<string | undefined>(undefined)
   const [query, setQuery] = useState('')
   const needsLoad = Boolean(editing && repositories && id)
@@ -55,7 +65,9 @@ export function RoutineBuilderPage() {
         const existing = list.find((routine) => routine.id === id)
         if (existing) {
           setName(localize(existing.name, locale))
+          setNameLocales(existing.name)
           setItems(existing.items)
+          setKind(existing.kind)
           setCreatedAt(existing.createdAt)
         }
         setLoaded(true)
@@ -133,13 +145,19 @@ export function RoutineBuilderPage() {
       setError(t('builder.errors'))
       return
     }
-    const now = new Date().toISOString()
+    const now = nowIso()
+    const trimmed = name.trim()
+    const preservedName =
+      nameLocales && localize(nameLocales, locale) === trimmed
+        ? nameLocales
+        : { es: trimmed }
     const routine: CustomRoutine = {
       id: id ?? newId(),
-      name: { es: name.trim() },
+      name: preservedName,
       items,
       createdAt: createdAt ?? now,
       updatedAt: now,
+      kind,
     }
     await repositories.routines.saveCustom(routine).catch(() => undefined)
     void navigate(`/routines/${routine.id}`)

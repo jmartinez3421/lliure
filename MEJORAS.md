@@ -1,7 +1,7 @@
 # Plan de mejoras de Lliure
 
 > **Estado:** análisis y roadmap propuesto · **Fecha:** 2026-11-11
-> **Base analizada:** app 1.1.0 · contenido v1.3.0 · Dexie v12
+> **Base analizada:** app 1.1.0 · contenido v1.4.0 · Dexie v12
 > **Ámbito:** catálogo de ejercicios, configuración de rutinas, rutinas predefinidas, evidencia científica, motor de recomendación, pantalla inicial y UI/UX.
 >
 > Este documento es la fuente de verdad del plan. Cada fase tiene objetivos, tareas marcables, archivos implicados y criterios de aceptación. Al empezar una fase, se convertirá en un plan de ejecución detallado en `docs/superpowers/plans/` y se implementará con TDD.
@@ -71,7 +71,7 @@ La app está en verde. El único rojo es de higiene de configuración, no de có
 | Elemento | Cantidad | Notas |
 |---|---:|---|
 | Ejercicios | 94 | 88 visibles + 6 duplicados documentados |
-| Rutinas | 40 | 12 con bloques `label` (31 en total); 13 no referenciadas por ningún deporte |
+| Rutinas | 40 | 14 con bloques `label` (34 en total); 13 no referenciadas por ningún deporte |
 | Evaluaciones | 11 | Sin evaluación específica de cuello |
 | Programas | 5 | 4–6 semanas, reutilizan rutinas |
 | Deportes en catálogo | 36 | 10 sin ningún ejercicio etiquetado |
@@ -103,11 +103,15 @@ Distribución de evidencia declarada:
 
 | Nivel | Ejercicios |
 |---|---:|
-| `high` | 2 |
-| `moderate` | 30 |
-| `limited` | 23 |
+| `high` | 0 |
+| `moderate` | 19 |
+| `limited` | 36 |
 | `low` | 21 |
 | `expert-practice` | 18 |
+
+> Tras la revisión de fuentes de la Iteración 1 no queda ningún `high`: no había dos
+> revisiones independientes que apoyaran un mismo ejercicio en la población relevante.
+> Se prefirió bajar el nivel antes que sobreafirmar.
 
 > Ningún ejercicio enlaza una fuente del registro `src/content/sources/sources.ts`, que está **vacío**. La evidencia existe como etiqueta, no como trazabilidad.
 
@@ -402,7 +406,7 @@ Verificadas en PubMed/Europe PMC el 2026-11-11. Se registran en `src/content/sou
 
 **Objetivo:** que los datos, docs y gates reflejen la realidad antes de tocar contenido.
 
-- [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.3.0, Dexie v12, 53 archivos/326 tests, bundle actual.
+- [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.4.0, Dexie v12, 53 archivos/334 tests, bundle actual.
 - [x] **H-02 (P0)** Actualizar `docs/CONTENT_GUIDE.md`: 94 ejercicios, 40 rutinas, 11 evaluaciones, 5 programas, metadata V2, registro de fuentes y reglas de evidencia.
 - [x] **H-03 (P0)** Actualizar `docs/BRAND.md`: dark/light/system, no “dark-only”.
 - [x] **H-04 (P0)** Actualizar `docs/SPORTS.md`: planes universales reales y relación con `defaultPlanIds`.
@@ -451,9 +455,9 @@ Decisiones:
 
 Tareas:
 
-- [x] **R-01 (P0)** Añadir `phase` a `RoutineItem` y propagarlo en `definePlan`/`routines.ts`.
+- [x] **R-01 (P0)** Añadir `phase` a `RoutineItem` y propagarlo en `definePlan`/`routines.ts`. _(Fases explícitas en los 34 labels heredados; los ejercicios usan sus fases con contexto de rutina)._
 - [x] **R-02 (P0)** Añadir `goal`, `level`, `deprecated` y `replacedBy` a `RoutineTemplate`; validar `replacedBy` existente y sin ciclos.
-- [x] **R-03 (P0)** Añadir helper puro `groupRoutineByPhase(items)` y `routinePhaseTotals(items)` en `src/domain/routine/structure.ts`, con tests.
+- [x] **R-03 (P0)** Añadir helper puro `groupRoutineByPhase(items)` y `routinePhaseTotals(items)` en `src/domain/routine/structure.ts`, con tests. _(Se implementó `groupRoutineByPhase` + selección de fase por contexto; `routinePhaseTotals` no tiene consumidor y se dejó fuera)._
 - [x] **R-04 (P0)** Hacer que el reproductor use el descanso por item cuando exista, con una precedencia documentada y testeada (`src/domain/session/player.ts` + tests). Si el ajuste global debe ganar, añadir un modo explícito en ajustes.
 - [x] **R-05 (P1)** Extender `formatPrescription` para mostrar `tempo` y `targetRpe` cuando existan, sin romper el formato actual.
 - [ ] **R-06 (P1)** Mostrar `note` por item en detalle, resumen y reproductor. _(Detalle hecho; resumen/reproductor pendientes)._

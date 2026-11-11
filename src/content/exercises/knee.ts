@@ -76,7 +76,7 @@ export const kneeExercises: Exercise[] = [
       tempo: '3-1-1',
       targetRpe: [4, 6],
     },
-    evidence: [{ level: 'moderate', sourceId: 'S10' }],
+    evidence: [{ level: 'limited' }],
     externalResources: [
       {
         url: 'https://www.rehabhero.ca/exercise/category/Strength+Training',
@@ -234,7 +234,7 @@ export const kneeExercises: Exercise[] = [
       tempo: '3-1-1',
       targetRpe: [4, 6],
     },
-    evidence: [{ level: 'moderate', sourceId: 'S9' }],
+    evidence: [{ level: 'limited' }],
     media: [],
   },
 ]

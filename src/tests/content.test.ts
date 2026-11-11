@@ -17,6 +17,13 @@ describe('content manifest', () => {
     expect(errors).toEqual([])
   })
 
+  it('has no validation warnings', () => {
+    const warnings = validateContent(contentManifest).filter(
+      (issue) => issue.level === 'warning',
+    )
+    expect(warnings).toEqual([])
+  })
+
   it('ships the expected exercise and routine counts', () => {
     expect(contentManifest.exercises).toHaveLength(94)
     expect(contentManifest.routines).toHaveLength(40)
@@ -210,6 +217,50 @@ describe('content manifest', () => {
     }
     expect(validateContent(faulty).map((issue) => issue.code)).toContain(
       'missing-evidence-source',
+    )
+  })
+
+  it('warns when a routine omits goal or level', () => {
+    const routine = first(contentManifest.routines)
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        { ...routine, goal: undefined, level: undefined },
+        ...contentManifest.routines.slice(1),
+      ],
+    }
+    const codes = validateContent(faulty).map((issue) => issue.code)
+    expect(codes).toContain('missing-routine-goal')
+    expect(codes).toContain('missing-routine-level')
+  })
+
+  it('flags an unknown evidence source', () => {
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        {
+          ...first(contentManifest.exercises),
+          evidence: [{ level: 'moderate' as const, sourceId: 'S404' }],
+        },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'unknown-source',
+    )
+  })
+
+  it('flags a routine that replaces itself', () => {
+    const routine = first(contentManifest.routines)
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        { ...routine, deprecated: true, replacedBy: routine.id },
+        ...contentManifest.routines.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'replaced-self',
     )
   })
 })

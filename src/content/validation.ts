@@ -410,6 +410,12 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
 
     requireText(routine.summary, ref, 'summary')
     requireList(routine.safetyNotes, ref, 'safetyNotes')
+    if (!routine.goal) {
+      add('warning', 'missing-routine-goal', 'La rutina no declara goal', ref)
+    }
+    if (!routine.level) {
+      add('warning', 'missing-routine-level', 'La rutina no declara level', ref)
+    }
 
     let estimatedSeconds = 0
     for (const item of routine.items) {

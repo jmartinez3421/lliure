@@ -72,7 +72,7 @@ export const ankleExercises: Exercise[] = [
       restSeconds: 15,
       targetRpe: [2, 4],
     },
-    evidence: [{ level: 'moderate', sourceId: 'S8' }],
+    evidence: [{ level: 'limited' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
@@ -157,7 +157,7 @@ export const ankleExercises: Exercise[] = [
       restSeconds: 15,
       targetRpe: [2, 4],
     },
-    evidence: [{ level: 'high', sourceId: 'S8' }],
+    evidence: [{ level: 'moderate', sourceId: 'S8' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',
@@ -242,7 +242,7 @@ export const ankleExercises: Exercise[] = [
       restSeconds: 15,
       targetRpe: [2, 4],
     },
-    evidence: [{ level: 'high', sourceId: 'S8' }],
+    evidence: [{ level: 'moderate', sourceId: 'S8' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=RFMckfKMUCc',

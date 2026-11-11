@@ -747,6 +747,7 @@ export const es: Translations = {
     notFound: 'Rutina no encontrada.',
     execute: 'Empezar sesión',
     adapt: 'Adaptar esta rutina',
+    usePrescribedRest: 'Usar los descansos de la rutina',
     edit: 'Editar',
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminación',

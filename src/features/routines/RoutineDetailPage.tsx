@@ -34,6 +34,7 @@ export function RoutineDetailPage() {
   const [loaded, setLoaded] = useState(!needsLoad)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [openExerciseId, setOpenExerciseId] = useState<string | null>(null)
+  const [usePrescribedRest, setUsePrescribedRest] = useState(false)
 
   useEffect(() => {
     if (!needsLoad || !repositories || !id) return
@@ -159,7 +160,7 @@ export function RoutineDetailPage() {
           {groupRoutineByPhase(
             items,
             exercisesById,
-            template?.kind ?? 'focus',
+            custom?.kind ?? template?.kind ?? 'focus',
           ).map((group, groupIndex) => (
             <section key={`${groupIndex}-${group.phase}`}>
               <h3 className="text-xs font-medium uppercase tracking-wide text-muted">
@@ -177,7 +178,9 @@ export function RoutineDetailPage() {
                             {formatPrescription(item.prescription, t)}
                           </span>
                         ) : null}
-                        {item.note ? (
+                        {item.note &&
+                        localize(item.note, locale) !==
+                          localize(item.label, locale) ? (
                           <span className="block text-xs text-muted">
                             {localize(item.note, locale)}
                           </span>
@@ -249,12 +252,22 @@ export function RoutineDetailPage() {
       ) : null}
 
       <div className="flex flex-col gap-2">
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={usePrescribedRest}
+            onChange={(event) => setUsePrescribedRest(event.target.checked)}
+            style={{ accentColor: 'var(--accent)' }}
+          />
+          <span>{t('routines.usePrescribedRest')}</span>
+        </label>
         <Button
           variant="primary"
           onPress={() =>
             startSession({
               templateId: template?.id,
               titleKey: 'player.title',
+              restMode: usePrescribedRest ? 'routine' : 'user',
               items,
             })
           }

@@ -2,7 +2,7 @@
 
 > Generado automáticamente desde `src/content` con `bun run content:docs`. No editar a mano.
 
-Contenido v1.3.0 (2026-10-10).
+Contenido v1.4.0 (2026-11-11).
 
 ## Ejercicios (94)
 

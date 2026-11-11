@@ -17,6 +17,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Remove stiffness and regain movement at the start of the day.',
     },
     kind: 'morning',
+    goal: 'general-mobility',
+    level: 'beginner',
     regions: ['full-body', 'thoracic-spine', 'hip-adductors', 'ankle-foot'],
     timing: ['morning'],
     estimatedMinutes: 7,
@@ -24,6 +26,7 @@ const baseRoutines: RoutineTemplate[] = [
     items: [
       {
         kind: 'label',
+        phase: 'raise',
         label: {
           es: 'Respiración 360°',
           ca: 'Respiració 360°',
@@ -44,6 +47,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Cat–camel segmentado',
           ca: 'Cat–camel segmentat',
@@ -97,6 +101,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Deep squat pry asistido',
           ca: 'Deep squat pry assistit',
@@ -162,6 +167,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Relaxation and habit with slow movement and breathing.',
     },
     kind: 'night',
+    goal: 'recovery',
+    level: 'beginner',
     regions: ['full-body', 'hip-adductors', 'thoracic-spine', 'ankle-foot'],
     timing: ['night'],
     estimatedMinutes: 10,
@@ -169,6 +176,7 @@ const baseRoutines: RoutineTemplate[] = [
     items: [
       {
         kind: 'label',
+        phase: 'cooldown',
         label: {
           es: 'Respiración lenta',
           ca: 'Respiració lenta',
@@ -200,6 +208,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'cooldown',
         label: {
           es: "Child's pose lateral",
           ca: "Child's pose lateral",
@@ -242,6 +251,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'recovery',
         label: {
           es: 'Sostén 90/90',
           ca: 'Sosteniment 90/90',
@@ -273,6 +283,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'recovery',
         label: {
           es: 'Supine twist cómodo',
           ca: 'Supine twist còmode',
@@ -314,6 +325,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Prepare for the WOD with an extra 5–8 minute block for personal limitations.',
     },
     kind: 'pre-crossfit',
+    goal: 'general-mobility',
+    level: 'intermediate',
     regions: [
       'hip-adductors',
       'thoracic-spine',
@@ -326,6 +339,7 @@ const baseRoutines: RoutineTemplate[] = [
     items: [
       {
         kind: 'label',
+        phase: 'raise',
         label: {
           es: 'Raise (remo, bici, cuerda o desplazamientos)',
           ca: 'Raise (remo, bici, corda o desplaçaments)',
@@ -390,6 +404,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'potentiate',
         label: {
           es: 'Goblet squat pausada ligera',
           ca: 'Goblet squat pausat lleuger',
@@ -410,6 +425,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'potentiate',
         label: {
           es: 'Dos series específicas de aproximación',
           ca: "Dues sèries específiques d'aproximació",
@@ -453,6 +469,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Active, specific, progressive warm-up for combat.',
     },
     kind: 'pre-combat',
+    goal: 'hip-rotation',
+    level: 'intermediate',
     regions: [
       'hip-adductors',
       'thoracic-spine',
@@ -465,6 +483,7 @@ const baseRoutines: RoutineTemplate[] = [
     items: [
       {
         kind: 'label',
+        phase: 'raise',
         label: {
           es: 'Desplazamientos y shadowboxing',
           ca: 'Desplaçaments i shadowboxing',
@@ -485,6 +504,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'raise',
         label: {
           es: 'Pogo suave y pivotes',
           ca: 'Pogo suau i pivots',
@@ -527,6 +547,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Leg swings controlados',
           ca: 'Leg swings controlats',
@@ -558,6 +579,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'potentiate',
         label: {
           es: 'Rotación torácica y golpes progresivos',
           ca: 'Rotació toràcica i cops progressius',
@@ -578,6 +600,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'potentiate',
         label: {
           es: 'Patadas técnicas al 40 %, 60 % y 80 %',
           ca: 'Puntades tècniques al 40 %, 60 % i 80 %',
@@ -591,6 +614,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'potentiate',
         label: {
           es: 'Sprawls / cambios de nivel (si corresponde)',
           ca: 'Sprawls / canvis de nivell (si escau)',
@@ -625,6 +649,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Specific session for ankle and foot dorsiflexion and strength.',
     },
     kind: 'focus',
+    goal: 'ankle-dorsiflexion',
+    level: 'beginner',
     regions: ['ankle-foot'],
     timing: ['dedicated'],
     estimatedMinutes: 12,
@@ -632,6 +658,7 @@ const baseRoutines: RoutineTemplate[] = [
     items: [
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Foam rolling opcional',
           ca: 'Foam rolling opcional',
@@ -674,6 +701,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'main',
         label: {
           es: 'Split squat con avance de rodilla',
           ca: 'Split squat amb avanç de genoll',
@@ -694,6 +722,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'main',
         label: {
           es: 'Calf raise desde déficit (excéntrica 3 s)',
           ca: 'Calf raise des de dèficit (excèntrica 3 s)',
@@ -715,6 +744,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'main',
         label: {
           es: 'Tibialis raise',
           ca: 'Tibialis raise',
@@ -760,6 +790,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Hip and adductor range and strength oriented to kicks.',
     },
     kind: 'focus',
+    goal: 'hip-rotation',
+    level: 'intermediate',
     regions: ['hip-adductors', 'ankle-foot'],
     timing: ['dedicated'],
     estimatedMinutes: 15,
@@ -800,6 +832,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'main',
         label: {
           es: 'Split squat profundo',
           ca: 'Split squat profund',
@@ -831,6 +864,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'main',
         label: {
           es: 'Elevación activa de pierna',
           ca: 'Elevació activa de cama',
@@ -883,6 +917,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Thoracic, scapular and external rotation work for overhead and front rack.',
     },
     kind: 'focus',
+    goal: 'shoulder-flexion',
+    level: 'intermediate',
     regions: ['thoracic-spine', 'shoulder-scapula', 'wrist-elbow'],
     timing: ['dedicated', 'pre-crossfit'],
     estimatedMinutes: 12,
@@ -945,6 +981,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Front-rack stretch suave',
           ca: 'Front-rack stretch suau',
@@ -965,6 +1002,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'potentiate',
         label: {
           es: 'Overhead carry ligero',
           ca: 'Overhead carry lleuger',
@@ -1006,6 +1044,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Relaxing movement, not accelerated recovery.',
     },
     kind: 'recovery',
+    goal: 'recovery',
+    level: 'beginner',
     regions: ['full-body'],
     timing: ['post-workout', 'night'],
     estimatedMinutes: 15,
@@ -1013,6 +1053,7 @@ const baseRoutines: RoutineTemplate[] = [
     items: [
       {
         kind: 'label',
+        phase: 'recovery',
         label: {
           es: 'Caminata o bici suave',
           ca: 'Caminada o bici suau',
@@ -1077,6 +1118,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'recovery',
         label: {
           es: 'Respiración lenta',
           ca: 'Respiració lenta',
@@ -1124,6 +1166,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Gentle mobility and stretching for the wrist and forearm.',
     },
     kind: 'focus',
+    goal: 'wrist-extension',
+    level: 'beginner',
     regions: ['wrist-elbow'],
     timing: ['dedicated', 'morning', 'post-workout'],
     estimatedMinutes: 6,
@@ -1179,6 +1223,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Extensión de muñeca sobre la pared',
           ca: 'Extensió de canell sobre la paret',
@@ -1220,6 +1265,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Gentle neck and upper-back routine, useful after hours seated.',
     },
     kind: 'focus',
+    goal: 'neck-control',
+    level: 'beginner',
     regions: ['neck', 'thoracic-spine', 'shoulder-scapula'],
     timing: ['morning', 'dedicated', 'post-workout'],
     estimatedMinutes: 7,
@@ -1227,6 +1274,7 @@ const baseRoutines: RoutineTemplate[] = [
     items: [
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Respiración y barbilla al pecho',
           ca: 'Respiració i barbeta al pit',
@@ -1283,6 +1331,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'mobilise',
         label: {
           es: 'Extensión torácica en la silla',
           ca: 'Extensió toràcica a la cadira',
@@ -1331,6 +1380,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Scapular control and external rotation for loaded shoulders.',
     },
     kind: 'focus',
+    goal: 'scapular-control',
+    level: 'intermediate',
     regions: ['shoulder-scapula', 'thoracic-spine'],
     timing: ['dedicated', 'post-workout'],
     estimatedMinutes: 12,
@@ -1421,6 +1472,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Hip, hamstring and glute mobility with gentle movement.',
     },
     kind: 'focus',
+    goal: 'general-mobility',
+    level: 'intermediate',
     regions: ['hip-adductors', 'full-body'],
     timing: ['post-workout', 'dedicated'],
     estimatedMinutes: 13,
@@ -1488,6 +1541,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'main',
         label: {
           es: 'Bisagra de cadera con banda',
           ca: 'Frontissa de maluc amb banda',
@@ -1530,6 +1584,8 @@ const baseRoutines: RoutineTemplate[] = [
       en: 'Paced breathing and relaxing mobility to slow down.',
     },
     kind: 'recovery',
+    goal: 'recovery',
+    level: 'beginner',
     regions: ['full-body', 'thoracic-spine'],
     timing: ['night', 'post-workout'],
     estimatedMinutes: 6,
@@ -1583,6 +1639,7 @@ const baseRoutines: RoutineTemplate[] = [
       },
       {
         kind: 'label',
+        phase: 'recovery',
         label: {
           es: 'Supine twist cómodo',
           ca: 'Supine twist còmode',

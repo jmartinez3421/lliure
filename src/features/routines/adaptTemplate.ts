@@ -12,5 +12,6 @@ export function customRoutineFromTemplate(
     items: structuredClone(template.items),
     createdAt: options.now,
     updatedAt: options.now,
+    kind: template.kind,
   }
 }

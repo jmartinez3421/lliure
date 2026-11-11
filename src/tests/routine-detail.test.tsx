@@ -23,5 +23,6 @@ describe('routine detail', () => {
     ).toBeInTheDocument()
     expect(screen.getByText(/Material/i)).toBeInTheDocument()
     expect(screen.getByText(/Seguridad/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/descansos de la rutina/i)).toBeInTheDocument()
   })
 })

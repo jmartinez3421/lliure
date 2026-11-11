@@ -9,4 +9,9 @@ describe('content sources', () => {
       '10.1136/bjsports-2017-098937',
     )
   })
+
+  it('does not use the retracted Copenhagen meta-analysis as evidence', () => {
+    expect(sources.some((source) => source.pmid === '40827942')).toBe(false)
+    expect(sources.some((source) => source.pmid === '41975640')).toBe(false)
+  })
 })

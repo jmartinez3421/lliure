@@ -747,6 +747,7 @@ export const ca: Translations = {
     notFound: 'Rutina no trobada.',
     execute: 'Comença la sessió',
     adapt: 'Adaptar aquesta rutina',
+    usePrescribedRest: 'Usar els descansos de la rutina',
     edit: 'Editar',
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminació',
