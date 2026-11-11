@@ -23,6 +23,11 @@ export const neckExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'dedicated'],
     equipment: ['none'],
+    capacities: ['neck-control'],
+    actions: [],
+    phases: ['activate'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate o túmbate con la mirada al frente.',
@@ -112,6 +117,11 @@ export const neckExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-combat', 'dedicated'],
     equipment: ['none'],
+    capacities: ['neck-control'],
+    actions: ['rotation'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate con el tronco alto y los hombros relajados.',
@@ -187,6 +197,11 @@ export const neckExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'post-workout', 'dedicated'],
     equipment: ['chair'],
+    capacities: ['neck-control'],
+    actions: [],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Siéntate con el tronco alto y una mano bajo el glúteo o el asiento.',

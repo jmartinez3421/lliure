@@ -23,6 +23,11 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['morning', 'pre-crossfit'],
     equipment: ['none'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['grab'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Con el brazo apoyado, dibuja círculos lentos con la muñeca.',
@@ -101,6 +106,11 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['dedicated', 'post-workout'],
     equipment: ['none'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['grab'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Extiende el brazo con la palma hacia arriba.',
@@ -169,6 +179,11 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['dedicated', 'post-workout'],
     equipment: ['none'],
+    capacities: ['wrist-hand', 'elbow-forearm'],
+    actions: ['grab'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Extiende el brazo con la palma hacia abajo.',
@@ -237,6 +252,11 @@ export const wristExercises: Exercise[] = [
     sports: ['crossfit', 'mma', 'kickboxing'],
     timing: ['morning', 'pre-crossfit'],
     equipment: ['none'],
+    capacities: ['elbow-forearm', 'wrist-hand'],
+    actions: ['grab'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Con el codo a 90° y pegado al cuerpo, gira la palma hacia arriba y hacia abajo.',

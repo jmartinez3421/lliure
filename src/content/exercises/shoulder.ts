@@ -23,6 +23,11 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['morning', 'pre-crossfit', 'pre-combat'],
     equipment: ['none'],
+    capacities: ['shoulder-flexion', 'shoulder-rotation', 'scapular-control'],
+    actions: ['overhead'],
+    phases: ['mobilise'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Dibuja el círculo más amplio posible con el brazo, lento.',
@@ -103,6 +108,11 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-crossfit', 'dedicated'],
     equipment: ['wall'],
+    capacities: ['shoulder-flexion', 'scapular-control', 'serratus-control'],
+    actions: ['overhead'],
+    phases: ['activate'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Apoya antebrazos y manos en la pared frente a ti.',
@@ -183,6 +193,11 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-crossfit', 'dedicated'],
     equipment: ['band'],
+    capacities: ['shoulder-rotation', 'rotator-cuff'],
+    actions: ['rotation'],
+    phases: ['activate', 'main'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Con el codo pegado al cuerpo a 90°, sujeta la banda.',
@@ -263,6 +278,11 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-crossfit', 'dedicated'],
     equipment: ['none'],
+    capacities: ['scapular-control', 'posterior-shoulder-endurance'],
+    actions: ['pull'],
+    phases: ['activate', 'main'],
+    complexity: 3,
+    impact: 'none',
     instructions: {
       es: [
         'Cuélgate de la barra con los brazos estirados.',
@@ -341,6 +361,11 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'mma'],
     timing: ['dedicated', 'morning'],
     equipment: ['none'],
+    capacities: ['scapular-control', 'posterior-shoulder-endurance'],
+    actions: ['overhead'],
+    phases: ['activate'],
+    complexity: 2,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate boca abajo con la frente apoyada.',
@@ -410,6 +435,11 @@ export const shoulderExercises: Exercise[] = [
     sports: ['crossfit', 'mma', 'kickboxing'],
     timing: ['post-workout', 'dedicated'],
     equipment: ['none'],
+    capacities: ['shoulder-rotation'],
+    actions: ['rotation'],
+    phases: ['cooldown', 'recovery'],
+    complexity: 1,
+    impact: 'none',
     instructions: {
       es: [
         'Túmbate de lado con el hombro de abajo y el codo a 90°.',

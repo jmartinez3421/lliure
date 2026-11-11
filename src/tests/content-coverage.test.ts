@@ -81,4 +81,29 @@ describe('content coverage', () => {
       expect(report.exercises.missingImpact).not.toContain(id)
     }
   })
+
+  it('covers shoulder, wrist and neck metadata', () => {
+    const report = buildContentCoverage(contentManifest)
+    const ids = [
+      'shoulder-car',
+      'wall-slide-liftoff',
+      'band-external-rotation',
+      'scapular-pull-up',
+      'prone-y-raise',
+      'sleeper-stretch',
+      'wrist-car',
+      'wrist-flexor-stretch',
+      'wrist-extensor-stretch',
+      'forearm-pronation-supination',
+      'chin-tuck',
+      'cervical-rotation',
+      'upper-trap-stretch',
+    ]
+    for (const id of ids) {
+      expect(report.exercises.missingCapacities).not.toContain(id)
+      expect(report.exercises.missingPhases).not.toContain(id)
+      expect(report.exercises.missingComplexity).not.toContain(id)
+      expect(report.exercises.missingImpact).not.toContain(id)
+    }
+  })
 })
