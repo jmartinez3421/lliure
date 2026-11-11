@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { NumberInput } from '@/components/ui/NumberInput'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
@@ -167,9 +168,10 @@ export function RoutineBuilderPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">
-        {editing ? t('builder.editTitle') : t('builder.title')}
-      </h1>
+      <PageHeader
+        title={editing ? t('builder.editTitle') : t('builder.title')}
+        backTo="/routines"
+      />
 
       <label className="flex flex-col gap-1 text-sm" htmlFor="routine-name">
         <span>{t('builder.name')}</span>

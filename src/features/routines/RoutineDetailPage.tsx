@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
@@ -90,22 +91,12 @@ export function RoutineDetailPage() {
 
   return (
     <section className="flex flex-col gap-4">
-      <button
-        type="button"
-        onClick={() => void navigate(-1)}
-        className="self-start text-sm text-muted"
+      <PageHeader
+        title={name}
+        description={t('routines.minutes', {
+          count: estimateRoutineMinutes(items),
+        })}
       >
-        ← {t('nav.back')}
-      </button>
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-semibold">{name}</h1>
-          <p className="text-sm text-muted">
-            {t('routines.minutes', {
-              count: estimateRoutineMinutes(items),
-            })}
-          </p>
-        </div>
         <button
           type="button"
           aria-pressed={favorite}
@@ -117,7 +108,7 @@ export function RoutineDetailPage() {
         >
           {favorite ? '★' : '☆'}
         </button>
-      </div>
+      </PageHeader>
 
       {regions.length > 0 ? (
         <div className="flex flex-wrap gap-1">

@@ -629,7 +629,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **7.1 Navegación y shell**
 
-- [ ] **UX-01 (P1)** Crear `PageHeader` reutilizable con atrás, título y acciones; usarlo en detalle de ejercicio/rutina, builder y programas. _(Iteración 4: botón de volver en detalle; componente común pendiente)._
+- [x] **UX-01 (P1)** Crear `PageHeader` reutilizable con atrás, título y acciones; usarlo en detalle de ejercicio/rutina, builder y programas. _(Iteración 4: botón de volver en detalle; componente común pendiente)._
 - [ ] **UX-02 (P1)** Probar `BottomNav` a 320/360/430 px; decidir 5 vs 6 items. Recomendación: 5 (Hoy, Rutinas, Ejercicios, Progreso, Perfil) y respiración desde Hoy/Rutinas.
 - [ ] **UX-03 (P2)** Mostrar estado global de sesión activa (indicador discreto) en el shell.
 
