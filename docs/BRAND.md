@@ -115,25 +115,37 @@ como frontera accesible: por eso `field-border` es más claro que `border`.
 
 ## Assets
 
-Aportados/derivados (no se redibujó el símbolo):
+Marca rediseñada (L curva + arco de movimiento + punto de avance):
 
-- `public/lliure-icon.svg` — icono de marca (512×512, fondo `#0B1416`, esquinas redondeadas).
+- `public/lliure-icon.svg` — icono de marca 1024×1024 con fondo petróleo y degradados suaves.
   Es el **favicon** (`index.html`).
-- `public/lliure-symbol.svg` — símbolo **transparente** derivado (sin la capa de fondo), usado
-  por `BrandMark` en la cabecera.
-- `public/lliure-icon-square.svg` — derivado **cuadrado a sangre** (fondo opaco sin esquinas),
-  fuente rasterizable.
-- `assets/logo.svg` + `assets/logo-dark.svg` — marca encuadrada al símbolo para el pipeline.
+- `public/lliure-symbol.svg` — símbolo **transparente** derivado, usado por `BrandMark`.
+- `public/lliure-icon-square.svg` — derivado **cuadrado a sangre**, fuente rasterizable.
+- `assets/logo.svg` + `assets/logo-dark.svg` — marca transparente para el pipeline.
+- `assets/logo.png` + `assets/logo-dark.png` — rasterizado 1024×1024 que usa
+  `@capacitor/assets`.
 
-Recursos Android generados con **`@capacitor/assets` (modo fácil, fuente SVG)**:
+### Android adaptativo y tonos del sistema
+
+La app usa un icono adaptativo **vectorial**:
+
+- `mipmap-anydpi-v26/ic_launcher.xml` y `ic_launcher_round.xml` apuntan a
+  `@drawable/ic_launcher_foreground`, `@color/ic_launcher_background` y
+  `@drawable/ic_launcher_monochrome`.
+- La capa **`<monochrome>`** permite que Android 13+ aplique los colores del tema
+  (Material You) al icono. La silueta monocroma está en
+  `android/app/src/main/res/drawable/ic_launcher_monochrome.xml`.
+- `ic_launcher_foreground.xml` mantiene la L, el arco y el punto con la paleta de marca;
+  el fondo es `#0B1416`.
+- Los PNG `mipmap-*` son el icono legado (con fondo) y el redondo.
+
+Regeneración:
 
 ```bash
-bunx capacitor-assets generate --android \
-  --iconBackgroundColor '#0B1416' --iconBackgroundColorDark '#0B1416' \
-  --splashBackgroundColor '#0B1416' --splashBackgroundColorDark '#0B1416'
+bun run assets:generate
 ```
 
-Produce iconos adaptativos (`mipmap-anydpi-v26/ic_launcher.xml` con `foreground`/`background`
-e `inset` 16.7 %), `ic_launcher_round` y splash por densidad (portrait/landscape/night). El
-fondo nativo es `#0B1416`, opaco y sin esquinas. Para regenerar tras cambiar el arte:
-edita `public/lliure-icon.svg`, recalcula los derivados y repite el comando.
+Ese comando puede sobrescribir los XML adaptativos. Después hay que volver a añadir
+`<monochrome android:drawable="@drawable/ic_launcher_monochrome" />` en
+`ic_launcher.xml` e `ic_launcher_round.xml`. El build Android compila y publica el APK
+con estos recursos (`bun run android:debug`).

@@ -1,43 +1,31 @@
 <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="512"
-        height="512"
-        viewBox="0 0 512 512"
+        width="1024"
+        height="1024"
+        viewBox="0 0 1024 1024"
         role="img"
         aria-labelledby="title desc"
 >
     <title id="title">Lliure</title>
     <desc id="desc">
-        Una L curva y una figura abstracta en movimiento,
-        en menta y lavanda sobre fondo petróleo.
+        Una L curva y un arco de movimiento con un punto de avance,
+        en menta y lavanda.
     </desc>
 
-    <g
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-    >
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path
-                d="M208 178
-         L184 272
-         C174 310 199 338 237 328
-         L326 300"
+                d="M352 292 L312 548 C296 636 360 692 448 668 L704 592"
                 stroke="#65DEC8"
-                stroke-width="40"
+                stroke-width="96"
         />
-
         <path
-                d="M194 242
-         C239 247 274 224 298 198"
+                d="M340 472 C452 486 548 420 608 336"
                 stroke="#B9ADFA"
-                stroke-width="28"
+                stroke-width="60"
         />
     </g>
 
-    <circle
-            cx="318"
-            cy="160"
-            r="20"
-            fill="#65DEC8"
-    />
+    <circle cx="680" cy="300" r="46" fill="#65DEC8"/>
+    <circle cx="742" cy="240" r="18" fill="#B9ADFA" opacity=".9"/>
+    <circle cx="786" cy="196" r="10" fill="#B9ADFA" opacity=".65"/>
 </svg>
