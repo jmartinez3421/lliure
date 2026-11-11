@@ -48,6 +48,17 @@ export const multisportDynamicExercises = [
     sports: ['basketball', 'football', 'volleyball', 'skiing', 'handball'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
     alternatives: ['hip-airplane', 'single-leg-balance-reach'],
     regressions: ['ankle-dorsiflexion-rock'],
     progressions: ['change-of-direction-brake-step'],
@@ -108,6 +119,17 @@ export const multisportDynamicExercises = [
     sports: ['running', 'basketball', 'volleyball', 'football', 'skiing'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
     alternatives: ['single-leg-balance-reach', 'lateral-bound-stick'],
     regressions: ['controlled-calf-raise'],
     progressions: ['lateral-bound-stick'],
@@ -254,6 +276,17 @@ export const multisportDynamicExercises = [
     sports: ['running', 'basketball', 'football', 'skiing'],
     timing: ['dedicated'],
     equipment: ['steps'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/hinge.svg',
+        alt: {
+          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
+          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
+          en: 'Hip hinge: tilt the trunk from the hip and return.',
+        },
+      },
+    ],
     alternatives: ['reverse-nordic', 'step-down-slow'],
     regressions: ['adductor-squeeze-isometric'],
     progressions: ['hamstring-walkout'],
@@ -314,6 +347,17 @@ export const multisportDynamicExercises = [
     sports: ['basketball', 'volleyball', 'football', 'skiing'],
     timing: ['dedicated'],
     equipment: ['box'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
     alternatives: ['hip-airplane', 'single-leg-balance-reach'],
     regressions: ['single-leg-balance-reach'],
     movements: ['landing', 'jump'],
@@ -381,6 +425,17 @@ export const multisportDynamicExercises = [
     ],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
     alternatives: ['hip-airplane', 'single-leg-balance-reach'],
     regressions: ['single-leg-balance-reach'],
     movements: ['landing', 'gait'],
@@ -440,6 +495,17 @@ export const multisportDynamicExercises = [
     sports: ['boxing', 'kickboxing', 'mma', 'tennis'],
     timing: ['pre-combat', 'pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
     alternatives: ['segmental-roll-down', 'cat-camel'],
     regressions: ['cat-camel'],
     movements: ['rotation'],
@@ -499,6 +565,17 @@ export const multisportDynamicExercises = [
     sports: ['kickboxing', 'mma', 'boxing'],
     timing: ['pre-combat', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-switch', 'hip-airplane'],
     regressions: ['adductor-rock-back'],
     movements: ['kick'],
@@ -558,6 +635,17 @@ export const multisportDynamicExercises = [
     sports: ['golf', 'tennis', 'padel'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/jump.svg',
+        alt: {
+          es: 'Salto y aterrizaje: salta y frena con las rodillas alineadas.',
+          ca: 'Salt i aterratge: salta i frena amb els genolls alineats.',
+          en: 'Jump and landing: jump and brake with the knees aligned.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-switch', 'hip-airplane'],
     regressions: ['open-book'],
     progressions: ['hip-airplane'],

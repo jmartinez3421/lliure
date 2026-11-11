@@ -172,7 +172,17 @@ export const kneeExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'moderate', sourceId: 'S19' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
   },
   {
     id: 'step-down-slow',

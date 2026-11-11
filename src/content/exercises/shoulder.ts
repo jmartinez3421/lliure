@@ -277,7 +277,17 @@ export const shoulderExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'scapular-pull-up',
@@ -361,7 +371,17 @@ export const shoulderExercises: Exercise[] = [
         note: { es: 'Categoría de escápula con drills específicos.' },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'prone-y-raise',
@@ -436,7 +456,17 @@ export const shoulderExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
   },
   {
     id: 'sleeper-stretch',
@@ -510,6 +540,16 @@ export const shoulderExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
   },
 ]

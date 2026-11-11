@@ -126,6 +126,17 @@ export const multisportShoulderExercises = [
     sports: ['crossfit', 'calisthenics', 'swimming', 'gymnastics'],
     timing: ['dedicated', 'pre-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['scapular-pull-up', 'prone-y-t-w'],
     regressions: ['band-pull-apart'],
     progressions: ['scapular-pull-up'],
@@ -186,6 +197,17 @@ export const multisportShoulderExercises = [
     sports: ['swimming', 'volleyball', 'crossfit', 'general'],
     timing: ['dedicated', 'pre-workout'],
     equipment: ['wall'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['wall-slide-liftoff', 'wall-shoulder-flexion-lift-off'],
     regressions: ['band-pull-apart'],
     progressions: ['bottoms-up-carry'],
@@ -322,6 +344,17 @@ export const multisportShoulderExercises = [
     sports: ['swimming', 'rowing', 'volleyball', 'general', 'bodybuilding'],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['scapular-pull-up', 'prone-y-raise'],
     regressions: ['band-pull-apart'],
     progressions: ['scapular-pull-up'],
@@ -394,6 +427,17 @@ export const multisportShoulderExercises = [
     ],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['shoulder-car', 'ankle-circle'],
     regressions: ['shoulder-car'],
     progressions: ['shadow-swing-progression'],
@@ -524,6 +568,17 @@ export const multisportShoulderExercises = [
     sports: ['swimming', 'general', 'crossfit'],
     timing: ['night', 'post-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
     alternatives: ['piriformis-stretch', 'hamstring-hinge-stretch'],
     progressions: ['shadow-swing-progression'],
     complexity: 1,

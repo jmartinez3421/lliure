@@ -373,7 +373,17 @@ export const ankleExercises: Exercise[] = [
         },
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
   {
     id: 'ankle-dorsiflexion-rock',
@@ -533,6 +543,16 @@ export const ankleExercises: Exercise[] = [
       targetRpe: [1, 3],
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/ankle-dorsiflexion.svg',
+        alt: {
+          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
+          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
+          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
+        },
+      },
+    ],
   },
 ]

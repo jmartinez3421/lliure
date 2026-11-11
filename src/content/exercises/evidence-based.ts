@@ -133,6 +133,17 @@ export const evidenceBasedExercises = [
     sports: ['football', 'futsal', 'hockey', 'handball', 'rugby'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['bench'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     capacities: ['adductor-length', 'lumbo-pelvic-control'],
     actions: ['rotation'],
     phases: ['main'],

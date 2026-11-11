@@ -122,6 +122,17 @@ export const multisportHipExercises = [
     sports: ['general', 'running', 'crossfit'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
     alternatives: ['piriformis-stretch', 'hamstring-hinge-stretch'],
     progressions: ['half-kneeling-hip-flexor-glute-squeeze'],
     complexity: 1,
@@ -256,6 +267,17 @@ export const multisportHipExercises = [
     sports: ['crossfit', 'bjj', 'hockey', 'mma'],
     timing: ['dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-lift-off', 'cossack-squat'],
     regressions: ['adductor-squeeze-isometric'],
     impact: 'none',
@@ -397,6 +419,17 @@ export const multisportHipExercises = [
     sports: ['running', 'crossfit', 'football', 'general'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-lift-off', 'piriformis-stretch'],
     regressions: ['adductor-sumo-stretch'],
     progressions: ['hip-airplane'],
@@ -459,6 +492,17 @@ export const multisportHipExercises = [
     sports: ['running', 'football', 'basketball', 'hiking', 'general'],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-switch', 'deep-squat-pry'],
     regressions: ['adductor-rock-back'],
     progressions: ['hip-airplane'],
@@ -683,6 +727,17 @@ export const multisportHipExercises = [
     sports: ['football', 'hockey', 'skiing', 'basketball', 'general'],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-switch', 'adductor-rock-back'],
     regressions: ['adductor-rock-back'],
     progressions: ['cossack-squat'],
@@ -825,6 +880,17 @@ export const multisportHipExercises = [
     sports: ['football', 'hockey', 'running', 'basketball'],
     timing: ['dedicated'],
     equipment: ['bench'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     alternatives: ['hip-90-90-lift-off', 'split-squat-isometric'],
     regressions: ['adductor-squeeze-isometric'],
     impact: 'none',

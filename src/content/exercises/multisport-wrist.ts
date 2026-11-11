@@ -56,6 +56,17 @@ export const multisportWristExercises = [
     ],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
     alternatives: ['wrist-flexion-rock', 'wrist-car'],
     progressions: ['bottoms-up-carry'],
     complexity: 1,
@@ -114,6 +125,17 @@ export const multisportWristExercises = [
     sports: ['crossfit', 'gymnastics', 'climbing', 'general'],
     timing: ['morning', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
     alternatives: ['wrist-extension-rock', 'hip-90-90-switch'],
     progressions: ['farmer-carry'],
     complexity: 1,
@@ -172,6 +194,17 @@ export const multisportWristExercises = [
     sports: ['climbing', 'general'],
     timing: ['morning', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/wrist.svg',
+        alt: {
+          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
+          ca: 'Canell: flexiona i estén la mà de forma controlada.',
+          en: 'Wrist: bend and extend the hand under control.',
+        },
+      },
+    ],
     alternatives: ['forearm-pronation-supination', 'ankle-circle'],
     progressions: ['farmer-carry'],
     impact: 'none',

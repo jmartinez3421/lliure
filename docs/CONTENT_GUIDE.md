@@ -67,10 +67,10 @@ Contenido inválido **rompe el build**.
 
 ## Media (opcional)
 
-El campo `media` admite assets propios. La app incluye **10 SVG animados** de patrones
-(bisagra, sentadilla, rotación, hombro, tobillo, respiración, muñeca, cuello, equilibrio
-y carga) en `public/media/exercises/`, reutilizados por 63 ejercicios. Son ligeros,
-offline y respetan `prefers-reduced-motion`. Los recursos externos siguen disponibles
+El campo `media` admite assets propios. La app incluye **12 SVG animados** de patrones
+(bisagra, sentadilla, rotación, hombro, tobillo, respiración, muñeca, cuello, equilibrio,
+carga, salto y estiramiento) en `public/media/exercises/`, reutilizados por los 118
+ejercicios. Son ligeros, offline y respetan `prefers-reduced-motion`. Los recursos externos siguen disponibles
 para vídeos/artículos que no se redistribuyen.
 
 ```ts

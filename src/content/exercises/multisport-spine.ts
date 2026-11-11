@@ -45,6 +45,17 @@ export const multisportSpineExercises = [
     sports: ['general', 'crossfit', 'running', 'golf', 'road-cycling'],
     timing: ['morning', 'pre-workout', 'night'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['cat-camel', 'segmental-roll-down'],
     progressions: ['segmental-roll-down'],
     complexity: 1,
@@ -176,6 +187,17 @@ export const multisportSpineExercises = [
     sports: ['swimming', 'golf', 'kickboxing', 'tennis', 'general'],
     timing: ['morning', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     alternatives: ['open-book', 'thoracic-rotation-quadruped'],
     regressions: ['open-book'],
     progressions: ['shadow-swing-progression'],
@@ -237,6 +259,17 @@ export const multisportSpineExercises = [
     sports: ['golf', 'tennis', 'swimming', 'crossfit', 'general', 'mtb'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['open-book', 'thoracic-rotation-quadruped'],
     regressions: ['open-book'],
     progressions: ['shadow-swing-progression'],
@@ -298,6 +331,17 @@ export const multisportSpineExercises = [
     sports: ['swimming', 'crossfit', 'weightlifting', 'golf', 'general'],
     timing: ['morning', 'pre-workout', 'night'],
     equipment: ['wall', 'foam-roller'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/stretch.svg',
+        alt: {
+          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
+          ca: 'Estirament sostingut: mantén una posició suau i respira.',
+          en: 'Sustained stretch: hold a gentle position and breathe.',
+        },
+      },
+    ],
     alternatives: ['bench-thoracic-extension', 'foam-roller-thoracic'],
     regressions: ['foam-roller-thoracic'],
     progressions: ['overhead-carry'],
@@ -358,6 +402,17 @@ export const multisportSpineExercises = [
     sports: ['general', 'crossfit'],
     timing: ['morning', 'post-workout'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['cat-camel', 'shadow-swing-progression'],
     regressions: ['cat-camel'],
     progressions: ['shadow-swing-progression'],
@@ -488,6 +543,17 @@ export const multisportSpineExercises = [
     sports: ['running', 'general', 'football'],
     timing: ['morning', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['prone-y-raise', 'dead-bug-breathing'],
     regressions: ['breathing-360'],
     progressions: ['overhead-carry'],
@@ -557,6 +623,17 @@ export const multisportSpineExercises = [
     ],
     timing: ['dedicated'],
     equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/rotation.svg',
+        alt: {
+          es: 'Rotación: gira el tronco de forma controlada.',
+          ca: 'Rotació: gira el tronc de forma controlada.',
+          en: 'Rotation: turn the trunk under control.',
+        },
+      },
+    ],
     alternatives: ['prone-y-raise', 'bird-dog-reach'],
     regressions: ['90-90-breathing'],
     progressions: ['overhead-carry'],

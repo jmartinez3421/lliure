@@ -134,6 +134,17 @@ export const advancedExercises = [
     sports: ['football', 'futsal', 'hockey', 'rugby', 'handball'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     capacities: ['adductor-length', 'lumbo-pelvic-control'],
     actions: ['rotation'],
     phases: ['activate', 'main'],
@@ -197,6 +208,17 @@ export const advancedExercises = [
     sports: ['running', 'basketball', 'football', 'hiking'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['band'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     movements: ['gait'],
     capacities: ['hip-abduction', 'knee-alignment', 'unilateral-balance'],
     actions: ['gait'],
@@ -261,6 +283,17 @@ export const advancedExercises = [
     sports: ['running', 'hiking', 'basketball'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/squat.svg',
+        alt: {
+          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
+          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
+          en: 'Squat: bend the knees and hips and stand back up.',
+        },
+      },
+    ],
     capacities: ['hip-abduction', 'lumbo-pelvic-control'],
     actions: ['rotation'],
     phases: ['activate', 'main'],
@@ -398,6 +431,17 @@ export const advancedExercises = [
     sports: ['swimming', 'volleyball', 'tennis', 'crossfit'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
+    media: [
+      {
+        type: 'image',
+        url: '/media/exercises/shoulder-flexion.svg',
+        alt: {
+          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
+          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
+          en: 'Shoulder flexion: raise the arms overhead.',
+        },
+      },
+    ],
     movements: ['push'],
     capacities: ['serratus-control', 'scapular-control'],
     actions: ['push'],
