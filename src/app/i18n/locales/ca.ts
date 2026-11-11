@@ -451,6 +451,10 @@ export const ca: Translations = {
     breaths: 'respiracions',
     meters: 'm',
   },
+  prescription: {
+    tempo: 'Tempo',
+    rpe: 'RPE {{min}}–{{max}}',
+  },
   checkIn: {
     title: 'Check-in ràpid',
     help: 'Menys de 20 segons.',

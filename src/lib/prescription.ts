@@ -7,7 +7,17 @@ export function formatPrescription(
   t: TFunction,
 ): string {
   const base = `${prescription.sets} × ${prescription.value} ${t(`units.${prescription.unit}`)}`
-  return prescription.perSide
+  const side = prescription.perSide
     ? `${base} (${t('recommendation.perSide')})`
     : base
+  const tempo = prescription.tempo
+    ? ` · ${t('prescription.tempo')}: ${prescription.tempo}`
+    : ''
+  const rpe = prescription.targetRpe
+    ? ` · ${t('prescription.rpe', {
+        min: prescription.targetRpe[0],
+        max: prescription.targetRpe[1],
+      })}`
+    : ''
+  return `${side}${tempo}${rpe}`
 }

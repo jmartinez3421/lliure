@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import type { TFunction } from 'i18next'
+import { formatPrescription } from '@/lib/prescription'
 import {
   estimatePrescriptionSeconds,
   prescriptionMatchesMode,
@@ -27,5 +29,18 @@ describe('prescription', () => {
   it('matches mode with its unit', () => {
     expect(prescriptionMatchesMode(base)).toBe(true)
     expect(prescriptionMatchesMode({ ...base, mode: 'duration' })).toBe(false)
+  })
+
+  it('shows tempo and RPE when present', () => {
+    const t = ((key: string, options?: Record<string, unknown>) =>
+      options
+        ? `${key}:${String(options.min)}-${String(options.max)}`
+        : key) as unknown as TFunction
+    const text = formatPrescription(
+      { ...base, tempo: '3-1-1', targetRpe: [3, 5] },
+      t,
+    )
+    expect(text).toContain('prescription.tempo: 3-1-1')
+    expect(text).toContain('prescription.rpe:3-5')
   })
 })
