@@ -452,6 +452,70 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
     }
   }
 
+  // Higiene del grafo de sustituciones de rutinas: una rutina puede quedar
+  // deprecada, pero su `replacedBy` debe existir y no puede formar ciclos.
+  const routinesById = new Map(
+    manifest.routines.map((routine) => [routine.id, routine]),
+  )
+  for (const routine of manifest.routines) {
+    const ref = `routine:${routine.id}`
+    if (routine.deprecated && !routine.replacedBy) {
+      add(
+        'warning',
+        'deprecated-without-replacement',
+        'La rutina está deprecada pero no declara replacedBy',
+        ref,
+      )
+    }
+    if (!routine.replacedBy) continue
+    if (routine.replacedBy === routine.id) {
+      add(
+        'error',
+        'replaced-self',
+        'replacedBy no puede apuntar a la propia rutina',
+        ref,
+      )
+    } else if (!routinesById.has(routine.replacedBy)) {
+      add(
+        'error',
+        'unknown-replaced-by',
+        `replacedBy inexistente: ${routine.replacedBy}`,
+        ref,
+      )
+    }
+  }
+
+  const replacementGraph = new Map(
+    manifest.routines
+      .filter((routine) => routine.replacedBy)
+      .map((routine) => [routine.id, routine.replacedBy]),
+  )
+  const replacementColors = new Map<string, number>()
+  const visitReplacement = (id: string): boolean => {
+    const current = replacementGraph.get(id)
+    if (!current) return false
+    replacementColors.set(id, GRAY)
+    const color = replacementColors.get(current) ?? WHITE
+    if (color === GRAY) return true
+    if (color === WHITE && visitReplacement(current)) return true
+    replacementColors.set(id, BLACK)
+    return false
+  }
+  for (const routine of manifest.routines) {
+    if (
+      (replacementColors.get(routine.id) ?? WHITE) === WHITE &&
+      visitReplacement(routine.id)
+    ) {
+      add(
+        'error',
+        'replacement-cycle',
+        'Ciclo en las sustituciones de rutinas',
+        `routine:${routine.id}`,
+      )
+      break
+    }
+  }
+
   const assessmentIds = new Set<string>()
 
   for (const assessment of manifest.assessments) {

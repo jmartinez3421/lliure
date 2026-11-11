@@ -162,4 +162,38 @@ describe('content manifest', () => {
       'alias-collision',
     )
   })
+
+  it('flags a routine replacedBy that does not resolve', () => {
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        {
+          ...first(contentManifest.routines),
+          deprecated: true,
+          replacedBy: 'does-not-exist',
+        },
+        ...contentManifest.routines.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'unknown-replaced-by',
+    )
+  })
+
+  it('flags a replacement cycle between routines', () => {
+    const a = first(contentManifest.routines)
+    const b = contentManifest.routines[1]
+    if (!b) throw new Error('Expected two routines')
+    const faulty = {
+      ...contentManifest,
+      routines: [
+        { ...a, deprecated: true, replacedBy: b.id },
+        { ...b, deprecated: true, replacedBy: a.id },
+        ...contentManifest.routines.slice(2),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'replacement-cycle',
+    )
+  })
 })

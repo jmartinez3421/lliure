@@ -1,13 +1,16 @@
 import type { Prescription } from '../../domain/exercise/types'
 import type {
   RoutineItem,
+  RoutineLevel,
   RoutineTemplate,
   RoutineKind,
 } from '../../domain/routine/types'
+import type { SessionPhase } from '../../domain/sports/types'
 import type {
   EvidenceLevel,
   BodyRegion,
   Equipment,
+  Goal,
   Timing,
 } from '../../domain/shared/taxonomy'
 import type {
@@ -18,8 +21,18 @@ import type {
 type Trio = { es: string; ca: string; en: string }
 
 export type PlanItemSeed =
-  | { ref: string; prescription: Prescription; note?: Trio }
-  | { label: Trio; note: Trio; prescription?: Prescription }
+  | {
+      ref: string
+      prescription: Prescription
+      note?: Trio
+      phase?: SessionPhase
+    }
+  | {
+      label: Trio
+      note: Trio
+      prescription?: Prescription
+      phase?: SessionPhase
+    }
 
 export type PlanSeed = {
   id: string
@@ -33,6 +46,8 @@ export type PlanSeed = {
   items: PlanItemSeed[]
   safetyNotes: Trio
   evidenceLevel?: EvidenceLevel
+  goal?: Goal
+  level?: RoutineLevel
 }
 
 function listNote(value: Trio): LocalizedList {
@@ -51,6 +66,7 @@ export function definePlan(seed: PlanSeed): RoutineTemplate {
         exerciseId: item.ref,
         prescription: item.prescription,
         note: item.note ? toText(item.note) : undefined,
+        phase: item.phase,
       }
     }
     return {
@@ -58,6 +74,7 @@ export function definePlan(seed: PlanSeed): RoutineTemplate {
       label: toText(item.label),
       note: toText(item.note),
       prescription: item.prescription,
+      phase: item.phase,
     }
   })
 
@@ -75,6 +92,8 @@ export function definePlan(seed: PlanSeed): RoutineTemplate {
     items,
     evidence: [{ level: seed.evidenceLevel ?? 'expert-practice' }],
     safetyNotes: listNote(seed.safetyNotes),
+    goal: seed.goal,
+    level: seed.level,
   }
 }
 

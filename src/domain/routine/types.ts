@@ -1,7 +1,13 @@
 import type { Prescription } from '../exercise/types'
 import type { EvidenceReference } from '../shared/evidence'
 import type { LocalizedList, LocalizedText } from '../shared/localized'
-import type { BodyRegion, Equipment, Timing } from '../shared/taxonomy'
+import type {
+  BodyRegion,
+  Equipment,
+  Goal,
+  Timing,
+} from '../shared/taxonomy'
+import type { SessionPhase } from '../sports/types'
 
 export type RoutineKind =
   | 'morning'
@@ -20,6 +26,8 @@ export type RoutineExerciseItem = {
   exerciseId: string
   prescription: Prescription
   note?: LocalizedText
+  /** Fase explícita; si falta, se deriva de las fases del ejercicio. */
+  phase?: SessionPhase
 }
 
 /**
@@ -32,9 +40,13 @@ export type RoutineLabelItem = {
   /** Descripción breve para mostrar durante el entreno. */
   note?: LocalizedText
   prescription?: Prescription
+  /** Fase explícita; si falta, se usa un fallback por tipo de rutina. */
+  phase?: SessionPhase
 }
 
 export type RoutineItem = RoutineExerciseItem | RoutineLabelItem
+
+export type RoutineLevel = 'beginner' | 'intermediate' | 'advanced'
 
 export type RoutineTemplate = {
   id: string
@@ -50,4 +62,12 @@ export type RoutineTemplate = {
   items: RoutineItem[]
   evidence: EvidenceReference[]
   safetyNotes: LocalizedList
+  /** Objetivo principal de la rutina (opcional en la migración v2). */
+  goal?: Goal
+  /** Nivel recomendado; si falta, se infiere del tipo de rutina. */
+  level?: RoutineLevel
+  /** Oculta la rutina de las listas sin romper ids antiguos. */
+  deprecated?: boolean
+  /** Id de la rutina que la sustituye. */
+  replacedBy?: string
 }
