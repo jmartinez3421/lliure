@@ -1,6 +1,6 @@
 # Ejercicios
 
-Catálogo de Lliure (112 ejercicios), en español/catalán/inglés.
+Catálogo de Lliure (118 ejercicios), en español/catalán/inglés.
 Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-doc.ts`.
 
 ## Índice
@@ -119,6 +119,12 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 | 110 | **Press-up de serrato** | `serratus-press-up` | Hombro y escápula, Columna torácica | Rango con carga | 3 × 8 reps, descanso 30s |
 | 111 | **Extensión excéntrica de muñeca** | `eccentric-wrist-extension` | Muñeca y codo | Excéntrico | 3 × 10 reps por lado, descanso 30s |
 | 112 | **Paseo de agarre** | `grip-carry` | Muñeca y codo, Cuerpo completo | Rango con carga | 3 × 25 s por lado, descanso 45s |
+| 113 | **Extensión de dedos con banda** | `finger-extension-band` | Muñeca y codo | Rango con carga | 2 × 12 reps por lado, descanso 20s |
+| 114 | **Paseo del granjero** | `farmer-carry` | Cuerpo completo, Muñeca y codo | Rango con carga | 3 × 35 s, descanso 45s |
+| 115 | **Respiración tumbado de lado** | `side-lying-breathing` | Cuerpo completo, Columna torácica | Respiración | 1 × 6 respiraciones |
+| 116 | **Desplazamiento lateral con frenado** | `lateral-shuffle-brake` | Rodilla, Tobillo y pie | Dinámico | 3 × 5 reps, descanso 45s |
+| 117 | **Estiramiento del elevador de la escápula** | `levator-scapulae-stretch` | Cuello | Estático | 2 × 30 s por lado, descanso 15s |
+| 118 | **Caminata de talones** | `heel-walk` | Tobillo y pie | Rango con carga | 3 × 20 reps, descanso 30s |
 
 ## Detalle
 
@@ -1516,4 +1522,76 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Equipo:** Mancuerna
 - **Dosis por defecto:** 3 × 25 s por lado, descanso 45s
 - **Resumen:** Agarre y estabilidad del tronco caminando con peso.
+- **Evidencia:** expert-practice
+
+### 113. Extensión de dedos con banda  `finger-extension-band`
+
+- **Regiones:** Muñeca y codo
+- **Métodos:** Rango con carga
+- **Objetivos:** Extensión de muñeca, Fuerza de final de rango
+- **Deportes:** Escalada / boulder, Tenis, Pádel
+- **Momento:** dedicated
+- **Equipo:** Banda
+- **Dosis por defecto:** 2 × 12 reps por lado, descanso 20s
+- **Resumen:** Equilibrio de flexores y extensores de los dedos.
+- **Evidencia:** expert-practice
+
+### 114. Paseo del granjero  `farmer-carry`
+
+- **Regiones:** Cuerpo completo, Muñeca y codo
+- **Métodos:** Rango con carga
+- **Objetivos:** Fuerza de final de rango, Movilidad general
+- **Deportes:** Entrenamiento de fuerza, Escalada / boulder, Judo
+- **Momento:** dedicated
+- **Equipo:** Mancuerna
+- **Dosis por defecto:** 3 × 35 s, descanso 45s
+- **Resumen:** Transporte bilateral con agarre y control del tronco.
+- **Evidencia:** expert-practice
+
+### 115. Respiración tumbado de lado  `side-lying-breathing`
+
+- **Regiones:** Cuerpo completo, Columna torácica
+- **Métodos:** Respiración
+- **Objetivos:** Recuperación, Movilidad general
+- **Deportes:** Actividad general, Running, Senderismo / trekking
+- **Momento:** night, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 1 × 6 respiraciones
+- **Resumen:** Respiración costal en una posición cómoda.
+- **Evidencia:** limited
+
+### 116. Desplazamiento lateral con frenado  `lateral-shuffle-brake`
+
+- **Regiones:** Rodilla, Tobillo y pie
+- **Métodos:** Dinámico
+- **Objetivos:** Control de rodilla, Fuerza de final de rango
+- **Deportes:** Baloncesto, Fútbol, Fútbol sala, Voleibol
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 5 reps, descanso 45s
+- **Resumen:** Cambio de dirección controlado y frenado lateral.
+- **Evidencia:** limited
+
+### 117. Estiramiento del elevador de la escápula  `levator-scapulae-stretch`
+
+- **Regiones:** Cuello
+- **Métodos:** Estático
+- **Objetivos:** Control cervical
+- **Deportes:** Actividad general, Ciclismo de carretera
+- **Momento:** dedicated, night
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
+- **Resumen:** Estiramiento suave de cuello y escápula.
+- **Evidencia:** limited
+
+### 118. Caminata de talones  `heel-walk`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Rango con carga
+- **Objetivos:** Dorsiflexión de tobillo, Fuerza de final de rango
+- **Deportes:** Running, Senderismo / trekking, Baloncesto
+- **Momento:** pre-workout, dedicated
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 3 × 20 reps, descanso 30s
+- **Resumen:** Trabajo del tibial anterior caminando sobre los talones.
 - **Evidencia:** expert-practice

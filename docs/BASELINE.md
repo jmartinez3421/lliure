@@ -243,9 +243,9 @@ Modelo de rutina v2, rutinas curadas en el motor, metadata/evidencia y ampliaci�
 
 - **Versión:** app 1.1.0 · contenido **v1.5.0** · Dexie **v12**.
 - **Tests:** 55 ficheros / **339 tests**.
-- **Contenido:** 112 ejercicios / 44 rutinas / 11 evaluaciones / 7 programas.
-- **Cobertura de metadata:** `capacities`, `phases`, `complexity` e `impact` 112/112;
-  `actions` puede quedar vacío en drills sin acción dominante; `alternatives` 112/112.
+- **Contenido:** 118 ejercicios / 45 rutinas / 11 evaluaciones / 7 programas.
+- **Cobertura de metadata:** `capacities`, `phases`, `complexity` e `impact` 118/118;
+  `actions` puede quedar vacío en drills sin acción dominante; `alternatives` 118/118.
 - **Evidencia:** registro S1–S19 y `sourceId` en las evidencias `moderate`/`high`;
   `content:validate` avisa si falta.
 - **Rutinas:** campos v2 (`goal`, `level`, `phase`, `deprecated`, `replacedBy`), detalle

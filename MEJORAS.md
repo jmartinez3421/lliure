@@ -6,7 +6,7 @@
 >
 > Este documento es la fuente de verdad del plan. Cada fase tiene objetivos, tareas marcables, archivos implicados y criterios de aceptación. Al empezar una fase, se convertirá en un plan de ejecución detallado en `docs/superpowers/plans/` y se implementará con TDD.
 >
-> **Estado tras Iteraciones 2–4:** 112 ejercicios, 44 rutinas, alternativas 112/112, 0 deportes sin ejercicios, 18 ejercicios nuevos (10 P0 + 8 P1) y rutinas curadas conectadas al motor cuando hay actividad próxima. El diagnóstico de §1 conserva las cifras iniciales como referencia histórica.
+> **Estado tras Iteraciones 2–4:** 118 ejercicios, 45 rutinas, alternativas 118/118, 0 deportes sin ejercicios, 24 ejercicios nuevos (10 P0 + 8 P1 + 6 P2) y rutinas curadas conectadas al motor cuando hay actividad próxima. El diagnóstico de §1 conserva las cifras iniciales como referencia histórica.
 
 ---
 
@@ -72,8 +72,8 @@ La app está en verde. El único rojo es de higiene de configuración, no de có
 
 | Elemento | Cantidad | Notas |
 |---|---:|---|
-| Ejercicios | 112 | 106 visibles + 6 duplicados documentados |
-| Rutinas | 44 | 14 con bloques `label`; 17 no referenciadas por ningún deporte |
+| Ejercicios | 118 | 112 visibles + 6 duplicados documentados |
+| Rutinas | 45 | 14 con bloques `label`; 18 no referenciadas por ningún deporte |
 | Evaluaciones | 11 | Sin evaluación específica de cuello |
 | Programas | 7 | 4–6 semanas, reutilizan rutinas |
 | Deportes en catálogo | 36 | 10 sin ningún ejercicio etiquetado |
@@ -409,7 +409,7 @@ Verificadas en PubMed/Europe PMC el 2026-11-11. Se registran en `src/content/sou
 **Objetivo:** que los datos, docs y gates reflejen la realidad antes de tocar contenido.
 
 - [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.5.0, Dexie v12, 55 archivos/339 tests, bundle actual.
-- [x] **H-02 (P0)** Actualizar `docs/CONTENT_GUIDE.md`: 112 ejercicios, 44 rutinas, 11 evaluaciones, 7 programas, metadata V2, registro de fuentes y reglas de evidencia.
+- [x] **H-02 (P0)** Actualizar `docs/CONTENT_GUIDE.md`: 118 ejercicios, 45 rutinas, 11 evaluaciones, 7 programas, metadata V2, registro de fuentes y reglas de evidencia.
 - [x] **H-03 (P0)** Actualizar `docs/BRAND.md`: dark/light/system, no “dark-only”.
 - [x] **H-04 (P0)** Actualizar `docs/SPORTS.md`: planes universales reales y relación con `defaultPlanIds`.
 - [x] **H-05 (P1)** Añadir `bun run content:report` (script puro) que imprima: cobertura de metadata, deportes con 0 ejercicios, rutinas no referenciadas, ejercicios no usados, métodos vacíos, distribución de evidencia y alternativas.

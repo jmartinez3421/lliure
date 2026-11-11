@@ -1,4 +1,4 @@
-import { hold, reps } from '../exercises/defineExercise'
+import { breaths, hold, reps } from '../exercises/defineExercise'
 import { definePlan } from './definePlan'
 
 const SAFE = {
@@ -44,6 +44,40 @@ export const advancedPlans = [
       },
       { ref: 'spanish-squat-isometric', prescription: hold(3, 35, false, 45) },
       { ref: 'split-squat-isometric', prescription: hold(3, 20, true, 30) },
+    ],
+    safetyNotes: SAFE,
+    evidenceLevel: 'limited',
+  }),
+
+  definePlan({
+    id: 'daily-essentials-15',
+    name: {
+      es: 'Esenciales diarios',
+      ca: 'Essencials diaris',
+      en: 'Daily essentials',
+    },
+    summary: {
+      es: 'Agarre, respiración, cuello, frenado y pie en una sesión.',
+      ca: 'Agarre, respiració, coll, frenada i peu en una sessió.',
+      en: 'Grip, breathing, neck, braking and foot in one session.',
+    },
+    kind: 'focus',
+    goal: 'general-mobility',
+    level: 'beginner',
+    regions: ['wrist-elbow', 'neck', 'ankle-foot', 'full-body'],
+    timing: ['dedicated', 'morning'],
+    estimatedMinutes: 15,
+    equipment: ['band', 'dumbbell'],
+    items: [
+      { ref: 'finger-extension-band', prescription: reps(2, 12, true, 20) },
+      { ref: 'farmer-carry', prescription: hold(3, 35, false, 45) },
+      { ref: 'side-lying-breathing', prescription: breaths(1, 6) },
+      {
+        ref: 'lateral-shuffle-brake',
+        prescription: reps(3, 5, false, 45),
+      },
+      { ref: 'levator-scapulae-stretch', prescription: hold(2, 30, true, 15) },
+      { ref: 'heel-walk', prescription: reps(3, 20, false, 30) },
     ],
     safetyNotes: SAFE,
     evidenceLevel: 'limited',

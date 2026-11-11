@@ -4,7 +4,7 @@
 
 Contenido v1.5.0 (2026-11-11).
 
-## Ejercicios (112)
+## Ejercicios (118)
 
 | id | nombre (es) | regiones | métodos | dosis | duplicado de |
 | --- | --- | --- | --- | --- | --- |
@@ -120,8 +120,14 @@ Contenido v1.5.0 (2026-11-11).
 | `serratus-press-up` | Press-up de serrato | shoulder-scapula, thoracic-spine | loaded-rom | 3 × 8 reps, descanso 30s |  |
 | `eccentric-wrist-extension` | Extensión excéntrica de muñeca | wrist-elbow | eccentric | 3 × 10 reps por lado, descanso 30s |  |
 | `grip-carry` | Paseo de agarre | wrist-elbow, full-body | loaded-rom | 3 × 25 seconds por lado, descanso 45s |  |
+| `finger-extension-band` | Extensión de dedos con banda | wrist-elbow | loaded-rom | 2 × 12 reps por lado, descanso 20s |  |
+| `farmer-carry` | Paseo del granjero | full-body, wrist-elbow | loaded-rom | 3 × 35 seconds, descanso 45s |  |
+| `side-lying-breathing` | Respiración tumbado de lado | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
+| `lateral-shuffle-brake` | Desplazamiento lateral con frenado | knee, ankle-foot | dynamic | 3 × 5 reps, descanso 45s |  |
+| `levator-scapulae-stretch` | Estiramiento del elevador de la escápula | neck | static | 2 × 30 seconds por lado, descanso 15s |  |
+| `heel-walk` | Caminata de talones | ankle-foot | loaded-rom | 3 × 20 reps, descanso 30s |  |
 
-## Rutinas (44)
+## Rutinas (45)
 
 | id | nombre (es) | tipo | min | items |
 | --- | --- | --- | --- | --- |
@@ -168,6 +174,7 @@ Contenido v1.5.0 (2026-11-11).
 | `posterior-chain-resilience-20` | Cadena posterior resiliente | focus | 20 | 5 |
 | `overhead-neck-reset-10` | Hombro overhead y cuello | focus | 10 | 6 |
 | `hip-knee-control-25` | Cadera y rodilla con control | focus | 26 | 6 |
+| `daily-essentials-15` | Esenciales diarios | focus | 15 | 6 |
 | `wrist-grip-20` | Muñeca y agarre | focus | 21 | 5 |
 
 ## Evaluaciones (11)
@@ -200,15 +207,15 @@ Contenido v1.5.0 (2026-11-11).
 
 ## Cobertura de metadatos (ejercicios)
 
-- regiones: 112/112
-- métodos: 112/112
-- objetivos: 112/112
-- capacidades: 112/112
-- acciones: 108/112
-- fases: 112/112
-- complejidad: 112/112
-- impacto: 112/112
-- alternativas: 112/112
-- media: 0/112
-- evidencia: 112/112
-- duplicados documentados: 6/112
+- regiones: 118/118
+- métodos: 118/118
+- objetivos: 118/118
+- capacidades: 118/118
+- acciones: 113/118
+- fases: 118/118
+- complejidad: 118/118
+- impacto: 118/118
+- alternativas: 118/118
+- media: 0/118
+- evidencia: 118/118
+- duplicados documentados: 6/118

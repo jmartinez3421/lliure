@@ -311,7 +311,6 @@ describe('recommendation golden cases', () => {
       status: 'ready',
       // El backfill de `phases` (Iteración 1) coloca raise/mobilise al inicio.
       primary: [
-        'ankle-circle',
         'cat-camel',
         'seated-thoracic-rotation',
         'segmental-roll-down',
@@ -319,6 +318,7 @@ describe('recommendation golden cases', () => {
         'dead-bug-breathing',
         'shadow-swing-progression',
         'cross-body-posterior-shoulder-stretch',
+        'side-lying-breathing',
       ],
       reasons: [
         'recommendation.reason.green',
