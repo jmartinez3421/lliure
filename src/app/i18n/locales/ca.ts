@@ -690,6 +690,7 @@ export const ca: Translations = {
     empty: 'Cap exercici coincideix amb els filtres.',
     filters: {
       favorites: 'Només preferits',
+      bodyMap: 'Triar zona al mapa corporal',
       region: 'Regió',
       method: 'Mètode',
       equipment: 'Equip',

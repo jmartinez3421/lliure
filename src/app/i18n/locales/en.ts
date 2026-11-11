@@ -684,6 +684,7 @@ export const en = {
     empty: 'No exercises match these filters.',
     filters: {
       favorites: 'Favorites only',
+      bodyMap: 'Choose a body area on the map',
       region: 'Region',
       method: 'Method',
       equipment: 'Equipment',

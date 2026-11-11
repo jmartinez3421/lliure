@@ -1,5 +1,6 @@
 import { Card } from '@heroui/react'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
+import { BodyMap } from '@/components/ui/BodyMap'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { useMemo, useState } from 'react'
@@ -124,6 +125,7 @@ export function ExercisesPage() {
   const [impact, setImpact] = useState<AnyFilter<Impact>>('all')
   const [showMoreFilters, setShowMoreFilters] = useState(false)
   const [favoritesOnly, setFavoritesOnly] = useState(false)
+  const [showBodyMap, setShowBodyMap] = useState(false)
 
   // La biblioteca oculta los duplicados documentados (`duplicateOf`); siguen
   // resolviéndose por id/slug en rutinas, logs y detalle.
@@ -295,6 +297,14 @@ export function ExercisesPage() {
         />
         <button
           type="button"
+          aria-expanded={showBodyMap}
+          onClick={() => setShowBodyMap((current) => !current)}
+          className="rounded-md border border-field-border px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+        >
+          {t('exercises.filters.bodyMap')}
+        </button>
+        <button
+          type="button"
           aria-pressed={favoritesOnly}
           onClick={() => setFavoritesOnly((current) => !current)}
           className={[
@@ -367,6 +377,14 @@ export function ExercisesPage() {
           </button>
         ) : null}
       </div>
+
+      {showBodyMap ? (
+        <BodyMap
+          label={t('exercises.filters.bodyMap')}
+          selected={region === 'all' ? [] : [region]}
+          onToggle={(value, selected) => setRegion(selected ? value : 'all')}
+        />
+      ) : null}
 
       <p className="text-xs text-muted">{t('library.disclaimer')}</p>
 

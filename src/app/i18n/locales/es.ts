@@ -690,6 +690,7 @@ export const es: Translations = {
     empty: 'Ningún ejercicio coincide con los filtros.',
     filters: {
       favorites: 'Solo favoritos',
+      bodyMap: 'Elegir zona en el mapa corporal',
       region: 'Región',
       method: 'Método',
       equipment: 'Equipo',
