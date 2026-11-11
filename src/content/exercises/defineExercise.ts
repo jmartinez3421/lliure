@@ -61,6 +61,8 @@ export type ExerciseSeed = {
   impact?: Exercise['impact']
   complexity?: Exercise['complexity']
   evidenceLevel?: EvidenceLevel
+  sourceId?: string
+  evidenceNote?: Trio
   contraindicationTags?: string[]
   aliases?: string[]
 }
@@ -134,7 +136,13 @@ export function defineExercise(seed: ExerciseSeed): Exercise {
     stopSignals: toStopSignals(seed.stopSignals),
     contraindicationTags: seed.contraindicationTags ?? [],
     defaultPrescription: seed.prescription,
-    evidence: [{ level: seed.evidenceLevel ?? 'expert-practice' }],
+    evidence: [
+      {
+        level: seed.evidenceLevel ?? 'expert-practice',
+        sourceId: seed.sourceId,
+        note: seed.evidenceNote ? toText(seed.evidenceNote) : undefined,
+      },
+    ],
     media: [],
   }
 }

@@ -196,4 +196,20 @@ describe('content manifest', () => {
       'replacement-cycle',
     )
   })
+
+  it('warns when a moderate exercise has no source', () => {
+    const faulty = {
+      ...contentManifest,
+      exercises: [
+        {
+          ...first(contentManifest.exercises),
+          evidence: [{ level: 'moderate' as const }],
+        },
+        ...contentManifest.exercises.slice(1),
+      ],
+    }
+    expect(validateContent(faulty).map((issue) => issue.code)).toContain(
+      'missing-evidence-source',
+    )
+  })
 })

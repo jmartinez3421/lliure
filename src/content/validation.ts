@@ -689,6 +689,17 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
           `exercise:${exercise.id}`,
         )
       }
+      if (
+        (evidence.level === 'moderate' || evidence.level === 'high') &&
+        !evidence.sourceId
+      ) {
+        add(
+          'warning',
+          'missing-evidence-source',
+          'La evidencia moderada/alta no declara sourceId',
+          `exercise:${exercise.id}`,
+        )
+      }
     }
   }
 

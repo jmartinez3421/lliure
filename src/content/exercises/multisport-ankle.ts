@@ -65,6 +65,7 @@ export const multisportAnkleExercises = [
     phases: ['mobilise'],
     prescription: reps(2, 10),
     evidenceLevel: 'moderate',
+    sourceId: 'S8',
   }),
 
   defineExercise({
@@ -123,6 +124,7 @@ export const multisportAnkleExercises = [
     phases: ['mobilise'],
     prescription: reps(2, 10),
     evidenceLevel: 'moderate',
+    sourceId: 'S8',
   }),
 
   defineExercise({
@@ -181,6 +183,7 @@ export const multisportAnkleExercises = [
     phases: ['mobilise'],
     prescription: reps(2, 10),
     evidenceLevel: 'moderate',
+    sourceId: 'S8',
   }),
 
   defineExercise({
@@ -250,6 +253,7 @@ export const multisportAnkleExercises = [
     complexity: 1,
     prescription: reps(3, 12, true, 30, [4, 6]),
     evidenceLevel: 'moderate',
+    sourceId: 'S9',
   }),
 
   defineExercise({
@@ -427,6 +431,7 @@ export const multisportAnkleExercises = [
     complexity: 2,
     prescription: reps(2, 6, true, 20),
     evidenceLevel: 'moderate',
+    sourceId: 'S11',
   }),
 
   defineExercise({
@@ -490,5 +495,6 @@ export const multisportAnkleExercises = [
     complexity: 1,
     prescription: reps(3, 12, false, 45, [4, 7]),
     evidenceLevel: 'moderate',
+    sourceId: 'S9',
   }),
 ]

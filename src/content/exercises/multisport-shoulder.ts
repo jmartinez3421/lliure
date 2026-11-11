@@ -56,6 +56,7 @@ export const multisportShoulderExercises = [
     phases: ['mobilise', 'activate'],
     prescription: reps(2, 10, false, 15),
     evidenceLevel: 'moderate',
+    sourceId: 'S14',
   }),
 
   defineExercise({
@@ -112,6 +113,7 @@ export const multisportShoulderExercises = [
     complexity: 2,
     prescription: reps(3, 10, false, 30, [4, 6]),
     evidenceLevel: 'moderate',
+    sourceId: 'S14',
   }),
 
   defineExercise({
@@ -224,6 +226,7 @@ export const multisportShoulderExercises = [
     complexity: 1,
     prescription: reps(3, 15, false, 30, [3, 5]),
     evidenceLevel: 'moderate',
+    sourceId: 'S14',
   }),
 
   defineExercise({
@@ -284,6 +287,7 @@ export const multisportShoulderExercises = [
     complexity: 2,
     prescription: reps(2, 8, false, 30, [3, 5]),
     evidenceLevel: 'moderate',
+    sourceId: 'S14',
   }),
 
   defineExercise({

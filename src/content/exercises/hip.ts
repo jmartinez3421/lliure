@@ -334,7 +334,7 @@ export const hipExercises: Exercise[] = [
       restSeconds: 45,
       targetRpe: [4, 7],
     },
-    evidence: [{ level: 'moderate' }],
+    evidence: [{ level: 'moderate', sourceId: 'S9' }],
     externalResources: [
       {
         url: 'https://www.youtube.com/watch?v=gfod3jiMgl4&vl=es',

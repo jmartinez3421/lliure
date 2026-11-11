@@ -470,6 +470,7 @@ export const multisportHipExercises = [
     complexity: 3,
     prescription: reps(3, 8, true, 30, [4, 6]),
     evidenceLevel: 'moderate',
+    sourceId: 'S10',
   }),
 
   defineExercise({
@@ -706,6 +707,7 @@ export const multisportHipExercises = [
     complexity: 3,
     prescription: hold(2, 15, true, 30, [4, 7]),
     evidenceLevel: 'moderate',
+    sourceId: 'S7',
   }),
 
   defineExercise({
@@ -768,5 +770,6 @@ export const multisportHipExercises = [
     complexity: 3,
     prescription: reps(2, 6, false, 45, [4, 7]),
     evidenceLevel: 'moderate',
+    sourceId: 'S10',
   }),
 ]

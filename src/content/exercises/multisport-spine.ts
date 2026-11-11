@@ -110,6 +110,7 @@ export const multisportSpineExercises = [
     unilateral: true,
     prescription: reps(2, 6, true, 15),
     evidenceLevel: 'moderate',
+    sourceId: 'S12',
   }),
 
   defineExercise({
@@ -168,6 +169,7 @@ export const multisportSpineExercises = [
     unilateral: true,
     prescription: reps(2, 8, true, 15),
     evidenceLevel: 'moderate',
+    sourceId: 'S12',
   }),
 
   defineExercise({
@@ -225,6 +227,7 @@ export const multisportSpineExercises = [
     unilateral: true,
     prescription: reps(2, 8, true, 15),
     evidenceLevel: 'moderate',
+    sourceId: 'S12',
   }),
 
   defineExercise({
@@ -281,6 +284,7 @@ export const multisportSpineExercises = [
     phases: ['mobilise'],
     prescription: hold(2, 30, false, 15),
     evidenceLevel: 'moderate',
+    sourceId: 'S12',
   }),
 
   defineExercise({
@@ -508,5 +512,6 @@ export const multisportSpineExercises = [
     complexity: 2,
     prescription: hold(3, 20, true, 30, [4, 6]),
     evidenceLevel: 'moderate',
+    sourceId: 'S19',
   }),
 ]
