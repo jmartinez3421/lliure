@@ -112,4 +112,12 @@ describe('content coverage', () => {
     expect(report.exercises.missingComplexity).toEqual([])
     expect(report.exercises.missingImpact).toEqual([])
   })
+
+  it('keeps the P0 metadata complete', () => {
+    const report = buildContentCoverage(contentManifest)
+    expect(report.exercises.missingCapacities).toEqual([])
+    expect(report.exercises.missingPhases).toEqual([])
+    expect(report.exercises.missingComplexity).toEqual([])
+    expect(report.exercises.missingImpact).toEqual([])
+  })
 })
