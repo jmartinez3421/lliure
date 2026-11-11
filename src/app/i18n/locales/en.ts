@@ -800,6 +800,8 @@ export const en = {
     tempo: 'Tempo',
     perSide: 'Per side',
     estimated: 'Estimated: {{count}} min',
+    previewTitle: 'Preview',
+    previewHint: 'This is how the session will look in the player.',
     errors: 'A name and at least one exercise are required.',
   },
   programs: {

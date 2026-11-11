@@ -47,6 +47,7 @@ describe('routine builder', () => {
         name: /Rodilla a la pared en carga/,
       }),
     )
+    expect(screen.getByText('Vista previa')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
 
     const customs = await repositories.routines.listCustom()

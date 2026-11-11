@@ -1,9 +1,10 @@
-import { Button } from '@heroui/react'
+import { Button, Card } from '@heroui/react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
@@ -17,6 +18,7 @@ import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 import { customRoutineFromTemplate } from './adaptTemplate'
 import { newId } from '@/lib/id'
+import { formatPrescription } from '@/lib/prescription'
 import { nowIso } from '@/lib/time'
 
 const UNITS: PrescriptionUnit[] = ['reps', 'seconds', 'breaths', 'meters']
@@ -464,6 +466,38 @@ export function RoutineBuilderPage() {
           </ul>
         )}
       </div>
+
+      <Card>
+        <Card.Header>
+          <SectionTitle>{t('builder.previewTitle')}</SectionTitle>
+          <Card.Description>{t('builder.previewHint')}</Card.Description>
+        </Card.Header>
+        <Card.Content>
+          {items.length === 0 ? (
+            <p className="text-sm text-muted">{t('builder.emptyItems')}</p>
+          ) : (
+            <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm">
+              {items.map((item, index) => {
+                const label =
+                  item.kind === 'exercise'
+                    ? exerciseName(item.exerciseId)
+                    : localize(item.label, locale)
+                return (
+                  <li key={`${index}-preview`}>
+                    <span>{label}</span>
+                    {item.prescription ? (
+                      <span className="text-muted">
+                        {' · '}
+                        {formatPrescription(item.prescription, t)}
+                      </span>
+                    ) : null}
+                  </li>
+                )
+              })}
+            </ol>
+          )}
+        </Card.Content>
+      </Card>
 
       <p className="text-sm text-muted">
         {t('builder.estimated', {

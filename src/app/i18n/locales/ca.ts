@@ -806,6 +806,8 @@ export const ca: Translations = {
     tempo: 'Tempo',
     perSide: 'Per costat',
     estimated: 'Estimat: {{count}} min',
+    previewTitle: 'Vista prèvia',
+    previewHint: 'Així es veurà la sessió al reproductor.',
     errors: 'Cal un nom i almenys un exercici.',
   },
   programs: {

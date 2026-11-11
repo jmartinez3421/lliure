@@ -806,6 +806,8 @@ export const es: Translations = {
     tempo: 'Tempo',
     perSide: 'Por lado',
     estimated: 'Estimado: {{count}} min',
+    previewTitle: 'Vista previa',
+    previewHint: 'Así se verá la sesión en el reproductor.',
     errors: 'Hacen falta un nombre y al menos un ejercicio.',
   },
   programs: {
