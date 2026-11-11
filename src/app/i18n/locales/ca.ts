@@ -151,6 +151,10 @@ export const ca: Translations = {
     },
   },
   today: {
+    adjust: {
+      title: 'Ajustar la recomanació',
+      minutes: '{{count}} min',
+    },
     resume: {
       title: 'Tens una sessió en curs',
       body: 'Pots continuar on ho vas deixar o descartar-la.',

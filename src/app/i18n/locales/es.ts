@@ -151,6 +151,10 @@ export const es: Translations = {
     },
   },
   today: {
+    adjust: {
+      title: 'Ajustar la recomendación',
+      minutes: '{{count}} min',
+    },
     resume: {
       title: 'Tienes una sesión en curso',
       body: 'Puedes continuar donde lo dejaste o descartarla.',

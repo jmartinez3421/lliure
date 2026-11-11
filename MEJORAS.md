@@ -408,7 +408,7 @@ Verificadas en PubMed/Europe PMC el 2026-11-11. Se registran en `src/content/sou
 
 **Objetivo:** que los datos, docs y gates reflejen la realidad antes de tocar contenido.
 
-- [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.5.0, Dexie v12, 55 archivos/339 tests, bundle actual.
+- [x] **H-01 (P0)** Actualizar `docs/BASELINE.md`: app 1.1.0, contenido v1.5.0, Dexie v12, 56 archivos/344 tests, bundle actual.
 - [x] **H-02 (P0)** Actualizar `docs/CONTENT_GUIDE.md`: 118 ejercicios, 45 rutinas, 11 evaluaciones, 8 programas, metadata V2, registro de fuentes y reglas de evidencia.
 - [x] **H-03 (P0)** Actualizar `docs/BRAND.md`: dark/light/system, no “dark-only”.
 - [x] **H-04 (P0)** Actualizar `docs/SPORTS.md`: planes universales reales y relación con `defaultPlanIds`.
@@ -579,15 +579,15 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 - [x] **P-01 (P0)** Integrar rutinas curadas en el motor: si una plantilla encaja por goal/regiones/tiempo/material/momento, devolverla como `primary` (`origin: 'template'`); si no, generar. Añadir política `preferTemplates`, `templateMatchThreshold`, `templateTimeTolerance` y tests golden.
 - [ ] **P-02 (P0)** Usar `planDay` en la home para construir el plan del día (agenda + carga reciente + rutina curada/generada); rellenar `WeeklyPlan.routineIds` o dejar de declararlo.
-- [ ] **P-03 (P0)** Crear un selector puro `todaySession` con prioridad:
+- [x] **P-03 (P0)** Crear un selector puro `todaySession` con prioridad:
   1. sesión activa → reanudar;
   2. programa activo no pausado → siguiente rutina;
   3. actividad programada hoy → rutina recomendada/curada;
   4. descanso → recuperación/respiración.
 - [ ] **P-04 (P1)** Usar `alternatives` antes de excluir por material: si falta equipo, intentar un equivalente; si no hay, excluir. Tests.
 - [x] **P-05 (P1)** Añadir “cambiar por” en el reproductor usando `usePlayer.substitute`; registrar motivo y mostrar el cambio en el resumen.
-- [ ] **P-06 (P1)** Añadir un foco elegible para hoy (“movilidad”, “recuperación”, “preparar X”, “fuerza suave”) que module el motor; función pura + política versionada.
-- [ ] **P-07 (P1)** Añadir chips de duración (5/10/15/20) que recalculen sin abrir el check-in completo.
+- [x] **P-06 (P1)** Añadir un foco elegible para hoy (“movilidad”, “recuperación”, “preparar X”, “fuerza suave”) que module el motor; función pura + política versionada. _(Implementado reordenando `profile.goals` desde la home; no cambia la política)._
+- [x] **P-07 (P1)** Añadir chips de duración (5/10/15/20) que recalculen sin abrir el check-in completo.
 - [x] **P-08 (P1)** Usar `weeklyGoalProgress` también en la home; una sola definición de objetivo semanal.
 - [ ] **P-09 (P1)** Exponer “¿por qué este ejercicio?” a partir de `CandidateTrace` en el detalle de la recomendación, con texto humano y sin números.
 - [ ] **P-10 (P2)** Añadir override rápido de material (“hoy solo tengo…”) en el check-in, alineado con `profile.equipment`.
@@ -604,7 +604,7 @@ Los 40 ejercicios sin `capacities`/`actions`/`phases` son:
 
 **Objetivo:** una home clara, con una sola acción primaria, continuidad y contexto real.
 
-- [ ] **UI-01 (P0)** Implementar `todaySession` y renderizar **una** CTA primaria.
+- [x] **UI-01 (P0)** Implementar `todaySession` y renderizar **una** CTA primaria.
 - [x] **UI-02 (P0)** Tarjeta “Continuar sesión” si hay `activeSessions`; acciones “Reanudar” y “Descartar” con confirmación.
 - [ ] **UI-03 (P0)** Mover el check-in a una tarjeta compacta antes de la recomendación; si ya existe, mostrar resumen y “Ajustar”.
 - [ ] **UI-04 (P1)** Añadir modo **check-in rápido** (dolor, fatiga, rigidez, minutos, actividad) que guarde con 3–4 controles; el ampliado queda opcional.

@@ -133,6 +133,23 @@ describe('today check-in', () => {
     ).toBeInTheDocument()
   })
 
+  it('lets you adjust duration and focus without editing the full check-in', async () => {
+    await renderToday()
+    expect(
+      await screen.findByText('Ajustar la recomendación'),
+    ).toBeInTheDocument()
+
+    const tenMinutes = screen.getByRole('button', { name: '10 min' })
+    await userEvent.click(tenMinutes)
+    expect(tenMinutes).toHaveAttribute('aria-pressed', 'true')
+
+    const mobility = screen.getByRole('button', {
+      name: 'Movilidad general',
+    })
+    await userEvent.click(mobility)
+    expect(mobility).toHaveAttribute('aria-pressed', 'true')
+  })
+
   it('opens the exercise instructions from the routine summary', async () => {
     await renderToday()
     await screen.findByText('Check-in rápido')

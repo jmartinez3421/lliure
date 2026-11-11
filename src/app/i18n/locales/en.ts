@@ -149,6 +149,10 @@ export const en = {
     },
   },
   today: {
+    adjust: {
+      title: 'Adjust the recommendation',
+      minutes: '{{count}} min',
+    },
     resume: {
       title: 'You have a session in progress',
       body: 'Continue where you left off or discard it.',

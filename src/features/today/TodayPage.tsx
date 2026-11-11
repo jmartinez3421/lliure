@@ -22,6 +22,7 @@ import type {
   Weekday,
   WeeklyPlan,
 } from '@/domain/profile/types'
+import { selectTodaySession } from '@/domain/planning/today-session'
 import type { PersistedPlayer } from '@/domain/session/player'
 import {
   diffRecommendations,
@@ -44,6 +45,7 @@ import type {
 } from '@/domain/session/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
+import type { Goal } from '@/domain/shared/taxonomy'
 import { useStartSession } from '@/features/player/startSession'
 import { weekStartOf } from '@/features/onboarding/model'
 import { useProfile } from '@/hooks/useProfile'
@@ -119,6 +121,10 @@ export function TodayPage() {
   >(undefined)
   const [nowMs, setNowMs] = useState(0)
   const [editing, setEditing] = useState(false)
+  const [minutesOverride, setMinutesOverride] = useState<number | undefined>(
+    undefined,
+  )
+  const [focusGoal, setFocusGoal] = useState<Goal | undefined>(undefined)
   const [confirmingRecalc, setConfirmingRecalc] = useState(false)
   const [dataLoaded, setDataLoaded] = useState(repositories === undefined)
   const [changes, setChanges] = useState<RecommendationChange | undefined>(
@@ -256,12 +262,27 @@ export function TodayPage() {
     ? regionsForGoal(enrolledProgram.goal)
     : []
 
+  const recommendationProfile =
+    effectiveProfile && focusGoal
+      ? {
+          ...effectiveProfile,
+          goals: [
+            focusGoal,
+            ...effectiveProfile.goals.filter((goal) => goal !== focusGoal),
+          ],
+        }
+      : effectiveProfile
+  const recommendationCheckIn =
+    effectiveCheckIn && minutesOverride
+      ? { ...effectiveCheckIn, availableMinutes: minutesOverride }
+      : effectiveCheckIn
+
   const recommendation: Recommendation | undefined =
-    effectiveCheckIn && effectiveProfile && nowMs
+    recommendationCheckIn && recommendationProfile && nowMs
       ? generateRecommendation(
           {
-            checkIn: effectiveCheckIn,
-            profile: effectiveProfile,
+            checkIn: recommendationCheckIn,
+            profile: recommendationProfile,
             recentSessions: sessions,
             recentCheckIns: checkIns,
             restrictions,
@@ -271,6 +292,17 @@ export function TodayPage() {
           { exercises, routines },
         )
       : undefined
+
+  const todaySession = selectTodaySession({
+    hasActiveSession: Boolean(activeSession),
+    programRoutineId: programStep?.routineId,
+    programPaused: Boolean(enrollment?.pausedAt),
+    activities: activeActivities,
+    hasRecommendation: Boolean(recommendation?.primary),
+  })
+  const programIsPrimary = todaySession.kind === 'program'
+  const recommendationIsPrimary =
+    todaySession.kind === 'recommended' || todaySession.kind === 'rest'
 
   // Registra qué cambia respecto al cálculo anterior (se muestra bajo demanda).
   useEffect(() => {
@@ -470,7 +502,7 @@ export function TodayPage() {
           <Card.Content className="flex flex-wrap items-center gap-3">
             <Button
               size="sm"
-              variant="secondary"
+              variant={programIsPrimary ? 'primary' : 'secondary'}
               isDisabled={Boolean(enrollment?.pausedAt) || !programRoutine}
               onPress={() => startProgramRoutine(programStep.routineId)}
             >
@@ -493,13 +525,61 @@ export function TodayPage() {
               {t('today.recommendation.baseHint')}
             </p>
           ) : null}
+          <div className="flex flex-col gap-2 rounded-md border border-border p-3">
+            <p className="text-xs uppercase tracking-wide text-muted">
+              {t('today.adjust.title')}
+            </p>
+            <div className="flex flex-wrap gap-1">
+              {[5, 10, 15, 20].map((minutes) => (
+                <button
+                  key={minutes}
+                  type="button"
+                  aria-pressed={minutesOverride === minutes}
+                  onClick={() => setMinutesOverride(minutes)}
+                  className={[
+                    'rounded-full border px-2 py-0.5 text-xs',
+                    minutesOverride === minutes
+                      ? 'border-accent bg-accent-soft text-accent'
+                      : 'border-field-border text-muted',
+                  ].join(' ')}
+                >
+                  {t('today.adjust.minutes', { count: minutes })}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {(
+                ['general-mobility', 'recovery', 'end-range-strength'] as Goal[]
+              ).map((goal) => (
+                <button
+                  key={goal}
+                  type="button"
+                  aria-pressed={focusGoal === goal}
+                  onClick={() =>
+                    setFocusGoal((current) =>
+                      current === goal ? undefined : goal,
+                    )
+                  }
+                  className={[
+                    'rounded-full border px-2 py-0.5 text-xs',
+                    focusGoal === goal
+                      ? 'border-accent bg-accent-soft text-accent'
+                      : 'border-field-border text-muted',
+                  ].join(' ')}
+                >
+                  {t(`enums.goals.${goal}`)}
+                </button>
+              ))}
+            </div>
+          </div>
           <RecommendationView
             recommendation={recommendation}
             onStart={startSession}
-            checkIn={effectiveCheckIn}
+            checkIn={recommendationCheckIn}
             onAdjust={() => setEditing(true)}
             onRecalculate={() => setConfirmingRecalc(true)}
             changes={changes}
+            startVariant={recommendationIsPrimary ? 'primary' : 'secondary'}
           />
           {confirmingRecalc ? (
             <Card>

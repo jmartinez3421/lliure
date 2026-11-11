@@ -30,6 +30,8 @@ type RecommendationViewProps = {
   onRecalculate?: () => void
   /** Cambios respecto al cálculo anterior (se muestran bajo demanda). */
   changes?: RecommendationChange
+  /** Variante del CTA de inicio; permite una sola acción primaria en Hoy. */
+  startVariant?: 'primary' | 'secondary'
 }
 
 export function RecommendationView({
@@ -39,6 +41,7 @@ export function RecommendationView({
   onAdjust,
   onRecalculate,
   changes,
+  startVariant = 'primary',
 }: RecommendationViewProps) {
   const { t, i18n } = useTranslation()
   const track = useAnalytics()
@@ -193,7 +196,7 @@ export function RecommendationView({
 
             {onStart ? (
               <Button
-                variant="primary"
+                variant={startVariant}
                 className="mt-1"
                 onPress={() => onStart(primary)}
               >

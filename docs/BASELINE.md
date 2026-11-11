@@ -242,7 +242,7 @@ Accesibilidad, rendimiento y robustez (ADR 0034).
 Modelo de rutina v2, rutinas curadas en el motor, metadata/evidencia y ampliación del catálogo. Sin cambios de esquema Dexie.
 
 - **Versión:** app 1.1.0 · contenido **v1.5.0** · Dexie **v12**.
-- **Tests:** 55 ficheros / **339 tests**.
+- **Tests:** 56 ficheros / **344 tests**.
 - **Contenido:** 118 ejercicios / 45 rutinas / 11 evaluaciones / 8 programas.
 - **Cobertura de metadata:** `capacities`, `phases`, `complexity` e `impact` 118/118;
   `actions` puede quedar vacío en drills sin acción dominante; `alternatives` 118/118.
