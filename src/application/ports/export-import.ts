@@ -3,6 +3,7 @@ import type {
   BreathingSessionLog,
   CustomBreathingPreset,
 } from '@/domain/breathing/types'
+import type { CustomExercise } from '@/domain/exercise/custom'
 import type { ProgramEnrollment } from '@/domain/program/types'
 import type {
   AppSettings,
@@ -15,7 +16,7 @@ import type {
 } from '@/domain/profile/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 
-export const EXPORT_SCHEMA_VERSION = 2
+export const EXPORT_SCHEMA_VERSION = 3
 
 export type ExportData = {
   sessions: SessionLog[]
@@ -24,6 +25,7 @@ export type ExportData = {
   profiles: UserProfile[]
   weeklyPlans: WeeklyPlan[]
   customRoutines: CustomRoutine[]
+  customExercises: CustomExercise[]
   favorites: Favorite[]
   restrictions: Restriction[]
   settings: AppSettings[]

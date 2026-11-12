@@ -8,6 +8,7 @@ import {
   normalizeImportBundle,
   validateImportBundle,
 } from '@/application/services/export-import'
+import { buildCustomExercise } from '@/domain/exercise/custom'
 import type { SessionLog } from '@/domain/session/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
@@ -27,6 +28,7 @@ function emptyData(): ExportData {
     profiles: [],
     weeklyPlans: [],
     customRoutines: [],
+    customExercises: [],
     favorites: [],
     restrictions: [],
     settings: [],
@@ -54,6 +56,7 @@ describe('normalizeImportBundle', () => {
     expect(normalized.data.sessions).toHaveLength(1)
     expect(normalized.data.assessments).toEqual([])
     expect(normalized.data.settings).toEqual([])
+    expect(normalized.data.customExercises).toEqual([])
   })
 
   it('rejects a future schema version', () => {
@@ -128,6 +131,50 @@ describe('import migration', () => {
       } as unknown as ExportBundle),
     ).rejects.toThrow()
     expect(await repositories.sessions.list()).toHaveLength(1)
+  })
+
+  it('exports and re-imports custom exercises', async () => {
+    const db = new LliureDatabase(
+      `lliure-import-${Math.random().toString(36).slice(2)}`,
+    )
+    databases.push(db)
+    const repositories = createRepositories(db)
+    const custom = buildCustomExercise(
+      {
+        name: { es: 'Ejercicio propio' },
+        summary: { es: 'Resumen' },
+        instructions: { es: ['Paso'] },
+        cues: { es: [] },
+        commonMistakes: { es: [] },
+        stopSignals: { es: ['Detente si duele.'] },
+        regions: ['knee'],
+        methods: ['static'],
+        equipment: ['none'],
+        goals: [],
+        defaultPrescription: {
+          mode: 'duration',
+          sets: 2,
+          value: 30,
+          unit: 'seconds',
+          perSide: false,
+          restSeconds: 15,
+        },
+        unilateral: false,
+      },
+      {
+        id: 'custom-1',
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+      },
+    )
+
+    await repositories.exercises.saveCustom(custom)
+    const bundle = await repositories.exportImport.exportBundle()
+    expect(bundle.data.customExercises).toHaveLength(1)
+
+    await repositories.exercises.deleteCustom(custom.id)
+    await repositories.exportImport.importBundle(bundle)
+    expect(await repositories.exercises.listCustom()).toHaveLength(1)
   })
 
   it('merging twice does not duplicate entities', async () => {

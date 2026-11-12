@@ -24,7 +24,12 @@ import type { SessionLog } from '@/domain/session/types'
 import { SCHEMA_VERSION } from '@/infrastructure/persistence/dexie/db'
 
 type Category =
-  'sessions' | 'checkIns' | 'assessments' | 'breathing' | 'favorites'
+  | 'sessions'
+  | 'checkIns'
+  | 'assessments'
+  | 'breathing'
+  | 'favorites'
+  | 'customExercises'
 
 const CATEGORIES: Category[] = [
   'sessions',
@@ -32,6 +37,7 @@ const CATEGORIES: Category[] = [
   'assessments',
   'breathing',
   'favorites',
+  'customExercises',
 ]
 
 function download(name: string, content: string, type: string): void {
@@ -177,6 +183,9 @@ export function DataPage() {
     if (category === 'assessments') await repositories.assessments.clear()
     if (category === 'breathing') await repositories.breathing.clearSessions()
     if (category === 'favorites') await repositories.favorites.clear()
+    if (category === 'customExercises') {
+      await repositories.exercises.clearCustom()
+    }
     setMessage(t('data.deleted'))
   }
 

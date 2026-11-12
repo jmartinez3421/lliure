@@ -42,6 +42,7 @@ export function createExportImportService(
     profiles: await db.profiles.toArray(),
     weeklyPlans: await db.weeklyPlans.toArray(),
     customRoutines: await db.customRoutines.toArray(),
+    customExercises: await db.customExercises.toArray(),
     favorites: await db.favorites.toArray(),
     restrictions: await db.restrictions.toArray(),
     settings: (await db.settings.toArray()).map(toAppSettings),
@@ -72,6 +73,7 @@ export function createExportImportService(
         db.profiles,
         db.weeklyPlans,
         db.customRoutines,
+        db.customExercises,
         db.favorites,
         db.restrictions,
         db.settings,
@@ -90,6 +92,7 @@ export function createExportImportService(
           db.profiles.clear(),
           db.weeklyPlans.clear(),
           db.customRoutines.clear(),
+          db.customExercises.clear(),
           db.favorites.clear(),
           db.restrictions.clear(),
           db.settings.clear(),
@@ -130,6 +133,7 @@ export function createExportImportService(
           db.profiles,
           db.weeklyPlans,
           db.customRoutines,
+          db.customExercises,
           db.favorites,
           db.restrictions,
           db.settings,
@@ -149,6 +153,7 @@ export function createExportImportService(
               db.profiles.clear(),
               db.weeklyPlans.clear(),
               db.customRoutines.clear(),
+              db.customExercises.clear(),
               db.favorites.clear(),
               db.restrictions.clear(),
               db.settings.clear(),
@@ -165,6 +170,7 @@ export function createExportImportService(
           await db.profiles.bulkPut(normalized.data.profiles)
           await db.weeklyPlans.bulkPut(normalized.data.weeklyPlans)
           await db.customRoutines.bulkPut(normalized.data.customRoutines)
+          await db.customExercises.bulkPut(normalized.data.customExercises)
           await db.favorites.bulkPut(normalized.data.favorites)
           await db.restrictions.bulkPut(normalized.data.restrictions)
           await db.breathingPresets.bulkPut(normalized.data.breathingPresets)
