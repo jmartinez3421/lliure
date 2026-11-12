@@ -40,6 +40,10 @@
   --breath-inhale: #65dec8;
   --breath-hold: #b9adfa;
   --breath-exhale: #8fb8f0;
+
+  /* Navegación: el ítem activo es tinta, no color de marca. */
+  --nav-active: #050a0b;
+  --nav-active-foreground: #ffffff;
 }
 
 /* Tema claro de Lliure. Mismos tokens semánticos, contraste AA verificado por
@@ -78,6 +82,10 @@
   --breath-inhale: #0d5f51;
   --breath-hold: #5b4fb0;
   --breath-exhale: #2f6fd0;
+
+  /* Navegación: el ítem activo es tinta, no color de marca. */
+  --nav-active: #0d1416;
+  --nav-active-foreground: #ffffff;
 }
 
 @theme inline {
@@ -85,6 +93,8 @@
   --color-danger: var(--danger);
   --color-warning: var(--warning);
   --color-success: var(--success);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-foreground: var(--nav-active-foreground);
 }
 
 body {
