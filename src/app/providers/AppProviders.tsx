@@ -5,6 +5,7 @@ import i18n from '@/app/i18n'
 import type { Repositories } from '@/infrastructure/persistence'
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary'
 import { AnalyticsProvider } from './AnalyticsProvider'
+import { ExerciseCatalogProvider } from './ExerciseCatalogProvider'
 import { NativeShell } from './NativeShell'
 import { PersistenceProvider } from './PersistenceProvider'
 import { useRepositoriesOrNull } from './persistence'
@@ -57,15 +58,17 @@ export function AppProviders({ children, repositories }: AppProvidersProps) {
     <ErrorBoundary>
       <I18nextProvider i18n={i18n}>
         <PersistenceProvider repositories={repositories}>
-          <AnalyticsProvider>
-            <ThemeProvider>
-              <MotionShell>
-                <LanguageSync />
-                <NativeShell />
-                {children}
-              </MotionShell>
-            </ThemeProvider>
-          </AnalyticsProvider>
+          <ExerciseCatalogProvider>
+            <AnalyticsProvider>
+              <ThemeProvider>
+                <MotionShell>
+                  <LanguageSync />
+                  <NativeShell />
+                  {children}
+                </MotionShell>
+              </ThemeProvider>
+            </AnalyticsProvider>
+          </ExerciseCatalogProvider>
         </PersistenceProvider>
       </I18nextProvider>
     </ErrorBoundary>
