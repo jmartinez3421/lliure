@@ -285,7 +285,7 @@ export function buildProfile(
 
 export function buildSettings(draft: OnboardingDraft): AppSettings {
   return {
-    theme: 'dark',
+    theme: 'system',
     locale: draft.locale,
     haptics: true,
     sound: true,

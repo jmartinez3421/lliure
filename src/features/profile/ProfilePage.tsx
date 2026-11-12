@@ -23,7 +23,7 @@ import { RemindersSection } from './RemindersSection'
 import { RestrictionsSection } from './RestrictionsSection'
 
 const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'dark',
+  theme: 'system',
   locale: 'es',
   haptics: true,
   sound: true,
