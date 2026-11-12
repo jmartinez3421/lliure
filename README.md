@@ -17,7 +17,7 @@ y **5 programas de varias semanas**, en español, catalán e inglés; y un catá
 por datos de **~36 deportes**. Persistencia Dexie **v12** con export/import y gestión en
 `/data`.
 
-## Estado — 1.2.0 (multideporte, sistema visual v2)
+## Estado — 1.2.1 (multideporte, sistema visual v2)
 
 ### MVP (Fases 0–13)
 
@@ -99,7 +99,7 @@ Roadmap documentado en [`docs/BASELINE.md`](docs/BASELINE.md) y en los ADR (`doc
   fatiga modera desde el nivel 4; las zonas con dolor excluyen ese día los ejercicios
   balísticos/de impacto sin dejar de trabajarlas de forma suave.
 
-### Sin publicar (camino a 1.2.0)
+### Novedades de 1.2.0
 
 - **Instrucciones a un toque**: en los resúmenes de rutina (Hoy y detalle) cada ejercicio
   abre un diálogo con instrucciones, errores frecuentes y señales de parada.

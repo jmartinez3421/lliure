@@ -2,7 +2,21 @@
 
 Todas las versiones relevantes de Lliure.
 
-## No publicado (camino a 1.2.0)
+## 1.2.1 — 2026-11-12
+
+- **Acabado de controles y superficies**: buscador de 44 px con padding interior
+  equilibrado (el icono ya no suma su propio margen), `Select` con flecha triangular
+  rellena de esquinas redondeadas y el mismo margen interior que el texto.
+- **Filtros como hoja inferior**: el drawer de la biblioteca se abre desde abajo (asa,
+  esquinas superiores redondeadas, pie fijo con safe-area) en lugar de quedar anclado a
+  la izquierda.
+- **Pestañas coherentes**: las de Progreso pasan a pastilla completa, como las de
+  Rutinas, y las de Rutinas quedan más compactas.
+- **Onboarding plano y redondeado**: las tarjetas usan `bg-surface` sin borde, el
+  buscador de deportes reutiliza `SearchField` y los controles (días, descansos,
+  frecuencia, radios e inputs) dejan el borde por fondos suaves.
+
+## 1.2.0 — 2026-11-12
 
 - **Instrucciones a un toque**: en los resúmenes de rutina (**Hoy** y detalle de rutina) cada
   ejercicio es **pulsable** y abre un **diálogo** con sus instrucciones, claves, errores
