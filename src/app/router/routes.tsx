@@ -47,6 +47,10 @@ const loadExerciseDetail = () =>
   import('@/features/exercises/ExerciseDetailPage').then((m) => ({
     default: m.ExerciseDetailPage,
   }))
+const loadCustomExerciseEditor = () =>
+  import('@/features/exercises/CustomExerciseForm').then((m) => ({
+    default: m.CustomExerciseEditorPage,
+  }))
 const loadBreathing = () =>
   import('@/features/breathing/BreathingPage').then((m) => ({
     default: m.BreathingPage,
@@ -92,6 +96,11 @@ export const routes: RouteObject[] = [
       { path: 'routines/:id', element: page(loadRoutineDetail) },
       { path: 'routines/:id/edit', element: page(loadRoutineBuilder) },
       { path: 'exercises', element: page(loadExercises) },
+      { path: 'exercises/new', element: page(loadCustomExerciseEditor) },
+      {
+        path: 'exercises/:slug/edit',
+        element: page(loadCustomExerciseEditor),
+      },
       { path: 'exercises/:slug', element: page(loadExerciseDetail) },
       { path: 'breathe', element: page(loadBreathing) },
       { path: 'progress', element: page(loadProgress) },
