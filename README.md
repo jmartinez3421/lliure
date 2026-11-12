@@ -17,7 +17,7 @@ y **5 programas de varias semanas**, en español, catalán e inglés; y un catá
 por datos de **~36 deportes**. Persistencia Dexie **v12** con export/import y gestión en
 `/data`.
 
-## Estado — 1.1.0 (multideporte), camino a 1.2.0
+## Estado — 1.2.0 (multideporte, sistema visual v2)
 
 ### MVP (Fases 0–13)
 
