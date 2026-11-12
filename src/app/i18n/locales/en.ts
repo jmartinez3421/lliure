@@ -740,6 +740,7 @@ export const en = {
   },
   exercises: {
     search: 'Search exercise',
+    searchClear: 'Clear search',
     results: '{{count}} exercises',
     empty: 'No exercises match these filters.',
     filters: {

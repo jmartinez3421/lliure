@@ -747,6 +747,7 @@ export const ca: Translations = {
   },
   exercises: {
     search: 'Cercar exercici',
+    searchClear: 'Esborra la cerca',
     results: '{{count}} exercicis',
     empty: 'Cap exercici coincideix amb els filtres.',
     filters: {

@@ -747,6 +747,7 @@ export const es: Translations = {
   },
   exercises: {
     search: 'Buscar ejercicio',
+    searchClear: 'Borrar búsqueda',
     results: '{{count}} ejercicios',
     empty: 'Ningún ejercicio coincide con los filtros.',
     filters: {
