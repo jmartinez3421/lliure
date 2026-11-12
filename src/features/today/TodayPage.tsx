@@ -54,6 +54,7 @@ import { nowEpochMs } from '@/lib/time'
 import { CheckInForm } from './CheckInForm'
 import { CheckInSummary } from './CheckInSummary'
 import { RecommendationView } from './RecommendationView'
+import { YourRoutines } from './YourRoutines'
 
 const WEEKDAY_BY_INDEX: Weekday[] = [
   'sun',
@@ -500,6 +501,8 @@ export function TodayPage() {
           {t('today.quick.progress')}
         </Link>
       </div>
+
+      <YourRoutines />
 
       {enrolledProgram && programState && programStep ? (
         <Card>
