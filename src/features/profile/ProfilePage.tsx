@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -388,11 +389,11 @@ export function ProfilePage() {
   const { profile, loaded } = useProfile()
 
   return (
-    <section className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-2xl font-semibold">{t('pages.profile.title')}</h1>
-        <p className="text-sm text-muted">{t('pages.profile.subtitle')}</p>
-      </div>
+    <section className="flex flex-col gap-6">
+      <ScreenHeader
+        title={t('pages.profile.title')}
+        description={t('pages.profile.subtitle')}
+      />
 
       {!loaded ? (
         <PageSkeleton />
