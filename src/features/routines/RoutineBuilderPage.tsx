@@ -7,8 +7,10 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { exercises, exercisesById, routines } from '@/content'
+import { routines } from '@/content'
+import { CustomExerciseDialog } from '@/features/exercises/CustomExerciseDialog'
 import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
@@ -69,6 +71,7 @@ export function RoutineBuilderPage() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const repositories = useRepositoriesOrNull()
+  const { exercises, byId } = useExerciseCatalog()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const fromId = searchParams.get('from')
@@ -103,6 +106,7 @@ export function RoutineBuilderPage() {
   const needsLoad = Boolean(editing && repositories && id)
   const [loaded, setLoaded] = useState(!needsLoad)
   const [error, setError] = useState<string | undefined>(undefined)
+  const [creating, setCreating] = useState(false)
 
   useEffect(() => {
     if (!needsLoad || !repositories || !id) return
@@ -158,7 +162,7 @@ export function RoutineBuilderPage() {
         )
       })
       .slice(0, 8)
-  }, [query, locale, filterRegion, filterEquipment, filterMethod])
+  }, [exercises, query, locale, filterRegion, filterEquipment, filterMethod])
 
   const filtering =
     Boolean(query.trim()) ||
@@ -167,12 +171,12 @@ export function RoutineBuilderPage() {
     filterMethod !== 'all'
 
   function exerciseName(exerciseId: string): string {
-    const exercise = exercisesById.get(exerciseId)
+    const exercise = byId.get(exerciseId)
     return exercise ? localize(exercise.name, locale) : exerciseId
   }
 
   function addExercise(exerciseId: string) {
-    const exercise = exercisesById.get(exerciseId)
+    const exercise = byId.get(exerciseId)
     if (!exercise) return
     setItems((current) => [
       ...current,
@@ -266,6 +270,9 @@ export function RoutineBuilderPage() {
           onChange={(event) => setQuery(event.target.value)}
           className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
         />
+        <Button variant="secondary" size="sm" onPress={() => setCreating(true)}>
+          {t('customExercises.createFromBuilder')}
+        </Button>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Select
             aria-label={t('exercises.filters.region')}
@@ -514,6 +521,21 @@ export function RoutineBuilderPage() {
           {t('builder.cancel')}
         </Button>
       </div>
+
+      <CustomExerciseDialog
+        isOpen={creating}
+        onClose={() => setCreating(false)}
+        onCreated={(exercise) => {
+          setItems((current) => [
+            ...current,
+            {
+              kind: 'exercise',
+              exerciseId: exercise.id,
+              prescription: exercise.defaultPrescription,
+            },
+          ])
+        }}
+      />
     </section>
   )
 }
