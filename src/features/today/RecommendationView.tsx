@@ -88,11 +88,29 @@ export function RecommendationView({
         </Card.Description>
       </Card.Header>
       <Card.Content className="flex flex-col gap-4">
-        {contextChips.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
+        {contextChips.length > 0 || onShortSession || onAdjust ? (
+          <div className="flex flex-wrap items-center gap-1.5">
             {contextChips.map((chip) => (
               <Tag key={chip.key}>{chip.label}</Tag>
             ))}
+            {onShortSession ? (
+              <button
+                type="button"
+                onClick={onShortSession}
+                className="inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-[11.5px] font-medium text-accent"
+              >
+                {t('today.session.short')}
+              </button>
+            ) : null}
+            {onAdjust ? (
+              <button
+                type="button"
+                onClick={onAdjust}
+                className="inline-flex h-6 items-center rounded-full bg-surface-secondary px-2.5 text-[11.5px] font-medium text-muted"
+              >
+                {t('recommendation.adjust')}
+              </button>
+            ) : null}
           </div>
         ) : null}
 
@@ -119,20 +137,6 @@ export function RecommendationView({
               className={textAction}
             >
               {t('today.session.other')}
-            </button>
-          ) : null}
-          {onAdjust ? (
-            <button type="button" onClick={onAdjust} className={textAction}>
-              {t('recommendation.adjust')}
-            </button>
-          ) : null}
-          {onShortSession ? (
-            <button
-              type="button"
-              onClick={onShortSession}
-              className={textAction}
-            >
-              {t('today.session.short')}
             </button>
           ) : null}
         </div>

@@ -85,6 +85,18 @@ describe('exercise filters', () => {
     ).toHaveLength(0)
   })
 
+  it('summarizes every active filter exactly once', () => {
+    const filters = {
+      ...EMPTY_FILTERS,
+      region: 'knee' as const,
+      sport: exercises[0]!.sports[0]!,
+      favoritesOnly: true,
+    }
+    expect(filterSummary(filters, label)).toHaveLength(
+      activeFilterCount(filters),
+    )
+  })
+
   it('summarizes the active filters with their labels', () => {
     expect(
       filterSummary(

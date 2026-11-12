@@ -206,6 +206,7 @@ export const en = {
       routines: '{{count}} routine(s) planned',
     },
     program: {
+      paused: 'Paused',
       manage: 'View program',
     },
     quick: {

@@ -12,6 +12,7 @@ import type {
 } from '@/domain/shared/taxonomy'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
+import { sportCatalog, sportNameKey } from '@/domain/sports'
 
 export type Impact = 'none' | 'low' | 'moderate' | 'high'
 export type AnyFilter<T extends string> = 'all' | T
@@ -169,6 +170,7 @@ export function filterSummary(
 
   if (filters.region !== 'all') push(`enums.regions.${filters.region}`)
   if (filters.method !== 'all') push(`enums.methods.${filters.method}`)
+  if (filters.sport !== 'all') push(sportNameKey(sportCatalog, filters.sport))
   if (filters.equipment !== 'all') push(`enums.equipment.${filters.equipment}`)
   if (filters.capacity !== 'all') push(`enums.capacities.${filters.capacity}`)
   if (filters.action !== 'all') push(`enums.actions.${filters.action}`)

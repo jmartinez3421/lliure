@@ -208,6 +208,7 @@ export const ca: Translations = {
       routines: '{{count}} rutina(es) prevista(es)',
     },
     program: {
+      paused: 'En pausa',
       manage: 'Veure programa',
     },
     quick: {

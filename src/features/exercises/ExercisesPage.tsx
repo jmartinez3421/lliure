@@ -177,7 +177,7 @@ export function ExercisesPage() {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="flex h-10 shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-4 text-[13.5px] font-medium"
+          className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-4 text-[13.5px] font-medium"
         >
           <FiltersIcon />
           {t('exercises.filters.open')}

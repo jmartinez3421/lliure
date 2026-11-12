@@ -441,6 +441,14 @@ export function TodayPage() {
         )}
       </header>
 
+      {recommendation &&
+      (recommendation.status !== 'ready' || recommendation.safetyMessageKey) ? (
+        <SafetyBanner
+          status={recommendation.status}
+          messageKey={recommendation.safetyMessageKey}
+        />
+      ) : null}
+
       {programIsPrimary && programRoutine && enrolledProgram && programState ? (
         <Card>
           <Card.Header>
@@ -489,14 +497,6 @@ export function TodayPage() {
         </Card>
       ) : recommendation ? (
         <div className="flex flex-col gap-3">
-          {recommendation.status !== 'ready' ||
-          recommendation.safetyMessageKey ? (
-            <SafetyBanner
-              status={recommendation.status}
-              messageKey={recommendation.safetyMessageKey}
-            />
-          ) : null}
-
           {!todayCheckIn ? (
             <p className="text-xs text-muted">
               {t('today.recommendation.baseHint')}
@@ -529,7 +529,7 @@ export function TodayPage() {
                     aria-pressed={minutesOverride === minutes}
                     onClick={() => setMinutesOverride(minutes)}
                     className={[
-                      'h-8 rounded-full border px-3 text-xs',
+                      'min-h-11 rounded-full border px-3 text-xs',
                       minutesOverride === minutes
                         ? 'border-accent bg-accent-soft font-semibold text-accent'
                         : 'border-border text-muted',
@@ -557,7 +557,7 @@ export function TodayPage() {
                       )
                     }
                     className={[
-                      'h-8 rounded-full border px-3 text-xs',
+                      'min-h-11 rounded-full border px-3 text-xs',
                       focusGoal === goal
                         ? 'border-accent bg-accent-soft font-semibold text-accent'
                         : 'border-border text-muted',
@@ -618,6 +618,15 @@ export function TodayPage() {
         />
       ) : null}
 
+      <CheckInButton
+        checkIn={todayCheckIn}
+        history={checkIns}
+        availableMinutesDefault={profile.preferredSessionMinutes}
+        onSubmit={(checkIn) => {
+          void handleSubmit(checkIn)
+        }}
+      />
+
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
           <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
@@ -643,19 +652,25 @@ export function TodayPage() {
 
       <YourRoutines />
 
+      {enrolledProgram && programState && !programIsPrimary ? (
+        <ListRow
+          to="/programs"
+          title={localize(enrolledProgram.title, locale)}
+          meta={`${t('programs.week', {
+            current: programState.week,
+            total: enrolledProgram.durationWeeks,
+          })} · ${
+            enrollment?.pausedAt
+              ? t('today.program.paused')
+              : t(programState.block?.focusKey ?? 'programs.focus.maintenance')
+          }`}
+        />
+      ) : null}
+
       <ListRow
         onPress={() => void navigate('/breathe')}
         title={t('today.quick.breathe')}
         meta={t('pages.breathing.subtitle')}
-      />
-
-      <CheckInButton
-        checkIn={todayCheckIn}
-        history={checkIns}
-        availableMinutesDefault={profile.preferredSessionMinutes}
-        onSubmit={(checkIn) => {
-          void handleSubmit(checkIn)
-        }}
       />
     </section>
   )

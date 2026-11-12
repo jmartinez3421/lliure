@@ -61,7 +61,7 @@ function FilterChip({ label, selected, onToggle }: ChipProps) {
       aria-pressed={selected}
       onClick={onToggle}
       className={[
-        'inline-flex h-8 items-center rounded-full border px-3 text-[12.5px] transition-colors',
+        'inline-flex min-h-11 items-center rounded-full border px-3 text-[12.5px] transition-colors',
         selected
           ? 'border-accent bg-accent font-semibold text-accent-foreground'
           : 'border-border text-muted',
@@ -79,12 +79,12 @@ type GroupProps = {
 
 function Group({ label, children }: GroupProps) {
   return (
-    <section className="border-b border-border py-3.5 last:border-b-0">
-      <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+    <fieldset className="border-b border-border py-3.5 last:border-b-0">
+      <legend className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
         {label}
-      </p>
+      </legend>
       <div className="flex flex-wrap gap-2">{children}</div>
-    </section>
+    </fieldset>
   )
 }
 
@@ -152,7 +152,7 @@ export function FilterDrawer({
               </Drawer.Heading>
               <Drawer.CloseTrigger
                 aria-label={t('exercises.dialog.close')}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-surface-secondary text-muted"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-secondary text-muted"
               />
             </Drawer.Header>
 

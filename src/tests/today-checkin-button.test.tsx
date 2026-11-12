@@ -76,6 +76,17 @@ describe('check-in button', () => {
     expect(await repositories.checkIns.list()).toHaveLength(0)
   })
 
+  it('sits right after the session card, before the week summary', async () => {
+    await renderToday()
+    const checkIn = await screen.findByRole('button', {
+      name: '¿Cómo te encuentras hoy?',
+    })
+    const week = screen.getByText('Semana')
+    expect(
+      checkIn.compareDocumentPosition(week) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
   it('switches to the done state after submitting', async () => {
     await renderToday()
     await userEvent.click(

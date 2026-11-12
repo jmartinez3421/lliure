@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto'
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -57,4 +58,16 @@ describe('accessibility', () => {
       expect(results.violations).toEqual([])
     })
   }
+
+  it('has no axe violations with the filter drawer open', async () => {
+    const container = await renderAt('/exercises')
+    await screen.findByRole('heading', { level: 1 })
+    await userEvent.click(screen.getByRole('button', { name: /Filtros/ }))
+    await screen.findByRole('dialog')
+
+    const results = await axe(container, {
+      rules: { 'color-contrast': { enabled: false } },
+    })
+    expect(results.violations).toEqual([])
+  })
 })

@@ -53,13 +53,13 @@ export function BottomNav() {
                   reduceMotion ? (
                     <span
                       aria-hidden
-                      className="absolute inset-0 rounded-full bg-nav-active"
+                      className="absolute top-1/2 left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nav-active"
                     />
                   ) : (
                     <motion.span
                       layoutId="nav-active"
                       aria-hidden
-                      className="absolute inset-0 rounded-full bg-nav-active"
+                      className="absolute top-1/2 left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nav-active"
                       transition={{
                         type: 'spring',
                         stiffness: 420,

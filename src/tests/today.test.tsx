@@ -268,4 +268,38 @@ describe('today program access', () => {
       screen.getByRole('link', { name: 'Ver programa' }),
     ).toBeInTheDocument()
   })
+
+  it('keeps a paused program visible on Hoy', async () => {
+    await renderToday({
+      id: 'enroll-1',
+      programId: 'program-ankle-squat',
+      programVersion: 1,
+      startedAt: '2026-01-01T00:00:00.000Z',
+      pausedAt: '2026-01-02T00:00:00.000Z',
+      days: [],
+    })
+
+    const link = await screen.findByRole('link', {
+      name: 'Tobillo y sentadilla',
+    })
+    expect(link).toHaveAttribute('href', '/programs')
+    expect(screen.getByText(/En pausa/)).toBeInTheDocument()
+  })
+
+  it('keeps the safety banner visible when a program is active', async () => {
+    await renderToday({
+      id: 'enroll-1',
+      programId: 'program-ankle-squat',
+      programVersion: 1,
+      startedAt: '2026-01-01T00:00:00.000Z',
+      days: [],
+    })
+    await screen.findByRole('button', { name: 'Hacer la sesión' })
+
+    await submitCheckIn({ redFlag: true })
+
+    expect(
+      await screen.findByText('Detente y busca valoración'),
+    ).toBeInTheDocument()
+  })
 })

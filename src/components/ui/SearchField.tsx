@@ -37,7 +37,7 @@ export function SearchField({
         />
         <HeroSearchField.ClearButton
           aria-label={t('exercises.searchClear')}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-muted"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-muted"
         />
       </HeroSearchField.Group>
     </HeroSearchField>
