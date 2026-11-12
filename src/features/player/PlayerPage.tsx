@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { pageVariants } from '@/components/motion/variants'
-import { exercisesById } from '@/content'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import type { RoutineItem } from '@/domain/routine/types'
 import type { PlayerPlan } from '@/domain/session/player'
 import type { SkippedReason } from '@/domain/session/types'
@@ -29,6 +29,7 @@ export function PlayerPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const player = usePlayer()
+  const { byId } = useExerciseCatalog()
   const startedRef = useRef(false)
   const [confirmingAbandon, setConfirmingAbandon] = useState(false)
   const [skipPrompt, setSkipPrompt] = useState(false)
@@ -39,7 +40,9 @@ export function PlayerPage() {
     startedRef.current = true
     const plan = (location.state as { plan?: PlayerPlan } | null)?.plan
     if (plan) {
-      player.start(plan)
+      if (plan.items.some((item) => item.kind === 'exercise')) {
+        player.start(plan)
+      }
     } else {
       void player.restore()
     }
@@ -48,7 +51,7 @@ export function PlayerPage() {
   const { state, currentItem, currentStep } = player
   const currentExercise =
     currentItem && currentItem.kind === 'exercise'
-      ? exercisesById.get(currentItem.exerciseId)
+      ? byId.get(currentItem.exerciseId)
       : undefined
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const instructions = currentExercise
@@ -114,8 +117,10 @@ export function PlayerPage() {
   function itemName(item: RoutineItem | undefined): string {
     if (!item) return ''
     if (item.kind === 'label') return localize(item.label, locale)
-    const exercise = exercisesById.get(item.exerciseId)
-    return exercise ? localize(exercise.name, locale) : item.exerciseId
+    const exercise = byId.get(item.exerciseId)
+    return exercise
+      ? localize(exercise.name, locale)
+      : t('customExercises.unavailable')
   }
 
   return (

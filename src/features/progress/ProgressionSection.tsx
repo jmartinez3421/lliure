@@ -1,7 +1,7 @@
 import { Card } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 import { SectionTitle } from '@/components/ui/SectionTitle'
-import { exercisesById } from '@/content'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import {
   progressionChecklist,
   sessionCompliance,
@@ -73,7 +73,8 @@ function SuggestionCard({
 }) {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
-  const exercise = exercisesById.get(candidate.exerciseId)
+  const { byId } = useExerciseCatalog()
+  const exercise = byId.get(candidate.exerciseId)
   const planned = candidate.log.plannedItems.find(
     (item) => item.exerciseId === candidate.exerciseId,
   )
@@ -135,8 +136,9 @@ function SuggestionCard({
 
 export function ProgressionSection({ sessions }: { sessions: SessionLog[] }) {
   const { t } = useTranslation()
+  const { byId } = useExerciseCatalog()
   const candidates = mostRecentExerciseLogs(sessions)
-  const candidate = candidates[0]
+  const candidate = candidates.find((entry) => byId.has(entry.exerciseId))
 
   if (!candidate) {
     return (

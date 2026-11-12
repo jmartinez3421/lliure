@@ -6,8 +6,9 @@ import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructions
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { exercisesById, routines } from '@/content'
+import { routines } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
@@ -27,6 +28,7 @@ export function RoutineDetailPage() {
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const navigate = useNavigate()
   const repositories = useRepositoriesOrNull()
+  const { byId } = useExerciseCatalog()
   const startSession = useStartSession()
   const { isFavorite, toggle } = useFavorites()
 
@@ -166,7 +168,7 @@ export function RoutineDetailPage() {
         <Card.Content className="flex flex-col gap-4">
           {groupRoutineByPhase(
             items,
-            exercisesById,
+            byId,
             custom?.kind ?? template?.kind ?? 'focus',
           ).map((group, groupIndex) => (
             <section key={`${groupIndex}-${group.phase}`}>
@@ -195,7 +197,7 @@ export function RoutineDetailPage() {
                       </li>
                     )
                   }
-                  const exercise = exercisesById.get(item.exerciseId)
+                  const exercise = byId.get(item.exerciseId)
                   const name = exercise
                     ? localize(exercise.name, locale)
                     : item.exerciseId
@@ -268,8 +270,20 @@ export function RoutineDetailPage() {
           />
           <span>{t('routines.usePrescribedRest')}</span>
         </label>
+        {items.every((item) => item.kind !== 'exercise') ? (
+          <p className="text-sm text-muted">
+            {t('customExercises.emptyRoutine')}{' '}
+            <Link
+              to={`/routines/${routineId}/edit`}
+              className="text-accent underline-offset-2 hover:underline"
+            >
+              {t('routines.edit')}
+            </Link>
+          </p>
+        ) : null}
         <Button
           variant="primary"
+          isDisabled={items.every((item) => item.kind !== 'exercise')}
           onPress={() =>
             startSession({
               templateId: template?.id,

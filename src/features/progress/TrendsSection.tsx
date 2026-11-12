@@ -2,7 +2,7 @@ import { Card } from '@heroui/react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { SectionTitle } from '@/components/ui/SectionTitle'
-import { exercises } from '@/content'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import {
   minutesByMethod,
   minutesByRegion,
@@ -69,15 +69,16 @@ export function TrendsSection({
   nowMs,
 }: TrendsSectionProps) {
   const { t } = useTranslation()
+  const { exercises } = useExerciseCatalog()
   const [tab, setTab] = useState<TrendsTab>('checkIn')
 
   const regionMinutes: RegionMinutes[] = useMemo(
     () => minutesByRegion(sessions, exercises),
-    [sessions],
+    [sessions, exercises],
   )
   const methodMinutes: MethodMinutes[] = useMemo(
     () => minutesByMethod(sessions, exercises),
-    [sessions],
+    [sessions, exercises],
   )
 
   const regionItems = regionMinutes.map((item) => ({

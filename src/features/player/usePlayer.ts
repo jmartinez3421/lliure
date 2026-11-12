@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { exercisesById } from '@/content'
 import type { AppSettings } from '@/domain/profile/types'
 import { sessionMinutes } from '@/domain/progress/metrics'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
@@ -70,6 +70,7 @@ export type PlayerController = {
 
 export function usePlayer(): PlayerController {
   const repositories = useRepositoriesOrNull()
+  const { byId } = useExerciseCatalog()
   const track = useAnalytics()
   const [plan, setPlan] = useState<PlayerPlan | undefined>(undefined)
   const [state, setState] = useState<PlayerState>({ status: 'idle' })
@@ -332,10 +333,10 @@ export function usePlayer(): PlayerController {
     if (!step) return
     const item = currentPlan.items[step.itemIndex]
     if (!item || item.kind !== 'exercise') return
-    const exercise = exercisesById.get(item.exerciseId)
+    const exercise = byId.get(item.exerciseId)
     const regressionId = exercise?.regressions[0]
     if (!regressionId) return
-    const regression = exercisesById.get(regressionId)
+    const regression = byId.get(regressionId)
     if (!regression) return
 
     const items = currentPlan.items.slice()
@@ -381,7 +382,7 @@ export function usePlayer(): PlayerController {
       records,
     })
     track({ name: 'exercise_substituted' })
-  }, [clock, track])
+  }, [byId, clock, track])
 
   const savePostRatings = useCallback(
     async (ratings: PostRatings) => {
@@ -403,7 +404,7 @@ export function usePlayer(): PlayerController {
     plan && currentStep ? plan.items[currentStep.itemIndex] : undefined
   const currentExercise =
     currentItem && currentItem.kind === 'exercise'
-      ? exercisesById.get(currentItem.exerciseId)
+      ? byId.get(currentItem.exerciseId)
       : undefined
 
   return {
