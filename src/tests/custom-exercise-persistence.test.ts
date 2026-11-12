@@ -2,7 +2,10 @@ import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it } from 'vitest'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { buildCustomExercise } from '@/domain/exercise/custom'
-import type { CustomExercise, CustomExerciseDraft } from '@/domain/exercise/custom'
+import type {
+  CustomExercise,
+  CustomExerciseDraft,
+} from '@/domain/exercise/custom'
 import type { SessionLog } from '@/domain/session/types'
 import { exercises } from '@/content'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
@@ -59,7 +62,9 @@ const contentExercise = exercises[0]!
 const sessionWith = (customId: string): SessionLog => ({
   id: 'session-1',
   startedAt: '2026-01-02T00:00:00.000Z',
-  plannedItems: [{ exerciseId: customId, prescription: draft().defaultPrescription }],
+  plannedItems: [
+    { exerciseId: customId, prescription: draft().defaultPrescription },
+  ],
   completedItems: [
     {
       exerciseId: customId,
@@ -92,15 +97,17 @@ describe('custom exercise persistence', () => {
 
     expect(await repositories.exercises.listCustom()).toHaveLength(1)
     expect(await repositories.exercises.list()).toHaveLength(118)
-    expect((await repositories.exercises.getCustomById('custom-1'))?.name.es).toBe(
-      'Ejercicio propio',
-    )
+    expect(
+      (await repositories.exercises.getCustomById('custom-1'))?.name.es,
+    ).toBe('Ejercicio propio')
   })
 
   it('updates an existing custom exercise', async () => {
     const { repositories } = makeRepositories()
     await repositories.exercises.saveCustom(customExercise('custom-1'))
-    await repositories.exercises.saveCustom(customExercise('custom-1', 'Editado'))
+    await repositories.exercises.saveCustom(
+      customExercise('custom-1', 'Editado'),
+    )
     const list = await repositories.exercises.listCustom()
     expect(list).toHaveLength(1)
     expect(list[0]?.name.es).toBe('Editado')
@@ -140,9 +147,7 @@ describe('custom exercise persistence', () => {
     const second = customExercise('custom-2')
     await repositories.exercises.saveCustom(first)
     await repositories.exercises.saveCustom(second)
-    await repositories.routines.saveCustom(
-      routineWith([first.id, second.id]),
-    )
+    await repositories.routines.saveCustom(routineWith([first.id, second.id]))
     await repositories.favorites.add({
       id: 'fav-1',
       refType: 'exercise',
@@ -160,8 +165,8 @@ describe('custom exercise persistence', () => {
 
     expect(await repositories.exercises.listCustom()).toEqual([])
     expect((await repositories.routines.listCustom())[0]?.items).toEqual([])
-    expect((await repositories.favorites.list()).map((item) => item.id)).toEqual([
-      'fav-2',
-    ])
+    expect(
+      (await repositories.favorites.list()).map((item) => item.id),
+    ).toEqual(['fav-2'])
   })
 })

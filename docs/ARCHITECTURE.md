@@ -48,9 +48,10 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
   activa restaurable, tras el puerto `ActiveSessionStore` (ADR 0013).
 - Esquema **v5** (`005_breathing`) añade respiración (ADR 0022), **v6**
   (`006_session_integrity`) marca los logs previos como `legacy-assumed` (ADR 0023) y
-  **v7** (`007_restriction_strategy`) rellena la estrategia de las restricciones (ADR 0024).
-- Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`); la importación es
-  destructiva y permite backup previo.
+  **v7** (`007_restriction_strategy`) rellena la estrategia de las restricciones (ADR 0024),
+  **v13** (`013_custom_exercises`) añade los ejercicios propios (ADR 0038).
+- Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`, schema **v3**); incluye
+  `customExercises`; la importación es destructiva y permite backup previo.
 - El contenido estático no se persiste: se sirve del bundle.
 - `localStorage` queda prohibido para sesiones y evaluaciones.
 - `PersistenceProvider` monta la persistencia y es tolerante a su ausencia (ADR 0011):
@@ -236,7 +237,8 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 
 - **Pantalla** `/data` (enlazada desde Perfil): exportar JSON/CSV, previsualizar e importar
   (reemplazar/fusionar), borrar por categoría, reset total, uso/versión.
-- **Export** incluye `reminders`; `activeSessions`/`activeBreathing`/`meta` excluidos.
+- **Export** incluye `reminders` y `customExercises`; `activeSessions`/`activeBreathing`/`meta`
+  excluidos. Schema de export **v3**; los backups antiguos normalizan `customExercises: []`.
 - **Validación** (`validateImportBundle`) antes de escribir; import en **transacción**
   (`replace` limpia; `merge` es idempotente por id). Tras importar, la pantalla recarga para
   reconciliar recordatorios y sesión activa.
@@ -266,6 +268,8 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
   (`sessionTolerance`), **utilidad** (`postSessionAverages`) y **tendencias de evaluación**.
 - `assessmentTrends` agrupa por `protocolId` + `side` + `protocolVersion` (no mezcla versiones).
 - `progressInsights` genera observaciones **descriptivas** con los `data` que las justifican.
+- Tendencias y progresión resuelven también ejercicios propios con `useExerciseCatalog()`;
+  un id borrado se ignora sin romper la pantalla.
 - El gráfico de check-ins usa ventanas 7/30/90/todo con **agregación semanal**; el historial
   de sesiones **pagina**. La UI de Progreso ofrece una CTA de **evaluación inicial**.
 
@@ -295,6 +299,28 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
   `ExerciseInstructionsDialog` (HeroUI `Modal` controlado con `useOverlayState`) con las
   instrucciones; el contenido se comparte con la ficha en `ExerciseInstructions`
   (`components/ui/`).
+
+## Ejercicios propios y «Tus rutinas» (ADR 0038)
+
+- **Datos de usuario**: `CustomExercise = Exercise + createdAt/updatedAt` en la tabla
+  `customExercises` (Dexie **v13**) tras `ExerciseRepository` (`listCustom`, `getCustomById`,
+  `saveCustom`, `deleteCustom`, `clearCustom`). `list()`/`getById()` siguen devolviendo solo
+  fábrica.
+- **Catálogo combinado**: `ExerciseCatalogProvider` + `useExerciseCatalog()` exponen
+  `exercises`, `byId`, `custom`, `isCustom`, `loading` y `reload`. Biblioteca, ficha,
+  constructor, detalle de rutina, reproductor y Progreso resuelven por ese hook; las
+  pantallas nuevas no deben volver a `exercisesById`.
+- **Nunca recomendados**: Hoy y `planDay` reciben únicamente `exercises` de `@/content`.
+  La UI avisa de que son propios y no revisados. Formulario en `/exercises/new` y
+  `/exercises/:slug/edit`; el constructor abre el mismo formulario en modal sin perder el
+  borrador.
+- **Idiomas**: pestañas es/ca/en (`LanguageTabs`, adaptado de SnapQr); español obligatorio,
+  ca/en opcionales con caída a `es`.
+- **Borrado atómico**: quita el ejercicio de rutinas propias y favoritos en una transacción;
+  no reescribe sesiones. Las rutinas vacías se conservan, no se pueden empezar y no salen en
+  Hoy.
+- **«Tus rutinas»**: hasta cuatro favoritos de tipo rutina en Hoy, con enlace a ficha y
+  botón secundario para empezar; sin favoritos resolubles no se renderiza.
 
 ## Progreso
 

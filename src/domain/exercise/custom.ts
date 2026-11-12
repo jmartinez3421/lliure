@@ -2,12 +2,7 @@ import type { Exercise, Prescription } from './types'
 import { prescriptionMatchesMode } from './prescription'
 import type { LocalizedList, LocalizedText } from '../shared/localized'
 import type { SupportedLocale } from '../shared/locales'
-import type {
-  BodyRegion,
-  Equipment,
-  Goal,
-  Method,
-} from '../shared/taxonomy'
+import type { BodyRegion, Equipment, Goal, Method } from '../shared/taxonomy'
 
 /** Ejercicio creado por el usuario. Reutiliza el modelo del catálogo. */
 export type CustomExercise = Exercise & {
@@ -107,8 +102,7 @@ export function buildCustomExercise(
     goals: [...draft.goals],
     sports: ['general'],
     timing: ['dedicated'],
-    equipment:
-      draft.equipment.length > 0 ? [...draft.equipment] : ['none'],
+    equipment: draft.equipment.length > 0 ? [...draft.equipment] : ['none'],
     unilateral: draft.unilateral,
     impact: draft.impact,
     complexity: draft.complexity,

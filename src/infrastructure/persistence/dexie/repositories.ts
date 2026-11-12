@@ -57,8 +57,7 @@ async function removeCustomExerciseReferences(
   const favorites = await db.favorites.toArray()
   const stale = favorites
     .filter(
-      (favorite) =>
-        favorite.refType === 'exercise' && ids.has(favorite.refId),
+      (favorite) => favorite.refType === 'exercise' && ids.has(favorite.refId),
     )
     .map((favorite) => favorite.id)
   if (stale.length > 0) {

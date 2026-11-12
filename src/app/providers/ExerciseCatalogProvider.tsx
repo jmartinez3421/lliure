@@ -12,11 +12,7 @@ import { ExerciseCatalogContext } from './exerciseCatalog'
 import { useRepositoriesOrNull } from './persistence'
 
 /** Carga los ejercicios propios y expone el catálogo combinado. */
-export function ExerciseCatalogProvider({
-  children,
-}: {
-  children: ReactNode
-}) {
+export function ExerciseCatalogProvider({ children }: { children: ReactNode }) {
   const repositories = useRepositoriesOrNull()
   const [custom, setCustom] = useState<CustomExercise[]>([])
   const [loaded, setLoaded] = useState(false)

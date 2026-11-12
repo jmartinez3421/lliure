@@ -39,6 +39,7 @@ async function renderAt(path: string) {
 const PATHS = [
   '/today',
   '/exercises',
+  '/exercises/new',
   '/routines',
   '/breathe',
   '/progress',
