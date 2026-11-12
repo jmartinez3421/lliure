@@ -22,12 +22,29 @@ export function estimatePrescriptionSeconds(
   return Math.round(sets * sides * perSet)
 }
 
+/** Unidad canónica de cada modo de prescripción. */
+export const PRESCRIPTION_UNIT_BY_MODE: Record<
+  Prescription['mode'],
+  PrescriptionUnit
+> = {
+  reps: 'reps',
+  duration: 'seconds',
+  breaths: 'breaths',
+  distance: 'meters',
+}
+
 export function prescriptionMatchesMode(prescription: Prescription): boolean {
-  const expectedUnit: Record<Prescription['mode'], PrescriptionUnit[]> = {
-    reps: ['reps'],
-    duration: ['seconds'],
-    breaths: ['breaths'],
-    distance: ['meters'],
+  return PRESCRIPTION_UNIT_BY_MODE[prescription.mode] === prescription.unit
+}
+
+/** Cambia el modo conservando el resto de la dosis y deriva la unidad. */
+export function prescriptionWithMode(
+  prescription: Prescription,
+  mode: Prescription['mode'],
+): Prescription {
+  return {
+    ...prescription,
+    mode,
+    unit: PRESCRIPTION_UNIT_BY_MODE[mode],
   }
-  return expectedUnit[prescription.mode].includes(prescription.unit)
 }
