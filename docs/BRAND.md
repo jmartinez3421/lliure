@@ -83,11 +83,15 @@ Cápsula flotante a 14 px de los lados y del borde inferior (`max(14px, safe-are
 
 - **Cabecera**: `ScreenHeader` (h1 de 26 px, descripción opcional y una acción). La
   marca no se repite en cada pantalla.
-- **Búsqueda**: `SearchField` redondo, icono a la izquierda y botón de limpiar. Una
-  sola línea, ancho completo.
+- **Búsqueda**: `SearchField` redondo de 44 px, icono a la izquierda y botón de
+  limpiar. Una sola línea, ancho completo y padding interior equilibrado.
 - **Filtros**: resumen a la izquierda («2 filtros · Cadera y aductores» + «Limpiar») y
-  botón `Filtros` a la derecha con contador. Los filtros viven en un `Drawer` desde la
-  derecha con pastillas y pie fijo («Limpiar» / «Ver N»). El filtrado es en vivo.
+  botón `Filtros` a la derecha con contador. Los filtros viven en una hoja inferior
+  (`Drawer` con `placement="bottom"`) con pastillas y pie fijo («Limpiar» / «Ver N»).
+  El filtrado es en vivo.
+- **Controles**: los `Select` usan una flecha triangular rellena con el mismo margen
+  interior (12 px) que el texto; las hojas, tarjetas y bloques del onboarding son
+  superficies redondeadas (`bg-surface`) sin borde.
 - **Filas**: `ListRow` (icono opcional, título, meta, chevron y acción final). Sustituyen
   a las tarjetas en accesos secundarios; las tarjetas se reservan a la sesión del día.
 - **Etiquetas**: `Tag` (`neutral`, `accent`, `secondary`) para regiones, método y estado.

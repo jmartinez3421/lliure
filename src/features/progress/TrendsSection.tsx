@@ -100,7 +100,7 @@ export function TrendsSection({
         <div
           role="tablist"
           aria-label={t('progress.trends.title')}
-          className="mb-4 flex gap-1 rounded-lg bg-surface-secondary p-1"
+          className="mb-4 flex gap-1 rounded-full bg-surface-secondary p-1"
         >
           {TABS.map((value) => (
             <button
@@ -110,7 +110,7 @@ export function TrendsSection({
               aria-selected={tab === value}
               onClick={() => setTab(value)}
               className={[
-                'min-h-9 flex-1 rounded-md px-3 text-xs font-medium transition-colors',
+                'min-h-10 flex-1 rounded-full px-3 text-[12.5px] font-medium transition-colors',
                 tab === value
                   ? 'bg-surface text-foreground shadow-sm'
                   : 'text-muted hover:text-foreground',

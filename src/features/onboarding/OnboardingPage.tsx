@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router'
 import { pageVariants } from '@/components/motion/variants'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { NumberInput } from '@/components/ui/NumberInput'
+import { SearchField } from '@/components/ui/SearchField'
 import { Select } from '@/components/ui/Select'
 import { SET_REST_OPTIONS } from '@/domain/profile/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
@@ -127,7 +128,7 @@ type CheckRowProps = {
 
 function CheckRow({ id, label, checked, onChange, children }: CheckRowProps) {
   return (
-    <div className="flex items-center gap-3 rounded-md border border-border p-3">
+    <div className="flex items-center gap-3 rounded-2xl bg-surface p-3">
       <input
         id={id}
         type="checkbox"
@@ -167,10 +168,10 @@ function DayToggle({
       disabled={disabled}
       onClick={() => onToggle(!selected)}
       className={[
-        'min-h-11 rounded-md border px-3 text-sm transition-colors disabled:opacity-40',
+        'min-h-11 rounded-full px-3.5 text-sm transition-colors disabled:opacity-40',
         selected
-          ? 'border-accent bg-accent-soft text-accent'
-          : 'border-field-border text-muted',
+          ? 'bg-accent-soft text-accent'
+          : 'bg-surface-secondary text-muted',
       ].join(' ')}
     >
       {label}
@@ -299,13 +300,11 @@ export function OnboardingPage() {
               title={t('onboarding.sports.title')}
               help={t('onboarding.sports.help')}
             />
-            <input
-              type="search"
+            <SearchField
               value={sportQuery}
-              onChange={(event) => setSportQuery(event.target.value)}
+              onChange={setSportQuery}
               placeholder={t('onboarding.sports.search')}
-              aria-label={t('onboarding.sports.search')}
-              className="rounded border border-field-border bg-surface px-3 py-2 text-sm text-foreground"
+              label={t('onboarding.sports.search')}
             />
             {families.map(([family, list]) => (
               <div key={family} className="flex flex-col gap-2">
@@ -351,7 +350,7 @@ export function OnboardingPage() {
                                   },
                                 }))
                               }
-                              className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
+                              className="h-10 w-10 rounded-full bg-surface-secondary text-lg leading-none text-foreground"
                             >
                               −
                             </button>
@@ -372,7 +371,7 @@ export function OnboardingPage() {
                                   },
                                 }))
                               }
-                              className="h-10 w-10 rounded-full border border-field-border text-lg leading-none text-foreground"
+                              className="h-10 w-10 rounded-full bg-surface-secondary text-lg leading-none text-foreground"
                             >
                               +
                             </button>
@@ -381,7 +380,7 @@ export function OnboardingPage() {
                       </CheckRow>
 
                       {selected ? (
-                        <div className="ml-8 flex flex-col gap-2 rounded-md border border-border p-3 text-xs">
+                        <div className="ml-8 flex flex-col gap-2 rounded-xl bg-surface-secondary p-3 text-xs">
                           <label
                             className="flex items-center justify-between gap-3"
                             htmlFor={`priority-${sport.id}`}
@@ -531,7 +530,7 @@ export function OnboardingPage() {
                                   }),
                                 )
                               }
-                              className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                              className="rounded-xl bg-surface px-3 py-2 text-foreground"
                             />
                           </label>
                         </div>
@@ -557,7 +556,7 @@ export function OnboardingPage() {
               return (
                 <div
                   key={day}
-                  className="flex flex-col gap-2 rounded-md border border-border p-3"
+                  className="flex flex-col gap-2 rounded-2xl bg-surface p-3"
                 >
                   <span className="text-sm font-medium">
                     {t(`enums.weekdays.${day}`)}
@@ -689,7 +688,7 @@ export function OnboardingPage() {
                     ),
                   })
                 }
-                className="w-24 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                className="w-24 rounded-xl bg-surface-secondary px-3 py-2 text-foreground"
               />
             </label>
             <div className="flex flex-col gap-1 text-sm">
@@ -702,10 +701,10 @@ export function OnboardingPage() {
                     aria-pressed={draft.setRestSeconds === value}
                     onClick={() => update({ setRestSeconds: value })}
                     className={[
-                      'min-h-9 rounded-full border px-3 text-sm tabular-nums transition-colors',
+                      'min-h-9 rounded-full px-3 text-sm tabular-nums transition-colors',
                       draft.setRestSeconds === value
-                        ? 'border-accent bg-accent-soft text-accent'
-                        : 'border-field-border text-muted',
+                        ? 'bg-accent-soft text-accent'
+                        : 'bg-surface-secondary text-muted',
                     ].join(' ')}
                   >
                     {value} {t('units.seconds')}
@@ -729,7 +728,7 @@ export function OnboardingPage() {
                 onChange={(event) =>
                   update({ reminderTime: event.target.value })
                 }
-                className="w-32 rounded border border-field-border bg-surface px-2 py-1 text-foreground disabled:opacity-40"
+                className="w-32 rounded-xl bg-surface-secondary px-3 py-2 text-foreground disabled:opacity-40"
               />
             </label>
           </div>
@@ -742,7 +741,7 @@ export function OnboardingPage() {
               title={t('onboarding.assessment.title')}
               help={t('onboarding.assessment.help')}
             />
-            <label className="flex items-center gap-3 rounded-md border border-border p-3 text-sm">
+            <label className="flex items-center gap-3 rounded-2xl bg-surface p-3 text-sm">
               <input
                 type="radio"
                 name="assessment"
@@ -752,7 +751,7 @@ export function OnboardingPage() {
               />
               {t('onboarding.assessment.skip')}
             </label>
-            <label className="flex items-center gap-3 rounded-md border border-border p-3 text-sm">
+            <label className="flex items-center gap-3 rounded-2xl bg-surface p-3 text-sm">
               <input
                 type="radio"
                 name="assessment"
@@ -776,7 +775,7 @@ export function OnboardingPage() {
               {previewPlan.days.map((day) => (
                 <li
                   key={day.day}
-                  className="flex flex-col gap-1 rounded-md border border-border p-3"
+                  className="flex flex-col gap-1 rounded-2xl bg-surface p-3"
                 >
                   <span className="text-sm font-medium">
                     {t(`enums.weekdays.${day.day}`)}

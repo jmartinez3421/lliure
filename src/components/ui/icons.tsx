@@ -92,19 +92,19 @@ export function ProfileIcon({ className }: IconProps) {
   )
 }
 
-export function ChevronDownIcon({ className }: IconProps) {
+/** Flecha triangular rellena con esquinas redondeadas (indicador de desplegable). */
+export function CaretDownIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
       viewBox="0 0 24 24"
-      fill="none"
+      fill="currentColor"
       stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
+      strokeWidth="3"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="m6 9 6 6 6-6" />
+      <path d="M6 9.5h12L12 16.5z" />
     </svg>
   )
 }

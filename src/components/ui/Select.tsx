@@ -1,5 +1,5 @@
 import type { SelectHTMLAttributes } from 'react'
-import { ChevronDownIcon } from './icons'
+import { CaretDownIcon } from './icons'
 
 type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
   /** `sm` para controles densos en filas; `md` para formularios. */
@@ -9,8 +9,9 @@ type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
 }
 
 /**
- * Select nativo con flecha propia y espacio a la derecha. Evita que el icono de
- * despliegue quede pegado al borde y da un foco visible consistente.
+ * Select nativo con flecha triangular propia. El texto y la flecha comparten el
+ * mismo margen interior (12 px), y el texto reserva el hueco de la flecha para
+ * que nunca quede pegado al borde ni debajo del icono.
  */
 export function Select({
   className = '',
@@ -20,9 +21,7 @@ export function Select({
   ...props
 }: SelectProps) {
   const sizing =
-    controlSize === 'sm'
-      ? 'py-1.5 pl-3 pr-9 text-xs'
-      : 'py-2 pl-3 pr-10 text-sm'
+    controlSize === 'sm' ? 'py-1.5 pr-8 pl-3 text-xs' : 'py-2 pr-9 pl-3 text-sm'
 
   return (
     <span
@@ -34,9 +33,9 @@ export function Select({
       <select
         {...props}
         className={[
-          'appearance-none rounded-md border border-field-border bg-surface text-foreground',
+          'rounded-field appearance-none border border-field-border bg-surface text-foreground',
           'transition-colors hover:border-accent/60',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+          'focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none',
           fullWidth ? 'w-full' : 'w-auto',
           sizing,
           className,
@@ -44,10 +43,10 @@ export function Select({
       >
         {children}
       </select>
-      <ChevronDownIcon
+      <CaretDownIcon
         className={[
-          'pointer-events-none absolute text-muted',
-          controlSize === 'sm' ? 'right-2.5 h-3.5 w-3.5' : 'right-3 h-4 w-4',
+          'pointer-events-none absolute right-3 text-muted',
+          controlSize === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4',
         ].join(' ')}
       />
     </span>

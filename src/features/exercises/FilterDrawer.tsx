@@ -103,8 +103,9 @@ export type FilterDrawerProps = {
 }
 
 /**
- * Panel de filtros de la biblioteca. Entra desde la derecha para no ocupar
- * pantalla; los cambios se aplican en vivo y el pie muestra el resultado real.
+ * Panel de filtros de la biblioteca. Se abre como hoja inferior para quedar al
+ * alcance del pulgar; los cambios se aplican en vivo y el pie muestra el
+ * resultado real.
  */
 export function FilterDrawer({
   isOpen,
@@ -141,12 +142,10 @@ export function FilterDrawer({
   return (
     <Drawer state={state}>
       <Drawer.Backdrop>
-        <Drawer.Content
-          placement="right"
-          className="w-[min(86vw,360px)] rounded-l-[28px] bg-surface"
-        >
-          <Drawer.Dialog className="flex h-full flex-col outline-none">
-            <Drawer.Header className="flex items-center justify-between gap-3 px-5 pt-5 pb-2">
+        <Drawer.Content placement="bottom">
+          <Drawer.Dialog className="flex max-h-[85vh] flex-col rounded-t-[28px] bg-surface p-0 outline-none">
+            <Drawer.Handle className="pt-3" />
+            <Drawer.Header className="flex items-center justify-between gap-3 px-5 pt-1 pb-2">
               <Drawer.Heading className="text-xl font-semibold tracking-tight">
                 {t('exercises.filters.title')}
               </Drawer.Heading>
@@ -156,7 +155,7 @@ export function FilterDrawer({
               />
             </Drawer.Header>
 
-            <Drawer.Body className="flex-1 overflow-y-auto px-5">
+            <Drawer.Body className="flex-1 overflow-y-auto px-5 pb-2">
               <Group label={t('exercises.filters.region')}>
                 {REGIONS.map((region) => (
                   <FilterChip
@@ -295,7 +294,7 @@ export function FilterDrawer({
               </Group>
             </Drawer.Body>
 
-            <Drawer.Footer className="flex gap-2.5 border-t border-border px-5 py-4">
+            <Drawer.Footer className="flex gap-2.5 border-t border-border px-5 pt-4 pb-[calc(1rem+var(--app-safe-bottom))]">
               <Button
                 variant="tertiary"
                 isDisabled={count === 0}

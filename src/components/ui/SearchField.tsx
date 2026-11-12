@@ -29,15 +29,16 @@ export function SearchField({
       fullWidth
       className="w-full"
     >
-      <HeroSearchField.Group className="h-12 items-center gap-2.5 rounded-full border border-border bg-surface px-4">
-        <HeroSearchField.SearchIcon className="h-4.5 w-4.5 shrink-0 text-muted" />
+      <HeroSearchField.Group className="h-11 items-center gap-2 rounded-full border border-border bg-surface pr-1 pl-3">
+        {/* HeroUI añade `ms-3` al icono: se anula para que el padding sea solo el del grupo. */}
+        <HeroSearchField.SearchIcon className="ms-0 h-4.5 w-4.5 shrink-0 text-muted" />
         <HeroSearchField.Input
           placeholder={placeholder}
-          className="min-w-0 flex-1 bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted"
+          className="min-w-0 flex-1 bg-transparent ps-0 text-[15px] text-foreground outline-none placeholder:text-muted"
         />
         <HeroSearchField.ClearButton
           aria-label={t('exercises.searchClear')}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-muted"
+          className="relative me-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-muted before:absolute before:-inset-1 before:content-['']"
         />
       </HeroSearchField.Group>
     </HeroSearchField>

@@ -120,7 +120,7 @@ export function RoutinesPage() {
             aria-pressed={section === value}
             onClick={() => setSection(value)}
             className={[
-              'min-h-11 flex-1 rounded-full px-2 text-[13px] transition-colors',
+              'min-h-9 flex-1 rounded-full px-2 text-[12.5px] transition-colors',
               section === value
                 ? 'bg-surface font-semibold text-foreground shadow-sm'
                 : 'font-medium text-muted',
