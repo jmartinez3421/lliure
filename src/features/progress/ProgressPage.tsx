@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ProgressRing } from '@/components/charts/ProgressRing'
+import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import type { AssessmentResult } from '@/domain/assessment/types'
@@ -137,13 +138,13 @@ export function ProgressPage() {
   if (!loaded) return <PageSkeleton />
 
   return (
-    <section className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-2xl font-semibold">{t('pages.progress.title')}</h1>
-        <p className="text-sm text-muted">{t('pages.progress.subtitle')}</p>
-      </div>
+    <section className="flex flex-col gap-6">
+      <ScreenHeader
+        title={t('pages.progress.title')}
+        description={t('pages.progress.subtitle')}
+      />
 
-      <Card className="bg-gradient-surface">
+      <Card>
         <Card.Content className="flex items-center gap-4">
           <ProgressRing
             value={weekSessions}

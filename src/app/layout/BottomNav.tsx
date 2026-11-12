@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
 import { tapScale } from '@/components/motion/variants'
@@ -18,56 +18,75 @@ const items = [
   { to: '/profile', labelKey: 'nav.profile', Icon: ProfileIcon },
 ] as const
 
+/**
+ * Navegación inferior en cápsula flotante: cinco destinos con etiqueta siempre
+ * visible. El activo se marca con un círculo de tinta (no con el color de
+ * marca), para que el acento quede reservado a la acción primaria.
+ */
 export function BottomNav() {
   const { t } = useTranslation()
+  const reduceMotion = useReducedMotion()
 
   return (
     <nav
       aria-label={t('nav.primary')}
-      className="sticky bottom-0 z-40 flex border-t border-border bg-background/95 backdrop-blur"
-      style={{ paddingBottom: 'var(--app-safe-bottom)' }}
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3.5"
+      style={{ paddingBottom: 'max(14px, var(--app-safe-bottom))' }}
     >
-      {items.map(({ to, labelKey, Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          className={({ isActive }) =>
-            [
-              'relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-xs transition-colors',
-              isActive ? 'text-accent' : 'text-muted hover:text-foreground',
-            ].join(' ')
-          }
-        >
-          {({ isActive }) => (
-            <>
-              <motion.span
-                className="relative flex h-8 w-12 items-center justify-center"
-                whileTap={tapScale}
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-              >
+      <div className="pointer-events-auto mx-auto flex h-16 max-w-lg items-center gap-0.5 rounded-full border border-border bg-surface/90 px-1.5 shadow-lg shadow-black/5 backdrop-blur-xl">
+        {items.map(({ to, labelKey, Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              [
+                'relative flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10px] transition-colors',
+                isActive
+                  ? 'text-nav-active-foreground'
+                  : 'text-muted hover:text-foreground',
+              ].join(' ')
+            }
+          >
+            {({ isActive }) => (
+              <>
                 {isActive ? (
-                  <motion.span
-                    layoutId="nav-active"
-                    aria-hidden
-                    className="nav-pill absolute inset-0 rounded-full"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  />
+                  reduceMotion ? (
+                    <span
+                      aria-hidden
+                      className="absolute top-1/2 left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nav-active"
+                    />
+                  ) : (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden
+                      className="absolute top-1/2 left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nav-active"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                    />
+                  )
                 ) : null}
                 <motion.span
                   className="relative flex"
-                  animate={{ scale: isActive ? 1.1 : 1 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                  whileTap={reduceMotion ? undefined : tapScale}
                 >
-                  <Icon className="h-6 w-6" />
+                  <Icon className="h-[22px] w-[22px]" />
                 </motion.span>
-              </motion.span>
-              <span className={isActive ? 'font-medium' : undefined}>
-                {t(labelKey)}
-              </span>
-            </>
-          )}
-        </NavLink>
-      ))}
+                <span
+                  className={[
+                    'relative leading-none',
+                    isActive ? 'font-semibold' : 'font-medium',
+                  ].join(' ')}
+                >
+                  {t(labelKey)}
+                </span>
+              </>
+            )}
+          </NavLink>
+        ))}
+      </div>
     </nav>
   )
 }

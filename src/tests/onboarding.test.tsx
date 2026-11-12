@@ -75,7 +75,9 @@ describe('onboarding flow', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Finalizar' }))
 
     // Vuelve a Hoy y muestra el check-in (ya hay perfil).
-    expect(await screen.findByText('Check-in rápido')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+    ).toBeInTheDocument()
 
     const profile = await repositories.profile.get()
     expect(profile?.sports).toContain('crossfit')

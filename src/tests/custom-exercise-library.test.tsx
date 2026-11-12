@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -99,7 +99,14 @@ describe('custom exercise library', () => {
     expect(await screen.findByText('Mi movilidad')).toBeInTheDocument()
     expect(screen.getByText('Propio')).toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Solo míos' }))
+    await userEvent.click(screen.getByRole('button', { name: /^Filtros/ }))
+    const filterDrawer = await screen.findByRole('dialog')
+    await userEvent.click(
+      within(filterDrawer).getByRole('button', { name: 'Solo míos' }),
+    )
+    await userEvent.click(
+      within(filterDrawer).getByRole('button', { name: /^Ver / }),
+    )
     expect(screen.getByText('Mi movilidad')).toBeInTheDocument()
     expect(
       screen.queryByText('Rodilla a la pared en carga'),

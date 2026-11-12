@@ -149,6 +149,12 @@ export const en = {
     },
   },
   today: {
+    session: {
+      why: 'Why this session?',
+      other: 'Another option',
+      short: 'I have 5 min',
+      program: 'Another option for today',
+    },
     yours: {
       title: 'Your routines',
       all: 'See all',
@@ -200,6 +206,7 @@ export const en = {
       routines: '{{count}} routine(s) planned',
     },
     program: {
+      paused: 'Paused',
       manage: 'View program',
     },
     quick: {
@@ -210,6 +217,9 @@ export const en = {
       progress: 'Progress',
     },
     checkIn: {
+      quick: 'How are you feeling today?',
+      done: 'Check-in done · edit',
+      sheet: 'How are you feeling',
       title: "Today's check-in",
       body: 'You already logged how you feel today.',
       edit: 'Edit',
@@ -693,6 +703,7 @@ export const en = {
     newTitle: 'New custom exercise',
     editTitle: 'Edit custom exercise',
     new: 'New exercise',
+    all: 'All',
     mine: 'My exercises only',
     own: 'Custom',
     edit: 'Edit exercise',
@@ -740,9 +751,16 @@ export const en = {
   },
   exercises: {
     search: 'Search exercise',
+    searchClear: 'Clear search',
     results: '{{count}} exercises',
     empty: 'No exercises match these filters.',
     filters: {
+      open: 'Filters',
+      title: 'Filters',
+      activeCount: '{{count}} filters',
+      activeCount_one: '{{count}} filter',
+      apply: 'Show {{count}}',
+      quick: 'Quick settings',
       favorites: 'Favorites only',
       bodyMap: 'Choose a body area on the map',
       myEquipment: 'Only my equipment',
@@ -809,6 +827,7 @@ export const en = {
   },
   routines: {
     new: 'New routine',
+    all: 'All',
     mine: 'My routines',
     templates: 'Templates',
     emptyMine: 'You have no custom routines yet.',

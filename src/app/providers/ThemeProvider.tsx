@@ -10,7 +10,7 @@ import { ThemeContext, type AppTheme } from './theme'
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const repositories = useRepositoriesOrNull()
-  const { theme, resolvedTheme, setTheme } = useTheme('dark')
+  const { theme, resolvedTheme, setTheme } = useTheme('system')
 
   useEffect(() => {
     if (!repositories) return

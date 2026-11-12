@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -23,7 +24,7 @@ import { RemindersSection } from './RemindersSection'
 import { RestrictionsSection } from './RestrictionsSection'
 
 const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'dark',
+  theme: 'system',
   locale: 'es',
   haptics: true,
   sound: true,
@@ -61,7 +62,7 @@ function ProfileSummary({
   const { t } = useTranslation()
 
   return (
-    <Card className="bg-gradient-surface">
+    <Card>
       <Card.Content className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs uppercase tracking-wide text-muted">
@@ -388,11 +389,11 @@ export function ProfilePage() {
   const { profile, loaded } = useProfile()
 
   return (
-    <section className="flex flex-col gap-5">
-      <div>
-        <h1 className="text-2xl font-semibold">{t('pages.profile.title')}</h1>
-        <p className="text-sm text-muted">{t('pages.profile.subtitle')}</p>
-      </div>
+    <section className="flex flex-col gap-6">
+      <ScreenHeader
+        title={t('pages.profile.title')}
+        description={t('pages.profile.subtitle')}
+      />
 
       {!loaded ? (
         <PageSkeleton />

@@ -32,7 +32,7 @@ export function DailyBars({ days, ariaLabel }: DailyBarsProps) {
               className="relative flex h-full flex-1 items-end rounded-t bg-surface-secondary/60"
             >
               <span
-                className="w-full rounded-t bg-gradient-accent"
+                className="w-full rounded-t bg-accent"
                 style={{
                   height:
                     day.minutes > 0 ? `${Math.max(4, ratio * 100)}%` : '2px',

@@ -27,7 +27,7 @@ export function BrandMark({ compact = false }: BrandMarkProps) {
         />
       ) : null}
       <span className="flex min-w-0 flex-col leading-none">
-        <span className="text-gradient-accent text-base font-semibold tracking-tight">
+        <span className="text-foreground text-base font-semibold tracking-tight">
           {t('app.name')}
         </span>
         {!compact ? (

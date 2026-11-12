@@ -151,6 +151,12 @@ export const ca: Translations = {
     },
   },
   today: {
+    session: {
+      why: 'Per què aquesta sessió?',
+      other: 'Una altra opció',
+      short: 'Tinc 5 min',
+      program: 'Una altra opció per a avui',
+    },
     yours: {
       title: 'Les teves rutines',
       all: 'Veure totes',
@@ -202,6 +208,7 @@ export const ca: Translations = {
       routines: '{{count}} rutina(es) prevista(es)',
     },
     program: {
+      paused: 'En pausa',
       manage: 'Veure programa',
     },
     quick: {
@@ -212,6 +219,9 @@ export const ca: Translations = {
       progress: 'Progrés',
     },
     checkIn: {
+      quick: 'Com et trobes avui?',
+      done: 'Check-in fet · edita',
+      sheet: 'Com et trobes',
       title: "Check-in d'avui",
       body: 'Ja has registrat com et sents avui.',
       edit: 'Edita',
@@ -699,6 +709,7 @@ export const ca: Translations = {
     newTitle: 'Nou exercici propi',
     editTitle: "Edita l'exercici propi",
     new: 'Nou exercici',
+    all: 'Totes',
     mine: 'Només meus',
     own: 'Propi',
     edit: "Edita l'exercici",
@@ -747,9 +758,16 @@ export const ca: Translations = {
   },
   exercises: {
     search: 'Cercar exercici',
+    searchClear: 'Esborra la cerca',
     results: '{{count}} exercicis',
     empty: 'Cap exercici coincideix amb els filtres.',
     filters: {
+      open: 'Filtres',
+      title: 'Filtres',
+      activeCount: '{{count}} filtres',
+      activeCount_one: '{{count}} filtre',
+      apply: 'Veure {{count}}',
+      quick: 'Ajustos ràpids',
       favorites: 'Només preferits',
       bodyMap: 'Triar zona al mapa corporal',
       myEquipment: 'Només el meu material',
@@ -816,6 +834,7 @@ export const ca: Translations = {
   },
   routines: {
     new: 'Nova rutina',
+    all: 'Totes',
     mine: 'Les meves rutines',
     templates: 'Plantilles',
     emptyMine: 'Encara no tens rutines pròpies.',

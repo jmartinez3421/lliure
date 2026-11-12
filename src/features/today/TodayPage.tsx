@@ -3,9 +3,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { ProgressRing } from '@/components/charts/ProgressRing'
-import { BrandMark } from '@/components/ui/BrandMark'
+import { SafetyBanner } from '@/components/feedback/SafetyBanner'
+import { ListRow } from '@/components/ui/ListRow'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { Tag } from '@/components/ui/Tag'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { exercises, programs, routines } from '@/content'
 import {
@@ -22,7 +23,6 @@ import type {
   Weekday,
   WeeklyPlan,
 } from '@/domain/profile/types'
-import { planDay } from '@/domain/planning/daily-plan'
 import { selectTodaySession } from '@/domain/planning/today-session'
 import type { PersistedPlayer } from '@/domain/session/player'
 import {
@@ -51,8 +51,9 @@ import { useStartSession } from '@/features/player/startSession'
 import { weekStartOf } from '@/features/onboarding/model'
 import { useProfile } from '@/hooks/useProfile'
 import { nowEpochMs } from '@/lib/time'
-import { CheckInForm } from './CheckInForm'
-import { CheckInSummary } from './CheckInSummary'
+import { estimateRoutineMinutes } from '@/domain/routine/duration'
+import { CheckInButton } from './CheckInButton'
+import { RecommendationSheet } from './RecommendationSheet'
 import { RecommendationView } from './RecommendationView'
 import { YourRoutines } from './YourRoutines'
 
@@ -122,12 +123,15 @@ export function TodayPage() {
     PersistedPlayer | undefined
   >(undefined)
   const [nowMs, setNowMs] = useState(0)
-  const [editing, setEditing] = useState(false)
   const [minutesOverride, setMinutesOverride] = useState<number | undefined>(
     undefined,
   )
   const [focusGoal, setFocusGoal] = useState<Goal | undefined>(undefined)
   const [confirmingRecalc, setConfirmingRecalc] = useState(false)
+  const [sheetMode, setSheetMode] = useState<'why' | 'alternatives' | null>(
+    null,
+  )
+  const [adjustOpen, setAdjustOpen] = useState(false)
   const [dataLoaded, setDataLoaded] = useState(repositories === undefined)
   const [changes, setChanges] = useState<RecommendationChange | undefined>(
     undefined,
@@ -216,17 +220,6 @@ export function TodayPage() {
   const activeActivities = todayActivities.filter(
     (activity) => activity !== 'rest',
   )
-  const dailyPlan =
-    profile && weekday && now
-      ? planDay({
-          profile,
-          day: weekday,
-          activities: todayActivities,
-          recentSessions: sessions,
-          catalog: { exercises, routines },
-          now,
-        })
-      : undefined
 
   // Un único check-in efectivo: real si existe, base neutra con la agenda si no.
   const effectiveCheckIn =
@@ -345,7 +338,6 @@ export function TodayPage() {
       ...current.filter((item) => item.id !== checkIn.id),
       checkIn,
     ])
-    setEditing(false)
   }
 
   function startSession(routine: NonNullable<Recommendation['primary']>) {
@@ -379,7 +371,6 @@ export function TodayPage() {
   if (!profile) {
     return (
       <section className="flex flex-col gap-4">
-        <BrandMark />
         <div>
           <h1 className="text-2xl font-semibold">{t('pages.today.title')}</h1>
           <p className="text-sm text-muted">{t('pages.today.subtitle')}</p>
@@ -405,8 +396,6 @@ export function TodayPage() {
 
   return (
     <section className="flex flex-col gap-5">
-      <BrandMark />
-
       {activeSession ? (
         <Card>
           <Card.Header>
@@ -432,175 +421,164 @@ export function TodayPage() {
         </Card>
       ) : null}
 
-      <Card className="bg-gradient-surface">
-        <Card.Content className="flex flex-col gap-4">
-          <div className="flex items-center gap-4">
-            <div className="min-w-0 flex-1">
-              <p className="text-xs capitalize tracking-wide text-muted">
-                {dateLabel}
-              </p>
-              <h1 className="mt-0.5 text-xl font-semibold">{t(greetingKey)}</h1>
-              {activeActivities.length > 0 ? (
-                <div className="mt-2 flex flex-wrap gap-1">
-                  {activeActivities.map((activity) => (
-                    <span
-                      key={activity}
-                      className="rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent"
-                    >
-                      {t(sportNameKey(sportCatalog, activity))}
-                    </span>
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-1 text-sm text-muted">
-                  {t('today.plan.rest')}
-                </p>
-              )}
-            </div>
-            <ProgressRing
-              value={ringDone}
-              max={ringTarget}
-              centerLabel={`${ringDone}/${ringTarget}`}
-              caption={t('today.week.caption')}
-              ariaLabel={`${t('today.week.planned')}: ${ringDone} / ${ringTarget}`}
-            />
+      <header className="flex flex-col gap-3">
+        <div>
+          <p className="text-xs text-muted">{dateLabel}</p>
+          <h1 className="mt-0.5 text-[26px] leading-tight font-semibold tracking-tight">
+            {t(greetingKey)}
+          </h1>
+        </div>
+        {activeActivities.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5">
+            {activeActivities.map((activity) => (
+              <Tag key={activity} tone="accent">
+                {t(sportNameKey(sportCatalog, activity))}
+              </Tag>
+            ))}
           </div>
-          <span className="text-xs text-muted">
-            {t('today.week.sessions')}: {weekSessions} ·{' '}
-            {t('today.week.minutes')}: {weekMinutes}
-            {' · '}
-            {weeklyGoal.kind === 'minutes'
-              ? t('progress.goal.kindMinutes')
-              : t('progress.goal.kindSessions')}
-            {dailyPlan && dailyPlan.routines.length > 0
-              ? ` · ${t('today.plan.routines', {
-                  count: dailyPlan.routines.length,
-                })}`
-              : ''}
-          </span>
-        </Card.Content>
-      </Card>
+        ) : (
+          <p className="text-sm text-muted">{t('today.plan.rest')}</p>
+        )}
+      </header>
 
-      <div className="grid grid-cols-3 gap-2">
-        <Link
-          to="/routines/morning-brief"
-          className="rounded-md border border-field-border bg-surface px-3 py-2 text-center text-xs text-muted"
-        >
-          {t('today.quick.five')}
-        </Link>
-        <Link
-          to="/breathe"
-          className="rounded-md border border-field-border bg-surface px-3 py-2 text-center text-xs text-muted"
-        >
-          {t('today.quick.breathe')}
-        </Link>
-        <Link
-          to="/progress"
-          className="rounded-md border border-field-border bg-surface px-3 py-2 text-center text-xs text-muted"
-        >
-          {t('today.quick.progress')}
-        </Link>
-      </div>
+      {recommendation &&
+      (recommendation.status !== 'ready' || recommendation.safetyMessageKey) ? (
+        <SafetyBanner
+          status={recommendation.status}
+          messageKey={recommendation.safetyMessageKey}
+        />
+      ) : null}
 
-      <YourRoutines />
-
-      {enrolledProgram && programState && programStep ? (
+      {programIsPrimary && programRoutine && enrolledProgram && programState ? (
         <Card>
           <Card.Header>
-            <SectionTitle>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
               {localize(enrolledProgram.title, locale)}
-            </SectionTitle>
+            </p>
+            <SectionTitle>{localize(programRoutine.name, locale)}</SectionTitle>
             <Card.Description>
               {t('programs.week', {
                 current: programState.week,
                 total: enrolledProgram.durationWeeks,
               })}
               {' · '}
-              {t(programState.block?.focusKey ?? 'programs.focus.maintenance')}
+              {t('routines.minutes', {
+                count: estimateRoutineMinutes(programRoutine.items),
+              })}
             </Card.Description>
           </Card.Header>
-          <Card.Content className="flex flex-wrap items-center gap-3">
+          <Card.Content className="flex flex-col gap-4">
             <Button
-              size="sm"
-              variant={programIsPrimary ? 'primary' : 'secondary'}
-              isDisabled={Boolean(enrollment?.pausedAt) || !programRoutine}
-              onPress={() => startProgramRoutine(programStep.routineId)}
+              variant="primary"
+              className="min-h-12 rounded-2xl"
+              isDisabled={Boolean(enrollment?.pausedAt)}
+              onPress={() => startProgramRoutine(programStep?.routineId)}
             >
               {t('programs.startNext')}
             </Button>
-            <span className="min-w-0 flex-1 truncate text-xs text-muted">
-              {programRoutine ? localize(programRoutine.name, locale) : ''}
-            </span>
-            <Link to="/programs" className="text-xs text-accent">
-              {t('today.program.manage')}
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <Link
+                to="/programs"
+                className="text-sm font-medium text-muted underline-offset-4 hover:underline"
+              >
+                {t('today.program.manage')}
+              </Link>
+              {recommendation?.primary ? (
+                <button
+                  type="button"
+                  onClick={() => setSheetMode('alternatives')}
+                  className="text-sm font-medium text-muted underline-offset-4 hover:underline"
+                >
+                  {t('today.session.program')}
+                </button>
+              ) : null}
+            </div>
           </Card.Content>
         </Card>
-      ) : null}
-
-      {recommendation ? (
+      ) : recommendation ? (
         <div className="flex flex-col gap-3">
           {!todayCheckIn ? (
             <p className="text-xs text-muted">
               {t('today.recommendation.baseHint')}
             </p>
           ) : null}
-          <div className="flex flex-col gap-2 rounded-md border border-border p-3">
-            <p className="text-xs uppercase tracking-wide text-muted">
-              {t('today.adjust.title')}
-            </p>
-            <div className="flex flex-wrap gap-1">
-              {[5, 10, 15, 20].map((minutes) => (
-                <button
-                  key={minutes}
-                  type="button"
-                  aria-pressed={minutesOverride === minutes}
-                  onClick={() => setMinutesOverride(minutes)}
-                  className={[
-                    'rounded-full border px-2 py-0.5 text-xs',
-                    minutesOverride === minutes
-                      ? 'border-accent bg-accent-soft text-accent'
-                      : 'border-field-border text-muted',
-                  ].join(' ')}
-                >
-                  {t('today.adjust.minutes', { count: minutes })}
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-1">
-              {(
-                ['general-mobility', 'recovery', 'end-range-strength'] as Goal[]
-              ).map((goal) => (
-                <button
-                  key={goal}
-                  type="button"
-                  aria-pressed={focusGoal === goal}
-                  onClick={() =>
-                    setFocusGoal((current) =>
-                      current === goal ? undefined : goal,
-                    )
-                  }
-                  className={[
-                    'rounded-full border px-2 py-0.5 text-xs',
-                    focusGoal === goal
-                      ? 'border-accent bg-accent-soft text-accent'
-                      : 'border-field-border text-muted',
-                  ].join(' ')}
-                >
-                  {t(`enums.goals.${goal}`)}
-                </button>
-              ))}
-            </div>
-          </div>
+
           <RecommendationView
             recommendation={recommendation}
             onStart={startSession}
             checkIn={recommendationCheckIn}
-            onAdjust={() => setEditing(true)}
-            onRecalculate={() => setConfirmingRecalc(true)}
-            changes={changes}
+            onOpenWhy={() => setSheetMode('why')}
+            onOpenAlternatives={() => setSheetMode('alternatives')}
+            onAdjust={() => setAdjustOpen((current) => !current)}
+            onShortSession={() => {
+              setMinutesOverride(5)
+              setAdjustOpen(true)
+            }}
             startVariant={recommendationIsPrimary ? 'primary' : 'secondary'}
           />
+          {adjustOpen ? (
+            <div className="flex flex-col gap-3 rounded-2xl border border-border p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                {t('today.adjust.title')}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {[5, 10, 15, 20].map((minutes) => (
+                  <button
+                    key={minutes}
+                    type="button"
+                    aria-pressed={minutesOverride === minutes}
+                    onClick={() => setMinutesOverride(minutes)}
+                    className={[
+                      'min-h-11 rounded-full border px-3 text-xs',
+                      minutesOverride === minutes
+                        ? 'border-accent bg-accent-soft font-semibold text-accent'
+                        : 'border-border text-muted',
+                    ].join(' ')}
+                  >
+                    {t('today.adjust.minutes', { count: minutes })}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    'general-mobility',
+                    'recovery',
+                    'end-range-strength',
+                  ] as Goal[]
+                ).map((goal) => (
+                  <button
+                    key={goal}
+                    type="button"
+                    aria-pressed={focusGoal === goal}
+                    onClick={() =>
+                      setFocusGoal((current) =>
+                        current === goal ? undefined : goal,
+                      )
+                    }
+                    className={[
+                      'min-h-11 rounded-full border px-3 text-xs',
+                      focusGoal === goal
+                        ? 'border-accent bg-accent-soft font-semibold text-accent'
+                        : 'border-border text-muted',
+                    ].join(' ')}
+                  >
+                    {t(`enums.goals.${goal}`)}
+                  </button>
+                ))}
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setConfirmingRecalc(true)}
+                  className="text-xs font-medium text-muted underline-offset-4 hover:underline"
+                >
+                  {t('recommendation.recalculate')}
+                </button>
+              </div>
+            </div>
+          ) : null}
+
           {confirmingRecalc ? (
             <Card>
               <Card.Content>
@@ -625,27 +603,75 @@ export function TodayPage() {
         </div>
       ) : null}
 
-      {todayCheckIn && !editing ? (
-        <CheckInSummary
-          checkIn={todayCheckIn}
-          history={checkIns}
-          onEdit={() => setEditing(true)}
-        />
-      ) : (
-        <CheckInForm
-          availableMinutesDefault={profile.preferredSessionMinutes}
-          initial={todayCheckIn}
-          compact={!todayCheckIn}
-          onSubmit={(checkIn) => {
-            void handleSubmit(checkIn)
+      {recommendation ? (
+        <RecommendationSheet
+          isOpen={sheetMode !== null}
+          mode={sheetMode ?? 'why'}
+          onOpenChange={(open) => {
+            if (!open) setSheetMode(null)
           }}
-          onCancel={editing ? () => setEditing(false) : undefined}
+          recommendation={recommendation}
+          onStart={startSession}
+          checkIn={recommendationCheckIn}
+          changes={changes}
+          includePrimary={programIsPrimary}
         />
-      )}
+      ) : null}
 
-      <p className="text-center text-xs text-muted">
-        {t('app.name')} · {t('app.tagline')}
-      </p>
+      <CheckInButton
+        checkIn={todayCheckIn}
+        history={checkIns}
+        availableMinutesDefault={profile.preferredSessionMinutes}
+        onSubmit={(checkIn) => {
+          void handleSubmit(checkIn)
+        }}
+      />
+
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+            {t('today.week.caption')}
+          </span>
+          <span className="text-xs tabular-nums text-muted">
+            {ringDone}/{ringTarget}
+          </span>
+        </div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-surface-secondary">
+          <div
+            className="h-full rounded-full bg-accent"
+            style={{
+              width: `${Math.min(100, (ringDone / Math.max(ringTarget, 1)) * 100)}%`,
+            }}
+          />
+        </div>
+        <p className="text-xs text-muted">
+          {t('today.week.sessions')}: {weekSessions} · {t('today.week.minutes')}
+          : {weekMinutes}
+        </p>
+      </div>
+
+      <YourRoutines />
+
+      {enrolledProgram && programState && !programIsPrimary ? (
+        <ListRow
+          to="/programs"
+          title={localize(enrolledProgram.title, locale)}
+          meta={`${t('programs.week', {
+            current: programState.week,
+            total: enrolledProgram.durationWeeks,
+          })} · ${
+            enrollment?.pausedAt
+              ? t('today.program.paused')
+              : t(programState.block?.focusKey ?? 'programs.focus.maintenance')
+          }`}
+        />
+      ) : null}
+
+      <ListRow
+        onPress={() => void navigate('/breathe')}
+        title={t('today.quick.breathe')}
+        meta={t('pages.breathing.subtitle')}
+      />
     </section>
   )
 }

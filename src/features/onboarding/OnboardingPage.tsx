@@ -829,7 +829,7 @@ export function OnboardingPage() {
 
       <div className="bg-surface-secondary h-1 w-full overflow-hidden rounded-full">
         <motion.div
-          className="bg-gradient-accent h-full rounded-full"
+          className="bg-accent h-full rounded-full"
           initial={false}
           animate={{
             width: `${((stepIndex + 1) / ONBOARDING_STEPS.length) * 100}%`,

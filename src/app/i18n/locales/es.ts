@@ -151,6 +151,12 @@ export const es: Translations = {
     },
   },
   today: {
+    session: {
+      why: '¿Por qué esta sesión?',
+      other: 'Otra opción',
+      short: 'Tengo 5 min',
+      program: 'Otra opción para hoy',
+    },
     yours: {
       title: 'Tus rutinas',
       all: 'Ver todas',
@@ -202,6 +208,7 @@ export const es: Translations = {
       routines: '{{count}} rutina(s) prevista(s)',
     },
     program: {
+      paused: 'En pausa',
       manage: 'Ver programa',
     },
     quick: {
@@ -212,6 +219,9 @@ export const es: Translations = {
       progress: 'Progreso',
     },
     checkIn: {
+      quick: '¿Cómo te encuentras hoy?',
+      done: 'Check-in hecho · editar',
+      sheet: 'Cómo te encuentras',
       title: 'Check-in de hoy',
       body: 'Ya has registrado cómo te sientes hoy.',
       edit: 'Editar',
@@ -699,6 +709,7 @@ export const es: Translations = {
     newTitle: 'Nuevo ejercicio propio',
     editTitle: 'Editar ejercicio propio',
     new: 'Nuevo ejercicio',
+    all: 'Todas',
     mine: 'Solo míos',
     own: 'Propio',
     edit: 'Editar ejercicio',
@@ -747,9 +758,16 @@ export const es: Translations = {
   },
   exercises: {
     search: 'Buscar ejercicio',
+    searchClear: 'Borrar búsqueda',
     results: '{{count}} ejercicios',
     empty: 'Ningún ejercicio coincide con los filtros.',
     filters: {
+      open: 'Filtros',
+      title: 'Filtros',
+      activeCount: '{{count}} filtros',
+      activeCount_one: '{{count}} filtro',
+      apply: 'Ver {{count}}',
+      quick: 'Ajustes rápidos',
       favorites: 'Solo favoritos',
       bodyMap: 'Elegir zona en el mapa corporal',
       myEquipment: 'Solo mi material',
@@ -816,6 +834,7 @@ export const es: Translations = {
   },
   routines: {
     new: 'Nueva rutina',
+    all: 'Todas',
     mine: 'Mis rutinas',
     templates: 'Plantillas',
     emptyMine: 'Todavía no tienes rutinas propias.',

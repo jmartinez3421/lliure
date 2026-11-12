@@ -3,6 +3,7 @@ import { DEFAULT_SET_REST_SECONDS } from '@/domain/profile/types'
 import {
   buildInitialPlan,
   buildProfile,
+  buildSettings,
   createDraft,
   isStepValid,
   setSportEnabled,
@@ -10,6 +11,10 @@ import {
 } from '@/features/onboarding/model'
 
 describe('onboarding model', () => {
+  it('defaults the theme to the system setting', () => {
+    expect(buildSettings(createDraft('es')).theme).toBe('system')
+  })
+
   it('requires accepting the purpose before continuing', () => {
     const draft = createDraft('es')
     expect(isStepValid(draft, 'welcome')).toBe(false)

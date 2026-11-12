@@ -1,16 +1,14 @@
-import { Button, Card } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { ListRow } from '@/components/ui/ListRow'
 import { routines } from '@/content'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import type { RoutineItem } from '@/domain/routine/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
-import { useStartSession } from '@/features/player/startSession'
 import { useFavorites } from '@/hooks/useFavorites'
 
 type Entry = {
@@ -19,12 +17,11 @@ type Entry = {
   items: RoutineItem[]
 }
 
-/** Acceso rápido a las rutinas favoritas del usuario. */
+/** Acceso rápido a las rutinas favoritas del usuario, como filas discretas. */
 export function YourRoutines() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const repositories = useRepositoriesOrNull()
-  const startSession = useStartSession()
   const { favorites } = useFavorites()
   const [customs, setCustoms] = useState<CustomRoutine[]>([])
 
@@ -68,49 +65,25 @@ export function YourRoutines() {
   if (entries.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-1">
       <div className="flex items-end justify-between gap-2">
-        <SectionTitle>{t('today.yours.title')}</SectionTitle>
-        <Link to="/routines" className="text-xs text-accent">
+        <h2 className="text-[15px] font-semibold">{t('today.yours.title')}</h2>
+        <Link to="/routines" className="text-xs font-medium text-muted">
           {t('today.yours.all')}
         </Link>
       </div>
-      <ul className="flex flex-col gap-2">
+      <div className="flex flex-col">
         {entries.map((entry) => (
-          <li key={entry.id}>
-            <Card>
-              <Card.Content className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Link
-                    to={`/routines/${entry.id}`}
-                    className="text-sm font-medium underline-offset-2 hover:underline"
-                  >
-                    {entry.name}
-                  </Link>
-                  <p className="text-xs text-muted">
-                    {t('routines.minutes', {
-                      count: estimateRoutineMinutes(entry.items),
-                    })}
-                  </p>
-                </div>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onPress={() =>
-                    startSession({
-                      templateId: entry.id,
-                      titleKey: 'player.title',
-                      items: entry.items,
-                    })
-                  }
-                >
-                  {t('today.yours.start')}
-                </Button>
-              </Card.Content>
-            </Card>
-          </li>
+          <ListRow
+            key={entry.id}
+            to={`/routines/${entry.id}`}
+            title={entry.name}
+            meta={t('routines.minutes', {
+              count: estimateRoutineMinutes(entry.items),
+            })}
+          />
         ))}
-      </ul>
+      </div>
     </section>
   )
 }
