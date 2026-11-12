@@ -25,6 +25,8 @@ type RecommendationSheetProps = {
   onStart?: (routine: GeneratedRoutine) => void
   checkIn?: DailyCheckIn
   changes?: RecommendationChange
+  /** Incluye la rutina recomendada como primera opción (programa activo). */
+  includePrimary?: boolean
 }
 
 /**
@@ -40,6 +42,7 @@ export function RecommendationSheet({
   onStart,
   checkIn,
   changes,
+  includePrimary = false,
 }: RecommendationSheetProps) {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
@@ -228,7 +231,10 @@ export function RecommendationSheet({
                   </>
                 ) : (
                   <ul className="flex flex-col divide-y divide-border">
-                    {recommendation.alternatives.map((alternative) => (
+                    {[
+                      ...(includePrimary && primary ? [primary] : []),
+                      ...recommendation.alternatives,
+                    ].map((alternative) => (
                       <li
                         key={alternative.id}
                         className="flex items-center justify-between gap-3 py-3"

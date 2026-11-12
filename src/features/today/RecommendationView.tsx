@@ -21,6 +21,8 @@ type RecommendationViewProps = {
   onOpenAlternatives?: () => void
   /** Abre el ajuste rápido (duración / foco). */
   onAdjust?: () => void
+  /** Fija la sesión más corta disponible. */
+  onShortSession?: () => void
   /** Variante del CTA de inicio; permite una sola acción primaria en Hoy. */
   startVariant?: 'primary' | 'secondary'
 }
@@ -36,6 +38,7 @@ export function RecommendationView({
   onOpenWhy,
   onOpenAlternatives,
   onAdjust,
+  onShortSession,
   startVariant = 'primary',
 }: RecommendationViewProps) {
   const { t, i18n } = useTranslation()
@@ -121,6 +124,15 @@ export function RecommendationView({
           {onAdjust ? (
             <button type="button" onClick={onAdjust} className={textAction}>
               {t('recommendation.adjust')}
+            </button>
+          ) : null}
+          {onShortSession ? (
+            <button
+              type="button"
+              onClick={onShortSession}
+              className={textAction}
+            >
+              {t('today.session.short')}
             </button>
           ) : null}
         </div>

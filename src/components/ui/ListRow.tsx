@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
 type ListRowProps = {
@@ -42,11 +42,14 @@ export function ListRow({
   meta,
   trailing,
 }: ListRowProps) {
+  const titleId = useId()
   const content = (
     <>
       {icon ? <span className="shrink-0 text-muted">{icon}</span> : null}
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-medium">{title}</span>
+        <span id={titleId} className="block truncate text-[15px] font-medium">
+          {title}
+        </span>
         {meta ? (
           <span className="mt-0.5 block truncate text-[12.5px] text-muted">
             {meta}
@@ -62,6 +65,7 @@ export function ListRow({
       {to ? (
         <Link
           to={to}
+          aria-labelledby={titleId}
           className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2"
         >
           {content}
@@ -70,6 +74,7 @@ export function ListRow({
         <button
           type="button"
           onClick={onPress}
+          aria-labelledby={titleId}
           className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2 text-left"
         >
           {content}

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -63,7 +63,7 @@ async function renderToday(repositories: ReturnType<typeof makeRepositories>) {
 }
 
 describe('today your routines', () => {
-  it('shows favorited routines and starts them', async () => {
+  it('shows favorited routines and opens their detail', async () => {
     const repositories = makeRepositories()
     const exercise = exercises[0]!
     await repositories.routines.saveCustom(
@@ -95,9 +95,9 @@ describe('today your routines', () => {
     expect(screen.getByText('Mi rutina guardada')).toBeInTheDocument()
 
     await userEvent.click(
-      screen.getAllByRole('button', { name: 'Empezar' })[0]!,
+      screen.getAllByRole('link', { name: 'Movilidad matinal breve' })[0]!,
     )
-    expect(router.state.location.pathname).toBe('/player')
+    expect(router.state.location.pathname).toBe('/routines/morning-brief')
   })
 
   it('hides the section without favorites', async () => {
@@ -153,7 +153,11 @@ describe('today your routines', () => {
 
     await renderToday(repositories)
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Obtener recomendación' }),
+      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+    )
+    const sheet = await screen.findByRole('dialog')
+    await userEvent.click(
+      within(sheet).getByRole('button', { name: 'Obtener recomendación' }),
     )
 
     expect(screen.queryByText('Ejercicio fantasma')).not.toBeInTheDocument()

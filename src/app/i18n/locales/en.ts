@@ -216,6 +216,9 @@ export const en = {
       progress: 'Progress',
     },
     checkIn: {
+      quick: 'How are you feeling today?',
+      done: 'Check-in done · edit',
+      sheet: 'How are you feeling',
       title: "Today's check-in",
       body: 'You already logged how you feel today.',
       edit: 'Edit',

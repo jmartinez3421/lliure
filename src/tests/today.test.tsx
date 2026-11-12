@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -58,14 +58,26 @@ async function renderToday(
   return repositories
 }
 
+/** Abre el check-in desde su botón y envía la hoja. */
+async function submitCheckIn({ redFlag = false } = {}) {
+  await userEvent.click(
+    await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+  )
+  const sheet = await screen.findByRole('dialog')
+  if (redFlag) {
+    await userEvent.click(
+      within(sheet).getByRole('button', { name: 'Dolor agudo' }),
+    )
+  }
+  await userEvent.click(
+    within(sheet).getByRole('button', { name: 'Obtener recomendación' }),
+  )
+}
+
 describe('today check-in', () => {
   it('shows a ready recommendation for a green check-in', async () => {
     await renderToday()
-    expect(await screen.findByText('Check-in rápido')).toBeInTheDocument()
-
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
-    )
+    await submitCheckIn()
 
     // El estado "verde" ya no muestra la etiqueta "Listo para entrenar".
     expect(screen.queryByText('Listo para entrenar')).not.toBeInTheDocument()
@@ -76,12 +88,7 @@ describe('today check-in', () => {
 
   it('stops and shows the safety message with a red flag', async () => {
     await renderToday()
-    await screen.findByText('Check-in rápido')
-
-    await userEvent.click(screen.getByRole('button', { name: 'Dolor agudo' }))
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
-    )
+    await submitCheckIn({ redFlag: true })
 
     expect(
       await screen.findByText('Detente y busca valoración'),
@@ -90,34 +97,32 @@ describe('today check-in', () => {
 
   it('keeps the check-in for the day and shows its summary', async () => {
     const repositories = await renderToday()
-    await screen.findByText('Check-in rápido')
+    await submitCheckIn()
 
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
-    )
-
-    expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('button', { name: /Check-in hecho/ }),
+    ).toBeInTheDocument()
     expect(await repositories.checkIns.list()).toHaveLength(1)
   })
 
   it('recalculates the routine after editing the check-in', async () => {
     await renderToday()
-    await screen.findByText('Check-in rápido')
-
-    // Bandera roja → la recomendación se detiene.
-    await userEvent.click(screen.getByRole('button', { name: 'Dolor agudo' }))
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
-    )
+    await submitCheckIn({ redFlag: true })
     expect(
       await screen.findByText('Detente y busca valoración'),
     ).toBeInTheDocument()
 
     // Editar el check-in y quitar la bandera → vuelve a recomendar.
-    await userEvent.click(screen.getByRole('button', { name: 'Editar' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Dolor agudo' }))
     await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
+      screen.getByRole('button', { name: /Check-in hecho/ }),
+    )
+    const sheet = await screen.findByRole('dialog')
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Editar' }))
+    await userEvent.click(
+      within(sheet).getByRole('button', { name: 'Dolor agudo' }),
+    )
+    await userEvent.click(
+      within(sheet).getByRole('button', { name: 'Obtener recomendación' }),
     )
     expect(
       await screen.findByRole('button', { name: 'Iniciar rutina' }),
@@ -137,13 +142,18 @@ describe('today check-in', () => {
 
   it('starts with a compact check-in and reveals details on demand', async () => {
     await renderToday()
-    await screen.findByText('Check-in rápido')
-    expect(screen.queryByText('Zonas con dolor')).not.toBeInTheDocument()
+    await userEvent.click(
+      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+    )
+    const sheet = await screen.findByRole('dialog')
+    expect(within(sheet).queryByText('Zonas con dolor')).not.toBeInTheDocument()
 
     await userEvent.click(
-      screen.getByRole('button', { name: 'Más detalles (opcional)' }),
+      within(sheet).getByRole('button', { name: 'Más detalles (opcional)' }),
     )
-    expect(await screen.findByText('Zonas con dolor')).toBeInTheDocument()
+    expect(
+      await within(sheet).findByText('Zonas con dolor'),
+    ).toBeInTheDocument()
   })
 
   it('lets you adjust duration and focus without editing the full check-in', async () => {
@@ -168,10 +178,7 @@ describe('today check-in', () => {
 
   it('opens the exercise instructions from the routine summary', async () => {
     await renderToday()
-    await screen.findByText('Check-in rápido')
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
-    )
+    await submitCheckIn()
     await screen.findByRole('button', { name: 'Iniciar rutina' })
     await userEvent.click(
       screen.getByRole('button', { name: '¿Por qué esta sesión?' }),
@@ -181,7 +188,7 @@ describe('today check-in', () => {
       name: /^Ver instrucciones de /,
     })
     expect(exerciseButtons.length).toBeGreaterThan(0)
-    await userEvent.click(exerciseButtons[0])
+    await userEvent.click(exerciseButtons[0]!)
 
     // Se abre el diálogo con las instrucciones del ejercicio.
     expect(await screen.findByText('Instrucciones')).toBeInTheDocument()
@@ -192,10 +199,7 @@ describe('today check-in', () => {
 
   it('lets you recalculate the routine with a confirmation', async () => {
     await renderToday()
-    await screen.findByText('Check-in rápido')
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
-    )
+    await submitCheckIn()
     await screen.findByRole('button', { name: 'Iniciar rutina' })
 
     await userEvent.click(screen.getByRole('button', { name: 'Ajustar' }))
@@ -206,7 +210,9 @@ describe('today check-in', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Sí, recalcular' }),
     )
-    expect(await screen.findByText('Check-in de hoy')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('button', { name: /Check-in hecho/ }),
+    ).toBeInTheDocument()
   })
 })
 

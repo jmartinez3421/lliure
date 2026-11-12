@@ -83,9 +83,15 @@ describe('today recommendation card', () => {
 
   it('keeps the safety banner outside the sheet', async () => {
     await renderToday()
-    await userEvent.click(screen.getByRole('button', { name: 'Dolor agudo' }))
     await userEvent.click(
-      screen.getByRole('button', { name: 'Obtener recomendación' }),
+      screen.getByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+    )
+    const form = await screen.findByRole('dialog')
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Dolor agudo' }),
+    )
+    await userEvent.click(
+      within(form).getByRole('button', { name: 'Obtener recomendación' }),
     )
     expect(
       await screen.findByText('Detente y busca valoración'),

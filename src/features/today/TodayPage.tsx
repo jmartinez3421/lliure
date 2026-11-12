@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { SafetyBanner } from '@/components/feedback/SafetyBanner'
+import { ListRow } from '@/components/ui/ListRow'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Tag } from '@/components/ui/Tag'
 import { PageSkeleton } from '@/components/ui/Skeleton'
@@ -50,8 +51,8 @@ import { useStartSession } from '@/features/player/startSession'
 import { weekStartOf } from '@/features/onboarding/model'
 import { useProfile } from '@/hooks/useProfile'
 import { nowEpochMs } from '@/lib/time'
-import { CheckInForm } from './CheckInForm'
-import { CheckInSummary } from './CheckInSummary'
+import { estimateRoutineMinutes } from '@/domain/routine/duration'
+import { CheckInButton } from './CheckInButton'
 import { RecommendationSheet } from './RecommendationSheet'
 import { RecommendationView } from './RecommendationView'
 import { YourRoutines } from './YourRoutines'
@@ -122,7 +123,6 @@ export function TodayPage() {
     PersistedPlayer | undefined
   >(undefined)
   const [nowMs, setNowMs] = useState(0)
-  const [editing, setEditing] = useState(false)
   const [minutesOverride, setMinutesOverride] = useState<number | undefined>(
     undefined,
   )
@@ -338,7 +338,6 @@ export function TodayPage() {
       ...current.filter((item) => item.id !== checkIn.id),
       checkIn,
     ])
-    setEditing(false)
   }
 
   function startSession(routine: NonNullable<Recommendation['primary']>) {
@@ -442,7 +441,53 @@ export function TodayPage() {
         )}
       </header>
 
-      {recommendation ? (
+      {programIsPrimary && programRoutine && enrolledProgram && programState ? (
+        <Card>
+          <Card.Header>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+              {localize(enrolledProgram.title, locale)}
+            </p>
+            <SectionTitle>{localize(programRoutine.name, locale)}</SectionTitle>
+            <Card.Description>
+              {t('programs.week', {
+                current: programState.week,
+                total: enrolledProgram.durationWeeks,
+              })}
+              {' · '}
+              {t('routines.minutes', {
+                count: estimateRoutineMinutes(programRoutine.items),
+              })}
+            </Card.Description>
+          </Card.Header>
+          <Card.Content className="flex flex-col gap-4">
+            <Button
+              variant="primary"
+              className="min-h-12 rounded-2xl"
+              isDisabled={Boolean(enrollment?.pausedAt)}
+              onPress={() => startProgramRoutine(programStep?.routineId)}
+            >
+              {t('programs.startNext')}
+            </Button>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <Link
+                to="/programs"
+                className="text-sm font-medium text-muted underline-offset-4 hover:underline"
+              >
+                {t('today.program.manage')}
+              </Link>
+              {recommendation?.primary ? (
+                <button
+                  type="button"
+                  onClick={() => setSheetMode('alternatives')}
+                  className="text-sm font-medium text-muted underline-offset-4 hover:underline"
+                >
+                  {t('today.session.program')}
+                </button>
+              ) : null}
+            </div>
+          </Card.Content>
+        </Card>
+      ) : recommendation ? (
         <div className="flex flex-col gap-3">
           {recommendation.status !== 'ready' ||
           recommendation.safetyMessageKey ? (
@@ -465,9 +510,12 @@ export function TodayPage() {
             onOpenWhy={() => setSheetMode('why')}
             onOpenAlternatives={() => setSheetMode('alternatives')}
             onAdjust={() => setAdjustOpen((current) => !current)}
+            onShortSession={() => {
+              setMinutesOverride(5)
+              setAdjustOpen(true)
+            }}
             startVariant={recommendationIsPrimary ? 'primary' : 'secondary'}
           />
-
           {adjustOpen ? (
             <div className="flex flex-col gap-3 rounded-2xl border border-border p-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
@@ -552,19 +600,22 @@ export function TodayPage() {
               </Card.Content>
             </Card>
           ) : null}
-
-          <RecommendationSheet
-            isOpen={sheetMode !== null}
-            mode={sheetMode ?? 'why'}
-            onOpenChange={(open) => {
-              if (!open) setSheetMode(null)
-            }}
-            recommendation={recommendation}
-            onStart={startSession}
-            checkIn={recommendationCheckIn}
-            changes={changes}
-          />
         </div>
+      ) : null}
+
+      {recommendation ? (
+        <RecommendationSheet
+          isOpen={sheetMode !== null}
+          mode={sheetMode ?? 'why'}
+          onOpenChange={(open) => {
+            if (!open) setSheetMode(null)
+          }}
+          recommendation={recommendation}
+          onStart={startSession}
+          checkIn={recommendationCheckIn}
+          changes={changes}
+          includePrimary={programIsPrimary}
+        />
       ) : null}
 
       <div className="flex flex-col gap-2">
@@ -592,57 +643,20 @@ export function TodayPage() {
 
       <YourRoutines />
 
-      {enrolledProgram && programState && programStep ? (
-        <Card>
-          <Card.Header>
-            <SectionTitle>
-              {localize(enrolledProgram.title, locale)}
-            </SectionTitle>
-            <Card.Description>
-              {t('programs.week', {
-                current: programState.week,
-                total: enrolledProgram.durationWeeks,
-              })}
-              {' · '}
-              {t(programState.block?.focusKey ?? 'programs.focus.maintenance')}
-            </Card.Description>
-          </Card.Header>
-          <Card.Content className="flex flex-wrap items-center gap-3">
-            <Button
-              size="sm"
-              variant={programIsPrimary ? 'primary' : 'secondary'}
-              isDisabled={Boolean(enrollment?.pausedAt) || !programRoutine}
-              onPress={() => startProgramRoutine(programStep.routineId)}
-            >
-              {t('programs.startNext')}
-            </Button>
-            <span className="min-w-0 flex-1 truncate text-xs text-muted">
-              {programRoutine ? localize(programRoutine.name, locale) : ''}
-            </span>
-            <Link to="/programs" className="text-xs text-accent">
-              {t('today.program.manage')}
-            </Link>
-          </Card.Content>
-        </Card>
-      ) : null}
+      <ListRow
+        onPress={() => void navigate('/breathe')}
+        title={t('today.quick.breathe')}
+        meta={t('pages.breathing.subtitle')}
+      />
 
-      {todayCheckIn && !editing ? (
-        <CheckInSummary
-          checkIn={todayCheckIn}
-          history={checkIns}
-          onEdit={() => setEditing(true)}
-        />
-      ) : (
-        <CheckInForm
-          availableMinutesDefault={profile.preferredSessionMinutes}
-          initial={todayCheckIn}
-          compact={!todayCheckIn}
-          onSubmit={(checkIn) => {
-            void handleSubmit(checkIn)
-          }}
-          onCancel={editing ? () => setEditing(false) : undefined}
-        />
-      )}
+      <CheckInButton
+        checkIn={todayCheckIn}
+        history={checkIns}
+        availableMinutesDefault={profile.preferredSessionMinutes}
+        onSubmit={(checkIn) => {
+          void handleSubmit(checkIn)
+        }}
+      />
     </section>
   )
 }

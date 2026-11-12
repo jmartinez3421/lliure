@@ -218,6 +218,9 @@ export const ca: Translations = {
       progress: 'Progrés',
     },
     checkIn: {
+      quick: 'Com et trobes avui?',
+      done: 'Check-in fet · edita',
+      sheet: 'Com et trobes',
       title: "Check-in d'avui",
       body: 'Ja has registrat com et sents avui.',
       edit: 'Edita',

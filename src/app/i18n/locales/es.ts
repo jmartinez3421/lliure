@@ -218,6 +218,9 @@ export const es: Translations = {
       progress: 'Progreso',
     },
     checkIn: {
+      quick: '¿Cómo te encuentras hoy?',
+      done: 'Check-in hecho · editar',
+      sheet: 'Cómo te encuentras',
       title: 'Check-in de hoy',
       body: 'Ya has registrado cómo te sientes hoy.',
       edit: 'Editar',
