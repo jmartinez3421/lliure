@@ -1,7 +1,7 @@
 import { Modal, useOverlayState } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
-import { exercisesById } from '@/content'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 
@@ -27,7 +27,8 @@ export function ExerciseInstructionsDialog({
       if (!open) onClose()
     },
   })
-  const exercise = exerciseId ? exercisesById.get(exerciseId) : undefined
+  const { byId } = useExerciseCatalog()
+  const exercise = exerciseId ? byId.get(exerciseId) : undefined
 
   return (
     <Modal state={state}>

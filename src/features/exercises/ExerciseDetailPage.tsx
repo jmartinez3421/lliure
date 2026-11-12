@@ -1,9 +1,13 @@
 import { Button, Card } from '@heroui/react'
+import { useState } from 'react'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
+import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { exercises, sources } from '@/content'
 import { useStartSession } from '@/features/player/startSession'
 import type { SupportedLocale } from '@/domain/shared/locales'
@@ -51,8 +55,14 @@ export function ExerciseDetailPage() {
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const { isFavorite, toggle } = useFavorites()
   const startSession = useStartSession()
+  const navigate = useNavigate()
+  const repositories = useRepositoriesOrNull()
+  const catalog = useExerciseCatalog()
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
 
-  const exercise = exercises.find((item) => item.slug === slug)
+  const exercise = catalog.exercises.find((item) => item.slug === slug)
+
+  if (catalog.loading && !exercise) return <PageSkeleton />
 
   if (!exercise) {
     return (
@@ -65,8 +75,18 @@ export function ExerciseDetailPage() {
     )
   }
 
+  const custom = catalog.isCustom(exercise.id)
   const favorite = isFavorite('exercise', exercise.id)
   const relatedLocale = locale
+
+  async function remove() {
+    if (!exercise || !repositories) return
+    await repositories.exercises
+      .deleteCustom(exercise.id)
+      .catch(() => undefined)
+    await catalog.reload()
+    void navigate('/exercises')
+  }
 
   return (
     <section className="flex flex-col gap-4">
@@ -88,6 +108,11 @@ export function ExerciseDetailPage() {
       </PageHeader>
 
       <div className="flex flex-wrap gap-1">
+        {custom ? (
+          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent">
+            {t('customExercises.own')}
+          </span>
+        ) : null}
         {exercise.regions.map((item) => (
           <span
             key={item}
@@ -106,13 +131,50 @@ export function ExerciseDetailPage() {
         ))}
       </div>
 
-      {exercise.media[0] ? (
-        <img
-          src={exercise.media[0].url}
-          alt={localize(exercise.media[0].alt ?? exercise.name, locale)}
-          loading="lazy"
-          className="max-h-64 w-full rounded-lg border border-border bg-surface object-contain"
-        />
+      {custom ? (
+        <p
+          role="note"
+          className="rounded-lg bg-accent-soft p-3 text-sm text-accent"
+        >
+          {t('customExercises.unreviewed')}
+        </p>
+      ) : null}
+
+      {custom ? (
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to={`/exercises/${exercise.slug}/edit`}
+            className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent"
+          >
+            {t('customExercises.edit')}
+          </Link>
+          {confirmingDelete ? (
+            <>
+              <Button variant="danger" onPress={() => void remove()}>
+                {t('customExercises.deleteConfirm')}
+              </Button>
+              <Button
+                variant="tertiary"
+                onPress={() => setConfirmingDelete(false)}
+              >
+                {t('builder.cancel')}
+              </Button>
+            </>
+          ) : (
+            <Button
+              variant="secondary"
+              onPress={() => setConfirmingDelete(true)}
+            >
+              {t('customExercises.delete')}
+            </Button>
+          )}
+        </div>
+      ) : null}
+
+      {custom && confirmingDelete ? (
+        <p className="text-sm text-danger">
+          {t('customExercises.deleteWarning')}
+        </p>
       ) : null}
 
       <ExerciseInstructions exercise={exercise} locale={relatedLocale} />
@@ -197,31 +259,33 @@ export function ExerciseDetailPage() {
         </section>
       ) : null}
 
-      <div className="flex flex-col gap-1 text-xs text-muted">
-        <p>
-          {t('exercises.detail.evidence')}:{' '}
-          {exercise.evidence
-            .map((reference) => t(`enums.evidence.${reference.level}`))
-            .join(', ')}
-        </p>
-        {exercise.evidence.map((reference) => {
-          const source = reference.sourceId
-            ? sources.find((item) => item.id === reference.sourceId)
-            : undefined
-          if (!source) return null
-          return (
-            <a
-              key={source.id}
-              href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent underline-offset-2 hover:underline"
-            >
-              {localize(source.label, locale)}
-            </a>
-          )
-        })}
-      </div>
+      {custom ? null : (
+        <div className="flex flex-col gap-1 text-xs text-muted">
+          <p>
+            {t('exercises.detail.evidence')}:{' '}
+            {exercise.evidence
+              .map((reference) => t(`enums.evidence.${reference.level}`))
+              .join(', ')}
+          </p>
+          {exercise.evidence.map((reference) => {
+            const source = reference.sourceId
+              ? sources.find((item) => item.id === reference.sourceId)
+              : undefined
+            if (!source) return null
+            return (
+              <a
+                key={source.id}
+                href={source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline-offset-2 hover:underline"
+              >
+                {localize(source.label, locale)}
+              </a>
+            )
+          })}
+        </div>
+      )}
       <p className="text-xs text-muted">{t('library.disclaimer')}</p>
     </section>
   )

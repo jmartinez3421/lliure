@@ -6,7 +6,7 @@ import { Select } from '@/components/ui/Select'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { exercises } from '@/content'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 import type {
@@ -115,6 +115,7 @@ export function ExercisesPage() {
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const { isFavorite, toggle } = useFavorites()
   const { profile } = useProfile()
+  const { exercises: catalogExercises, custom } = useExerciseCatalog()
 
   const [query, setQuery] = useState('')
   const [region, setRegion] = useState<AnyFilter<BodyRegion>>('all')
@@ -127,14 +128,19 @@ export function ExercisesPage() {
   const [impact, setImpact] = useState<AnyFilter<Impact>>('all')
   const [showMoreFilters, setShowMoreFilters] = useState(false)
   const [favoritesOnly, setFavoritesOnly] = useState(false)
+  const [customOnly, setCustomOnly] = useState(false)
   const [showBodyMap, setShowBodyMap] = useState(false)
   const [onlyMyEquipment, setOnlyMyEquipment] = useState(false)
 
   // La biblioteca oculta los duplicados documentados (`duplicateOf`); siguen
   // resolviéndose por id/slug en rutinas, logs y detalle.
   const library = useMemo(
-    () => exercises.filter((exercise) => !exercise.duplicateOf),
-    [],
+    () => catalogExercises.filter((exercise) => !exercise.duplicateOf),
+    [catalogExercises],
+  )
+  const customIds = useMemo(
+    () => new Set(custom.map((exercise) => exercise.id)),
+    [custom],
   )
 
   const methodOptions = useMemo(
@@ -163,6 +169,7 @@ export function ExercisesPage() {
 
   const hasActiveFilter =
     favoritesOnly ||
+    customOnly ||
     onlyMyEquipment ||
     region !== 'all' ||
     method !== 'all' ||
@@ -179,6 +186,7 @@ export function ExercisesPage() {
 
   function clearFilters() {
     setFavoritesOnly(false)
+    setCustomOnly(false)
     setOnlyMyEquipment(false)
     setRegion('all')
     setMethod('all')
@@ -194,6 +202,7 @@ export function ExercisesPage() {
     const q = query.trim().toLowerCase()
     return library.filter((exercise) => {
       if (favoritesOnly && !isFavorite('exercise', exercise.id)) return false
+      if (customOnly && !customIds.has(exercise.id)) return false
       if (onlyMyEquipment && profile) {
         const required = exercise.equipment.filter((item) => item !== 'none')
         if (!required.every((item) => profile.equipment.includes(item))) {
@@ -239,6 +248,8 @@ export function ExercisesPage() {
     library,
     query,
     favoritesOnly,
+    customOnly,
+    customIds,
     onlyMyEquipment,
     profile,
     isFavorite,
@@ -257,9 +268,17 @@ export function ExercisesPage() {
     <section className="flex flex-col gap-4">
       <div className="flex items-end justify-between gap-2">
         <h1 className="text-2xl font-semibold">{t('pages.exercises.title')}</h1>
-        <span className="text-sm text-muted">
-          {t('exercises.results', { count: filtered.length })}
-        </span>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Link
+            to="/exercises/new"
+            className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent"
+          >
+            {t('customExercises.new')}
+          </Link>
+          <span className="text-sm text-muted">
+            {t('exercises.results', { count: filtered.length })}
+          </span>
+        </div>
       </div>
 
       <input
@@ -342,6 +361,15 @@ export function ExercisesPage() {
         >
           {t('exercises.filters.favorites')}
         </button>
+        <label className="flex min-h-11 items-center gap-2 rounded-md border border-field-border px-3 py-2 text-sm text-muted">
+          <input
+            type="checkbox"
+            checked={customOnly}
+            onChange={(event) => setCustomOnly(event.target.checked)}
+            style={{ accentColor: 'var(--accent)' }}
+          />
+          <span>{t('customExercises.mine')}</span>
+        </label>
         <button
           type="button"
           aria-expanded={showMoreFilters}
@@ -452,18 +480,12 @@ export function ExercisesPage() {
                     </Card.Description>
                   </Card.Header>
                   <Card.Content>
-                    {exercise.media[0] ? (
-                      <img
-                        src={exercise.media[0].url}
-                        alt={localize(
-                          exercise.media[0].alt ?? exercise.name,
-                          locale,
-                        )}
-                        loading="lazy"
-                        className="mb-2 h-28 w-full rounded-md bg-surface-secondary object-contain"
-                      />
-                    ) : null}
                     <div className="flex flex-wrap gap-1">
+                      {customIds.has(exercise.id) ? (
+                        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent">
+                          {t('customExercises.own')}
+                        </span>
+                      ) : null}
                       {exercise.regions.map((item) => (
                         <span
                           key={item}

@@ -695,6 +695,7 @@ export const en = {
     new: 'New exercise',
     mine: 'My exercises only',
     own: 'Custom',
+    edit: 'Edit exercise',
     unreviewed: 'Custom exercise · not reviewed',
     warning:
       'Custom exercises are not reviewed or recommended automatically. Use them only in your own routines and under your own responsibility.',

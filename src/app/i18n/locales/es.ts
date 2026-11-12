@@ -701,6 +701,7 @@ export const es: Translations = {
     new: 'Nuevo ejercicio',
     mine: 'Solo míos',
     own: 'Propio',
+    edit: 'Editar ejercicio',
     unreviewed: 'Ejercicio propio · no revisado',
     warning:
       'Los ejercicios propios no se revisan ni se recomiendan automáticamente. Úsalos solo en tus rutinas y bajo tu responsabilidad.',

@@ -701,6 +701,7 @@ export const ca: Translations = {
     new: 'Nou exercici',
     mine: 'Només meus',
     own: 'Propi',
+    edit: "Edita l'exercici",
     unreviewed: 'Exercici propi · no revisat',
     warning:
       'Els exercicis propis no es revisen ni es recomanen automàticament. Fes-los servir només a les teves rutines i sota la teva responsabilitat.',
