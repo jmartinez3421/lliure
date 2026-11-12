@@ -708,6 +708,7 @@ export const ca: Translations = {
     newTitle: 'Nou exercici propi',
     editTitle: "Edita l'exercici propi",
     new: 'Nou exercici',
+    all: 'Totes',
     mine: 'Només meus',
     own: 'Propi',
     edit: "Edita l'exercici",
@@ -832,6 +833,7 @@ export const ca: Translations = {
   },
   routines: {
     new: 'Nova rutina',
+    all: 'Totes',
     mine: 'Les meves rutines',
     templates: 'Plantilles',
     emptyMine: 'Encara no tens rutines pròpies.',

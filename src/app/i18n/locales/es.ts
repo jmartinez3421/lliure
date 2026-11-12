@@ -708,6 +708,7 @@ export const es: Translations = {
     newTitle: 'Nuevo ejercicio propio',
     editTitle: 'Editar ejercicio propio',
     new: 'Nuevo ejercicio',
+    all: 'Todas',
     mine: 'Solo míos',
     own: 'Propio',
     edit: 'Editar ejercicio',
@@ -832,6 +833,7 @@ export const es: Translations = {
   },
   routines: {
     new: 'Nueva rutina',
+    all: 'Todas',
     mine: 'Mis rutinas',
     templates: 'Plantillas',
     emptyMine: 'Todavía no tienes rutinas propias.',

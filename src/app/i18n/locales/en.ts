@@ -702,6 +702,7 @@ export const en = {
     newTitle: 'New custom exercise',
     editTitle: 'Edit custom exercise',
     new: 'New exercise',
+    all: 'All',
     mine: 'My exercises only',
     own: 'Custom',
     edit: 'Edit exercise',
@@ -825,6 +826,7 @@ export const en = {
   },
   routines: {
     new: 'New routine',
+    all: 'All',
     mine: 'My routines',
     templates: 'Templates',
     emptyMine: 'You have no custom routines yet.',

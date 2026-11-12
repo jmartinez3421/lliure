@@ -1,10 +1,10 @@
-import { Card } from '@heroui/react'
-import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
-import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { ListRow } from '@/components/ui/ListRow'
+import { SearchField } from '@/components/ui/SearchField'
+import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { routines } from '@/content'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
@@ -12,47 +12,7 @@ import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 import { useFavorites } from '@/hooks/useFavorites'
 
-function RoutineCard({
-  to,
-  name,
-  meta,
-  favorite,
-  onToggleFavorite,
-}: {
-  to: string
-  name: string
-  meta: string
-  favorite: boolean
-  onToggleFavorite: () => void
-}) {
-  const { t } = useTranslation()
-  return (
-    <Card className="relative">
-      <Card.Header>
-        <div className="flex items-start justify-between gap-2">
-          <SectionTitle>
-            <Link
-              to={to}
-              className="underline-offset-2 hover:underline after:absolute after:inset-0 after:content-['']"
-            >
-              {name}
-            </Link>
-          </SectionTitle>
-          <button
-            type="button"
-            aria-pressed={favorite}
-            aria-label={favorite ? t('favorites.remove') : t('favorites.add')}
-            onClick={onToggleFavorite}
-            className="relative z-10 text-lg leading-none"
-          >
-            {favorite ? '★' : '☆'}
-          </button>
-        </div>
-        <Card.Description>{meta}</Card.Description>
-      </Card.Header>
-    </Card>
-  )
-}
+type Section = 'all' | 'mine' | 'templates'
 
 export function RoutinesPage() {
   const { t, i18n } = useTranslation()
@@ -61,7 +21,7 @@ export function RoutinesPage() {
   const { isFavorite, toggle } = useFavorites()
   const [customs, setCustoms] = useState<CustomRoutine[]>([])
   const [query, setQuery] = useState('')
-  const [kind, setKind] = useState<string>('all')
+  const [section, setSection] = useState<Section>('all')
 
   useEffect(() => {
     if (!repositories) return
@@ -81,10 +41,9 @@ export function RoutinesPage() {
     const q = query.trim().toLowerCase()
     return routines.filter((routine) => {
       if (routine.deprecated) return false
-      if (kind !== 'all' && routine.kind !== kind) return false
       return !q || localize(routine.name, locale).toLowerCase().includes(q)
     })
-  }, [query, kind, locale])
+  }, [query, locale])
 
   const filteredCustoms = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -94,112 +53,132 @@ export function RoutinesPage() {
     )
   }, [customs, query, locale])
 
-  const kinds = useMemo(
-    () =>
-      [
-        ...new Set(
-          routines
-            .filter((routine) => !routine.deprecated)
-            .map((routine) => routine.kind),
-        ),
-      ].sort(),
-    [],
-  )
+  const showMine = section !== 'templates'
+  const showTemplates = section !== 'mine'
+
+  function star(id: string) {
+    const favorite = isFavorite('routine', id)
+    return (
+      <button
+        type="button"
+        aria-pressed={favorite}
+        aria-label={favorite ? t('favorites.remove') : t('favorites.add')}
+        onClick={() => {
+          void toggle('routine', id)
+        }}
+        className="flex h-11 w-11 items-center justify-center rounded-full text-lg"
+      >
+        <span aria-hidden>{favorite ? '★' : '☆'}</span>
+      </button>
+    )
+  }
 
   return (
-    <section className="flex flex-col gap-4">
-      <div className="flex items-end justify-between gap-2">
-        <h1 className="text-2xl font-semibold">{t('pages.routines.title')}</h1>
-        <div className="flex gap-2">
-          <Link
-            to="/programs"
-            className="rounded-md border border-field-border px-3 py-2 text-sm text-muted"
+    <section className="flex flex-col gap-3">
+      <ScreenHeader
+        title={t('pages.routines.title')}
+        action={
+          <div className="flex items-center gap-3">
+            <Link
+              to="/programs"
+              className="flex min-h-11 items-center text-sm font-medium text-muted"
+            >
+              {t('programs.title')}
+            </Link>
+            <Link
+              to="/routines/new"
+              className="flex min-h-11 items-center text-sm font-medium text-accent"
+            >
+              {t('routines.new')}
+            </Link>
+          </div>
+        }
+      />
+
+      <SearchField
+        value={query}
+        onChange={setQuery}
+        placeholder={t('routines.search')}
+        label={t('routines.search')}
+      />
+
+      <div
+        role="group"
+        aria-label={t('routines.kindFilter')}
+        className="flex gap-1 rounded-full bg-surface-secondary p-1"
+      >
+        {(
+          [
+            ['all', t('routines.all')],
+            ['mine', t('routines.mine')],
+            ['templates', t('routines.templates')],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={section === value}
+            onClick={() => setSection(value)}
+            className={[
+              'h-9 flex-1 rounded-full text-[13px] transition-colors',
+              section === value
+                ? 'bg-surface font-semibold text-foreground shadow-sm'
+                : 'font-medium text-muted',
+            ].join(' ')}
           >
-            {t('programs.title')}
-          </Link>
-          <Link
-            to="/routines/new"
-            className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent"
-          >
-            {t('routines.new')}
-          </Link>
-        </div>
+            {label}
+          </button>
+        ))}
       </div>
 
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <input
-          type="search"
-          value={query}
-          placeholder={t('routines.search')}
-          aria-label={t('routines.search')}
-          onChange={(event) => setQuery(event.target.value)}
-          className="min-w-0 flex-1 rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
-        />
-        <select
-          value={kind}
-          aria-label={t('routines.kindFilter')}
-          onChange={(event) => setKind(event.target.value)}
-          className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
-        >
-          <option value="all">{t('routines.allKinds')}</option>
-          {kinds.map((option) => (
-            <option key={option} value={option}>
-              {t(`enums.routineKinds.${option}`)}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-medium">{t('routines.mine')}</h2>
-        {filteredCustoms.length === 0 ? (
-          <p className="text-sm text-muted">{t('routines.emptyMine')}</p>
-        ) : (
-          <StaggerList className="flex flex-col gap-2">
-            {filteredCustoms.map((routine) => (
-              <StaggerItem key={routine.id}>
-                <RoutineCard
+      {showMine ? (
+        <section className="flex flex-col gap-1">
+          <h2 className="text-[15px] font-semibold">{t('routines.mine')}</h2>
+          {filteredCustoms.length === 0 ? (
+            <p className="text-sm text-muted">{t('routines.emptyMine')}</p>
+          ) : (
+            <div className="flex flex-col">
+              {filteredCustoms.map((routine) => (
+                <ListRow
+                  key={routine.id}
                   to={`/routines/${routine.id}`}
-                  name={localize(routine.name, locale)}
+                  title={localize(routine.name, locale)}
                   meta={t('routines.minutes', {
                     count: estimateRoutineMinutes(routine.items),
                   })}
-                  favorite={isFavorite('routine', routine.id)}
-                  onToggleFavorite={() => {
-                    void toggle('routine', routine.id)
-                  }}
+                  trailing={star(routine.id)}
                 />
-              </StaggerItem>
-            ))}
-          </StaggerList>
-        )}
-      </section>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : null}
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-medium">{t('routines.templates')}</h2>
-        {filteredTemplates.length === 0 ? (
-          <p className="text-sm text-muted">{t('routines.noMatches')}</p>
-        ) : (
-          <StaggerList className="flex flex-col gap-2">
-            {filteredTemplates.map((routine) => (
-              <StaggerItem key={routine.id}>
-                <RoutineCard
+      {showTemplates ? (
+        <section className="flex flex-col gap-1">
+          <h2 className="text-[15px] font-semibold">
+            {t('routines.templates')}
+          </h2>
+          {filteredTemplates.length === 0 ? (
+            <p className="text-sm text-muted">{t('routines.noMatches')}</p>
+          ) : (
+            <div className="flex flex-col">
+              {filteredTemplates.map((routine) => (
+                <ListRow
+                  key={routine.id}
                   to={`/routines/${routine.id}`}
-                  name={localize(routine.name, locale)}
+                  title={localize(routine.name, locale)}
                   meta={`${t(`enums.routineKinds.${routine.kind}`)} · ${t(
                     'routines.minutes',
                     { count: estimateRoutineMinutes(routine.items) },
                   )}`}
-                  favorite={isFavorite('routine', routine.id)}
-                  onToggleFavorite={() => {
-                    void toggle('routine', routine.id)
-                  }}
+                  trailing={star(routine.id)}
                 />
-              </StaggerItem>
-            ))}
-          </StaggerList>
-        )}
-      </section>
+              ))}
+            </div>
+          )}
+        </section>
+      ) : null}
     </section>
   )
 }
