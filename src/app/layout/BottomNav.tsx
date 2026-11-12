@@ -24,7 +24,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t('nav.primary')}
-      className="sticky bottom-0 flex border-t border-border bg-background/95 backdrop-blur"
+      className="sticky bottom-0 z-40 flex border-t border-border bg-background/95 backdrop-blur"
       style={{ paddingBottom: 'var(--app-safe-bottom)' }}
     >
       {items.map(({ to, labelKey, Icon }) => (

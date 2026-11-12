@@ -50,17 +50,6 @@ export const multisportHipExercises = [
     sports: ['crossfit', 'weightlifting', 'running', 'hiking', 'general'],
     timing: ['morning', 'pre-workout', 'pre-crossfit'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-switch', 'hip-airplane'],
     regressions: ['ankle-dorsiflexion-rock'],
     progressions: ['hip-airplane'],
@@ -122,17 +111,6 @@ export const multisportHipExercises = [
     sports: ['general', 'running', 'crossfit'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/stretch.svg',
-        alt: {
-          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
-          ca: 'Estirament sostingut: mantén una posició suau i respira.',
-          en: 'Sustained stretch: hold a gentle position and breathe.',
-        },
-      },
-    ],
     alternatives: ['piriformis-stretch', 'hamstring-hinge-stretch'],
     progressions: ['half-kneeling-hip-flexor-glute-squeeze'],
     complexity: 1,
@@ -194,17 +172,6 @@ export const multisportHipExercises = [
     sports: ['crossfit', 'bjj', 'kickboxing', 'mma', 'hockey'],
     timing: ['morning', 'pre-workout', 'dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/rotation.svg',
-        alt: {
-          es: 'Rotación: gira el tronco de forma controlada.',
-          ca: 'Rotació: gira el tronc de forma controlada.',
-          en: 'Rotation: turn the trunk under control.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-switch', 'hip-airplane'],
     regressions: ['adductor-rock-back'],
     progressions: ['hip-airplane'],
@@ -267,17 +234,6 @@ export const multisportHipExercises = [
     sports: ['crossfit', 'bjj', 'hockey', 'mma'],
     timing: ['dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-lift-off', 'cossack-squat'],
     regressions: ['adductor-squeeze-isometric'],
     impact: 'none',
@@ -346,17 +302,6 @@ export const multisportHipExercises = [
     ],
     timing: ['morning', 'pre-workout'],
     equipment: ['wall'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/rotation.svg',
-        alt: {
-          es: 'Rotación: gira el tronco de forma controlada.',
-          ca: 'Rotació: gira el tronc de forma controlada.',
-          en: 'Rotation: turn the trunk under control.',
-        },
-      },
-    ],
     alternatives: ['couch-stretch', 'ankle-circle'],
     regressions: ['adductor-sumo-stretch'],
     progressions: ['hip-airplane'],
@@ -419,17 +364,6 @@ export const multisportHipExercises = [
     sports: ['running', 'crossfit', 'football', 'general'],
     timing: ['night', 'dedicated', 'post-workout'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/stretch.svg',
-        alt: {
-          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
-          ca: 'Estirament sostingut: mantén una posició suau i respira.',
-          en: 'Sustained stretch: hold a gentle position and breathe.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-lift-off', 'piriformis-stretch'],
     regressions: [
       'adductor-sumo-stretch',
@@ -497,17 +431,6 @@ export const multisportHipExercises = [
     sports: ['running', 'football', 'basketball', 'hiking', 'general'],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-switch', 'deep-squat-pry'],
     regressions: ['adductor-rock-back'],
     progressions: ['hip-airplane'],
@@ -578,17 +501,6 @@ export const multisportHipExercises = [
     ],
     timing: ['dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/hinge.svg',
-        alt: {
-          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
-          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
-          en: 'Hip hinge: tilt the trunk from the hip and return.',
-        },
-      },
-    ],
     alternatives: ['cossack-squat', 'reverse-nordic'],
     regressions: ['glute-bridge-march'],
     impact: 'none',
@@ -659,17 +571,6 @@ export const multisportHipExercises = [
     ],
     timing: ['dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-lift-off', 'glute-bridge-march'],
     regressions: ['adductor-squeeze-isometric'],
     progressions: ['copenhagen-adduction-long-lever'],
@@ -732,17 +633,6 @@ export const multisportHipExercises = [
     sports: ['football', 'hockey', 'skiing', 'basketball', 'general'],
     timing: ['morning', 'pre-workout'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-switch', 'adductor-rock-back'],
     regressions: ['adductor-rock-back'],
     progressions: ['cossack-squat'],
@@ -812,17 +702,6 @@ export const multisportHipExercises = [
     ],
     timing: ['dedicated', 'morning'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/hinge.svg',
-        alt: {
-          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
-          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
-          en: 'Hip hinge: tilt the trunk from the hip and return.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-lift-off', 'cossack-squat'],
     regressions: ['adductor-squeeze-isometric'],
     progressions: ['cossack-squat'],
@@ -885,17 +764,6 @@ export const multisportHipExercises = [
     sports: ['football', 'hockey', 'running', 'basketball'],
     timing: ['dedicated'],
     equipment: ['bench'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
     alternatives: ['hip-90-90-lift-off', 'split-squat-isometric'],
     regressions: ['adductor-squeeze-isometric'],
     impact: 'none',
@@ -958,17 +826,6 @@ export const multisportHipExercises = [
     sports: ['running', 'football', 'basketball', 'skiing'],
     timing: ['dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/hinge.svg',
-        alt: {
-          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
-          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
-          en: 'Hip hinge: tilt the trunk from the hip and return.',
-        },
-      },
-    ],
     alternatives: ['reverse-nordic', 'single-leg-rdl-reach'],
     regressions: ['deceleration-step-down'],
     impact: 'none',

@@ -85,17 +85,7 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/rotation.svg',
-        alt: {
-          es: 'Rotación: gira el tronco de forma controlada.',
-          ca: 'Rotació: gira el tronc de forma controlada.',
-          en: 'Rotation: turn the trunk under control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'hip-90-90-lift-off',
@@ -187,17 +177,7 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'adductor-rock-back',
@@ -283,17 +263,7 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'cossack-squat',
@@ -401,17 +371,7 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'couch-stretch',
@@ -497,17 +457,7 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/stretch.svg',
-        alt: {
-          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
-          ca: 'Estirament sostingut: mantén una posició suau i respira.',
-          en: 'Sustained stretch: hold a gentle position and breathe.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'hip-airplane',
@@ -604,17 +554,7 @@ export const hipExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/balance.svg',
-        alt: {
-          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
-          ca: 'Equilibri: mantén el suport a una cama amb control.',
-          en: 'Balance: stay on one leg with control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'piriformis-stretch',
@@ -688,17 +628,7 @@ export const hipExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/stretch.svg',
-        alt: {
-          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
-          ca: 'Estirament sostingut: mantén una posició suau i respira.',
-          en: 'Sustained stretch: hold a gentle position and breathe.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'hamstring-hinge-stretch',
@@ -772,17 +702,7 @@ export const hipExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/hinge.svg',
-        alt: {
-          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
-          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
-          en: 'Hip hinge: tilt the trunk from the hip and return.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'adductor-sumo-stretch',
@@ -856,16 +776,6 @@ export const hipExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/stretch.svg',
-        alt: {
-          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
-          ca: 'Estirament sostingut: mantén una posició suau i respira.',
-          en: 'Sustained stretch: hold a gentle position and breathe.',
-        },
-      },
-    ],
+    media: [],
   },
 ]

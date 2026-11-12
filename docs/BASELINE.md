@@ -246,7 +246,6 @@ Modelo de rutina v2, rutinas curadas en el motor, metadata/evidencia y ampliaci�
 - **Contenido:** 118 ejercicios / 45 rutinas / 11 evaluaciones / 8 programas.
 - **Cobertura de metadata:** `capacities`, `phases`, `complexity` e `impact` 118/118;
   `actions` puede quedar vacío en drills sin acción dominante; `alternatives` 118/118.
-- **Media:** 12 SVG animados propios reutilizados por 118 ejercicios (118/118).
 - **Evidencia:** registro S1–S19 y `sourceId` en las evidencias `moderate`/`high`;
   `content:validate` avisa si falta.
 - **Rutinas:** campos v2 (`goal`, `level`, `phase`, `deprecated`, `replacedBy`), detalle

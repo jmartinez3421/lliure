@@ -85,17 +85,7 @@ export const breathingExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/breathing.svg',
-        alt: {
-          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
-          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
-          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'box-breathing',
@@ -170,17 +160,7 @@ export const breathingExercises: Exercise[] = [
       targetRpe: [1, 2],
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/breathing.svg',
-        alt: {
-          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
-          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
-          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'crocodile-breathing',
@@ -255,16 +235,6 @@ export const breathingExercises: Exercise[] = [
       targetRpe: [1, 2],
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/breathing.svg',
-        alt: {
-          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
-          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
-          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
-        },
-      },
-    ],
+    media: [],
   },
 ]

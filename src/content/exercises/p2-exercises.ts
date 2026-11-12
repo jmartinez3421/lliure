@@ -52,17 +52,6 @@ export const p2Exercises = [
     sports: ['climbing', 'tennis', 'padel'],
     timing: ['dedicated'],
     equipment: ['band'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/wrist.svg',
-        alt: {
-          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
-          ca: 'Canell: flexiona i estén la mà de forma controlada.',
-          en: 'Wrist: bend and extend the hand under control.',
-        },
-      },
-    ],
     capacities: ['finger-tendon', 'wrist-hand'],
     actions: ['grab'],
     phases: ['main'],
@@ -125,17 +114,6 @@ export const p2Exercises = [
     sports: ['strength-training', 'climbing', 'judo'],
     timing: ['dedicated'],
     equipment: ['dumbbell'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/carry.svg',
-        alt: {
-          es: 'Paseo con carga: camina con un peso en cada mano.',
-          ca: 'Passeig amb càrrega: camina amb un pes a cada mà.',
-          en: 'Loaded carry: walk with a weight in each hand.',
-        },
-      },
-    ],
     movements: ['carry'],
     capacities: ['anti-rotation', 'force-transfer', 'wrist-hand'],
     actions: ['carry', 'grab'],
@@ -205,17 +183,6 @@ export const p2Exercises = [
     sports: ['general', 'running', 'hiking'],
     timing: ['night', 'dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/breathing.svg',
-        alt: {
-          es: 'Respiración: expande las costillas al inhalar y recógelas al exhalar.',
-          ca: 'Respiració: expandeix les costelles en inhalar i recull-les en exhalar.',
-          en: 'Breathing: expand the ribs on the inhale and settle on the exhale.',
-        },
-      },
-    ],
     movements: ['breathing'],
     capacities: ['lumbo-pelvic-control'],
     actions: ['breathing'],
@@ -280,17 +247,6 @@ export const p2Exercises = [
     sports: ['basketball', 'football', 'futsal', 'volleyball'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/balance.svg',
-        alt: {
-          es: 'Equilibrio: mantén el apoyo a una pierna con control.',
-          ca: 'Equilibri: mantén el suport a una cama amb control.',
-          en: 'Balance: stay on one leg with control.',
-        },
-      },
-    ],
     movements: ['jump', 'landing'],
     capacities: ['change-of-direction', 'landing-control', 'knee-alignment'],
     actions: ['change-of-direction', 'landing'],
@@ -355,17 +311,6 @@ export const p2Exercises = [
     sports: ['general', 'road-cycling'],
     timing: ['dedicated', 'night'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/neck.svg',
-        alt: {
-          es: 'Cuello: gira la cabeza suavemente sin forzar.',
-          ca: 'Coll: gira el cap suaument sense forçar.',
-          en: 'Neck: turn the head gently without forcing.',
-        },
-      },
-    ],
     capacities: ['neck-control'],
     actions: [],
     phases: ['cooldown', 'recovery'],
@@ -428,17 +373,6 @@ export const p2Exercises = [
     sports: ['running', 'hiking', 'basketball'],
     timing: ['pre-workout', 'dedicated'],
     equipment: ['none'],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/ankle-dorsiflexion.svg',
-        alt: {
-          es: 'Dorsiflexión de tobillo: lleva la rodilla hacia delante sin levantar el talón.',
-          ca: 'Dorsiflexió de turmell: porta el genoll endavant sense aixecar el taló.',
-          en: 'Ankle dorsiflexion: drive the knee forward without lifting the heel.',
-        },
-      },
-    ],
     movements: ['gait'],
     capacities: ['foot-intrinsic', 'foot-ankle-dorsiflexion'],
     actions: ['gait'],

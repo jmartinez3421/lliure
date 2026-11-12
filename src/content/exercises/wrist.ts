@@ -83,17 +83,7 @@ export const wristExercises: Exercise[] = [
         note: { es: 'La playlist lista “Wrist CARs”; enlace provisional.' },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/wrist.svg',
-        alt: {
-          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
-          ca: 'Canell: flexiona i estén la mà de forma controlada.',
-          en: 'Wrist: bend and extend the hand under control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'wrist-flexor-stretch',
@@ -167,17 +157,7 @@ export const wristExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/wrist.svg',
-        alt: {
-          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
-          ca: 'Canell: flexiona i estén la mà de forma controlada.',
-          en: 'Wrist: bend and extend the hand under control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'wrist-extensor-stretch',
@@ -251,17 +231,7 @@ export const wristExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/wrist.svg',
-        alt: {
-          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
-          ca: 'Canell: flexiona i estén la mà de forma controlada.',
-          en: 'Wrist: bend and extend the hand under control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'forearm-pronation-supination',
@@ -335,16 +305,6 @@ export const wristExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/wrist.svg',
-        alt: {
-          es: 'Muñeca: flexiona y extiende la mano de forma controlada.',
-          ca: 'Canell: flexiona i estén la mà de forma controlada.',
-          en: 'Wrist: bend and extend the hand under control.',
-        },
-      },
-    ],
+    media: [],
   },
 ]

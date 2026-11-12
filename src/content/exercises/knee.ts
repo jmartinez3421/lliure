@@ -91,17 +91,7 @@ export const kneeExercises: Exercise[] = [
         note: { es: 'Categoría de fuerza con ejercicios como reverse nordic.' },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/hinge.svg',
-        alt: {
-          es: 'Bisagra de cadera: inclina el tronco desde la cadera y vuelve.',
-          ca: 'Frontissa de maluc: inclina el tronc des del maluc i torna.',
-          en: 'Hip hinge: tilt the trunk from the hip and return.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'terminal-knee-extension',
@@ -176,17 +166,7 @@ export const kneeExercises: Exercise[] = [
       targetRpe: [3, 5],
     },
     evidence: [{ level: 'moderate', sourceId: 'S19' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'step-down-slow',
@@ -262,16 +242,6 @@ export const kneeExercises: Exercise[] = [
       targetRpe: [4, 6],
     },
     evidence: [{ level: 'limited' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/squat.svg',
-        alt: {
-          es: 'Sentadilla: flexiona rodillas y caderas y vuelve a subir.',
-          ca: 'Esquat: flexiona genolls i malucs i torna a pujar.',
-          en: 'Squat: bend the knees and hips and stand back up.',
-        },
-      },
-    ],
+    media: [],
   },
 ]

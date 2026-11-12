@@ -85,17 +85,7 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/rotation.svg',
-        alt: {
-          es: 'Rotación: gira el tronco de forma controlada.',
-          ca: 'Rotació: gira el tronc de forma controlada.',
-          en: 'Rotation: turn the trunk under control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'thoracic-rotation-quadruped',
@@ -181,17 +171,7 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/rotation.svg',
-        alt: {
-          es: 'Rotación: gira el tronco de forma controlada.',
-          ca: 'Rotació: gira el tronc de forma controlada.',
-          en: 'Rotation: turn the trunk under control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'bench-thoracic-extension',
@@ -277,17 +257,7 @@ export const thoracicExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/stretch.svg',
-        alt: {
-          es: 'Estiramiento sostenido: mantén una posición suave y respira.',
-          ca: 'Estirament sostingut: mantén una posició suau i respira.',
-          en: 'Sustained stretch: hold a gentle position and breathe.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'cat-camel',
@@ -362,17 +332,7 @@ export const thoracicExercises: Exercise[] = [
       targetRpe: [1, 3],
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/rotation.svg',
-        alt: {
-          es: 'Rotación: gira el tronco de forma controlada.',
-          ca: 'Rotació: gira el tronc de forma controlada.',
-          en: 'Rotation: turn the trunk under control.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'thoracic-windmill',
@@ -447,17 +407,7 @@ export const thoracicExercises: Exercise[] = [
       targetRpe: [2, 3],
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/shoulder-flexion.svg',
-        alt: {
-          es: 'Flexión de hombro: eleva los brazos por encima de la cabeza.',
-          ca: 'Flexió d’espatlla: eleva els braços per sobre del cap.',
-          en: 'Shoulder flexion: raise the arms overhead.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'foam-roller-thoracic',
@@ -531,16 +481,6 @@ export const thoracicExercises: Exercise[] = [
       restSeconds: 20,
     },
     evidence: [{ level: 'low' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/rotation.svg',
-        alt: {
-          es: 'Rotación: gira el tronco de forma controlada.',
-          ca: 'Rotació: gira el tronc de forma controlada.',
-          en: 'Rotation: turn the trunk under control.',
-        },
-      },
-    ],
+    media: [],
   },
 ]

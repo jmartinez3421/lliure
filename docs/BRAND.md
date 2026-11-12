@@ -115,37 +115,48 @@ como frontera accesible: por eso `field-border` es más claro que `border`.
 
 ## Assets
 
-Marca rediseñada (L curva + arco de movimiento + punto de avance):
+Marca rediseñada: **figura en movimiento dentro de un arco abierto**, en menta y lavanda
+sobre fondo petróleo con degradado radial.
 
-- `public/lliure-icon.svg` — icono de marca 1024×1024 con fondo petróleo y degradados suaves.
-  Es el **favicon** (`index.html`).
-- `public/lliure-symbol.svg` — símbolo **transparente** derivado, usado por `BrandMark`.
-- `public/lliure-icon-square.svg` — derivado **cuadrado a sangre**, fuente rasterizable.
-- `assets/logo.svg` + `assets/logo-dark.svg` — marca transparente para el pipeline.
+- `public/lliure-icon.svg` — icono de app 1024×1024 con fondo petróleo y esquinas
+  redondeadas. Es el **favicon** (`index.html`).
+- `public/lliure-icon-square.svg` — el mismo icono **a sangre**, fuente rasterizable.
+- `public/lliure-symbol.svg` — símbolo **transparente** recortado a la figura, usado por
+  `BrandMark` (se muestra a 28 px).
+- `assets/icon-only.svg` — fuente del icono **legado** Android (icono completo redondeado).
+- `assets/icon-foreground.svg` — capa frontal del icono adaptativo: el símbolo dentro de la
+  zona segura de 108 dp.
+- `assets/icon-background.svg` — fondo del icono adaptativo (degradado petróleo).
+- `assets/logo.svg` + `assets/logo-dark.svg` — símbolo transparente para los splashes.
 - `assets/logo.png` + `assets/logo-dark.png` — rasterizado 1024×1024 que usa
   `@capacitor/assets`.
 
 ### Android adaptativo y tonos del sistema
 
-La app usa un icono adaptativo **vectorial**:
+El icono adaptativo combina capas PNG (degradados) con una capa monocroma vectorial:
 
 - `mipmap-anydpi-v26/ic_launcher.xml` y `ic_launcher_round.xml` apuntan a
-  `@drawable/ic_launcher_foreground`, `@color/ic_launcher_background` y
+  `@mipmap/ic_launcher_background`, `@mipmap/ic_launcher_foreground` y
   `@drawable/ic_launcher_monochrome`.
-- La capa **`<monochrome>`** permite que Android 13+ aplique los colores del tema
+- La capa **`<monochrome>`** permite que Android 13+ aplique los tonos del tema
   (Material You) al icono. La silueta monocroma está en
-  `android/app/src/main/res/drawable/ic_launcher_monochrome.xml`.
-- `ic_launcher_foreground.xml` mantiene la L, el arco y el punto con la paleta de marca;
-  el fondo es `#0B1416`.
-- Los PNG `mipmap-*` son el icono legado (con fondo) y el redondo.
+  `android/app/src/main/res/drawable/ic_launcher_monochrome.xml` y replica el arco y la
+  figura en blanco.
+- `mipmap-*/ic_launcher_foreground.png` conserva los degradados de la marca y
+  `mipmap-*/ic_launcher_background.png` aporta el fondo radial.
+- Los PNG `mipmap-*` legacy (`ic_launcher.png` y `ic_launcher_round.png`) son el icono
+  completo con fondo, generados desde `assets/icon-only.svg`.
 
 Regeneración:
 
 ```bash
 bun run assets:generate
+bun run icons:layers
 ```
 
-Ese comando puede sobrescribir los XML adaptativos. Después hay que volver a añadir
-`<monochrome android:drawable="@drawable/ic_launcher_monochrome" />` en
-`ic_launcher.xml` e `ic_launcher_round.xml`. El build Android compila y publica el APK
-con estos recursos (`bun run android:debug`).
+`assets:generate` crea los iconos legacy y los splashes. `icons:layers` vuelve a generar
+las capas adaptativas a 81–432 px (la versión actual de `@capacitor/assets` las deja a
+192 px). El comando de assets **sobrescribe** los XML adaptativos: tras ejecutarlo hay que
+restaurar `ic_launcher.xml` e `ic_launcher_round.xml` con las referencias `@mipmap/...` y
+la línea `<monochrome android:drawable="@drawable/ic_launcher_monochrome" />`. El build
+Android compila y publica el APK con estos recursos (`bun run android:debug`).

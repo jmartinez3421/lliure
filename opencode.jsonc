@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai",
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
+  "instructions": [
+    "./.opencode/instructions.md"
+  ],
+  "mcp": {
+    "servers": {
+      "codegraph": {
+        "type": "local",
+        "command": [
+          "codegraph",
+          "serve",
+          "--mcp"
+        ],
+        "disabled": false
+      },
+      "ripgrep": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "mcp-ripgrep"
+        ],
+        "disabled": false
+      },
+      "filesystem": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "./"
+        ],
+        "disabled": false
+      }
+    }
+  },
+  "watcher": {
+    "ignore": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/bin/**",
+      "**/obj/**",
+      "**/.git/**",
+      "**/android/**"
+    ]
+  }
+}

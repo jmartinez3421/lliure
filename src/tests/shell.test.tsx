@@ -38,4 +38,14 @@ describe('app shell', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Today/ })).toBeInTheDocument()
   })
+
+  it('keeps the bottom navigation above page content', async () => {
+    await i18n.changeLanguage('es')
+    renderAt('/exercises')
+
+    // Las estrellas de favorito usan z-10 para quedar sobre el enlace de la
+    // tarjeta; la barra inferior necesita una capa superior para no quedar
+    // debajo de ellas al hacer scroll.
+    expect(await screen.findByRole('navigation')).toHaveClass('z-40')
+  })
 })

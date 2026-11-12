@@ -94,17 +94,7 @@ export const neckExercises: Exercise[] = [
         },
       },
     ],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/neck.svg',
-        alt: {
-          es: 'Cuello: gira la cabeza suavemente sin forzar.',
-          ca: 'Coll: gira el cap suaument sense forçar.',
-          en: 'Neck: turn the head gently without forcing.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'cervical-rotation',
@@ -185,17 +175,7 @@ export const neckExercises: Exercise[] = [
       targetRpe: [1, 3],
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/neck.svg',
-        alt: {
-          es: 'Cuello: gira la cabeza suavemente sin forzar.',
-          ca: 'Coll: gira el cap suaument sense forçar.',
-          en: 'Neck: turn the head gently without forcing.',
-        },
-      },
-    ],
+    media: [],
   },
   {
     id: 'upper-trap-stretch',
@@ -269,16 +249,6 @@ export const neckExercises: Exercise[] = [
       restSeconds: 15,
     },
     evidence: [{ level: 'expert-practice' }],
-    media: [
-      {
-        type: 'image',
-        url: '/media/exercises/neck.svg',
-        alt: {
-          es: 'Cuello: gira la cabeza suavemente sin forzar.',
-          ca: 'Coll: gira el cap suaument sense forçar.',
-          en: 'Neck: turn the head gently without forcing.',
-        },
-      },
-    ],
+    media: [],
   },
 ]

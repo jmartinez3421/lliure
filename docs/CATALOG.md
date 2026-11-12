@@ -217,6 +217,6 @@ Contenido v1.5.0 (2026-11-11).
 - complejidad: 118/118
 - impacto: 118/118
 - alternativas: 118/118
-- media: 118/118
+- media: 0/118
 - evidencia: 118/118
 - duplicados documentados: 6/118
