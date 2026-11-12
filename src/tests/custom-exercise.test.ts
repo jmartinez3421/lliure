@@ -95,6 +95,27 @@ describe('buildCustomExercise', () => {
     expect(exercise.updatedAt).toBe('2026-01-01')
   })
 
+  it('drops empty optional locales so localization falls back to Spanish', () => {
+    const exercise = buildCustomExercise(
+      {
+        ...minimalDraft(),
+        name: { es: '  Nombre  ', ca: '   ', en: '' },
+        summary: { es: 'Resumen', ca: '' },
+        instructions: { es: [' Paso '], ca: [], en: ['  '] },
+        cues: { es: [], ca: ['  '] },
+        commonMistakes: { es: [] },
+        stopSignals: { es: [' Detente '], ca: [] },
+      },
+      { id: 'custom-4', createdAt: '2026-01-01', updatedAt: '2026-01-01' },
+    )
+
+    expect(exercise.name).toEqual({ es: 'Nombre' })
+    expect(exercise.summary).toEqual({ es: 'Resumen' })
+    expect(exercise.instructions).toEqual({ es: ['Paso'] })
+    expect(exercise.cues).toEqual({ es: [] })
+    expect(exercise.stopSignals).toEqual({ es: ['Detente'] })
+  })
+
   it('falls back to no equipment when none is chosen', () => {
     const exercise = buildCustomExercise(
       { ...minimalDraft(), equipment: [] },

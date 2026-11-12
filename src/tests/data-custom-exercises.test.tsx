@@ -103,5 +103,11 @@ describe('data custom exercises', () => {
     })
     expect((await repositories.routines.listCustom())[0]?.items).toEqual([])
     expect(await repositories.favorites.list()).toEqual([])
+
+    await userEvent.click(screen.getByRole('link', { name: 'Ejercicios' }))
+    expect(
+      await screen.findByRole('heading', { name: 'Ejercicios' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Ejercicio propio')).not.toBeInTheDocument()
   })
 })

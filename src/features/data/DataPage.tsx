@@ -1,6 +1,7 @@
 import { Button, Card } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
@@ -90,6 +91,7 @@ function formatBytes(bytes: number): string {
 export function DataPage() {
   const { t } = useTranslation()
   const repositories = useRepositoriesOrNull()
+  const catalog = useExerciseCatalog()
   const [bundle, setBundle] = useState<ExportBundle | undefined>(undefined)
   const [fileName, setFileName] = useState('')
   const [errors, setErrors] = useState<string[]>([])
@@ -185,6 +187,7 @@ export function DataPage() {
     if (category === 'favorites') await repositories.favorites.clear()
     if (category === 'customExercises') {
       await repositories.exercises.clearCustom()
+      await catalog.reload()
     }
     setMessage(t('data.deleted'))
   }

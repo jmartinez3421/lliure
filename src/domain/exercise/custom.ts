@@ -45,6 +45,27 @@ function hasItems(value: string[] | undefined): boolean {
   return (value ?? []).some((item) => item.trim().length > 0)
 }
 
+function cleanText(text: LocalizedText): LocalizedText {
+  const clean: LocalizedText = { es: text.es.trim() }
+  for (const locale of ['ca', 'en'] as const) {
+    const value = text[locale]?.trim()
+    if (value) clean[locale] = value
+  }
+  return clean
+}
+
+function cleanList(list: LocalizedList): LocalizedList {
+  const normalize = (items: string[] | undefined): string[] =>
+    (items ?? []).map((item) => item.trim()).filter((item) => item.length > 0)
+
+  const clean: LocalizedList = { es: normalize(list.es) }
+  for (const locale of ['ca', 'en'] as const) {
+    const items = normalize(list[locale])
+    if (items.length > 0) clean[locale] = items
+  }
+  return clean
+}
+
 /**
  * Comprueba los campos mínimos. Solo se exige español: catalán e inglés son
  * opcionales y la UI cae a `es` cuando faltan.
@@ -93,9 +114,9 @@ export function buildCustomExercise(
     id: options.id,
     slug: options.id,
     version: 1,
-    name: { ...draft.name },
+    name: cleanText(draft.name),
     aliases: [],
-    summary: { ...draft.summary },
+    summary: cleanText(draft.summary),
     regions: [...draft.regions],
     movements: [],
     methods: [...draft.methods],
@@ -106,13 +127,13 @@ export function buildCustomExercise(
     unilateral: draft.unilateral,
     impact: draft.impact,
     complexity: draft.complexity,
-    instructions: { ...draft.instructions },
-    cues: { ...draft.cues },
-    commonMistakes: { ...draft.commonMistakes },
+    instructions: cleanList(draft.instructions),
+    cues: cleanList(draft.cues),
+    commonMistakes: cleanList(draft.commonMistakes),
     regressions: [],
     progressions: [],
     alternatives: [],
-    stopSignals: { ...draft.stopSignals },
+    stopSignals: cleanList(draft.stopSignals),
     contraindicationTags: [],
     defaultPrescription: { ...draft.defaultPrescription },
     evidence: [],

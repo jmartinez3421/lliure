@@ -127,6 +127,39 @@ describe('custom exercise form', () => {
     expect(saved?.createdAt).toBe('2026-01-01T00:00:00.000Z')
   })
 
+  it('drops a Catalan translation that was filled and then cleared', async () => {
+    const { repositories } = await renderEditor('/exercises/new')
+
+    await userEvent.type(await screen.findByLabelText('Nombre ES'), 'Nombre')
+    await userEvent.type(screen.getByLabelText('Resumen ES'), 'Resumen')
+    await userEvent.type(screen.getByLabelText('Instrucciones ES'), 'Paso')
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Rodilla' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Estático' }))
+
+    await userEvent.click(screen.getByRole('tab', { name: /Català/ }))
+    const caName = screen.getByLabelText('Nombre CA')
+    await userEvent.type(caName, 'Nom')
+    await userEvent.clear(caName)
+    const caSummary = screen.getByLabelText('Resumen CA')
+    await userEvent.type(caSummary, 'Resum')
+    await userEvent.clear(caSummary)
+    const caInstructions = screen.getByLabelText('Instrucciones CA')
+    await userEvent.type(caInstructions, 'Pas')
+    await userEvent.clear(caInstructions)
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Guardar ejercicio' }),
+    )
+
+    await waitFor(async () => {
+      expect(await repositories.exercises.listCustom()).toHaveLength(1)
+    })
+    const [saved] = await repositories.exercises.listCustom()
+    expect(saved?.name.ca).toBeUndefined()
+    expect(saved?.summary.ca).toBeUndefined()
+    expect(saved?.instructions.ca).toBeUndefined()
+  })
+
   it('blocks saving when required Spanish content is missing', async () => {
     const { repositories, router } = await renderEditor('/exercises/new')
 
