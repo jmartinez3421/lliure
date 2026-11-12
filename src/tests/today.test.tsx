@@ -126,8 +126,10 @@ describe('today check-in', () => {
       screen.queryByText('Detente y busca valoración'),
     ).not.toBeInTheDocument()
 
-    // Los cambios respecto al cálculo anterior están disponibles bajo demanda.
-    await userEvent.click(screen.getByRole('button', { name: 'Ver cambios' }))
+    // Los cambios respecto al cálculo anterior viven en la hoja «por qué».
+    await userEvent.click(
+      screen.getByRole('button', { name: '¿Por qué esta sesión?' }),
+    )
     expect(
       await screen.findByText('Cambios desde el último cálculo'),
     ).toBeInTheDocument()
@@ -146,6 +148,9 @@ describe('today check-in', () => {
 
   it('lets you adjust duration and focus without editing the full check-in', async () => {
     await renderToday()
+    await screen.findByRole('button', { name: 'Iniciar rutina' })
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ajustar' }))
     expect(
       await screen.findByText('Ajustar la recomendación'),
     ).toBeInTheDocument()
@@ -168,6 +173,9 @@ describe('today check-in', () => {
       screen.getByRole('button', { name: 'Obtener recomendación' }),
     )
     await screen.findByRole('button', { name: 'Iniciar rutina' })
+    await userEvent.click(
+      screen.getByRole('button', { name: '¿Por qué esta sesión?' }),
+    )
 
     const exerciseButtons = await screen.findAllByRole('button', {
       name: /^Ver instrucciones de /,
@@ -177,7 +185,9 @@ describe('today check-in', () => {
 
     // Se abre el diálogo con las instrucciones del ejercicio.
     expect(await screen.findByText('Instrucciones')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Cerrar' })).toBeInTheDocument()
+    expect(
+      screen.getAllByRole('button', { name: 'Cerrar' }).length,
+    ).toBeGreaterThan(0)
   })
 
   it('lets you recalculate the routine with a confirmation', async () => {
@@ -188,6 +198,7 @@ describe('today check-in', () => {
     )
     await screen.findByRole('button', { name: 'Iniciar rutina' })
 
+    await userEvent.click(screen.getByRole('button', { name: 'Ajustar' }))
     await userEvent.click(screen.getByRole('button', { name: 'Recalcular' }))
     expect(
       await screen.findByText('¿Recalcular la rutina con tus datos actuales?'),

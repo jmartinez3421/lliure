@@ -36,31 +36,34 @@ const recommendation: Recommendation = {
 }
 
 describe('RecommendationView', () => {
-  it('starts the primary routine and reveals alternatives on demand', async () => {
+  it('starts the primary routine and delegates the alternatives to the sheet', async () => {
     await i18n.changeLanguage('es')
     const onStart = vi.fn()
+    const onOpenAlternatives = vi.fn()
     render(
       <I18nextProvider i18n={i18n}>
-        <RecommendationView recommendation={recommendation} onStart={onStart} />
+        <RecommendationView
+          recommendation={recommendation}
+          onStart={onStart}
+          onOpenAlternatives={onOpenAlternatives}
+        />
       </I18nextProvider>,
     )
 
     // Una sola acción primaria: solo la rutina principal.
+    const startButtons = screen.getAllByRole('button', {
+      name: 'Iniciar rutina',
+    })
+    expect(startButtons).toHaveLength(1)
+
+    await userEvent.click(startButtons[0]!)
+    expect(onStart).toHaveBeenCalledWith(recommendation.primary)
+
+    // Las alternativas viven en la hoja, no en la tarjeta.
+    await userEvent.click(screen.getByRole('button', { name: 'Otra opción' }))
+    expect(onOpenAlternatives).toHaveBeenCalledTimes(1)
     expect(
       screen.getAllByRole('button', { name: 'Iniciar rutina' }),
     ).toHaveLength(1)
-
-    // Las alternativas se muestran al pedirlas.
-    await userEvent.click(
-      screen.getByRole('button', { name: /Otras opciones/ }),
-    )
-    const buttons = screen.getAllByRole('button', { name: 'Iniciar rutina' })
-    expect(buttons).toHaveLength(3)
-
-    await userEvent.click(buttons[1]!)
-    expect(onStart).toHaveBeenCalledWith(recommendation.alternatives[0])
-
-    await userEvent.click(buttons[2]!)
-    expect(onStart).toHaveBeenCalledWith(recommendation.alternatives[1])
   })
 })

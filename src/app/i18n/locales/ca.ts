@@ -151,6 +151,12 @@ export const ca: Translations = {
     },
   },
   today: {
+    session: {
+      why: 'Per què aquesta sessió?',
+      other: 'Una altra opció',
+      short: 'Tinc 5 min',
+      program: 'Una altra opció per a avui',
+    },
     yours: {
       title: 'Les teves rutines',
       all: 'Veure totes',

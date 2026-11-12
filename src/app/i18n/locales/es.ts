@@ -151,6 +151,12 @@ export const es: Translations = {
     },
   },
   today: {
+    session: {
+      why: '¿Por qué esta sesión?',
+      other: 'Otra opción',
+      short: 'Tengo 5 min',
+      program: 'Otra opción para hoy',
+    },
     yours: {
       title: 'Tus rutinas',
       all: 'Ver todas',

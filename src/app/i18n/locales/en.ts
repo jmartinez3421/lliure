@@ -149,6 +149,12 @@ export const en = {
     },
   },
   today: {
+    session: {
+      why: 'Why this session?',
+      other: 'Another option',
+      short: 'I have 5 min',
+      program: 'Another option for today',
+    },
     yours: {
       title: 'Your routines',
       all: 'See all',
