@@ -143,7 +143,7 @@ export function ProgressPage() {
         <p className="text-sm text-muted">{t('pages.progress.subtitle')}</p>
       </div>
 
-      <Card className="bg-gradient-surface">
+      <Card>
         <Card.Content className="flex items-center gap-4">
           <ProgressRing
             value={weekSessions}

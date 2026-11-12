@@ -38,37 +38,44 @@ type Palette = {
   danger: string
   warning: string
   success: string
+  border: string
+  fieldBorder: string
 }
 
 const DARK: Palette = {
   name: 'dark',
-  background: '#0b1416',
-  surface: '#132125',
-  foreground: '#f1f7f6',
-  muted: '#a7bcbc',
+  background: '#0c1315',
+  surface: '#131d1f',
+  foreground: '#eef4f3',
+  muted: '#94a6a5',
   accent: '#65dec8',
-  accentForeground: '#082721',
+  accentForeground: '#06211c',
   brandSecondary: '#b9adfa',
-  danger: '#ff979b',
+  danger: '#ff9a9d',
   warning: '#f3c77b',
-  success: '#91d6a3',
+  success: '#8fd6a2',
+  border: '#223133',
+  fieldBorder: '#5a6e71',
 }
 
 const LIGHT: Palette = {
   name: 'light',
-  background: '#f4f8f8',
+  background: '#f5f6f5',
   surface: '#ffffff',
-  foreground: '#0c1c1f',
-  muted: '#465a5e',
-  accent: '#0b6b5b',
+  foreground: '#10191a',
+  muted: '#5e6b6d',
+  accent: '#0d5f51',
   accentForeground: '#ffffff',
-  brandSecondary: '#5346a8',
-  danger: '#a9241d',
+  brandSecondary: '#5b4fb0',
+  danger: '#a3241d',
   warning: '#7a5200',
-  success: '#1c6b38',
+  success: '#1b6b3a',
+  border: '#e3e7e6',
+  fieldBorder: '#7e8b8a',
 }
 
 const AA = 4.5
+const NON_TEXT = 3
 
 describe.each([DARK, LIGHT])('theme contrast ($name)', (palette) => {
   it('body text on background and surface meets AA', () => {
@@ -107,5 +114,14 @@ describe.each([DARK, LIGHT])('theme contrast ($name)', (palette) => {
     expect(
       contrastRatio(palette.accentForeground, palette.accent),
     ).toBeGreaterThanOrEqual(AA)
+  })
+
+  it('the control border is visible enough (3:1)', () => {
+    expect(
+      contrastRatio(palette.fieldBorder, palette.background),
+    ).toBeGreaterThanOrEqual(NON_TEXT)
+    expect(
+      contrastRatio(palette.fieldBorder, palette.surface),
+    ).toBeGreaterThanOrEqual(NON_TEXT)
   })
 })

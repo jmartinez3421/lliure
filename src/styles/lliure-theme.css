@@ -1,57 +1,39 @@
 @import 'tailwindcss';
 @import '@heroui/styles';
 
-/* Importar después de HeroUI. Tema oscuro de Lliure. */
+/* Importar después de HeroUI. Tema oscuro de Lliure. Los valores replican la
+ * paleta de `src/tests/theme-contrast.test.ts`, que verifica el contraste AA y
+ * la paridad con este archivo. */
 :root.dark,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: #0b1416;
-  --surface: #132125;
-  --surface-secondary: #1b2d32;
-  --surface-tertiary: #243b42;
-  --foreground: #f1f7f6;
-  --muted: #a7bcbc;
+  --background: #0c1315;
+  --surface: #131d1f;
+  --surface-secondary: #1a2426;
+  --surface-tertiary: #213032;
+  --foreground: #eef4f3;
+  --muted: #94a6a5;
   --accent: #65dec8;
-  --accent-foreground: #082721;
+  --accent-foreground: #06211c;
   --brand-secondary: #b9adfa;
-  --success: #91d6a3;
+  --success: #8fd6a2;
   --warning: #f3c77b;
-  --danger: #ff979b;
-  --border: #385158;
+  --danger: #ff9a9d;
+  --border: #223133;
   --surface-foreground: var(--foreground);
   --default: var(--surface-tertiary);
   --default-foreground: var(--foreground);
-  --field-background: var(--background);
+  --field-background: var(--surface);
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: #648087;
+  --field-border: #5a6e71;
   --separator: var(--border);
   --focus: var(--accent);
   --link: var(--accent);
-  --success-foreground: #082721;
+  --success-foreground: #06211c;
   --warning-foreground: #302009;
   --danger-foreground: #350e15;
   --accent-hover: #82e7d5;
-
-  /* Degradados de marca. */
-  --gradient-accent: linear-gradient(
-    120deg,
-    #6ee0c9 0%,
-    #65dec8 45%,
-    #b9adfa 100%
-  );
-  --gradient-surface: linear-gradient(
-    160deg,
-    #17282d 0%,
-    #132125 55%,
-    #0e1b1f 100%
-  );
-  --gradient-glow: radial-gradient(
-    120% 80% at 50% -10%,
-    rgba(101, 222, 200, 0.16) 0%,
-    rgba(185, 173, 250, 0.06) 35%,
-    rgba(11, 20, 22, 0) 70%
-  );
 
   /* Respiración guiada: un tono por fase (inhalar / mantener / exhalar).
    * Se usan para teñir el orbe, el progreso y el halo de la sesión. */
@@ -65,21 +47,21 @@
 :root.light,
 :root[data-theme='light'] {
   color-scheme: light;
-  --background: #f4f8f8;
+  --background: #f5f6f5;
   --surface: #ffffff;
-  --surface-secondary: #e9f0f0;
-  --surface-tertiary: #dbe6e6;
-  --foreground: #0c1c1f;
-  --muted: #465a5e;
-  --accent: #0b6b5b;
+  --surface-secondary: #eef0ef;
+  --surface-tertiary: #e3e7e6;
+  --foreground: #10191a;
+  --muted: #5e6b6d;
+  --accent: #0d5f51;
   --accent-foreground: #ffffff;
-  --accent-hover: #095a4c;
-  --brand-secondary: #5346a8;
-  --success: #1c6b38;
+  --accent-hover: #0a4f43;
+  --brand-secondary: #5b4fb0;
+  --success: #1b6b3a;
   --warning: #7a5200;
-  --danger: #a9241d;
-  --border: #c6d3d4;
-  --field-border: #6f8285;
+  --danger: #a3241d;
+  --border: #e3e7e6;
+  --field-border: #7e8b8a;
   --surface-foreground: var(--foreground);
   --default: var(--surface-tertiary);
   --default-foreground: var(--foreground);
@@ -93,22 +75,8 @@
   --warning-foreground: #ffffff;
   --danger-foreground: #ffffff;
 
-  --gradient-accent: linear-gradient(
-    120deg,
-    #0e8a74 0%,
-    #0b6b5b 55%,
-    #5346a8 100%
-  );
-  --gradient-surface: linear-gradient(160deg, #ffffff 0%, #eef4f4 100%);
-  --gradient-glow: radial-gradient(
-    120% 80% at 50% -10%,
-    rgba(11, 107, 91, 0.1) 0%,
-    rgba(83, 70, 168, 0.05) 35%,
-    rgba(244, 248, 248, 0) 70%
-  );
-
-  --breath-inhale: #0b6b5b;
-  --breath-hold: #5346a8;
+  --breath-inhale: #0d5f51;
+  --breath-hold: #5b4fb0;
   --breath-exhale: #2f6fd0;
 }
 

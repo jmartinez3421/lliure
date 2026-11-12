@@ -157,7 +157,7 @@ export function PlayerPage() {
 
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-secondary">
             <div
-              className="bg-gradient-accent h-full rounded-full transition-[width] duration-300"
+              className="bg-accent h-full rounded-full transition-[width] duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

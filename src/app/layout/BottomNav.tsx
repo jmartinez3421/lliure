@@ -49,7 +49,7 @@ export function BottomNav() {
                   <motion.span
                     layoutId="nav-active"
                     aria-hidden
-                    className="nav-pill absolute inset-0 rounded-full"
+                    className="absolute inset-0 rounded-full bg-accent-soft"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 ) : null}

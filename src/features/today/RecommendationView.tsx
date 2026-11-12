@@ -95,7 +95,7 @@ export function RecommendationView({
       ) : null}
 
       {primary ? (
-        <Card className="bg-gradient-surface">
+        <Card>
           <Card.Header>
             <SectionTitle>
               {primary.title

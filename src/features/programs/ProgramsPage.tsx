@@ -54,7 +54,7 @@ function ActiveProgramCard({
   const paused = Boolean(enrollment.pausedAt)
 
   return (
-    <Card className="bg-gradient-surface">
+    <Card>
       <Card.Header>
         <SectionTitle>{localize(program.title, locale)}</SectionTitle>
         <Card.Description>

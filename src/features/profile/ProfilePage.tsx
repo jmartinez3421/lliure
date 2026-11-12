@@ -61,7 +61,7 @@ function ProfileSummary({
   const { t } = useTranslation()
 
   return (
-    <Card className="bg-gradient-surface">
+    <Card>
       <Card.Content className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <p className="text-xs uppercase tracking-wide text-muted">

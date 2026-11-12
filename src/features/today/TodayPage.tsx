@@ -432,7 +432,7 @@ export function TodayPage() {
         </Card>
       ) : null}
 
-      <Card className="bg-gradient-surface">
+      <Card>
         <Card.Content className="flex flex-col gap-4">
           <div className="flex items-center gap-4">
             <div className="min-w-0 flex-1">
