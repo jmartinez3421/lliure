@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@heroui/react'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { TextField } from '@/components/ui/TextField'
 import {
   BREATH_LIMITS,
   breathingDurationMinutes,
@@ -156,7 +157,7 @@ export function BreathingCustomForm({
               max={BREATH_LIMITS.maxPhaseSeconds}
               value={draft.pattern[field.key]}
               onChange={(value) => updatePhase(field.key, value)}
-              className="min-h-11 rounded-lg border border-field-border bg-field-background px-3 text-sm tabular-nums text-foreground"
+              className="tabular-nums"
             />
           </label>
         ))}
@@ -171,7 +172,7 @@ export function BreathingCustomForm({
             max={BREATH_LIMITS.maxCycles}
             value={draft.cycles}
             onChange={updateCycles}
-            className="min-h-11 rounded-lg border border-field-border bg-field-background px-3 text-sm tabular-nums text-foreground"
+            className="tabular-nums"
           />
         </label>
       </div>
@@ -181,7 +182,7 @@ export function BreathingCustomForm({
         className="flex flex-col gap-1 text-xs text-muted"
       >
         {t('breathing.custom.name')}
-        <input
+        <TextField
           id="breath-name"
           type="text"
           value={draft.name}
@@ -190,7 +191,6 @@ export function BreathingCustomForm({
           onChange={(event) =>
             setDraft((current) => ({ ...current, name: event.target.value }))
           }
-          className="min-h-11 rounded-lg border border-field-border bg-field-background px-3 text-sm text-foreground placeholder:text-muted"
         />
       </label>
 

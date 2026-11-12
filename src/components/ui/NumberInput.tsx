@@ -1,4 +1,5 @@
 import { useState, type InputHTMLAttributes } from 'react'
+import { fieldClassName, type FieldSize } from './field-styles'
 
 type NumberInputProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -9,6 +10,8 @@ type NumberInputProps = Omit<
   min?: number
   max?: number
   step?: number
+  controlSize?: FieldSize
+  fullWidth?: boolean
 }
 
 /**
@@ -21,6 +24,8 @@ type NumberInputProps = Omit<
  * es un número parseable y, al salir del campo, se vuelve a pintar el valor
  * externo (ya recortado por el padre con `min`/`max`). El borrador se sincroniza
  * con el valor externo mientras no se está editando.
+ *
+ * Comparte el estilo de `TextField` y `Select` (`fieldClassName`).
  */
 export function NumberInput({
   value,
@@ -30,6 +35,9 @@ export function NumberInput({
   step,
   onFocus,
   onBlur,
+  className = '',
+  controlSize = 'md',
+  fullWidth = true,
   ...rest
 }: NumberInputProps) {
   const [draft, setDraft] = useState(() => String(value))
@@ -70,6 +78,9 @@ export function NumberInput({
         const parsed = Number(next)
         if (Number.isFinite(parsed)) onChange(parsed)
       }}
+      className={[fieldClassName(controlSize, fullWidth), className]
+        .filter(Boolean)
+        .join(' ')}
     />
   )
 }

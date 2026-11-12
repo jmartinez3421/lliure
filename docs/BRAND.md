@@ -89,9 +89,10 @@ Cápsula flotante a 14 px de los lados y del borde inferior (`max(14px, safe-are
   botón `Filtros` a la derecha con contador. Los filtros viven en una hoja inferior
   (`Drawer` con `placement="bottom"`) con pastillas y pie fijo («Limpiar» / «Ver N»).
   El filtrado es en vivo.
-- **Controles**: los `Select` usan una flecha triangular rellena con el mismo margen
-  interior (12 px) que el texto; las hojas, tarjetas y bloques del onboarding son
-  superficies redondeadas (`bg-surface`) sin borde.
+- **Controles**: `Select`, `TextField`, `TextArea` y `NumberInput` comparten
+  `fieldBaseClassName` (radio 12 px, `field-border`, fondo `surface`, padding y foco);
+  el `Select` añade una flecha triangular rellena con el mismo margen interior que el
+  texto. Las tarjetas y bloques del onboarding usan superficies redondeadas sin borde.
 - **Filas**: `ListRow` (icono opcional, título, meta, chevron y acción final). Sustituyen
   a las tarjetas en accesos secundarios; las tarjetas se reservan a la sesión del día.
 - **Etiquetas**: `Tag` (`neutral`, `accent`, `secondary`) para regiones, método y estado.

@@ -242,7 +242,8 @@ function SettingsSection() {
                     },
                   })
                 }
-                className="w-16 rounded border border-field-border bg-surface px-2 py-1 text-right tabular-nums text-foreground"
+                fullWidth={false}
+                className="w-16 text-right tabular-nums"
               />
             </div>
           </div>
@@ -265,7 +266,8 @@ function SettingsSection() {
                     },
                   })
                 }
-                className="w-14 rounded border border-field-border bg-surface px-2 py-1 text-right tabular-nums text-foreground"
+                fullWidth={false}
+                className="w-14 text-right tabular-nums"
               />
               <span aria-hidden>–</span>
               <NumberInput
@@ -282,7 +284,8 @@ function SettingsSection() {
                     },
                   })
                 }
-                className="w-14 rounded border border-field-border bg-surface px-2 py-1 text-right tabular-nums text-foreground"
+                fullWidth={false}
+                className="w-14 text-right tabular-nums"
               />
             </div>
           </div>

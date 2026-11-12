@@ -67,7 +67,8 @@ function NumberField({
         step={step}
         value={value}
         onChange={onChange}
-        className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-right text-foreground"
+        fullWidth={false}
+        className="w-20 text-right"
       />
     </label>
   )
@@ -301,7 +302,8 @@ export function CheckInForm({
           step={5}
           value={minutes}
           onChange={setMinutes}
-          className="w-32 rounded border border-field-border bg-surface px-2 py-1 tabular-nums text-foreground"
+          fullWidth={false}
+          className="w-32 tabular-nums"
         />
       </label>
 

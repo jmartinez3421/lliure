@@ -1,6 +1,7 @@
 import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
+import { TextField } from '@/components/ui/TextField'
 import { useTranslation } from 'react-i18next'
 import type { Reminder, ReminderKind, Weekday } from '@/domain/profile/types'
 import { useReminders } from '@/hooks/useReminders'
@@ -81,14 +82,16 @@ export function RemindersSection() {
                         </option>
                       ))}
                     </Select>
-                    <input
+                    <TextField
                       type="time"
                       value={reminder.time}
                       aria-label={t('reminders.time')}
                       onChange={(event) =>
                         update(reminder.id, { time: event.target.value })
                       }
-                      className="rounded border border-field-border bg-surface px-2 py-1 text-sm text-foreground"
+                      controlSize="sm"
+                      fullWidth={false}
+                      className="w-32"
                     />
                     <label className="flex items-center gap-1 text-xs">
                       <input

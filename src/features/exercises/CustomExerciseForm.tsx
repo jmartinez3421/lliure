@@ -9,6 +9,7 @@ import { NumberInput } from '@/components/ui/NumberInput'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
+import { TextArea, TextField } from '@/components/ui/TextField'
 import {
   buildCustomExercise,
   draftFromCustomExercise,
@@ -161,7 +162,7 @@ function ListField({
       <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
-      <textarea
+      <TextArea
         id={id}
         aria-label={label}
         value={text}
@@ -170,7 +171,6 @@ function ListField({
           setText(event.target.value)
           onChange(parseList(event.target.value))
         }}
-        className="rounded-md border border-field-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       />
       <p className="text-xs text-muted">{help}</p>
       {error ? <p className="text-xs text-danger">{error}</p> : null}
@@ -284,12 +284,11 @@ export function CustomExerciseForm({
                   >
                     {t('customExercises.name')}
                   </label>
-                  <input
+                  <TextField
                     id={`${locale}-name`}
                     aria-label={`${t('customExercises.name')} ${code}`}
                     value={draft.name[locale] ?? ''}
                     onChange={(event) => setName(locale, event.target.value)}
-                    className="rounded-md border border-field-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   />
                   {locale === 'es' && issues.includes('name') ? (
                     <p className="text-xs text-danger">{required}</p>
@@ -303,13 +302,12 @@ export function CustomExerciseForm({
                   >
                     {t('customExercises.summary')}
                   </label>
-                  <textarea
+                  <TextArea
                     id={`${locale}-summary`}
                     aria-label={`${t('customExercises.summary')} ${code}`}
                     value={draft.summary[locale] ?? ''}
                     rows={2}
                     onChange={(event) => setSummary(locale, event.target.value)}
-                    className="rounded-md border border-field-border bg-surface px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   />
                   {locale === 'es' && issues.includes('summary') ? (
                     <p className="text-xs text-danger">{required}</p>
@@ -525,7 +523,6 @@ export function CustomExerciseForm({
                   },
                 }))
               }
-              className="w-full rounded-md border border-field-border bg-surface px-2 py-2 text-foreground"
             />
           </label>
           <label className="flex w-24 flex-col gap-1">
@@ -542,7 +539,6 @@ export function CustomExerciseForm({
                   },
                 }))
               }
-              className="w-full rounded-md border border-field-border bg-surface px-2 py-2 text-foreground"
             />
           </label>
           <label className="flex w-24 flex-col gap-1">
@@ -560,12 +556,11 @@ export function CustomExerciseForm({
                   },
                 }))
               }
-              className="w-full rounded-md border border-field-border bg-surface px-2 py-2 text-foreground"
             />
           </label>
           <label className="flex min-w-24 flex-col gap-1">
             <span>{t('builder.tempo')}</span>
-            <input
+            <TextField
               value={draft.defaultPrescription.tempo ?? ''}
               onChange={(event) =>
                 setDraft((current) => ({
@@ -576,7 +571,6 @@ export function CustomExerciseForm({
                   },
                 }))
               }
-              className="rounded-md border border-field-border bg-surface px-2 py-2 text-foreground"
             />
           </label>
           <label className="flex min-h-11 items-center gap-2">

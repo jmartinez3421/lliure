@@ -76,7 +76,8 @@ export function FollowUpSection({
                       },
                     }))
                   }
-                  className="w-16 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                  fullWidth={false}
+                  className="w-16"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -96,7 +97,8 @@ export function FollowUpSection({
                       },
                     }))
                   }
-                  className="w-16 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                  fullWidth={false}
+                  className="w-16"
                 />
               </label>
               <Button

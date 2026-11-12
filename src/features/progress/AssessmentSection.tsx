@@ -154,22 +154,12 @@ export function AssessmentSection({
                   {t('progress.assessments.value')}
                   {protocol ? ` (${protocol.unit})` : ''}
                 </span>
-                <NumberInput
-                  value={value}
-                  onChange={setValue}
-                  className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
-                />
+                <NumberInput value={value} onChange={setValue} />
               </label>
 
               <label className="flex flex-col gap-1">
                 <span>{t('progress.assessments.pain')}</span>
-                <NumberInput
-                  min={0}
-                  max={10}
-                  value={pain}
-                  onChange={setPain}
-                  className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
-                />
+                <NumberInput min={0} max={10} value={pain} onChange={setPain} />
               </label>
 
               <div className="col-span-2">

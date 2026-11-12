@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
+import { TextField } from '@/components/ui/TextField'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { routines } from '@/content'
@@ -252,23 +253,21 @@ export function RoutineBuilderPage() {
 
       <label className="flex flex-col gap-1 text-sm" htmlFor="routine-name">
         <span>{t('builder.name')}</span>
-        <input
+        <TextField
           id="routine-name"
           value={name}
           placeholder={t('builder.namePlaceholder')}
           onChange={(event) => setName(event.target.value)}
-          className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
         />
       </label>
 
       <div className="flex flex-col gap-2">
-        <input
+        <TextField
           type="search"
           value={query}
           placeholder={t('builder.searchPlaceholder')}
           aria-label={t('builder.searchPlaceholder')}
           onChange={(event) => setQuery(event.target.value)}
-          className="rounded-md border border-field-border bg-surface px-3 py-2 text-foreground"
         />
         <Button variant="secondary" size="sm" onPress={() => setCreating(true)}>
           {t('customExercises.createFromBuilder')}
@@ -396,7 +395,8 @@ export function RoutineBuilderPage() {
                             sets: Math.max(1, value),
                           })
                         }
-                        className="w-16 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                        fullWidth={false}
+                        className="w-16"
                       />
                     </label>
                     <label className="flex flex-col gap-1">
@@ -409,7 +409,8 @@ export function RoutineBuilderPage() {
                             value: Math.max(1, value),
                           })
                         }
-                        className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                        fullWidth={false}
+                        className="w-20"
                       />
                     </label>
                     <label className="flex flex-col gap-1">
@@ -440,19 +441,21 @@ export function RoutineBuilderPage() {
                             restSeconds: Math.max(0, value),
                           })
                         }
-                        className="w-20 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                        fullWidth={false}
+                        className="w-20"
                       />
                     </label>
                     <label className="flex flex-col gap-1">
                       <span>{t('builder.tempo')}</span>
-                      <input
+                      <TextField
                         value={item.prescription.tempo ?? ''}
                         onChange={(event) =>
                           patchItem(index, {
                             tempo: event.target.value || undefined,
                           })
                         }
-                        className="w-24 rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                        fullWidth={false}
+                        className="w-24"
                       />
                     </label>
                     <label className="flex items-center gap-2">

@@ -15,6 +15,10 @@ Todas las versiones relevantes de Lliure.
 - **Onboarding plano y redondeado**: las tarjetas usan `bg-surface` sin borde, el
   buscador de deportes reutiliza `SearchField` y los controles (días, descansos,
   frecuencia, radios e inputs) dejan el borde por fondos suaves.
+- **Inputs unificados**: `TextField`, `TextArea` y `NumberInput` pasan a compartir el
+  estilo de `Select` (radio 12 px, borde `field-border`, fondo `surface`, mismo padding
+  y foco) y sustituyen los inputs sueltos de Perfil, Hoy, Progreso, Rutinas, Respirar,
+  Datos y Onboarding.
 
 ## 1.2.0 — 2026-11-12
 

@@ -1,9 +1,10 @@
 import type { SelectHTMLAttributes } from 'react'
+import { fieldBaseClassName, type FieldSize } from './field-styles'
 import { CaretDownIcon } from './icons'
 
 type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
   /** `sm` para controles densos en filas; `md` para formularios. */
-  controlSize?: 'sm' | 'md'
+  controlSize?: FieldSize
   /** Ocupa el ancho disponible (por defecto). `false` para ancho intrínseco. */
   fullWidth?: boolean
 }
@@ -33,9 +34,8 @@ export function Select({
       <select
         {...props}
         className={[
-          'rounded-field appearance-none border border-field-border bg-surface text-foreground',
-          'transition-colors hover:border-accent/60',
-          'focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none',
+          fieldBaseClassName,
+          'appearance-none',
           fullWidth ? 'w-full' : 'w-auto',
           sizing,
           className,

@@ -8,6 +8,7 @@ import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { SearchField } from '@/components/ui/SearchField'
 import { Select } from '@/components/ui/Select'
+import { TextField } from '@/components/ui/TextField'
 import { SET_REST_OPTIONS } from '@/domain/profile/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import type { BodyRegion, Equipment, Goal } from '@/domain/shared/taxonomy'
@@ -518,7 +519,7 @@ export function OnboardingPage() {
                             <span className="text-muted">
                               {t('onboarding.sports.nextSession')}
                             </span>
-                            <input
+                            <TextField
                               id={`next-${sport.id}`}
                               type="datetime-local"
                               value={detail.nextSessionAt ?? ''}
@@ -530,7 +531,7 @@ export function OnboardingPage() {
                                   }),
                                 )
                               }
-                              className="rounded-xl bg-surface px-3 py-2 text-foreground"
+                              fullWidth={false}
                             />
                           </label>
                         </div>
@@ -688,7 +689,8 @@ export function OnboardingPage() {
                     ),
                   })
                 }
-                className="w-24 rounded-xl bg-surface-secondary px-3 py-2 text-foreground"
+                fullWidth={false}
+                className="w-24"
               />
             </label>
             <div className="flex flex-col gap-1 text-sm">
@@ -718,17 +720,21 @@ export function OnboardingPage() {
               checked={draft.reminderEnabled}
               onChange={(checked) => update({ reminderEnabled: checked })}
             />
-            <label className="flex flex-col gap-1 text-sm" htmlFor="reminder">
+            <label
+              className="flex flex-col gap-1 text-sm"
+              htmlFor="reminder-time"
+            >
               <span>{t('onboarding.preferences.reminderTime')}</span>
-              <input
-                id="reminder"
+              <TextField
+                id="reminder-time"
                 type="time"
                 value={draft.reminderTime}
                 disabled={!draft.reminderEnabled}
                 onChange={(event) =>
                   update({ reminderTime: event.target.value })
                 }
-                className="w-32 rounded-xl bg-surface-secondary px-3 py-2 text-foreground disabled:opacity-40"
+                fullWidth={false}
+                className="w-32"
               />
             </label>
           </div>

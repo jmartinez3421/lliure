@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
+import { TextField } from '@/components/ui/TextField'
 import {
   isRestrictionActive,
   restrictionStrategy,
@@ -216,14 +217,13 @@ export function RestrictionsSection() {
                 htmlFor="restriction-reason"
               >
                 <span>{t('restrictions.reason')}</span>
-                <input
+                <TextField
                   id="restriction-reason"
                   type="text"
                   value={reason}
                   maxLength={80}
                   placeholder={t('restrictions.reasonPlaceholder')}
                   onChange={(event) => setReason(event.target.value)}
-                  className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
                 />
               </label>
 
@@ -274,12 +274,12 @@ export function RestrictionsSection() {
                   htmlFor="restriction-until"
                 >
                   <span>{t('restrictions.expiry')}</span>
-                  <input
+                  <TextField
                     id="restriction-until"
                     type="date"
                     value={customDate}
                     onChange={(event) => setCustomDate(event.target.value)}
-                    className="rounded border border-field-border bg-surface px-2 py-1 text-foreground"
+                    fullWidth={false}
                   />
                 </label>
               ) : null}
