@@ -751,6 +751,12 @@ export const ca: Translations = {
     results: '{{count}} exercicis',
     empty: 'Cap exercici coincideix amb els filtres.',
     filters: {
+      open: 'Filtres',
+      title: 'Filtres',
+      activeCount: '{{count}} filtres',
+      activeCount_one: '{{count}} filtre',
+      apply: 'Veure {{count}}',
+      quick: 'Ajustos ràpids',
       favorites: 'Només preferits',
       bodyMap: 'Triar zona al mapa corporal',
       myEquipment: 'Només el meu material',

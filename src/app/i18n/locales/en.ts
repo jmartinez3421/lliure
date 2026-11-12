@@ -744,6 +744,12 @@ export const en = {
     results: '{{count}} exercises',
     empty: 'No exercises match these filters.',
     filters: {
+      open: 'Filters',
+      title: 'Filters',
+      activeCount: '{{count}} filters',
+      activeCount_one: '{{count}} filter',
+      apply: 'Show {{count}}',
+      quick: 'Quick settings',
       favorites: 'Favorites only',
       bodyMap: 'Choose a body area on the map',
       myEquipment: 'Only my equipment',

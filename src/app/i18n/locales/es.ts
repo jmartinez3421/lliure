@@ -751,6 +751,12 @@ export const es: Translations = {
     results: '{{count}} ejercicios',
     empty: 'Ningún ejercicio coincide con los filtros.',
     filters: {
+      open: 'Filtros',
+      title: 'Filtros',
+      activeCount: '{{count}} filtros',
+      activeCount_one: '{{count}} filtro',
+      apply: 'Ver {{count}}',
+      quick: 'Ajustes rápidos',
       favorites: 'Solo favoritos',
       bodyMap: 'Elegir zona en el mapa corporal',
       myEquipment: 'Solo mi material',
