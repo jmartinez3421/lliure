@@ -25,7 +25,7 @@ import {
   createAssessmentRepository,
   createBreathingRepository,
   createCheckInRepository,
-  createContentExerciseRepository,
+  createExerciseRepository,
   createFavoriteRepository,
   createProfileRepository,
   createProgramRepository,
@@ -64,7 +64,7 @@ export function createRepositories(
   db: LliureDatabase = new LliureDatabase(),
 ): Repositories {
   return {
-    exercises: createContentExerciseRepository(),
+    exercises: createExerciseRepository(db),
     routines: createRoutineRepository(db),
     sessions: createSessionRepository(db),
     checkIns: createCheckInRepository(db),

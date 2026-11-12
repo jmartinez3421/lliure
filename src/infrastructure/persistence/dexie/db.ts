@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import type { AssessmentResult } from '@/domain/assessment/types'
+import type { CustomExercise } from '@/domain/exercise/custom'
 import type {
   AppSettings,
   CustomRoutine,
@@ -20,7 +21,7 @@ import type {
 } from '@/domain/breathing/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 12
+export const SCHEMA_VERSION = 13
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -39,6 +40,7 @@ export const MIGRATIONS = [
   '010_active_breathing',
   '011_analytics',
   '012_reduced_motion',
+  '013_custom_exercises',
 ] as const
 
 export type SyncMeta = {
@@ -59,6 +61,7 @@ export class LliureDatabase extends Dexie {
   profiles!: Table<UserProfile, string>
   weeklyPlans!: Table<WeeklyPlan, string>
   customRoutines!: Table<CustomRoutine, string>
+  customExercises!: Table<CustomExercise, string>
   favorites!: Table<Favorite, string>
   restrictions!: Table<Restriction, string>
   settings!: Table<StoredSettings, string>
@@ -187,5 +190,10 @@ export class LliureDatabase extends Dexie {
             }
           }),
       )
+
+    // 013_custom_exercises: ejercicios creados por el usuario.
+    this.version(13).stores({
+      customExercises: 'id, updatedAt',
+    })
   }
 }

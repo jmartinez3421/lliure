@@ -1,4 +1,5 @@
 import type { AssessmentResult } from '@/domain/assessment/types'
+import type { CustomExercise } from '@/domain/exercise/custom'
 import type { Exercise } from '@/domain/exercise/types'
 import type { ProgramEnrollment } from '@/domain/program/types'
 import type {
@@ -15,6 +16,13 @@ import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 export interface ExerciseRepository {
   list(): Promise<Exercise[]>
   getById(id: string): Promise<Exercise | undefined>
+  listCustom(): Promise<CustomExercise[]>
+  getCustomById(id: string): Promise<CustomExercise | undefined>
+  saveCustom(exercise: CustomExercise): Promise<void>
+  /** Borra el ejercicio y limpia rutinas propias y favoritos que lo usan. */
+  deleteCustom(id: string): Promise<void>
+  /** Borra todos los ejercicios propios con la misma limpieza en cascada. */
+  clearCustom(): Promise<void>
 }
 
 export interface RoutineRepository {

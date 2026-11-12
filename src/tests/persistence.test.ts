@@ -181,6 +181,7 @@ describe('persistence', () => {
       '010_active_breathing',
       '011_analytics',
       '012_reduced_motion',
+      '013_custom_exercises',
     ])
 
     const content = await db.meta.get('contentVersion')

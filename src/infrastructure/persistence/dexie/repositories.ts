@@ -18,8 +18,10 @@ import type {
 } from '@/application/ports/breathing'
 import type { ReminderRepository } from '@/application/ports/reminders'
 import type { PersistedPlayer } from '@/domain/session/player'
+import type { CustomExercise } from '@/domain/exercise/custom'
 import { exercises, exercisesById, routines } from '@/content'
-import type { AppSettings } from '@/domain/profile/types'
+import type { AppSettings, CustomRoutine } from '@/domain/profile/types'
+import { nowIso } from '@/lib/time'
 import { type LliureDatabase, type StoredSettings } from './db'
 
 const SETTINGS_ID = 'app'
@@ -35,11 +37,69 @@ function toAppSettings(stored: StoredSettings): AppSettings {
   }
 }
 
-/** El contenido es estático y viene del bundle: no toca IndexedDB. */
-export function createContentExerciseRepository(): ExerciseRepository {
+/** Quita los ids indicados de rutinas propias y favoritos de ejercicio. */
+async function removeCustomExerciseReferences(
+  db: LliureDatabase,
+  ids: ReadonlySet<string>,
+): Promise<void> {
+  if (ids.size === 0) return
+
+  await db.customRoutines.toCollection().modify((routine: CustomRoutine) => {
+    const items = routine.items.filter(
+      (item) => item.kind !== 'exercise' || !ids.has(item.exerciseId),
+    )
+    if (items.length !== routine.items.length) {
+      routine.items = items
+      routine.updatedAt = nowIso()
+    }
+  })
+
+  const favorites = await db.favorites.toArray()
+  const stale = favorites
+    .filter(
+      (favorite) =>
+        favorite.refType === 'exercise' && ids.has(favorite.refId),
+    )
+    .map((favorite) => favorite.id)
+  if (stale.length > 0) {
+    await db.favorites.bulkDelete(stale)
+  }
+}
+
+/** Catálogo de fábrica estático + ejercicios propios en IndexedDB. */
+export function createExerciseRepository(
+  db: LliureDatabase,
+): ExerciseRepository {
   return {
     list: async () => exercises,
     getById: async (id) => exercisesById.get(id),
+    listCustom: () =>
+      db.customExercises.orderBy('updatedAt').reverse().toArray(),
+    getCustomById: (id) => db.customExercises.get(id),
+    saveCustom: async (exercise: CustomExercise) => {
+      await db.customExercises.put(exercise)
+    },
+    deleteCustom: (id) =>
+      db.transaction(
+        'rw',
+        [db.customExercises, db.customRoutines, db.favorites],
+        async () => {
+          await db.customExercises.delete(id)
+          await removeCustomExerciseReferences(db, new Set([id]))
+        },
+      ),
+    clearCustom: () =>
+      db.transaction(
+        'rw',
+        [db.customExercises, db.customRoutines, db.favorites],
+        async () => {
+          const ids = new Set(
+            (await db.customExercises.toArray()).map((exercise) => exercise.id),
+          )
+          await db.customExercises.clear()
+          await removeCustomExerciseReferences(db, ids)
+        },
+      ),
   }
 }
 
