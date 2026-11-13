@@ -2,6 +2,20 @@
 
 Todas las versiones relevantes de Lliure.
 
+## 1.2.3 — 2026-11-13
+
+- **Tarjeta de rutina principal de Hoy**: desaparecen el chip «Tengo 5 min» y el chip de
+  minutos (repetía la descripción); el CTA «Iniciar rutina» ocupa todo el ancho.
+- **Ver los ejercicios sin salir de Hoy**: un botón bajo el CTA despliega la lista en la
+  propia tarjeta, con nombre y dosis; cada ejercicio abre sus instrucciones y el
+  desplegable se cierra al iniciar la sesión o al abrir cualquier hoja. La lista se
+  comparte con la hoja «¿Por qué esta sesión?» (`ExerciseList`).
+- **Título por propósito**: las rutinas generadas dejan de repetir «Rutina principal» y
+  se titulan «Preparación para tu sesión» o «Recuperación y movilidad» según la agenda.
+- **Ajustes en hoja inferior**: duración y foco se aplican en vivo desde una hoja, con
+  «Hecho», «Usar mi duración habitual» para volver atrás y «Recalcular con mis datos».
+  La hoja se cierra al aplicar y desaparece la confirmación intermedia del recálculo.
+
 ## 1.2.2 — 2026-11-13
 
 - **Constructor de rutinas simplificado**: los filtros de ejercicios pasan a una hoja
