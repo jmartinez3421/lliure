@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { MenuIcon } from '@/components/ui/icons'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
@@ -21,6 +22,7 @@ import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize, localizeList } from '@/domain/shared/localized'
 import { useFavorites } from '@/hooks/useFavorites'
 import { formatPrescription } from '@/lib/prescription'
+import { RoutineActionsDrawer } from './RoutineActionsDrawer'
 
 export function RoutineDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -35,7 +37,7 @@ export function RoutineDetailPage() {
   const [custom, setCustom] = useState<CustomRoutine | undefined>(undefined)
   const needsLoad = Boolean(id && repositories)
   const [loaded, setLoaded] = useState(!needsLoad)
-  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [openExerciseId, setOpenExerciseId] = useState<string | null>(null)
   const [usePrescribedRest, setUsePrescribedRest] = useState(false)
 
@@ -108,17 +110,30 @@ export function RoutineDetailPage() {
           count: estimateRoutineMinutes(items),
         })}
       >
-        <button
-          type="button"
-          aria-pressed={favorite}
-          aria-label={favorite ? t('favorites.remove') : t('favorites.add')}
-          onClick={() => {
-            void toggle('routine', routineId)
-          }}
-          className="text-2xl leading-none"
-        >
-          {favorite ? '★' : '☆'}
-        </button>
+        <div className="flex items-center">
+          <button
+            type="button"
+            aria-pressed={favorite}
+            aria-label={favorite ? t('favorites.remove') : t('favorites.add')}
+            onClick={() => {
+              void toggle('routine', routineId)
+            }}
+            className="flex size-11 items-center justify-center rounded-full text-2xl leading-none active:bg-surface-secondary"
+          >
+            {favorite ? '★' : '☆'}
+          </button>
+          {custom ? (
+            <button
+              type="button"
+              aria-label={t('routines.menu')}
+              aria-haspopup="dialog"
+              onClick={() => setMenuOpen(true)}
+              className="flex size-11 items-center justify-center rounded-full text-muted active:bg-surface-secondary"
+            >
+              <MenuIcon className="h-6 w-6" />
+            </button>
+          ) : null}
+        </div>
       </PageHeader>
 
       {regions.length > 0 ? (
@@ -283,6 +298,7 @@ export function RoutineDetailPage() {
         ) : null}
         <Button
           variant="primary"
+          className="min-h-12 w-full rounded-2xl"
           isDisabled={items.every((item) => item.kind !== 'exercise')}
           onPress={() =>
             startSession({
@@ -304,38 +320,17 @@ export function RoutineDetailPage() {
             {t('routines.adapt')}
           </Link>
         ) : null}
-
-        {custom ? (
-          <>
-            <Link
-              to={`/routines/${custom.id}/edit`}
-              className="rounded-md bg-accent-soft px-3 py-2 text-center text-sm text-accent"
-            >
-              {t('routines.edit')}
-            </Link>
-            {confirmingDelete ? (
-              <div className="flex gap-2">
-                <Button variant="danger" onPress={() => void remove()}>
-                  {t('routines.deleteConfirm')}
-                </Button>
-                <Button
-                  variant="tertiary"
-                  onPress={() => setConfirmingDelete(false)}
-                >
-                  {t('builder.cancel')}
-                </Button>
-              </div>
-            ) : (
-              <Button
-                variant="secondary"
-                onPress={() => setConfirmingDelete(true)}
-              >
-                {t('routines.delete')}
-              </Button>
-            )}
-          </>
-        ) : null}
       </div>
+
+      {custom ? (
+        <RoutineActionsDrawer
+          isOpen={menuOpen}
+          onOpenChange={setMenuOpen}
+          routineId={custom.id}
+          routineName={name}
+          onDelete={remove}
+        />
+      ) : null}
 
       <ExerciseInstructionsDialog
         exerciseId={openExerciseId}

@@ -853,6 +853,9 @@ export const es: Translations = {
     edit: 'Editar',
     delete: 'Eliminar',
     deleteConfirm: 'Confirmar eliminación',
+    deleteWarning:
+      'Se eliminará la rutina. Las sesiones ya registradas no cambian.',
+    menu: 'Opciones de la rutina',
     items: 'Elementos',
     detail: {
       summary: 'Resumen',

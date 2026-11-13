@@ -846,6 +846,9 @@ export const en = {
     edit: 'Edit',
     delete: 'Delete',
     deleteConfirm: 'Confirm delete',
+    deleteWarning:
+      'The routine will be deleted. Sessions already logged stay unchanged.',
+    menu: 'Routine options',
     items: 'Items',
     detail: {
       summary: 'Summary',
