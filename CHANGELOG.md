@@ -2,6 +2,13 @@
 
 Todas las versiones relevantes de Lliure.
 
+## 1.2.4 — 2026-11-13
+
+- **Detalle de rutina propia**: el CTA «Empezar sesión» ocupa todo el ancho.
+- **Acciones en panel lateral**: «Editar» y «Eliminar» se mueven a un menú que se abre
+  desde un botón de hamburguesa junto al favorito; la eliminación pide confirmación
+  dentro del panel y avisa de que las sesiones ya registradas no cambian.
+
 ## 1.2.3 — 2026-11-13
 
 - **Tarjeta de rutina principal de Hoy**: desaparecen el chip «Tengo 5 min» y el chip de
