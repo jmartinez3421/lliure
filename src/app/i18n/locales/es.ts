@@ -157,6 +157,10 @@ export const es: Translations = {
       short: 'Tengo 5 min',
       program: 'Otra opción para hoy',
     },
+    exercises: {
+      show: 'Ver los {{count}} ejercicios',
+      hide: 'Ocultar ejercicios',
+    },
     yours: {
       title: 'Tus rutinas',
       all: 'Ver todas',

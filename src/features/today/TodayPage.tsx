@@ -511,10 +511,6 @@ export function TodayPage() {
             onOpenWhy={() => setSheetMode('why')}
             onOpenAlternatives={() => setSheetMode('alternatives')}
             onAdjust={() => setAdjustOpen((current) => !current)}
-            onShortSession={() => {
-              setMinutesOverride(5)
-              setAdjustOpen(true)
-            }}
             startVariant={recommendationIsPrimary ? 'primary' : 'secondary'}
           />
           {adjustOpen ? (

@@ -157,6 +157,10 @@ export const ca: Translations = {
       short: 'Tinc 5 min',
       program: 'Una altra opció per a avui',
     },
+    exercises: {
+      show: 'Veure els {{count}} exercicis',
+      hide: 'Amagar exercicis',
+    },
     yours: {
       title: 'Les teves rutines',
       all: 'Veure totes',

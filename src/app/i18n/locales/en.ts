@@ -155,6 +155,10 @@ export const en = {
       short: 'I have 5 min',
       program: 'Another option for today',
     },
+    exercises: {
+      show: 'Show the {{count}} exercises',
+      hide: 'Hide exercises',
+    },
     yours: {
       title: 'Your routines',
       all: 'See all',
