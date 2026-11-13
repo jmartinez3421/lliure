@@ -2,6 +2,29 @@
 
 Todas las versiones relevantes de Lliure.
 
+## 1.2.2 — 2026-11-13
+
+- **Constructor de rutinas simplificado**: los filtros de ejercicios pasan a una hoja
+  inferior como en la biblioteca (con resumen, contador y pie «Ver N»); los resultados
+  y los elementos usan superficies redondeadas sin borde y botones de la app; «Crear
+  ejercicio propio» solo aparece mientras se busca; y se retiran **Descanso**,
+  **Tempo** y **RPE** (las rutinas propias usan el descanso del perfil y la estimación
+  lo tiene en cuenta).
+- Los filtros compartidos (`FilterChip`, `FilterGroup`) dejan de usar borde y pasan a
+  superficies, también en la biblioteca.
+- **Listas de rutinas y ejercicios como tarjetas**: `ListRow` gana `variant="card"` y las
+  dos listas (y «Tus rutinas» en Hoy) pasan a superficies redondeadas compactas, con más
+  separación entre elementos y sin separadores ni chevron; la estrella de favorito queda
+  en la esquina superior derecha.
+- **Hoy**: el acceso a **Respirar** pasa a tarjeta de superficie con el icono de ondas a
+  la izquierda (el mismo de Evolución en Progreso).
+- **Navegación inferior**: la cápsula ajusta su ancho al de los cinco botones (mínimo
+  56 px cada uno) y el indicador activo ocupa el ancho del ítem, con su radio
+  concéntrico al de la cápsula en los extremos.
+- **Cabecera**: el botón de atrás usa un chevron estilo iOS, alineado con el título.
+- **Progreso**: los tabs de Evolución usan el mismo segmento redondeado que Tendencias y
+  Rutinas.
+
 ## 1.2.1 — 2026-11-12
 
 - **Acabado de controles y superficies**: buscador de 44 px con padding interior
