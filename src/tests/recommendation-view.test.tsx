@@ -158,7 +158,9 @@ describe('RecommendationView', () => {
     )
     expect(screen.getAllByRole('listitem')).toHaveLength(2)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Iniciar rutina' }))
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Iniciar rutina' }),
+    )
     expect(screen.queryAllByRole('listitem')).toHaveLength(0)
   })
 
@@ -218,7 +220,10 @@ describe('RecommendationView', () => {
     const { container } = render(
       <main>
         <I18nextProvider i18n={i18n}>
-          <RecommendationView recommendation={recommendation} onStart={vi.fn()} />
+          <RecommendationView
+            recommendation={recommendation}
+            onStart={vi.fn()}
+          />
         </I18nextProvider>
       </main>,
     )

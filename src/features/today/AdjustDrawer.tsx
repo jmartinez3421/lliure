@@ -113,7 +113,11 @@ export function AdjustDrawer({
 
               <div className="flex flex-col items-center gap-2">
                 {hasAdjustments ? (
-                  <button type="button" onClick={onReset} className={textAction}>
+                  <button
+                    type="button"
+                    onClick={onReset}
+                    className={textAction}
+                  >
                     {t('today.adjust.reset')}
                   </button>
                 ) : null}
