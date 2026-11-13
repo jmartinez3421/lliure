@@ -31,3 +31,5 @@ android/lliure-release.jks
 android/keystore.properties
 *.jks
 *.keystore
+# Superpowers workspace (local ledger/reviews)
+.superpowers/
