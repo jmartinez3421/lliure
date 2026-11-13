@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -161,6 +161,7 @@ describe('today check-in', () => {
     await screen.findByRole('button', { name: 'Iniciar rutina' })
 
     await userEvent.click(screen.getByRole('button', { name: 'Ajustar' }))
+    expect(await screen.findByRole('dialog')).toBeInTheDocument()
     expect(
       await screen.findByText('Ajustar la recomendación'),
     ).toBeInTheDocument()
@@ -197,21 +198,21 @@ describe('today check-in', () => {
     ).toBeGreaterThan(0)
   })
 
-  it('lets you recalculate the routine with a confirmation', async () => {
+  it('closes the adjust sheet after recalculating', async () => {
     await renderToday()
     await submitCheckIn()
     await screen.findByRole('button', { name: 'Iniciar rutina' })
 
     await userEvent.click(screen.getByRole('button', { name: 'Ajustar' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Recalcular' }))
-    expect(
-      await screen.findByText('¿Recalcular la rutina con tus datos actuales?'),
-    ).toBeInTheDocument()
+    const sheet = await screen.findByRole('dialog')
     await userEvent.click(
-      screen.getByRole('button', { name: 'Sí, recalcular' }),
+      within(sheet).getByRole('button', { name: 'Recalcular con mis datos' }),
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
     )
     expect(
-      await screen.findByRole('button', { name: /Check-in hecho/ }),
+      screen.getByRole('button', { name: /Check-in hecho/ }),
     ).toBeInTheDocument()
   })
 })

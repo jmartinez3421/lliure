@@ -154,7 +154,6 @@ export const es: Translations = {
     session: {
       why: '¿Por qué esta sesión?',
       other: 'Otra opción',
-      short: 'Tengo 5 min',
       program: 'Otra opción para hoy',
     },
     exercises: {
@@ -612,10 +611,6 @@ export const es: Translations = {
     },
     moreOptions: 'Otras opciones',
     adjust: 'Ajustar',
-    recalculate: 'Recalcular',
-    recalculateConfirm: '¿Recalcular la rutina con tus datos actuales?',
-    recalculateYes: 'Sí, recalcular',
-    recalculateNo: 'Cancelar',
     changes: {
       show: 'Ver cambios',
       hide: 'Ocultar cambios',

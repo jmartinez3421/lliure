@@ -56,6 +56,7 @@ import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import { CheckInButton } from './CheckInButton'
 import { RecommendationSheet } from './RecommendationSheet'
 import { RecommendationView } from './RecommendationView'
+import { AdjustDrawer } from './AdjustDrawer'
 import { YourRoutines } from './YourRoutines'
 
 const WEEKDAY_BY_INDEX: Weekday[] = [
@@ -128,7 +129,6 @@ export function TodayPage() {
     undefined,
   )
   const [focusGoal, setFocusGoal] = useState<Goal | undefined>(undefined)
-  const [confirmingRecalc, setConfirmingRecalc] = useState(false)
   const [sheetMode, setSheetMode] = useState<'why' | 'alternatives' | null>(
     null,
   )
@@ -360,10 +360,16 @@ export function TodayPage() {
     })
   }
 
+  // Vuelve a la duración y el foco de partida.
+  function resetAdjust() {
+    setMinutesOverride(undefined)
+    setFocusGoal(undefined)
+  }
+
   // Relee los datos (check-in, sesiones, restricciones…) y refresca la hora para
   // volver a calcular la recomendación con el estado más reciente.
   function recalculate() {
-    setConfirmingRecalc(false)
+    setAdjustOpen(false)
     loadData()
   }
 
@@ -510,93 +516,30 @@ export function TodayPage() {
             checkIn={recommendationCheckIn}
             onOpenWhy={() => setSheetMode('why')}
             onOpenAlternatives={() => setSheetMode('alternatives')}
-            onAdjust={() => setAdjustOpen((current) => !current)}
+            onAdjust={() => setAdjustOpen(true)}
             startVariant={recommendationIsPrimary ? 'primary' : 'secondary'}
           />
-          {adjustOpen ? (
-            <div className="flex flex-col gap-3 rounded-2xl border border-border p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-                {t('today.adjust.title')}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {[5, 10, 15, 20].map((minutes) => (
-                  <button
-                    key={minutes}
-                    type="button"
-                    aria-pressed={minutesOverride === minutes}
-                    onClick={() => setMinutesOverride(minutes)}
-                    className={[
-                      'min-h-11 rounded-full border px-3 text-xs',
-                      minutesOverride === minutes
-                        ? 'border-accent bg-accent-soft font-semibold text-accent'
-                        : 'border-border text-muted',
-                    ].join(' ')}
-                  >
-                    {t('today.adjust.minutes', { count: minutes })}
-                  </button>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {(
-                  [
-                    'general-mobility',
-                    'recovery',
-                    'end-range-strength',
-                  ] as Goal[]
-                ).map((goal) => (
-                  <button
-                    key={goal}
-                    type="button"
-                    aria-pressed={focusGoal === goal}
-                    onClick={() =>
-                      setFocusGoal((current) =>
-                        current === goal ? undefined : goal,
-                      )
-                    }
-                    className={[
-                      'min-h-11 rounded-full border px-3 text-xs',
-                      focusGoal === goal
-                        ? 'border-accent bg-accent-soft font-semibold text-accent'
-                        : 'border-border text-muted',
-                    ].join(' ')}
-                  >
-                    {t(`enums.goals.${goal}`)}
-                  </button>
-                ))}
-              </div>
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setConfirmingRecalc(true)}
-                  className="text-xs font-medium text-muted underline-offset-4 hover:underline"
-                >
-                  {t('recommendation.recalculate')}
-                </button>
-              </div>
-            </div>
-          ) : null}
 
-          {confirmingRecalc ? (
-            <Card>
-              <Card.Content>
-                <p className="text-sm">
-                  {t('recommendation.recalculateConfirm')}
-                </p>
-                <div className="mt-3 flex gap-2">
-                  <Button variant="primary" size="sm" onPress={recalculate}>
-                    {t('recommendation.recalculateYes')}
-                  </Button>
-                  <Button
-                    variant="tertiary"
-                    size="sm"
-                    onPress={() => setConfirmingRecalc(false)}
-                  >
-                    {t('recommendation.recalculateNo')}
-                  </Button>
-                </div>
-              </Card.Content>
-            </Card>
-          ) : null}
+          <AdjustDrawer
+            isOpen={adjustOpen}
+            onOpenChange={setAdjustOpen}
+            minutes={minutesOverride}
+            onMinutesChange={setMinutesOverride}
+            focusGoal={focusGoal}
+            onFocusGoalChange={setFocusGoal}
+            onReset={resetAdjust}
+            onRecalculate={recalculate}
+            result={
+              recommendation.primary
+                ? {
+                    minutes: recommendation.primary.estimatedMinutes,
+                    exercises: recommendation.primary.items.filter(
+                      (item) => item.kind === 'exercise',
+                    ).length,
+                  }
+                : undefined
+            }
+          />
         </div>
       ) : null}
 

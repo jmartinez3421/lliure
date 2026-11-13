@@ -152,7 +152,6 @@ export const en = {
     session: {
       why: 'Why this session?',
       other: 'Another option',
-      short: 'I have 5 min',
       program: 'Another option for today',
     },
     exercises: {
@@ -606,10 +605,6 @@ export const en = {
     },
     moreOptions: 'Other options',
     adjust: 'Adjust',
-    recalculate: 'Recalculate',
-    recalculateConfirm: 'Recalculate the routine with your current data?',
-    recalculateYes: 'Yes, recalculate',
-    recalculateNo: 'Cancel',
     changes: {
       show: 'View changes',
       hide: 'Hide changes',
