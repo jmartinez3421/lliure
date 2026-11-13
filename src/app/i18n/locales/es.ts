@@ -169,6 +169,10 @@ export const es: Translations = {
     adjust: {
       title: 'Ajustar la recomendación',
       minutes: '{{count}} min',
+      done: 'Hecho',
+      reset: 'Usar mi duración habitual',
+      recalculate: 'Recalcular con mis datos',
+      appliedHint: 'Se aplica al momento',
     },
     resume: {
       title: 'Tienes una sesión en curso',

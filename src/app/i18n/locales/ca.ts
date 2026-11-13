@@ -169,6 +169,10 @@ export const ca: Translations = {
     adjust: {
       title: 'Ajustar la recomanació',
       minutes: '{{count}} min',
+      done: 'Fet',
+      reset: 'Fer servir la meva durada habitual',
+      recalculate: 'Recalcular amb les meves dades',
+      appliedHint: "S'aplica a l'instant",
     },
     resume: {
       title: 'Tens una sessió en curs',

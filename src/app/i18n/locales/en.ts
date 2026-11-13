@@ -167,6 +167,10 @@ export const en = {
     adjust: {
       title: 'Adjust the recommendation',
       minutes: '{{count}} min',
+      done: 'Done',
+      reset: 'Use my usual duration',
+      recalculate: 'Recalculate with my data',
+      appliedHint: 'Applies immediately',
     },
     resume: {
       title: 'You have a session in progress',
