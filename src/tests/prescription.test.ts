@@ -26,6 +26,12 @@ describe('prescription', () => {
     expect(estimatePrescriptionSeconds({ ...base, perSide: false })).toBe(90)
   })
 
+  it('falls back to the profile rest when the prescription has none', () => {
+    // 2 sets * 2 sides * (10 reps * 3 s + 5 s) = 140 s
+    const withoutRest = { ...base, restSeconds: undefined }
+    expect(estimatePrescriptionSeconds(withoutRest, 5)).toBe(140)
+  })
+
   it('matches mode with its unit', () => {
     expect(prescriptionMatchesMode(base)).toBe(true)
     expect(prescriptionMatchesMode({ ...base, mode: 'duration' })).toBe(false)

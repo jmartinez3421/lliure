@@ -60,7 +60,7 @@ export function BreathingEvolution({
         <div
           role="group"
           aria-label={t('breathing.evolution.rangeLabel')}
-          className="flex flex-wrap gap-1 rounded-lg bg-surface-secondary p-1"
+          className="flex gap-1 rounded-full bg-surface-secondary p-1"
         >
           {BREATHING_RANGES.map((option) => (
             <button
@@ -72,7 +72,7 @@ export function BreathingEvolution({
                 setOffset(0)
               }}
               className={[
-                'min-h-9 flex-1 rounded-md px-3 text-xs font-medium transition-colors',
+                'min-h-10 flex-1 rounded-full px-2 text-[12.5px] font-medium transition-colors',
                 range === option.id
                   ? 'bg-surface text-foreground shadow-sm'
                   : 'text-muted hover:text-foreground',

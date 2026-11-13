@@ -70,8 +70,10 @@ de la fase (`Inhala`/`Mantén`/`Exhala`) siempre acompaña al color.
 
 ## Navegación inferior
 
-Cápsula flotante a 14 px de los lados y del borde inferior (`max(14px, safe-area)`),
-**64 px** de alto, radio completo, `bg-surface/90` + `backdrop-blur` y borde hairline.
+Cápsula flotante **centrada, con el ancho justo de los cinco botones** (mínimo 56 px
+por ítem), **64 px** de alto, radio completo, `bg-surface/90` + `backdrop-blur` y borde
+hairline. El indicador activo ocupa el ancho del ítem, de modo que en los extremos su
+radio queda concéntrico con el de la cápsula.
 
 - Cinco destinos con **etiqueta siempre visible** (icono 22 px + texto 10 px).
 - Activo: círculo de tinta (`nav-active`) de 56 px con icono y texto blancos. El
@@ -88,13 +90,19 @@ Cápsula flotante a 14 px de los lados y del borde inferior (`max(14px, safe-are
 - **Filtros**: resumen a la izquierda («2 filtros · Cadera y aductores» + «Limpiar») y
   botón `Filtros` a la derecha con contador. Los filtros viven en una hoja inferior
   (`Drawer` con `placement="bottom"`) con pastillas y pie fijo («Limpiar» / «Ver N»).
-  El filtrado es en vivo.
+  El filtrado es en vivo. El constructor de rutinas reutiliza el patrón.
+- **Constructor de rutinas**: buscador y filtros de ejercicios en hoja inferior; los
+  resultados y los elementos de la rutina son superficies `bg-surface` redondeadas sin
+  borde, con acciones circulares. El descanso sale del perfil (no se prescribe por
+  elemento) y no se pide tempo ni RPE.
 - **Controles**: `Select`, `TextField`, `TextArea` y `NumberInput` comparten
   `fieldBaseClassName` (radio 12 px, `field-border`, fondo `surface`, padding y foco);
   el `Select` añade una flecha triangular rellena con el mismo margen interior que el
   texto. Las tarjetas y bloques del onboarding usan superficies redondeadas sin borde.
-- **Filas**: `ListRow` (icono opcional, título, meta, chevron y acción final). Sustituyen
-  a las tarjetas en accesos secundarios; las tarjetas se reservan a la sesión del día.
+- **Listas**: rutinas y ejercicios usan tarjetas compactas (`bg-surface`, radio 16 px,
+  padding 14 px y 8 px de separación) con la acción final fuera del enlace. `ListRow`
+  ofrece `variant="card"` para esas listas y mantiene `row` (separador + chevron) para
+  accesos secundarios de Hoy.
 - **Etiquetas**: `Tag` (`neutral`, `accent`, `secondary`) para regiones, método y estado.
 - **Hoy**: una sola tarjeta con una sola acción primaria; el detalle (motivos,
   ejercicios, alternativas, cambios) se abre en una hoja inferior. El check-in es un

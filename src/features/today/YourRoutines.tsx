@@ -17,7 +17,7 @@ type Entry = {
   items: RoutineItem[]
 }
 
-/** Acceso rápido a las rutinas favoritas del usuario, como filas discretas. */
+/** Acceso rápido a las rutinas favoritas del usuario, en tarjetas compactas. */
 export function YourRoutines() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
@@ -65,14 +65,14 @@ export function YourRoutines() {
   if (entries.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-1">
+    <section className="flex flex-col gap-2">
       <div className="flex items-end justify-between gap-2">
         <h2 className="text-[15px] font-semibold">{t('today.yours.title')}</h2>
         <Link to="/routines" className="text-xs font-medium text-muted">
           {t('today.yours.all')}
         </Link>
       </div>
-      <div className="flex flex-col">
+      <div className="flex flex-col gap-2">
         {entries.map((entry) => (
           <ListRow
             key={entry.id}
@@ -81,6 +81,7 @@ export function YourRoutines() {
             meta={t('routines.minutes', {
               count: estimateRoutineMinutes(entry.items),
             })}
+            variant="card"
           />
         ))}
       </div>

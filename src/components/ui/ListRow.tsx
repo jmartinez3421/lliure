@@ -11,6 +11,11 @@ type ListRowProps = {
   meta?: ReactNode
   /** Acción independiente a la derecha (nunca dentro del enlace). */
   trailing?: ReactNode
+  /**
+   * `row`: fila discreta con separador (por defecto). `card`: superficie
+   * redondeada y compacta para listas con más aire.
+   */
+  variant?: 'row' | 'card'
 }
 
 function Chevron() {
@@ -41,8 +46,10 @@ export function ListRow({
   title,
   meta,
   trailing,
+  variant = 'row',
 }: ListRowProps) {
   const titleId = useId()
+  const card = variant === 'card'
   const content = (
     <>
       {icon ? <span className="shrink-0 text-muted">{icon}</span> : null}
@@ -56,17 +63,27 @@ export function ListRow({
           </span>
         ) : null}
       </span>
-      <Chevron />
+      {card ? null : <Chevron />}
     </>
   )
 
   return (
-    <div className="flex min-h-14 items-center gap-3 border-b border-border last:border-b-0">
+    <div
+      className={[
+        'flex gap-3',
+        card
+          ? 'items-start rounded-2xl bg-surface p-3.5'
+          : 'items-center border-b border-border last:border-b-0',
+      ].join(' ')}
+    >
       {to ? (
         <Link
           to={to}
           aria-labelledby={titleId}
-          className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2"
+          className={[
+            'flex min-w-0 flex-1 items-center gap-3',
+            card ? '-my-3.5 -ml-3.5 py-3.5 pl-3.5' : 'min-h-14 py-2',
+          ].join(' ')}
         >
           {content}
         </Link>
@@ -75,16 +92,28 @@ export function ListRow({
           type="button"
           onClick={onPress}
           aria-labelledby={titleId}
-          className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2 text-left"
+          className={[
+            'flex min-w-0 flex-1 items-center gap-3 text-left',
+            card ? '-my-3.5 -ml-3.5 py-3.5 pl-3.5' : 'min-h-14 py-2',
+          ].join(' ')}
         >
           {content}
         </button>
       ) : (
-        <div className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2">
+        <div
+          className={[
+            'flex min-w-0 flex-1 items-center gap-3',
+            card ? '' : 'min-h-14 py-2',
+          ].join(' ')}
+        >
           {content}
         </div>
       )}
-      {trailing ? <span className="shrink-0">{trailing}</span> : null}
+      {trailing ? (
+        <span className={card ? '-mt-1.5 -mr-1.5 shrink-0' : 'shrink-0'}>
+          {trailing}
+        </span>
+      ) : null}
     </div>
   )
 }

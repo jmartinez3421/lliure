@@ -54,6 +54,10 @@ describe('routine builder', () => {
     expect(customs).toHaveLength(1)
     expect(customs[0]?.name.es).toBe('Mi rutina')
     expect(customs[0]?.items).toHaveLength(1)
+    const prescription = customs[0]?.items[0]?.prescription
+    expect(prescription?.restSeconds).toBeUndefined()
+    expect(prescription?.tempo).toBeUndefined()
+    expect(prescription?.targetRpe).toBeUndefined()
   })
 
   it('adapts a template preserving the localized name and kind', async () => {

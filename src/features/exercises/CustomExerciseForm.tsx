@@ -121,7 +121,6 @@ function createDraft(stopSignal: string): CustomExerciseDraft {
       value: 30,
       unit: 'seconds',
       perSide: false,
-      restSeconds: 15,
     },
     unilateral: false,
   }
@@ -536,38 +535,6 @@ export function CustomExerciseForm({
                   defaultPrescription: {
                     ...current.defaultPrescription,
                     value: Math.max(1, value),
-                  },
-                }))
-              }
-            />
-          </label>
-          <label className="flex w-24 flex-col gap-1">
-            <span>{t('builder.rest')}</span>
-            <NumberInput
-              min={0}
-              max={120}
-              value={draft.defaultPrescription.restSeconds ?? 0}
-              onChange={(value) =>
-                setDraft((current) => ({
-                  ...current,
-                  defaultPrescription: {
-                    ...current.defaultPrescription,
-                    restSeconds: Math.max(0, value),
-                  },
-                }))
-              }
-            />
-          </label>
-          <label className="flex min-w-24 flex-col gap-1">
-            <span>{t('builder.tempo')}</span>
-            <TextField
-              value={draft.defaultPrescription.tempo ?? ''}
-              onChange={(event) =>
-                setDraft((current) => ({
-                  ...current,
-                  defaultPrescription: {
-                    ...current.defaultPrescription,
-                    tempo: event.target.value || undefined,
                   },
                 }))
               }

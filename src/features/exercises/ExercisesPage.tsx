@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
+import { FiltersIcon } from '@/components/ui/icons'
 import { SearchField } from '@/components/ui/SearchField'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { Tag } from '@/components/ui/Tag'
@@ -37,25 +38,6 @@ const METHODS: Method[] = [
   'foam-rolling',
   'breathing',
 ]
-
-function FiltersIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className="h-4 w-4"
-    >
-      <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3" />
-      <circle cx="15" cy="7" r="2" />
-      <circle cx="9" cy="12" r="2" />
-      <circle cx="15" cy="17" r="2" />
-    </svg>
-  )
-}
 
 /**
  * Biblioteca de ejercicios: una línea de búsqueda y un único botón de filtros.
@@ -179,7 +161,7 @@ export function ExercisesPage() {
           onClick={() => setDrawerOpen(true)}
           className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-4 text-[13.5px] font-medium"
         >
-          <FiltersIcon />
+          <FiltersIcon className="h-4 w-4" />
           {t('exercises.filters.open')}
           {activeCount > 0 ? (
             <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-accent-foreground">
@@ -205,12 +187,12 @@ export function ExercisesPage() {
           ) : null}
         </div>
       ) : (
-        <StaggerList className="flex flex-col">
+        <StaggerList className="flex flex-col gap-2">
           {filtered.map((exercise) => {
             const favorite = isFavorite('exercise', exercise.id)
             return (
               <StaggerItem key={exercise.id}>
-                <div className="flex items-center gap-3 border-b border-border py-3.5 last:border-b-0">
+                <div className="flex items-start gap-3 rounded-2xl bg-surface p-3.5">
                   <Link
                     to={`/exercises/${exercise.slug}`}
                     aria-labelledby={`exercise-${exercise.id}`}
@@ -248,7 +230,7 @@ export function ExercisesPage() {
                     onClick={() => {
                       void toggle('exercise', exercise.id)
                     }}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg"
+                    className="relative -mt-1.5 -mr-1.5 flex size-8 shrink-0 items-center justify-center rounded-full text-lg before:absolute before:-inset-1.5 before:content-['']"
                   >
                     <span aria-hidden>{favorite ? '★' : '☆'}</span>
                   </button>

@@ -4,67 +4,58 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { SearchField } from '@/components/ui/SearchField'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { TextField } from '@/components/ui/TextField'
+import { FiltersIcon } from '@/components/ui/icons'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { routines } from '@/content'
+import { DEFAULT_SET_REST_SECONDS } from '@/domain/profile/types'
 import { CustomExerciseDialog } from '@/features/exercises/CustomExerciseDialog'
 import type { Prescription, PrescriptionUnit } from '@/domain/exercise/types'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import type { RoutineItem, RoutineKind } from '@/domain/routine/types'
-import type { BodyRegion, Equipment, Method } from '@/domain/shared/taxonomy'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
+import { useProfile } from '@/hooks/useProfile'
 import { customRoutineFromTemplate } from './adaptTemplate'
+import { BuilderFilterDrawer } from './BuilderFilterDrawer'
+import {
+  EMPTY_BUILDER_FILTERS,
+  activeBuilderFilterCount,
+  builderFilterLabels,
+  type BuilderFilters,
+} from './builder-filters'
 import { newId } from '@/lib/id'
 import { formatPrescription } from '@/lib/prescription'
 import { nowIso } from '@/lib/time'
 
 const UNITS: PrescriptionUnit[] = ['reps', 'seconds', 'breaths', 'meters']
-const REGIONS: BodyRegion[] = [
-  'ankle-foot',
-  'knee',
-  'hip-adductors',
-  'thoracic-spine',
-  'shoulder-scapula',
-  'wrist-elbow',
-  'neck',
-  'full-body',
-]
-const EQUIPMENT: Equipment[] = [
-  'none',
-  'wall',
-  'band',
-  'pvc',
-  'bar',
-  'bench',
-  'box',
-  'foam-roller',
-  'kettlebell',
-  'dumbbell',
-  'chair',
-  'towel',
-  'slider',
-  'mat',
-  'pull-up-bar',
-  'steps',
-]
-const METHODS: Method[] = [
-  'car',
-  'dynamic',
-  'static',
-  'pnf',
-  'isometric',
-  'loaded-rom',
-  'loaded-stretch',
-  'eccentric',
-  'foam-rolling',
-  'breathing',
-]
+
+/**
+ * Las rutinas propias usan el descanso configurado en el perfil y no guardan
+ * tempo ni RPE: se limpian de la prescripción al entrar en el constructor.
+ */
+function routinePrescription(prescription: Prescription): Prescription {
+  return {
+    ...prescription,
+    restSeconds: undefined,
+    tempo: undefined,
+    targetRpe: undefined,
+  }
+}
+
+function normalizeItems(items: RoutineItem[]): RoutineItem[] {
+  return items.map((item) =>
+    item.prescription
+      ? { ...item, prescription: routinePrescription(item.prescription) }
+      : item,
+  )
+}
 
 export function RoutineBuilderPage() {
   const { id } = useParams<{ id: string }>()
@@ -72,6 +63,7 @@ export function RoutineBuilderPage() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const repositories = useRepositoriesOrNull()
+  const { profile } = useProfile()
   const { exercises, byId } = useExerciseCatalog()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -95,15 +87,14 @@ export function RoutineBuilderPage() {
     adapted ? localize(adapted.name, locale) : '',
   )
   const [nameLocales, setNameLocales] = useState(adapted?.name)
-  const [items, setItems] = useState<RoutineItem[]>(adapted?.items ?? [])
+  const [items, setItems] = useState<RoutineItem[]>(() =>
+    normalizeItems(adapted?.items ?? []),
+  )
   const [kind, setKind] = useState<RoutineKind | undefined>(adapted?.kind)
   const [createdAt, setCreatedAt] = useState<string | undefined>(undefined)
   const [query, setQuery] = useState('')
-  const [filterRegion, setFilterRegion] = useState<BodyRegion | 'all'>('all')
-  const [filterEquipment, setFilterEquipment] = useState<Equipment | 'all'>(
-    'all',
-  )
-  const [filterMethod, setFilterMethod] = useState<Method | 'all'>('all')
+  const [filters, setFilters] = useState<BuilderFilters>(EMPTY_BUILDER_FILTERS)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const needsLoad = Boolean(editing && repositories && id)
   const [loaded, setLoaded] = useState(!needsLoad)
   const [error, setError] = useState<string | undefined>(undefined)
@@ -120,7 +111,7 @@ export function RoutineBuilderPage() {
         if (existing) {
           setName(localize(existing.name, locale))
           setNameLocales(existing.name)
-          setItems(existing.items)
+          setItems(normalizeItems(existing.items))
           setKind(existing.kind)
           setCreatedAt(existing.createdAt)
         }
@@ -134,42 +125,42 @@ export function RoutineBuilderPage() {
     }
   }, [needsLoad, repositories, id, locale])
 
-  const results = useMemo(() => {
+  const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return exercises
-      .filter((exercise) => {
-        if (
-          filterRegion !== 'all' &&
-          !exercise.regions.includes(filterRegion)
-        ) {
-          return false
-        }
-        if (
-          filterEquipment !== 'all' &&
-          !exercise.equipment.includes(filterEquipment)
-        ) {
-          return false
-        }
-        if (
-          filterMethod !== 'all' &&
-          !exercise.methods.includes(filterMethod)
-        ) {
-          return false
-        }
-        return (
-          !q ||
-          localize(exercise.name, locale).toLowerCase().includes(q) ||
-          exercise.aliases.some((alias) => alias.toLowerCase().includes(q))
-        )
-      })
-      .slice(0, 8)
-  }, [exercises, query, locale, filterRegion, filterEquipment, filterMethod])
+    return exercises.filter((exercise) => {
+      if (
+        filters.region !== 'all' &&
+        !exercise.regions.includes(filters.region)
+      ) {
+        return false
+      }
+      if (
+        filters.equipment !== 'all' &&
+        !exercise.equipment.includes(filters.equipment)
+      ) {
+        return false
+      }
+      if (
+        filters.method !== 'all' &&
+        !exercise.methods.includes(filters.method)
+      ) {
+        return false
+      }
+      return (
+        !q ||
+        localize(exercise.name, locale).toLowerCase().includes(q) ||
+        exercise.aliases.some((alias) => alias.toLowerCase().includes(q))
+      )
+    })
+  }, [exercises, query, locale, filters])
 
-  const filtering =
-    Boolean(query.trim()) ||
-    filterRegion !== 'all' ||
-    filterEquipment !== 'all' ||
-    filterMethod !== 'all'
+  const results = useMemo(() => filtered.slice(0, 8), [filtered])
+
+  const activeCount = activeBuilderFilterCount(filters)
+  const summary = builderFilterLabels(filters, t)
+  const searching = Boolean(query.trim())
+  const filtering = searching || activeCount > 0
+  const restSeconds = profile?.setRestSeconds ?? DEFAULT_SET_REST_SECONDS
 
   function exerciseName(exerciseId: string): string {
     const exercise = byId.get(exerciseId)
@@ -184,7 +175,7 @@ export function RoutineBuilderPage() {
       {
         kind: 'exercise',
         exerciseId,
-        prescription: exercise.defaultPrescription,
+        prescription: routinePrescription(exercise.defaultPrescription),
       },
     ])
     setQuery('')
@@ -233,7 +224,7 @@ export function RoutineBuilderPage() {
     const routine: CustomRoutine = {
       id: id ?? newId(),
       name: preservedName,
-      items,
+      items: normalizeItems(items),
       createdAt: createdAt ?? now,
       updatedAt: now,
       kind,
@@ -262,78 +253,96 @@ export function RoutineBuilderPage() {
       </label>
 
       <div className="flex flex-col gap-2">
-        <TextField
-          type="search"
+        <SearchField
           value={query}
+          onChange={setQuery}
           placeholder={t('builder.searchPlaceholder')}
-          aria-label={t('builder.searchPlaceholder')}
-          onChange={(event) => setQuery(event.target.value)}
+          label={t('builder.searchPlaceholder')}
         />
-        <Button variant="secondary" size="sm" onPress={() => setCreating(true)}>
-          {t('customExercises.createFromBuilder')}
-        </Button>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <Select
-            aria-label={t('exercises.filters.region')}
-            value={filterRegion}
-            onChange={(event) =>
-              setFilterRegion(event.target.value as BodyRegion | 'all')
-            }
+
+        <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-muted">
+            {activeCount > 0 ? (
+              <>
+                <span className="truncate">
+                  <span className="font-semibold text-foreground">
+                    {t('exercises.filters.activeCount', { count: activeCount })}
+                  </span>
+                  <span className="text-muted"> · {summary.join(', ')}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFilters(EMPTY_BUILDER_FILTERS)}
+                  className="shrink-0 underline decoration-border underline-offset-4"
+                >
+                  {t('exercises.filters.clear')}
+                </button>
+              </>
+            ) : searching ? (
+              <span className="truncate">
+                {t('exercises.results', { count: filtered.length })}
+              </span>
+            ) : (
+              <span className="truncate">{t('builder.searchHint')}</span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => setFiltersOpen(true)}
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-4 text-[13.5px] font-medium"
           >
-            <option value="all">{t('exercises.filters.allRegions')}</option>
-            {REGIONS.map((region) => (
-              <option key={region} value={region}>
-                {t(`enums.regions.${region}`)}
-              </option>
-            ))}
-          </Select>
-          <Select
-            aria-label={t('exercises.filters.equipment')}
-            value={filterEquipment}
-            onChange={(event) =>
-              setFilterEquipment(event.target.value as Equipment | 'all')
-            }
-          >
-            <option value="all">{t('exercises.filters.allEquipment')}</option>
-            {EQUIPMENT.map((equipment) => (
-              <option key={equipment} value={equipment}>
-                {t(`enums.equipment.${equipment}`)}
-              </option>
-            ))}
-          </Select>
-          <Select
-            aria-label={t('exercises.filters.method')}
-            value={filterMethod}
-            onChange={(event) =>
-              setFilterMethod(event.target.value as Method | 'all')
-            }
-          >
-            <option value="all">{t('exercises.filters.allMethods')}</option>
-            {METHODS.map((method) => (
-              <option key={method} value={method}>
-                {t(`enums.methods.${method}`)}
-              </option>
-            ))}
-          </Select>
+            <FiltersIcon className="h-4 w-4" />
+            {t('exercises.filters.open')}
+            {activeCount > 0 ? (
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-accent-foreground">
+                {activeCount}
+              </span>
+            ) : null}
+          </button>
         </div>
+
         {filtering ? (
           results.length === 0 ? (
-            <p className="text-sm text-muted">{t('builder.noResults')}</p>
+            <p className="py-2 text-sm text-muted">{t('builder.noResults')}</p>
           ) : (
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col gap-2">
               {results.map((exercise) => (
                 <li key={exercise.id}>
                   <button
                     type="button"
                     onClick={() => addExercise(exercise.id)}
-                    className="w-full rounded border border-border px-3 py-2 text-left text-sm"
+                    className="flex w-full items-center gap-3 rounded-2xl bg-surface p-3 text-left transition-transform active:scale-[0.99]"
                   >
-                    + {localize(exercise.name, locale)}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15px] font-medium">
+                        {localize(exercise.name, locale)}
+                      </span>
+                      <span className="mt-0.5 block truncate text-[12.5px] text-muted">
+                        {localize(exercise.summary, locale)}
+                      </span>
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-lg leading-none text-accent-foreground"
+                    >
+                      +
+                    </span>
                   </button>
                 </li>
               ))}
             </ul>
           )
+        ) : null}
+
+        {searching ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            className="self-start"
+            onPress={() => setCreating(true)}
+          >
+            {t('customExercises.createFromBuilder')}
+          </Button>
         ) : null}
       </div>
 
@@ -346,28 +355,30 @@ export function RoutineBuilderPage() {
             {items.map((item, index) => (
               <li
                 key={`${index}-${item.kind === 'exercise' ? item.exerciseId : 'label'}`}
-                className="flex flex-col gap-2 rounded border border-border p-3"
+                className="flex flex-col gap-3 rounded-2xl bg-surface p-3"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm">
+                <div className="flex items-start gap-2">
+                  <span className="min-w-0 flex-1 pt-1.5 text-[15px] font-medium">
                     {item.kind === 'exercise'
                       ? exerciseName(item.exerciseId)
                       : localize(item.label, locale)}
                   </span>
-                  <span className="flex gap-1">
+                  <span className="flex shrink-0 gap-1">
                     <button
                       type="button"
                       aria-label={t('builder.moveUp')}
+                      disabled={index === 0}
                       onClick={() => move(index, -1)}
-                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-secondary text-sm text-muted disabled:opacity-40"
                     >
                       ↑
                     </button>
                     <button
                       type="button"
                       aria-label={t('builder.moveDown')}
+                      disabled={index === items.length - 1}
                       onClick={() => move(index, 1)}
-                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-secondary text-sm text-muted disabled:opacity-40"
                     >
                       ↓
                     </button>
@@ -375,7 +386,7 @@ export function RoutineBuilderPage() {
                       type="button"
                       aria-label={t('builder.remove')}
                       onClick={() => removeItem(index)}
-                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-secondary text-sm text-danger"
                     >
                       ✕
                     </button>
@@ -383,93 +394,63 @@ export function RoutineBuilderPage() {
                 </div>
 
                 {item.kind === 'exercise' ? (
-                  <div className="flex flex-wrap items-end gap-3 text-xs">
-                    <label className="flex flex-col gap-1">
-                      <span>{t('builder.sets')}</span>
-                      <NumberInput
-                        min={1}
-                        max={10}
-                        value={item.prescription.sets}
-                        onChange={(value) =>
-                          patchItem(index, {
-                            sets: Math.max(1, value),
-                          })
-                        }
-                        fullWidth={false}
-                        className="w-16"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1">
-                      <span>{t('builder.value')}</span>
-                      <NumberInput
-                        min={1}
-                        value={item.prescription.value}
-                        onChange={(value) =>
-                          patchItem(index, {
-                            value: Math.max(1, value),
-                          })
-                        }
-                        fullWidth={false}
-                        className="w-20"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1">
-                      <span>{t('builder.unit')}</span>
-                      <Select
-                        value={item.prescription.unit}
-                        onChange={(event) =>
-                          patchItem(index, {
-                            unit: event.target.value as PrescriptionUnit,
-                          })
-                        }
-                      >
-                        {UNITS.map((unit) => (
-                          <option key={unit} value={unit}>
-                            {t(`units.${unit}`)}
-                          </option>
-                        ))}
-                      </Select>
-                    </label>
-                    <label className="flex flex-col gap-1">
-                      <span>{t('builder.rest')}</span>
-                      <NumberInput
-                        min={0}
-                        max={120}
-                        value={item.prescription.restSeconds ?? 0}
-                        onChange={(value) =>
-                          patchItem(index, {
-                            restSeconds: Math.max(0, value),
-                          })
-                        }
-                        fullWidth={false}
-                        className="w-20"
-                      />
-                    </label>
-                    <label className="flex flex-col gap-1">
-                      <span>{t('builder.tempo')}</span>
-                      <TextField
-                        value={item.prescription.tempo ?? ''}
-                        onChange={(event) =>
-                          patchItem(index, {
-                            tempo: event.target.value || undefined,
-                          })
-                        }
-                        fullWidth={false}
-                        className="w-24"
-                      />
-                    </label>
-                    <label className="flex items-center gap-2">
+                  <>
+                    <div className="grid grid-cols-2 gap-2">
+                      <label className="flex flex-col gap-1 text-xs text-muted">
+                        <span>{t('builder.sets')}</span>
+                        <NumberInput
+                          min={1}
+                          max={10}
+                          value={item.prescription.sets}
+                          onChange={(value) =>
+                            patchItem(index, { sets: Math.max(1, value) })
+                          }
+                          className="tabular-nums"
+                        />
+                      </label>
+                      <label className="flex flex-col gap-1 text-xs text-muted">
+                        <span>{t('builder.value')}</span>
+                        <NumberInput
+                          min={1}
+                          value={item.prescription.value}
+                          onChange={(value) =>
+                            patchItem(index, { value: Math.max(1, value) })
+                          }
+                          className="tabular-nums"
+                        />
+                      </label>
+                      <label className="col-span-2 flex flex-col gap-1 text-xs text-muted">
+                        <span>{t('builder.unit')}</span>
+                        <Select
+                          value={item.prescription.unit}
+                          onChange={(event) =>
+                            patchItem(index, {
+                              unit: event.target.value as PrescriptionUnit,
+                            })
+                          }
+                        >
+                          {UNITS.map((unit) => (
+                            <option key={unit} value={unit}>
+                              {t(`units.${unit}`)}
+                            </option>
+                          ))}
+                        </Select>
+                      </label>
+                    </div>
+
+                    <label className="flex min-h-11 items-center gap-2 rounded-field bg-surface-secondary px-3 text-sm">
                       <input
                         type="checkbox"
                         checked={item.prescription.perSide}
                         onChange={(event) =>
                           patchItem(index, { perSide: event.target.checked })
                         }
+                        className="h-4 w-4"
                         style={{ accentColor: 'var(--accent)' }}
                       />
-                      <span>{t('builder.perSide')}</span>
+                      {t('builder.perSide')}
                     </label>
-                  </div>
+                  </>
                 ) : null}
               </li>
             ))}
@@ -509,11 +490,13 @@ export function RoutineBuilderPage() {
         </Card.Content>
       </Card>
 
-      <p className="text-sm text-muted">
-        {t('builder.estimated', {
-          count: estimateRoutineMinutes(items),
-        })}
-      </p>
+      {items.length > 0 ? (
+        <p className="text-sm text-muted">
+          {t('builder.estimated', {
+            count: estimateRoutineMinutes(items, restSeconds),
+          })}
+        </p>
+      ) : null}
       {error ? <p className="text-sm text-danger">{error}</p> : null}
 
       <div className="flex gap-2">
@@ -525,6 +508,15 @@ export function RoutineBuilderPage() {
         </Button>
       </div>
 
+      <BuilderFilterDrawer
+        isOpen={filtersOpen}
+        onOpenChange={setFiltersOpen}
+        filters={filters}
+        onChange={setFilters}
+        onClear={() => setFilters(EMPTY_BUILDER_FILTERS)}
+        resultCount={filtered.length}
+      />
+
       <CustomExerciseDialog
         isOpen={creating}
         onClose={() => setCreating(false)}
@@ -534,7 +526,7 @@ export function RoutineBuilderPage() {
             {
               kind: 'exercise',
               exerciseId: exercise.id,
-              prescription: exercise.defaultPrescription,
+              prescription: routinePrescription(exercise.defaultPrescription),
             },
           ])
         }}

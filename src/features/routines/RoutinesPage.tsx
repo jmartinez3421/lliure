@@ -66,7 +66,7 @@ export function RoutinesPage() {
         onClick={() => {
           void toggle('routine', id)
         }}
-        className="flex h-11 w-11 items-center justify-center rounded-full text-lg"
+        className="relative flex size-8 items-center justify-center rounded-full text-lg before:absolute before:-inset-1.5 before:content-['']"
       >
         <span aria-hidden>{favorite ? '★' : '☆'}</span>
       </button>
@@ -74,7 +74,7 @@ export function RoutinesPage() {
   }
 
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-4">
       <ScreenHeader
         title={t('pages.routines.title')}
         action={
@@ -132,12 +132,12 @@ export function RoutinesPage() {
       </div>
 
       {showMine ? (
-        <section className="flex flex-col gap-1">
+        <section className="flex flex-col gap-2">
           <h2 className="text-[15px] font-semibold">{t('routines.mine')}</h2>
           {filteredCustoms.length === 0 ? (
             <p className="text-sm text-muted">{t('routines.emptyMine')}</p>
           ) : (
-            <div className="flex flex-col">
+            <div className="flex flex-col gap-2">
               {filteredCustoms.map((routine) => (
                 <ListRow
                   key={routine.id}
@@ -147,6 +147,7 @@ export function RoutinesPage() {
                     count: estimateRoutineMinutes(routine.items),
                   })}
                   trailing={star(routine.id)}
+                  variant="card"
                 />
               ))}
             </div>
@@ -155,14 +156,14 @@ export function RoutinesPage() {
       ) : null}
 
       {showTemplates ? (
-        <section className="flex flex-col gap-1">
+        <section className="flex flex-col gap-2">
           <h2 className="text-[15px] font-semibold">
             {t('routines.templates')}
           </h2>
           {filteredTemplates.length === 0 ? (
             <p className="text-sm text-muted">{t('routines.noMatches')}</p>
           ) : (
-            <div className="flex flex-col">
+            <div className="flex flex-col gap-2">
               {filteredTemplates.map((routine) => (
                 <ListRow
                   key={routine.id}
@@ -173,6 +174,7 @@ export function RoutinesPage() {
                     { count: estimateRoutineMinutes(routine.items) },
                   )}`}
                   trailing={star(routine.id)}
+                  variant="card"
                 />
               ))}
             </div>

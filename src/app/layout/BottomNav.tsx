@@ -33,14 +33,14 @@ export function BottomNav() {
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3.5"
       style={{ paddingBottom: 'max(14px, var(--app-safe-bottom))' }}
     >
-      <div className="pointer-events-auto mx-auto flex h-16 max-w-lg items-center gap-0.5 rounded-full border border-border bg-surface/90 px-1.5 shadow-lg shadow-black/5 backdrop-blur-xl">
+      <div className="pointer-events-auto mx-auto flex h-16 w-fit items-center gap-1.5 rounded-full border border-border bg-surface/90 px-1 shadow-lg shadow-black/5 backdrop-blur-xl">
         {items.map(({ to, labelKey, Icon }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
               [
-                'relative flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10px] transition-colors',
+                'relative flex min-h-14 min-w-14 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10px] transition-colors',
                 isActive
                   ? 'text-nav-active-foreground'
                   : 'text-muted hover:text-foreground',
@@ -53,13 +53,13 @@ export function BottomNav() {
                   reduceMotion ? (
                     <span
                       aria-hidden
-                      className="absolute top-1/2 left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nav-active"
+                      className="absolute inset-x-0 top-1/2 h-14 -translate-y-1/2 rounded-full bg-nav-active"
                     />
                   ) : (
                     <motion.span
                       layoutId="nav-active"
                       aria-hidden
-                      className="absolute top-1/2 left-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nav-active"
+                      className="absolute inset-x-0 top-1/2 h-14 -translate-y-1/2 rounded-full bg-nav-active"
                       transition={{
                         type: 'spring',
                         stiffness: 420,

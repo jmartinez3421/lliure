@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
+import { ChevronLeftIcon } from './icons'
 
 type ScreenHeaderProps = {
   title: string
@@ -28,18 +29,18 @@ export function ScreenHeader({
 
   return (
     <header className="flex items-start justify-between gap-3">
-      <div className="flex min-w-0 items-start gap-1">
+      <div className="flex min-w-0 flex-1 items-start gap-1">
         {showBack ? (
           <button
             type="button"
             aria-label={t('nav.back')}
             onClick={() => (backTo ? void navigate(backTo) : void navigate(-1))}
-            className="-ml-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-xl text-muted"
+            className="relative -ml-2 flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors before:absolute before:-inset-1.5 before:content-[''] active:bg-surface-secondary"
           >
-            <span aria-hidden>←</span>
+            <ChevronLeftIcon className="h-6 w-6" />
           </button>
         ) : null}
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="text-[26px] leading-tight font-semibold tracking-tight">
             {title}
           </h1>

@@ -7,6 +7,7 @@ import { SafetyBanner } from '@/components/feedback/SafetyBanner'
 import { ListRow } from '@/components/ui/ListRow'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Tag } from '@/components/ui/Tag'
+import { WaveIcon } from '@/components/ui/icons'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { exercises, programs, routines } from '@/content'
 import {
@@ -669,6 +670,12 @@ export function TodayPage() {
 
       <ListRow
         onPress={() => void navigate('/breathe')}
+        variant="card"
+        icon={
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-secondary text-accent">
+            <WaveIcon className="h-5 w-5" />
+          </span>
+        }
         title={t('today.quick.breathe')}
         meta={t('pages.breathing.subtitle')}
       />

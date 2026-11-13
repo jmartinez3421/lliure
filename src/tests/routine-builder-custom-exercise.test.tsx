@@ -46,6 +46,13 @@ describe('routine builder custom exercise', () => {
         name: /Rodilla a la pared en carga/,
       }),
     )
+    expect(
+      screen.queryByRole('button', { name: 'Crear ejercicio propio' }),
+    ).toBeNull()
+    await userEvent.type(
+      await screen.findByLabelText('Buscar ejercicio para añadir'),
+      'carga',
+    )
     await userEvent.click(
       screen.getByRole('button', { name: 'Crear ejercicio propio' }),
     )

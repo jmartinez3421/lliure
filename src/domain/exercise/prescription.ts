@@ -11,11 +11,16 @@ const SECONDS_PER_UNIT: Record<PrescriptionUnit, number> = {
 /**
  * Estimación determinista de la duración de una prescripción. Es una
  * aproximación para validar y mostrar duración; no sustituye al reproductor.
+ *
+ * `defaultRestSeconds` se usa cuando la prescripción no declara descanso (las
+ * rutinas propias usan el descanso configurado en el perfil).
  */
 export function estimatePrescriptionSeconds(
   prescription: Prescription,
+  defaultRestSeconds = 0,
 ): number {
-  const { sets, value, unit, perSide, restSeconds = 0 } = prescription
+  const { sets, value, unit, perSide } = prescription
+  const restSeconds = prescription.restSeconds ?? defaultRestSeconds
   const sides = perSide ? 2 : 1
   const workSeconds = value * SECONDS_PER_UNIT[unit]
   const perSet = workSeconds + restSeconds

@@ -92,6 +92,25 @@ export function ProfileIcon({ className }: IconProps) {
   )
 }
 
+export function FiltersIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3" />
+      <circle cx="15" cy="7" r="2" />
+      <circle cx="9" cy="12" r="2" />
+      <circle cx="15" cy="17" r="2" />
+    </svg>
+  )
+}
+
 /** Flecha triangular rellena con esquinas redondeadas (indicador de desplegable). */
 export function CaretDownIcon({ className }: IconProps) {
   return (
