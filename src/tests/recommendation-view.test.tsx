@@ -164,6 +164,23 @@ describe('RecommendationView', () => {
     expect(screen.queryAllByRole('listitem')).toHaveLength(0)
   })
 
+  it('collapses the exercises when a sheet opens', async () => {
+    await i18n.changeLanguage('es')
+    renderCard({ onOpenAlternatives: vi.fn(), onAdjust: vi.fn() })
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Ver los 2 ejercicios' }),
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Otra opción' }))
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Ver los 2 ejercicios' }),
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Ajustar' }))
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+  })
+
   it('does not offer the exercise list without exercises', async () => {
     await i18n.changeLanguage('es')
     renderCard({ recommendation: withoutExercises })

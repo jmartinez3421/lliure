@@ -96,7 +96,10 @@ export function RecommendationView({
               {onAdjust ? (
                 <button
                   type="button"
-                  onClick={onAdjust}
+                  onClick={() => {
+                    setShowExercises(false)
+                    onAdjust()
+                  }}
                   className="inline-flex h-6 items-center rounded-full bg-surface-secondary px-2.5 text-[11.5px] font-medium text-muted"
                 >
                   {t('recommendation.adjust')}
@@ -154,14 +157,24 @@ export function RecommendationView({
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             {onOpenWhy && recommendation.reasons.length > 0 ? (
-              <button type="button" onClick={onOpenWhy} className={textAction}>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowExercises(false)
+                  onOpenWhy()
+                }}
+                className={textAction}
+              >
                 {t('today.session.why')}
               </button>
             ) : null}
             {onOpenAlternatives && recommendation.alternatives.length > 0 ? (
               <button
                 type="button"
-                onClick={onOpenAlternatives}
+                onClick={() => {
+                  setShowExercises(false)
+                  onOpenAlternatives()
+                }}
                 className={textAction}
               >
                 {t('today.session.other')}
