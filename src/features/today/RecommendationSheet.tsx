@@ -15,7 +15,7 @@ import type { DailyCheckIn } from '@/domain/session/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
-import { formatPrescription } from '@/lib/prescription'
+import { ExerciseList } from './ExerciseList'
 
 type RecommendationSheetProps = {
   isOpen: boolean
@@ -122,47 +122,11 @@ export function RecommendationSheet({
                     ) : null}
 
                     {exerciseItems.length > 0 ? (
-                      <ul className="flex flex-col divide-y divide-border">
-                        {exerciseItems.map((item) => {
-                          const exercise = exercisesById.get(item.exerciseId)
-                          const name = exercise
-                            ? localize(exercise.name, locale)
-                            : item.exerciseId
-                          return (
-                            <li
-                              key={item.exerciseId}
-                              className="flex items-start justify-between gap-3 py-2.5 text-sm"
-                            >
-                              <span className="min-w-0">
-                                {exercise ? (
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      setOpenExerciseId(item.exerciseId)
-                                    }
-                                    aria-label={t('exercises.dialog.open', {
-                                      name,
-                                    })}
-                                    className="block max-w-full truncate text-left underline decoration-border decoration-dotted underline-offset-2"
-                                  >
-                                    {name}
-                                  </button>
-                                ) : (
-                                  <span className="block truncate">{name}</span>
-                                )}
-                                {exercise ? (
-                                  <span className="block truncate text-xs text-muted">
-                                    {localize(exercise.summary, locale)}
-                                  </span>
-                                ) : null}
-                              </span>
-                              <span className="shrink-0 text-xs text-muted">
-                                {formatPrescription(item.prescription, t)}
-                              </span>
-                            </li>
-                          )
-                        })}
-                      </ul>
+                      <ExerciseList
+                        items={exerciseItems}
+                        showSummary
+                        onOpenExercise={setOpenExerciseId}
+                      />
                     ) : null}
 
                     {recommendation.excludedMethods.length > 0 ? (
