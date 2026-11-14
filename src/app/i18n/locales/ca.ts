@@ -20,6 +20,8 @@ export const ca: Translations = {
   actions: {
     close: 'Tanca',
     retry: 'Torna-ho a provar',
+    cancel: 'Cancel·lar',
+    delete: 'Eliminar',
   },
   theme: {
     label: 'Tema',
@@ -178,6 +180,9 @@ export const ca: Translations = {
       body: 'Pots continuar on ho vas deixar o descartar-la.',
       resume: 'Continuar sessió',
       discard: 'Descartar',
+      discardTitle: 'Descartar la sessió?',
+      discardWarning:
+        "Es perdrà el progrés d'aquesta sessió i no es registrarà.",
     },
     noProfile: {
       body: 'Configura el teu perfil per obtenir un pla de partida.',
@@ -541,6 +546,8 @@ export const ca: Translations = {
     cancel: 'Cancel·la',
     edit: 'Edita',
     delete: 'Elimina',
+    deleteTitle: 'Eliminar la restricció?',
+    deleteWarning: "Deixarà d'aplicar-se a les recomanacions.",
     empty: 'No tens restriccions actives.',
     active: 'Activa',
     expired: 'Caducada',
@@ -679,6 +686,8 @@ export const ca: Translations = {
     finish: 'Acabar',
     abandon: 'Abandonar',
     abandonConfirm: 'Abandonar aquesta sessió?',
+    abandonWarning:
+      "Es desarà el que s'ha completat fins ara i sortiràs de la sessió.",
     abandonYes: 'Sí, abandonar',
     abandonNo: 'Continuar',
     showMore: 'Veure més',
@@ -852,7 +861,7 @@ export const ca: Translations = {
     usePrescribedRest: 'Usar els descansos de la rutina',
     edit: 'Editar',
     delete: 'Eliminar',
-    deleteConfirm: 'Confirmar eliminació',
+    deleteTitle: 'Eliminar la rutina?',
     deleteWarning:
       "S'eliminarà la rutina. Les sessions ja registrades no canvien.",
     menu: 'Opcions de la rutina',
@@ -971,6 +980,9 @@ export const ca: Translations = {
       baseline: 'Registra una avaluació inicial per poder comparar tendències.',
       baselineCta: 'Avaluació inicial',
       delete: 'Eliminar',
+      deleteTitle: "Eliminar l'avaluació?",
+      deleteWarning:
+        "S'esborrarà de l'historial i les tendències es recalcularan.",
     },
     followUps: {
       title: 'Seguiment 24 h',
@@ -986,6 +998,9 @@ export const ca: Translations = {
       partial: 'Parcial {{completed}}/{{total}}',
       showMore: 'Veure més ({{count}})',
       delete: 'Eliminar',
+      deleteTitle: 'Eliminar la sessió?',
+      deleteWarning:
+        "S'esborrarà de l'historial i les mètriques es recalcularan.",
     },
     range: {
       label: 'Període',
@@ -1090,7 +1105,10 @@ export const ca: Translations = {
       hideAnimation: 'Amagar animació',
       showAnimation: 'Mostrar animació',
       abortConfirm: 'Vols acabar la respiració?',
+      abortWarning:
+        'Es desarà la pràctica parcial (minuts i cicles) i tornaràs a la configuració.',
       abortYes: 'Sí, acabar',
+      abortNo: 'Continuar',
       completed: 'Respiració completada',
       cyclesDone: '{{count}} cicles',
       partial: 'Respiració acabada abans d’hora. El teu progrés s’ha desat.',
@@ -1112,6 +1130,8 @@ export const ca: Translations = {
       empty: 'Encara no tens cap preset desat.',
       use: 'Usa',
       delete: 'Elimina',
+      deleteTitle: 'Eliminar el preset?',
+      deleteWarning: 'Es traurà dels presets desats. No es pot desfer.',
       cyclesShort: '{{count}} cicles',
     },
     evolution: {
@@ -1167,6 +1187,8 @@ export const ca: Translations = {
     add: 'Afegeix recordatori',
     enabled: 'Actiu',
     delete: 'Elimina',
+    deleteTitle: 'Eliminar el recordatori?',
+    deleteWarning: 'Es cancel·larà en aquest dispositiu.',
     kind: 'Tipus',
     time: 'Hora',
     permission: {
@@ -1214,7 +1236,13 @@ export const ca: Translations = {
     exportAnalytics: 'Exportar analítica',
     diagnostic: 'Informe de diagnòstic',
     deleteAnalytics: 'Esborrar analítica',
+    analyticsDeleteTitle: "Esborrar l'analítica local?",
+    analyticsDeleteWarning:
+      "S'eliminaran els esdeveniments desats en aquest dispositiu. No es pot desfer.",
     delete: 'Esborrar per categoria',
+    categoryDeleteTitle: 'Esborrar «{{category}}»?',
+    categoryDeleteWarning:
+      "S'esborraran permanentment les dades d'aquesta categoria. No es pot desfer.",
     categories: {
       sessions: 'Sessions',
       checkIns: 'Check-ins',
@@ -1229,7 +1257,9 @@ export const ca: Translations = {
     usageUnknown: 'No disponible',
     reset: 'Esborrar totes les dades',
     resetYes: 'Sí, esborrar-ho tot',
-    resetNo: 'Cancel·la',
+    deleteTitle: 'Esborrar totes les dades?',
+    deleteWarning:
+      "S'esborraran totes les dades locals d'aquest dispositiu. No es pot desfer.",
     fields: {
       sessions: 'Sessions',
       checkIns: 'Check-ins',

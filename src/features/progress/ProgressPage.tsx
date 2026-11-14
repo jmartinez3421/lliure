@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ProgressRing } from '@/components/charts/ProgressRing'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
@@ -54,6 +55,7 @@ export function ProgressPage() {
   const [nowMs, setNowMs] = useState(0)
   const [loaded, setLoaded] = useState(repositories === undefined)
   const [historyLimit, setHistoryLimit] = useState(10)
+  const [pendingSessionId, setPendingSessionId] = useState<string | null>(null)
   const [settings, setSettings] = useState<AppSettings | undefined>(undefined)
 
   const refresh = useCallback(() => {
@@ -284,7 +286,7 @@ export function ProgressPage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => void removeSession(session.id)}
+                      onClick={() => setPendingSessionId(session.id)}
                       className="rounded border border-field-border px-2 py-0.5 text-xs"
                     >
                       {t('progress.sessions.delete')}
@@ -308,6 +310,19 @@ export function ProgressPage() {
           ) : null}
         </Card.Content>
       </Card>
+
+      <ConfirmActionDialog
+        isOpen={pendingSessionId !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingSessionId(null)
+        }}
+        title={t('progress.sessions.deleteTitle')}
+        message={t('progress.sessions.deleteWarning')}
+        confirmLabel={t('progress.sessions.delete')}
+        onConfirm={async () => {
+          if (pendingSessionId) await removeSession(pendingSessionId)
+        }}
+      />
     </section>
   )
 }

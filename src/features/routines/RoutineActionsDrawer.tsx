@@ -1,5 +1,4 @@
 import { Button, Drawer, useOverlayState } from '@heroui/react'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -8,30 +7,23 @@ type RoutineActionsDrawerProps = {
   onOpenChange: (open: boolean) => void
   routineId: string
   routineName: string
-  onDelete: () => Promise<void> | void
+  /** La página cierra el panel y abre el diálogo común de confirmación. */
+  onRequestDelete: () => void
 }
 
 /**
- * Acciones de una rutina propia en un panel lateral: editar y eliminar.
- * Eliminar pide confirmación explícita dentro del propio panel y al cerrarlo
- * la confirmación se descarta, igual que en el resto de superficies.
+ * Acciones de una rutina propia en un panel lateral: editar y eliminar. La
+ * eliminación no se confirma aquí, sino en el diálogo común centrado.
  */
 export function RoutineActionsDrawer({
   isOpen,
   onOpenChange,
   routineId,
   routineName,
-  onDelete,
+  onRequestDelete,
 }: RoutineActionsDrawerProps) {
   const { t } = useTranslation()
-  const [confirmingDelete, setConfirmingDelete] = useState(false)
-  const state = useOverlayState({
-    isOpen,
-    onOpenChange: (open) => {
-      if (!open) setConfirmingDelete(false)
-      onOpenChange(open)
-    },
-  })
+  const state = useOverlayState({ isOpen, onOpenChange })
 
   return (
     <Drawer state={state}>
@@ -60,38 +52,13 @@ export function RoutineActionsDrawer({
               >
                 {t('routines.edit')}
               </Link>
-
-              {confirmingDelete ? (
-                <div className="flex flex-col gap-2 rounded-2xl border border-border p-3">
-                  <p className="text-xs text-muted">
-                    {t('routines.deleteWarning')}
-                  </p>
-                  <div className="flex gap-2">
-                    <Button
-                      variant="danger"
-                      className="flex-1"
-                      onPress={() => void onDelete()}
-                    >
-                      {t('routines.deleteConfirm')}
-                    </Button>
-                    <Button
-                      variant="tertiary"
-                      className="flex-1"
-                      onPress={() => setConfirmingDelete(false)}
-                    >
-                      {t('builder.cancel')}
-                    </Button>
-                  </div>
-                </div>
-              ) : (
-                <Button
-                  variant="secondary"
-                  className="min-h-12 w-full rounded-2xl"
-                  onPress={() => setConfirmingDelete(true)}
-                >
-                  {t('routines.delete')}
-                </Button>
-              )}
+              <Button
+                variant="secondary"
+                className="min-h-12 w-full rounded-2xl"
+                onPress={onRequestDelete}
+              >
+                {t('routines.delete')}
+              </Button>
             </Drawer.Body>
           </Drawer.Dialog>
         </Drawer.Content>

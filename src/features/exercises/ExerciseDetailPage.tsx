@@ -1,5 +1,6 @@
 import { Button, Card } from '@heroui/react'
 import { useState } from 'react'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -148,34 +149,19 @@ export function ExerciseDetailPage() {
           >
             {t('customExercises.edit')}
           </Link>
-          {confirmingDelete ? (
-            <>
-              <Button variant="danger" onPress={() => void remove()}>
-                {t('customExercises.deleteConfirm')}
-              </Button>
-              <Button
-                variant="tertiary"
-                onPress={() => setConfirmingDelete(false)}
-              >
-                {t('builder.cancel')}
-              </Button>
-            </>
-          ) : (
-            <Button
-              variant="secondary"
-              onPress={() => setConfirmingDelete(true)}
-            >
-              {t('customExercises.delete')}
-            </Button>
-          )}
+          <Button variant="secondary" onPress={() => setConfirmingDelete(true)}>
+            {t('customExercises.delete')}
+          </Button>
         </div>
       ) : null}
 
-      {custom && confirmingDelete ? (
-        <p className="text-sm text-danger">
-          {t('customExercises.deleteWarning')}
-        </p>
-      ) : null}
+      <ConfirmActionDialog
+        isOpen={custom && confirmingDelete}
+        onOpenChange={setConfirmingDelete}
+        title={t('customExercises.deleteConfirm')}
+        message={t('customExercises.deleteWarning')}
+        onConfirm={remove}
+      />
 
       <ExerciseInstructions exercise={exercise} locale={relatedLocale} />
 

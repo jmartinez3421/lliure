@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { SafetyBanner } from '@/components/feedback/SafetyBanner'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { ListRow } from '@/components/ui/ListRow'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Tag } from '@/components/ui/Tag'
@@ -137,6 +138,7 @@ export function TodayPage() {
   const [changes, setChanges] = useState<RecommendationChange | undefined>(
     undefined,
   )
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false)
   const previousRecommendationRef = useRef<
     { signature: string; recommendation: Recommendation } | undefined
   >(undefined)
@@ -420,7 +422,7 @@ export function TodayPage() {
             <Button
               variant="tertiary"
               size="sm"
-              onPress={() => void discardActiveSession()}
+              onPress={() => setConfirmingDiscard(true)}
             >
               {t('today.resume.discard')}
             </Button>
@@ -617,6 +619,15 @@ export function TodayPage() {
         }
         title={t('today.quick.breathe')}
         meta={t('pages.breathing.subtitle')}
+      />
+
+      <ConfirmActionDialog
+        isOpen={confirmingDiscard}
+        onOpenChange={setConfirmingDiscard}
+        title={t('today.resume.discardTitle')}
+        message={t('today.resume.discardWarning')}
+        confirmLabel={t('today.resume.discard')}
+        onConfirm={discardActiveSession}
       />
     </section>
   )

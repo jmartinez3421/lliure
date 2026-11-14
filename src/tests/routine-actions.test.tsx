@@ -80,7 +80,7 @@ describe('routine detail actions', () => {
     ).toBeInTheDocument()
   })
 
-  it('deletes the routine after confirming inside the menu', async () => {
+  it('deletes the routine after confirming in the shared dialog', async () => {
     const { repositories } = await renderRoutine('/routines/routine-propia', [
       custom,
     ])
@@ -92,16 +92,17 @@ describe('routine detail actions', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Opciones de la rutina' }),
     )
-    const dialog = await screen.findByRole('dialog')
+    const menu = await screen.findByRole('dialog')
     await userEvent.click(
-      within(dialog).getByRole('button', { name: 'Eliminar' }),
+      within(menu).getByRole('button', { name: 'Eliminar' }),
     )
+
+    const dialog = await screen.findByRole('alertdialog')
     expect(
       within(dialog).getByText(/sesiones ya registradas no cambian/i),
     ).toBeInTheDocument()
-
     await userEvent.click(
-      within(dialog).getByRole('button', { name: 'Confirmar eliminación' }),
+      within(dialog).getByRole('button', { name: 'Eliminar' }),
     )
 
     await screen.findByRole('heading', { level: 1, name: 'Rutinas' })

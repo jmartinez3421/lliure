@@ -123,10 +123,10 @@ describe('custom exercise library', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Borrar ejercicio' }),
     )
-    const warning = await screen.findByText(/También se quitará/)
-    expect(warning).toBeInTheDocument()
+    const dialog = await screen.findByRole('alertdialog')
+    expect(within(dialog).getByText(/También se quitará/)).toBeInTheDocument()
     await userEvent.click(
-      screen.getByRole('button', { name: '¿Borrar ejercicio?' }),
+      within(dialog).getByRole('button', { name: 'Eliminar' }),
     )
 
     await waitFor(async () => {

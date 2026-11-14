@@ -299,6 +299,12 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
   `ExerciseInstructionsDialog` (HeroUI `Modal` controlado con `useOverlayState`) con las
   instrucciones; el contenido se comparte con la ficha en `ExerciseInstructions`
   (`components/ui/`).
+- **Confirmaciones destructivas**: toda acción destructiva pasa por `ConfirmActionDialog`
+  (`components/ui/`, HeroUI `AlertDialog` con `placement="center"`). Recibe título, mensaje
+  y etiquetas por contexto, bloquea el doble envío y se muestra en portal por encima de
+  cualquier panel; en la rutina propia el menú lateral se cierra antes de abrirlo. Usa
+  `status="danger"` para borrados y `status="warning"` para salir de una sesión con progreso
+  parcial.
 
 ## Ejercicios propios y «Tus rutinas» (ADR 0038)
 

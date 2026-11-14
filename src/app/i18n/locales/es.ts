@@ -20,6 +20,8 @@ export const es: Translations = {
   actions: {
     close: 'Cerrar',
     retry: 'Reintentar',
+    cancel: 'Cancelar',
+    delete: 'Eliminar',
   },
   theme: {
     label: 'Tema',
@@ -178,6 +180,9 @@ export const es: Translations = {
       body: 'Puedes continuar donde lo dejaste o descartarla.',
       resume: 'Continuar sesión',
       discard: 'Descartar',
+      discardTitle: '¿Descartar la sesión?',
+      discardWarning:
+        'Se perderá el progreso de esta sesión y no se registrará.',
     },
     noProfile: {
       body: 'Configura tu perfil para obtener un plan de partida.',
@@ -541,6 +546,8 @@ export const es: Translations = {
     cancel: 'Cancelar',
     edit: 'Editar',
     delete: 'Eliminar',
+    deleteTitle: '¿Eliminar la restricción?',
+    deleteWarning: 'Dejará de aplicarse en tus recomendaciones.',
     empty: 'No tienes restricciones activas.',
     active: 'Activa',
     expired: 'Caducada',
@@ -679,6 +686,8 @@ export const es: Translations = {
     finish: 'Terminar',
     abandon: 'Abandonar',
     abandonConfirm: '¿Abandonar esta sesión?',
+    abandonWarning:
+      'Se guardará lo completado hasta ahora y saldrás de la sesión.',
     abandonYes: 'Sí, abandonar',
     abandonNo: 'Seguir',
     showMore: 'Ver más',
@@ -852,7 +861,7 @@ export const es: Translations = {
     usePrescribedRest: 'Usar los descansos de la rutina',
     edit: 'Editar',
     delete: 'Eliminar',
-    deleteConfirm: 'Confirmar eliminación',
+    deleteTitle: '¿Eliminar la rutina?',
     deleteWarning:
       'Se eliminará la rutina. Las sesiones ya registradas no cambian.',
     menu: 'Opciones de la rutina',
@@ -972,6 +981,9 @@ export const es: Translations = {
         'Registra una evaluación inicial para poder comparar tendencias.',
       baselineCta: 'Evaluación inicial',
       delete: 'Eliminar',
+      deleteTitle: '¿Eliminar la evaluación?',
+      deleteWarning:
+        'Se borrará del historial y las tendencias se recalcularán.',
     },
     followUps: {
       title: 'Seguimiento 24 h',
@@ -987,6 +999,8 @@ export const es: Translations = {
       partial: 'Parcial {{completed}}/{{total}}',
       showMore: 'Ver más ({{count}})',
       delete: 'Eliminar',
+      deleteTitle: '¿Eliminar la sesión?',
+      deleteWarning: 'Se borrará del historial y las métricas se recalcularán.',
     },
     range: {
       label: 'Periodo',
@@ -1091,7 +1105,10 @@ export const es: Translations = {
       hideAnimation: 'Ocultar animación',
       showAnimation: 'Mostrar animación',
       abortConfirm: '¿Terminar la respiración?',
+      abortWarning:
+        'Se guardará la práctica parcial (minutos y ciclos) y volverás a la configuración.',
       abortYes: 'Sí, terminar',
+      abortNo: 'Seguir',
       completed: 'Respiración completada',
       cyclesDone: '{{count}} ciclos',
       partial:
@@ -1114,6 +1131,9 @@ export const es: Translations = {
       empty: 'Todavía no tienes presets guardados.',
       use: 'Usar',
       delete: 'Eliminar',
+      deleteTitle: '¿Eliminar el preset?',
+      deleteWarning:
+        'Se quitará de tus presets guardados. No se puede deshacer.',
       cyclesShort: '{{count}} ciclos',
     },
     evolution: {
@@ -1169,6 +1189,8 @@ export const es: Translations = {
     add: 'Añadir recordatorio',
     enabled: 'Activo',
     delete: 'Eliminar',
+    deleteTitle: '¿Eliminar el recordatorio?',
+    deleteWarning: 'Se cancelará en este dispositivo.',
     kind: 'Tipo',
     time: 'Hora',
     permission: {
@@ -1216,7 +1238,13 @@ export const es: Translations = {
     exportAnalytics: 'Exportar analítica',
     diagnostic: 'Informe de diagnóstico',
     deleteAnalytics: 'Borrar analítica',
+    analyticsDeleteTitle: '¿Borrar la analítica local?',
+    analyticsDeleteWarning:
+      'Se eliminarán los eventos guardados en este dispositivo. No se puede deshacer.',
     delete: 'Borrar por categoría',
+    categoryDeleteTitle: '¿Borrar «{{category}}»?',
+    categoryDeleteWarning:
+      'Se borrarán permanentemente los datos de esta categoría. No se puede deshacer.',
     categories: {
       sessions: 'Sesiones',
       checkIns: 'Check-ins',
@@ -1231,7 +1259,9 @@ export const es: Translations = {
     usageUnknown: 'No disponible',
     reset: 'Borrar todos los datos',
     resetYes: 'Sí, borrar todo',
-    resetNo: 'Cancelar',
+    deleteTitle: '¿Borrar todos los datos?',
+    deleteWarning:
+      'Se borrarán todos tus datos locales de este dispositivo. No se puede deshacer.',
     fields: {
       sessions: 'Sesiones',
       checkIns: 'Check-ins',

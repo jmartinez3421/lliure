@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { MenuIcon } from '@/components/ui/icons'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -38,6 +39,7 @@ export function RoutineDetailPage() {
   const needsLoad = Boolean(id && repositories)
   const [loaded, setLoaded] = useState(!needsLoad)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [openExerciseId, setOpenExerciseId] = useState<string | null>(null)
   const [usePrescribedRest, setUsePrescribedRest] = useState(false)
 
@@ -100,6 +102,11 @@ export function RoutineDetailPage() {
     if (!custom || !repositories) return
     await repositories.routines.deleteCustom(custom.id).catch(() => undefined)
     void navigate('/routines')
+  }
+
+  function requestDelete() {
+    setMenuOpen(false)
+    setConfirmingDelete(true)
   }
 
   return (
@@ -323,13 +330,22 @@ export function RoutineDetailPage() {
       </div>
 
       {custom ? (
-        <RoutineActionsDrawer
-          isOpen={menuOpen}
-          onOpenChange={setMenuOpen}
-          routineId={custom.id}
-          routineName={name}
-          onDelete={remove}
-        />
+        <>
+          <RoutineActionsDrawer
+            isOpen={menuOpen}
+            onOpenChange={setMenuOpen}
+            routineId={custom.id}
+            routineName={name}
+            onRequestDelete={requestDelete}
+          />
+          <ConfirmActionDialog
+            isOpen={confirmingDelete}
+            onOpenChange={setConfirmingDelete}
+            title={t('routines.deleteTitle')}
+            message={t('routines.deleteWarning')}
+            onConfirm={remove}
+          />
+        </>
       ) : null}
 
       <ExerciseInstructionsDialog

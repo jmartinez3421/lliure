@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -109,6 +109,10 @@ describe('progress', () => {
     await userEvent.click(
       screen.getAllByRole('button', { name: 'Eliminar' })[0]!,
     )
+    const dialog = await screen.findByRole('alertdialog')
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Eliminar' }),
+    )
     await waitFor(async () => {
       expect(await repositories.assessments.list()).toHaveLength(0)
     })
@@ -121,6 +125,10 @@ describe('progress', () => {
       name: 'Eliminar',
     })
     await userEvent.click(deleteButtons[0]!)
+    const dialog = await screen.findByRole('alertdialog')
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Eliminar' }),
+    )
 
     await waitFor(async () => {
       expect(await repositories.sessions.list()).toHaveLength(0)

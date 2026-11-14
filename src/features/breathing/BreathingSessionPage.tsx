@@ -1,9 +1,10 @@
-import { Button, Card } from '@heroui/react'
+import { Button } from '@heroui/react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { motion } from 'framer-motion'
 import { pageVariants } from '@/components/motion/variants'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import type { BreathingPlan } from '@/domain/breathing/types'
 import { PlayerControls } from '@/features/player/PlayerControls'
 import { PlayerTimer } from '@/features/player/PlayerTimer'
@@ -163,41 +164,16 @@ export function BreathingSessionPage() {
             </p>
           </div>
 
-          {confirmingAbandon ? (
-            <Card>
-              <Card.Content>
-                <p className="text-sm">{t('breathing.session.abortConfirm')}</p>
-                <div className="mt-3 flex gap-2">
-                  <Button
-                    variant="danger"
-                    onPress={() => {
-                      player.abandon()
-                      goBack()
-                    }}
-                  >
-                    {t('breathing.session.abortYes')}
-                  </Button>
-                  <Button
-                    variant="tertiary"
-                    onPress={() => setConfirmingAbandon(false)}
-                  >
-                    {t('player.abandonNo')}
-                  </Button>
-                </div>
-              </Card.Content>
-            </Card>
-          ) : (
-            <PlayerControls
-              isPaused={isPaused}
-              canPrevious={false}
-              onPlay={player.play}
-              onPause={player.pause}
-              onPrevious={() => undefined}
-              onSkip={player.skip}
-              onFinish={player.complete}
-              onAbandon={() => setConfirmingAbandon(true)}
-            />
-          )}
+          <PlayerControls
+            isPaused={isPaused}
+            canPrevious={false}
+            onPlay={player.play}
+            onPause={player.pause}
+            onPrevious={() => undefined}
+            onSkip={player.skip}
+            onFinish={player.complete}
+            onAbandon={() => setConfirmingAbandon(true)}
+          />
         </>
       ) : null}
 
@@ -231,6 +207,20 @@ export function BreathingSessionPage() {
           </Button>
         </div>
       ) : null}
+
+      <ConfirmActionDialog
+        isOpen={confirmingAbandon}
+        onOpenChange={setConfirmingAbandon}
+        status="warning"
+        title={t('breathing.session.abortConfirm')}
+        message={t('breathing.session.abortWarning')}
+        confirmLabel={t('breathing.session.abortYes')}
+        cancelLabel={t('breathing.session.abortNo')}
+        onConfirm={() => {
+          player.abandon()
+          goBack()
+        }}
+      />
     </motion.div>
   )
 }

@@ -1,4 +1,6 @@
 import { Button, Card } from '@heroui/react'
+import { useState } from 'react'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { TextField } from '@/components/ui/TextField'
@@ -19,6 +21,7 @@ export function RemindersSection() {
   const { t } = useTranslation()
   const { reminders, permission, loaded, supported, save, remove, enable } =
     useReminders()
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
 
   function update(id: string, patch: Partial<Reminder>) {
     const current = reminders.find((item) => item.id === id)
@@ -106,7 +109,7 @@ export function RemindersSection() {
                     </label>
                     <button
                       type="button"
-                      onClick={() => void remove(reminder.id)}
+                      onClick={() => setPendingDeleteId(reminder.id)}
                       className="rounded border border-field-border px-2 py-0.5 text-xs"
                     >
                       {t('reminders.delete')}
@@ -147,6 +150,19 @@ export function RemindersSection() {
           </Button>
         </div>
       </Card.Content>
+
+      <ConfirmActionDialog
+        isOpen={pendingDeleteId !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingDeleteId(null)
+        }}
+        title={t('reminders.deleteTitle')}
+        message={t('reminders.deleteWarning')}
+        confirmLabel={t('reminders.delete')}
+        onConfirm={async () => {
+          if (pendingDeleteId) await remove(pendingDeleteId)
+        }}
+      />
     </Card>
   )
 }

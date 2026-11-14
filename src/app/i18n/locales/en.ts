@@ -18,6 +18,8 @@ export const en = {
   actions: {
     close: 'Close',
     retry: 'Retry',
+    cancel: 'Cancel',
+    delete: 'Delete',
   },
   theme: {
     label: 'Theme',
@@ -176,6 +178,9 @@ export const en = {
       body: 'Continue where you left off or discard it.',
       resume: 'Continue session',
       discard: 'Discard',
+      discardTitle: 'Discard session?',
+      discardWarning:
+        "This session's progress will be lost and will not be logged.",
     },
     noProfile: {
       body: 'Set up your profile to get a starting plan.',
@@ -537,6 +542,8 @@ export const en = {
     cancel: 'Cancel',
     edit: 'Edit',
     delete: 'Delete',
+    deleteTitle: 'Delete restriction?',
+    deleteWarning: 'It will no longer apply to your recommendations.',
     empty: 'You have no active restrictions.',
     active: 'Active',
     expired: 'Expired',
@@ -673,6 +680,8 @@ export const en = {
     finish: 'Finish',
     abandon: 'Abandon',
     abandonConfirm: 'Abandon this session?',
+    abandonWarning:
+      'What you have completed so far will be saved and you will leave the session.',
     abandonYes: 'Yes, abandon',
     abandonNo: 'Keep going',
     showMore: 'Show more',
@@ -845,7 +854,7 @@ export const en = {
     usePrescribedRest: 'Use the routine rests',
     edit: 'Edit',
     delete: 'Delete',
-    deleteConfirm: 'Confirm delete',
+    deleteTitle: 'Delete routine?',
     deleteWarning:
       'The routine will be deleted. Sessions already logged stay unchanged.',
     menu: 'Routine options',
@@ -964,6 +973,9 @@ export const en = {
       baseline: 'Record a baseline assessment so you can compare trends.',
       baselineCta: 'Baseline assessment',
       delete: 'Delete',
+      deleteTitle: 'Delete assessment?',
+      deleteWarning:
+        'It will be removed from history and trends will be recalculated.',
     },
     followUps: {
       title: '24 h follow-up',
@@ -979,6 +991,9 @@ export const en = {
       partial: 'Partial {{completed}}/{{total}}',
       showMore: 'Show more ({{count}})',
       delete: 'Delete',
+      deleteTitle: 'Delete session?',
+      deleteWarning:
+        'It will be removed from history and metrics will be recalculated.',
     },
     range: {
       label: 'Period',
@@ -1079,7 +1094,10 @@ export const en = {
       hideAnimation: 'Hide animation',
       showAnimation: 'Show animation',
       abortConfirm: 'End the breathing session?',
+      abortWarning:
+        'The partial practice (minutes and cycles) will be saved and you will return to the setup.',
       abortYes: 'Yes, end',
+      abortNo: 'Keep going',
       completed: 'Breathing completed',
       cyclesDone: '{{count}} cycles',
       partial: 'Breathing finished early. Your progress was saved.',
@@ -1101,6 +1119,9 @@ export const en = {
       empty: 'You have no saved presets yet.',
       use: 'Use',
       delete: 'Delete',
+      deleteTitle: 'Delete preset?',
+      deleteWarning:
+        'It will be removed from your saved presets. This cannot be undone.',
       cyclesShort: '{{count}} cycles',
     },
     evolution: {
@@ -1155,6 +1176,8 @@ export const en = {
     add: 'Add reminder',
     enabled: 'On',
     delete: 'Delete',
+    deleteTitle: 'Delete reminder?',
+    deleteWarning: 'It will be cancelled on this device.',
     kind: 'Type',
     time: 'Time',
     permission: {
@@ -1202,7 +1225,13 @@ export const en = {
     exportAnalytics: 'Export analytics',
     diagnostic: 'Diagnostic report',
     deleteAnalytics: 'Delete analytics',
+    analyticsDeleteTitle: 'Delete local analytics?',
+    analyticsDeleteWarning:
+      'Stored events on this device will be deleted. This cannot be undone.',
     delete: 'Delete by category',
+    categoryDeleteTitle: 'Delete “{{category}}”?',
+    categoryDeleteWarning:
+      'This category will be permanently deleted. This cannot be undone.',
     categories: {
       sessions: 'Sessions',
       checkIns: 'Check-ins',
@@ -1217,7 +1246,9 @@ export const en = {
     usageUnknown: 'Not available',
     reset: 'Delete all data',
     resetYes: 'Yes, delete all',
-    resetNo: 'Cancel',
+    deleteTitle: 'Delete all data?',
+    deleteWarning:
+      'All local data on this device will be deleted. This cannot be undone.',
     fields: {
       sessions: 'Sessions',
       checkIns: 'Check-ins',

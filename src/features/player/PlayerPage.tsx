@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { pageVariants } from '@/components/motion/variants'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import type { RoutineItem } from '@/domain/routine/types'
 import type { PlayerPlan } from '@/domain/session/player'
@@ -270,30 +271,7 @@ export function PlayerPage() {
             )}
           </motion.div>
 
-          {confirmingAbandon ? (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-            >
-              <Card>
-                <Card.Content>
-                  <p className="text-sm">{t('player.abandonConfirm')}</p>
-                  <div className="mt-3 flex gap-2">
-                    <Button variant="danger" onPress={confirmAbandon}>
-                      {t('player.abandonYes')}
-                    </Button>
-                    <Button
-                      variant="tertiary"
-                      onPress={() => setConfirmingAbandon(false)}
-                    >
-                      {t('player.abandonNo')}
-                    </Button>
-                  </div>
-                </Card.Content>
-              </Card>
-            </motion.div>
-          ) : skipPrompt ? (
+          {skipPrompt ? (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -366,6 +344,17 @@ export function PlayerPage() {
           </Button>
         </motion.div>
       ) : null}
+
+      <ConfirmActionDialog
+        isOpen={confirmingAbandon}
+        onOpenChange={setConfirmingAbandon}
+        status="warning"
+        title={t('player.abandonConfirm')}
+        message={t('player.abandonWarning')}
+        confirmLabel={t('player.abandonYes')}
+        cancelLabel={t('player.abandonNo')}
+        onConfirm={confirmAbandon}
+      />
     </motion.div>
   )
 }

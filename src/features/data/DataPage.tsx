@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { contentManifest } from '@/content'
@@ -31,6 +32,9 @@ type Category =
   | 'breathing'
   | 'favorites'
   | 'customExercises'
+
+/** Qué borrado hay pendiente de confirmar en el diálogo común. */
+type DeleteTarget = Category | 'reset' | 'analytics'
 
 const CATEGORIES: Category[] = [
   'sessions',
@@ -98,7 +102,7 @@ export function DataPage() {
   const [mode, setMode] = useState<ImportMode>('replace')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-  const [confirmReset, setConfirmReset] = useState(false)
+  const [pendingDelete, setPendingDelete] = useState<DeleteTarget | null>(null)
   const [usage, setUsage] = useState<number | undefined>(undefined)
   const [analytics, setAnalytics] = useState<StoredAnalyticsEvent[]>([])
 
@@ -232,6 +236,41 @@ export function DataPage() {
     setMessage(t('data.deleted'))
   }
 
+  const deleteCopy =
+    pendingDelete === 'reset'
+      ? {
+          title: t('data.deleteTitle'),
+          message: t('data.deleteWarning'),
+          confirmLabel: t('data.resetYes'),
+        }
+      : pendingDelete === 'analytics'
+        ? {
+            title: t('data.analyticsDeleteTitle'),
+            message: t('data.analyticsDeleteWarning'),
+            confirmLabel: t('data.deleteAnalytics'),
+          }
+        : pendingDelete
+          ? {
+              title: t('data.categoryDeleteTitle', {
+                category: t(`data.categories.${pendingDelete}`),
+              }),
+              message: t('data.categoryDeleteWarning'),
+              confirmLabel: t('actions.delete'),
+            }
+          : undefined
+
+  async function confirmDelete() {
+    if (pendingDelete === 'reset') await reset()
+    if (pendingDelete === 'analytics') await deleteAnalytics()
+    if (
+      pendingDelete &&
+      pendingDelete !== 'reset' &&
+      pendingDelete !== 'analytics'
+    ) {
+      await removeCategory(pendingDelete)
+    }
+  }
+
   return (
     <section className="flex flex-col gap-5">
       <div>
@@ -336,7 +375,7 @@ export function DataPage() {
               key={category}
               variant="secondary"
               size="sm"
-              onPress={() => void removeCategory(category)}
+              onPress={() => setPendingDelete(category)}
             >
               {t(`data.categories.${category}`)}
             </Button>
@@ -394,7 +433,7 @@ export function DataPage() {
             <Button
               size="sm"
               variant="ghost"
-              onPress={() => void deleteAnalytics()}
+              onPress={() => setPendingDelete('analytics')}
             >
               <span className="text-danger">{t('data.deleteAnalytics')}</span>
             </Button>
@@ -414,32 +453,28 @@ export function DataPage() {
             {t('data.usage')}:{' '}
             {usage !== undefined ? formatBytes(usage) : t('data.usageUnknown')}
           </p>
-          {confirmReset ? (
-            <div className="flex flex-wrap gap-2">
-              <Button variant="danger" size="sm" onPress={() => void reset()}>
-                {t('data.resetYes')}
-              </Button>
-              <Button
-                variant="tertiary"
-                size="sm"
-                onPress={() => setConfirmReset(false)}
-              >
-                {t('data.resetNo')}
-              </Button>
-            </div>
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              onPress={() => setConfirmReset(true)}
-            >
-              <span className="text-danger">{t('data.reset')}</span>
-            </Button>
-          )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onPress={() => setPendingDelete('reset')}
+          >
+            <span className="text-danger">{t('data.reset')}</span>
+          </Button>
         </Card.Content>
       </Card>
 
       {message ? <p className="text-xs text-muted">{message}</p> : null}
+
+      <ConfirmActionDialog
+        isOpen={pendingDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingDelete(null)
+        }}
+        title={deleteCopy?.title ?? ''}
+        message={deleteCopy?.message ?? ''}
+        confirmLabel={deleteCopy?.confirmLabel}
+        onConfirm={confirmDelete}
+      />
     </section>
   )
 }

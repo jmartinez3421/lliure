@@ -1,4 +1,5 @@
 import { Button, Card } from '@heroui/react'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
@@ -33,6 +34,7 @@ export function AssessmentSection({
   const [side, setSide] = useState<'left' | 'right'>('left')
   const [value, setValue] = useState(0)
   const [pain, setPain] = useState(0)
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
 
   const protocol = protocolList.find((item) => item.id === protocolId)
   const trends = assessmentTrends(results)
@@ -232,7 +234,7 @@ export function AssessmentSection({
                   </span>
                   <button
                     type="button"
-                    onClick={() => void remove(result.id)}
+                    onClick={() => setPendingDeleteId(result.id)}
                     className="rounded border border-field-border px-2 py-0.5"
                   >
                     {t('progress.assessments.delete')}
@@ -243,6 +245,19 @@ export function AssessmentSection({
           ) : null}
         </div>
       </Card.Content>
+
+      <ConfirmActionDialog
+        isOpen={pendingDeleteId !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingDeleteId(null)
+        }}
+        title={t('progress.assessments.deleteTitle')}
+        message={t('progress.assessments.deleteWarning')}
+        confirmLabel={t('progress.assessments.delete')}
+        onConfirm={async () => {
+          if (pendingDeleteId) await remove(pendingDeleteId)
+        }}
+      />
     </Card>
   )
 }

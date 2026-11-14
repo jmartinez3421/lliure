@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@heroui/react'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { TextField } from '@/components/ui/TextField'
@@ -84,6 +85,8 @@ export function BreathingCustomForm({
 }: BreathingCustomFormProps) {
   const { t } = useTranslation()
   const [draft, setDraft] = useState<Draft>(INITIAL_DRAFT)
+  const [pendingPreset, setPendingPreset] =
+    useState<CustomBreathingPreset | null>(null)
 
   const patternErrors = validateBreathPattern(draft.pattern)
   const cycleErrors = validateCycles(draft.cycles)
@@ -258,9 +261,7 @@ export function BreathingCustomForm({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      void onDeletePreset(preset.id)
-                    }}
+                    onClick={() => setPendingPreset(preset)}
                     className="min-h-9 rounded-full border border-field-border px-3 text-xs text-danger"
                   >
                     {t('breathing.custom.delete')}
@@ -271,6 +272,19 @@ export function BreathingCustomForm({
           </ul>
         )}
       </div>
+
+      <ConfirmActionDialog
+        isOpen={pendingPreset !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingPreset(null)
+        }}
+        title={t('breathing.custom.deleteTitle')}
+        message={t('breathing.custom.deleteWarning')}
+        confirmLabel={t('breathing.custom.delete')}
+        onConfirm={async () => {
+          if (pendingPreset) await onDeletePreset(pendingPreset.id)
+        }}
+      />
     </div>
   )
 }

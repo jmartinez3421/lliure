@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -96,6 +96,10 @@ describe('data custom exercises', () => {
 
     await userEvent.click(
       await screen.findByRole('button', { name: 'Ejercicios propios' }),
+    )
+    const dialog = await screen.findByRole('alertdialog')
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Eliminar' }),
     )
 
     await waitFor(async () => {

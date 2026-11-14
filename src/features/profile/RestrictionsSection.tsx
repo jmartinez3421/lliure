@@ -2,6 +2,7 @@ import { Button, Card } from '@heroui/react'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Select } from '@/components/ui/Select'
 import { TextField } from '@/components/ui/TextField'
@@ -64,6 +65,7 @@ export function RestrictionsSection() {
   const [strategy, setStrategy] = useState<RestrictionStrategy>('avoid')
   const [expiry, setExpiry] = useState<ExpiryChoice>('oneWeek')
   const [customDate, setCustomDate] = useState('')
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
 
   const load = useCallback(() => {
     if (!repositories) return
@@ -178,7 +180,7 @@ export function RestrictionsSection() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => void remove(restriction.id)}
+                        onClick={() => setPendingDeleteId(restriction.id)}
                         className="rounded border border-field-border px-2 py-0.5 text-xs text-danger"
                       >
                         {t('restrictions.delete')}
@@ -314,6 +316,19 @@ export function RestrictionsSection() {
           )}
         </div>
       </Card.Content>
+
+      <ConfirmActionDialog
+        isOpen={pendingDeleteId !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingDeleteId(null)
+        }}
+        title={t('restrictions.deleteTitle')}
+        message={t('restrictions.deleteWarning')}
+        confirmLabel={t('restrictions.delete')}
+        onConfirm={async () => {
+          if (pendingDeleteId) await remove(pendingDeleteId)
+        }}
+      />
     </Card>
   )
 }
