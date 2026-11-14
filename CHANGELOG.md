@@ -2,6 +2,17 @@
 
 Todas las versiones relevantes de Lliure.
 
+## 1.2.5 — 2026-11-14
+
+- **Confirmación común**: todas las acciones destructivas se confirman en un único modal
+  centrado por encima de cualquier panel, con título, mensaje y etiquetas propios de cada
+  contexto. Bloquea el doble envío y se descarta con «Cancelar».
+- **Más borrados protegidos**: las categorías de datos, la analítica local, las sesiones y
+  evaluaciones del historial, los presets de respiración, las restricciones y los
+  recordatorios piden confirmación antes de borrar.
+- **Salir de una sesión**: abandonar el entreno o terminar la respiración usa el mismo
+  modal con estado de aviso (ámbar), explicando que se guarda el progreso parcial.
+
 ## 1.2.4 — 2026-11-13
 
 - **Detalle de rutina propia**: el CTA «Empezar sesión» ocupa todo el ancho.
