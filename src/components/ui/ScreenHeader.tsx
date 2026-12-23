@@ -35,17 +35,19 @@ export function ScreenHeader({
             type="button"
             aria-label={t('nav.back')}
             onClick={() => (backTo ? void navigate(backTo) : void navigate(-1))}
-            className="relative -ml-2 flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition-colors before:absolute before:-inset-1.5 before:content-[''] active:bg-surface-secondary"
+            className="-mt-1 -ml-2 flex size-11 shrink-0 items-center justify-center rounded-2xl text-muted transition-colors active:bg-surface-secondary"
           >
             <ChevronLeftIcon className="h-6 w-6" />
           </button>
         ) : null}
         <div className="min-w-0 flex-1">
-          <h1 className="text-[26px] leading-tight font-semibold tracking-tight">
+          <h1 className="text-3xl leading-[1.1] tracking-tight text-balance">
             {title}
           </h1>
           {description ? (
-            <p className="mt-1 text-sm text-muted">{description}</p>
+            <p className="mt-1 text-[15px] leading-snug text-muted">
+              {description}
+            </p>
           ) : null}
         </div>
       </div>

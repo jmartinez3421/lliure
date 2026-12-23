@@ -23,16 +23,16 @@ export function DailyBars({ days, ariaLabel }: DailyBarsProps) {
 
   return (
     <figure className="flex flex-col gap-2" role="img" aria-label={ariaLabel}>
-      <div className="flex h-32 items-end gap-px" aria-hidden="true">
+      <div className="flex h-32 items-end gap-1" aria-hidden="true">
         {days.map((day) => {
           const ratio = day.minutes / max
           return (
             <span
               key={day.date}
-              className="relative flex h-full flex-1 items-end rounded-t bg-surface-secondary/60"
+              className="relative flex h-full flex-1 items-end rounded-lg bg-surface-secondary"
             >
               <span
-                className="w-full rounded-t bg-accent"
+                className="w-full rounded-lg bg-tone-text"
                 style={{
                   height:
                     day.minutes > 0 ? `${Math.max(4, ratio * 100)}%` : '2px',
@@ -42,7 +42,7 @@ export function DailyBars({ days, ariaLabel }: DailyBarsProps) {
           )
         })}
       </div>
-      <figcaption className="flex justify-between text-[10px] tabular-nums text-muted">
+      <figcaption className="flex justify-between text-xs tabular-nums text-muted">
         <span>{shortDate(first)}</span>
         <span>{shortDate(last)}</span>
       </figcaption>

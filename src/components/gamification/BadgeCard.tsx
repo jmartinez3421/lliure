@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { MedalIcon } from '@/components/ui/icons'
+import { LockIcon, MedalIcon } from '@/components/ui/icons'
 
 type BadgeCardProps = {
   title: string
@@ -18,19 +18,32 @@ export function BadgeCard({
 }: BadgeCardProps) {
   const { t } = useTranslation()
   return (
-    <div className="flex flex-col items-center gap-1 rounded-2xl bg-surface p-3.5 text-center">
+    <div
+      className={[
+        'tone-amber flex flex-col items-center gap-1 p-3.5 text-center',
+        unlocked ? 'block-tone' : 'panel',
+      ].join(' ')}
+    >
       <span
         className={[
-          'flex h-12 w-12 items-center justify-center rounded-full bg-surface-secondary',
-          unlocked ? 'text-xp-amber' : 'text-muted',
+          'mb-1 flex size-16 items-center justify-center rounded-full',
+          unlocked
+            ? 'bg-tone-paper text-tone-edge'
+            : 'bg-surface-secondary text-muted',
         ].join(' ')}
       >
-        <MedalIcon className="h-6 w-6" />
+        {unlocked ? (
+          <MedalIcon className="size-10" />
+        ) : (
+          <LockIcon className="size-7" />
+        )}
       </span>
-      <p className="text-sm font-semibold">{title}</p>
-      <p className="text-xs text-muted">{description}</p>
+      <p className="font-display text-base leading-tight">{title}</p>
+      <p className={`text-[13px] leading-snug ${unlocked ? '' : 'text-muted'}`}>
+        {description}
+      </p>
       <p
-        className={`text-[11px] font-medium ${unlocked ? 'text-xp-amber' : 'text-muted'}`}
+        className={`mt-auto pt-1 text-xs font-semibold ${unlocked ? '' : 'text-muted'}`}
       >
         {unlocked ? t('gamification.unlocked') : t('gamification.locked')}
         {!unlocked && progress ? ` · ${progress}` : null}

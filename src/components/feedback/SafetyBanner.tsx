@@ -18,12 +18,15 @@ export function SafetyBanner({ status, messageKey }: SafetyBannerProps) {
   return (
     <div
       role="status"
-      className={['rounded-md border p-3 text-sm', STATUS_CLASSES[status]].join(
-        ' ',
-      )}
+      className={[
+        'rounded-3xl border-2 px-4 py-3 text-[15px]',
+        STATUS_CLASSES[status],
+      ].join(' ')}
     >
-      <p className="font-medium">{t(`recommendation.status.${status}`)}</p>
-      {messageKey ? <p className="mt-1 text-muted">{t(messageKey)}</p> : null}
+      <p className="font-display text-lg">
+        {t(`recommendation.status.${status}`)}
+      </p>
+      {messageKey ? <p className="mt-0.5">{t(messageKey)}</p> : null}
     </div>
   )
 }

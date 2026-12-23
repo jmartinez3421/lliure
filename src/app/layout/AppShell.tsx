@@ -8,7 +8,7 @@ export function AppShell() {
   return (
     <div className="flex min-h-dvh flex-col text-foreground">
       <main
-        className="flex-1 px-4 pb-[calc(var(--app-safe-bottom)+100px)]"
+        className="flex-1 px-4 pb-[calc(var(--app-safe-bottom)+108px)]"
         style={{ paddingTop: 'calc(var(--app-safe-top) + 1rem)' }}
       >
         <PageTransition key={location.pathname}>

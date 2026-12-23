@@ -6,7 +6,7 @@ export function Skeleton({ className }: { className?: string }) {
     <div
       aria-hidden="true"
       className={[
-        'animate-pulse rounded-md bg-surface-secondary',
+        'animate-pulse rounded-2xl bg-surface-tertiary',
         className ?? 'h-4 w-full',
       ].join(' ')}
     />
@@ -24,10 +24,10 @@ export function PageSkeleton() {
       aria-live="polite"
     >
       <span className="sr-only">{t('common.loading')}</span>
-      <Skeleton className="h-7 w-40" />
-      <Skeleton className="h-24 w-full rounded-2xl" />
-      <Skeleton className="h-16 w-full rounded-2xl" />
-      <Skeleton className="h-16 w-full rounded-2xl" />
+      <Skeleton className="h-9 w-44" />
+      <Skeleton className="h-52 w-full rounded-[1.75rem]" />
+      <Skeleton className="h-20 w-full rounded-3xl" />
+      <Skeleton className="h-20 w-full rounded-3xl" />
     </div>
   )
 }
