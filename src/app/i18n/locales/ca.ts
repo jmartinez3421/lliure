@@ -183,7 +183,7 @@ export const ca: Translations = {
       'night-2': 'La pantalla pot esperar. L’esquena, menys.',
     },
     tap: {
-      '1': 'Ei, el serrell no es toca.',
+      '1': 'Ei, les orelles no es toquen.',
       '2': 'D’acord, una carícia. Que no se n’assabenti la llopada.',
       '3': 'Això compta com a escalfament? No.',
       '4': 'Si tens temps per a això, tens temps per a una rutina.',

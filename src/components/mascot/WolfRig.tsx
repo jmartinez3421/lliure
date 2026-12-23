@@ -111,7 +111,7 @@ export function WolfRig({
         />
 
         {layersFor(view, armsOver).map(({ bones, far, blend }) => (
-          <g key={bones.join()} fill={far ? COLOR.furFar : COLOR.fur}>
+          <g key={bones.join()} fill={far ? COLOR.snowFar : COLOR.snow}>
             <g
               fill={COLOR.line}
               stroke={COLOR.line}

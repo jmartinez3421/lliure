@@ -56,7 +56,9 @@ Nunca sustituyen al acento en la acción primaria.
 
 ### Floki (ADR 0043)
 
-Lobo siberiano gris pizarra y blanco nieve, ojos menta, mechón rebelde y media sonrisa.
+Lobo siberiano dibujado a partir de un perro real: blanco crema, con gorro, hombros y lomo
+grises, franja blanca de la frente al hocico, antifaz gris junto a unos ojos marrones,
+orejas de borde oscuro y media sonrisa. Sin arnés ni collar.
 Colores `--floki-*` en `globals.css`, solo para el dibujo. Contorno oscuro continuo y
 extremidades lejanas más oscuras. Expresiones: `smirk-rebel`, `focused`, `zen-closed`,
 `effort`, `howl-happy`, `sleepy` y `wink`.

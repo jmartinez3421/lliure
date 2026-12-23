@@ -182,7 +182,7 @@ export const en = {
       'night-2': 'The screen can wait. Your back, not so much.',
     },
     tap: {
-      '1': 'Hey, hands off the hair.',
+      '1': 'Hey, hands off the ears.',
       '2': 'Fine, one pat. Do not tell the pack.',
       '3': 'Does that count as a warm-up? No.',
       '4': 'If you have time for this, you have time for a routine.',

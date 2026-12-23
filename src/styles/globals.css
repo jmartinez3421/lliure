@@ -13,13 +13,16 @@
   --motion-normal: 200ms;
 
   /* Floki: colores del dibujo, iguales en claro y oscuro. */
-  --floki-fur: #768ba0;
-  --floki-fur-far: #566a7e;
-  --floki-snow: #f1f6f9;
-  --floki-snow-far: #bccad5;
-  --floki-line: #1f2b36;
-  --floki-eye: #65dec8;
-  --floki-ear: #d59aa0;
+  --floki-fur: #8d9299;
+  --floki-fur-far: #686d75;
+  --floki-snow: #f7f3eb;
+  --floki-snow-far: #cfc8bc;
+  --floki-line: #25282d;
+  --floki-eye: #7d4b25;
+  --floki-fur-dark: #4a4f57;
+  --floki-fur-mask: #5f646c;
+  --floki-lens: #65dec8;
+  --floki-ear: #dfaaa2;
   --floki-red: #d2483a;
   --floki-gold: #e3b04a;
 

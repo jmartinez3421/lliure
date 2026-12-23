@@ -78,9 +78,9 @@ const FACES: Record<WolfExpression, Face> = {
 
 const MOUTH = {
   front: {
-    smirk: 'M0 -19V-15M-9 -14Q-4 -10 0 -15Q7 -7 17 -17',
-    flat: 'M0 -19V-14M-8 -12Q0 -15 8 -12',
-    soft: 'M0 -19V-15M-9 -15Q-4 -10 0 -15Q4 -10 9 -15',
+    smirk: 'M0 -18V-15M-9 -14Q-4 -10 0 -15Q7 -7 17 -17',
+    flat: 'M0 -18V-14M-8 -12Q0 -15 8 -12',
+    soft: 'M0 -18V-15M-9 -15Q-4 -10 0 -15Q4 -10 9 -15',
   },
   side: {
     smirk: 'M56 -20Q46 -13 34 -18Q30 -20 30 -25',
@@ -178,8 +178,8 @@ export function WolfFace({
         fill={COLOR.line}
         d={
           front
-            ? 'M-8 -27Q0 -31 8 -27Q8 -20 0 -18Q-8 -20 -8 -27Z'
-            : 'M55 -40Q64 -39 66 -32Q63 -27 58 -29Q53 -33 55 -40Z'
+            ? 'M-10 -28Q0 -33 10 -28Q10 -19 0 -17Q-10 -19 -10 -28Z'
+            : 'M53 -42Q65 -41 67 -32Q63 -25 57 -28Q51 -32 53 -42Z'
         }
       />
       <Mouth view={view} kind={face.mouth} />

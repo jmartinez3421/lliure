@@ -98,7 +98,7 @@ describe('Senda', () => {
     await userEvent.click(
       screen.getByRole('button', { name: 'Saludar a Floki' }),
     )
-    expect(screen.getByText(/el mechón no se toca/)).toBeInTheDocument()
+    expect(screen.getByText(/las orejas no se tocan/)).toBeInTheDocument()
 
     // Perfil de 10 min: la rutina anuncia la XP que da completarla.
     expect(screen.getAllByText(/\+\d+ XP/).length).toBeGreaterThan(0)

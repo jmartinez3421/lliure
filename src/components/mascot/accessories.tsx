@@ -59,7 +59,7 @@ const HEAD: Record<string, Record<WolfView, ReactNode>> = {
           width="56"
           height="19"
           rx="9.5"
-          fill={COLOR.eye}
+          fill={COLOR.lens}
         />
         <path
           fill="none"
@@ -75,7 +75,7 @@ const HEAD: Record<string, Record<WolfView, ReactNode>> = {
           d="M-28 -52Q-4 -68 16 -67L16 -59Q-6 -58 -30 -44Z"
         />
         <path
-          fill={COLOR.eye}
+          fill={COLOR.lens}
           d="M12 -72Q28 -76 38 -62Q40 -54 34 -52Q22 -58 13 -57Q8 -64 12 -72Z"
         />
         <path fill="none" stroke={COLOR.snow} d="M20 -68L26 -61" />

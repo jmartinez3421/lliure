@@ -185,7 +185,7 @@ export const es: Translations = {
       'night-2': 'La pantalla puede esperar. La espalda, menos.',
     },
     tap: {
-      '1': 'Eh, el mechón no se toca.',
+      '1': 'Eh, las orejas no se tocan.',
       '2': 'Vale, una caricia. Que no se entere la manada.',
       '3': '¿Eso cuenta como calentamiento? No.',
       '4': 'Si tienes tiempo para esto, tienes tiempo para una rutina.',
