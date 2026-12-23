@@ -628,8 +628,8 @@ export function TodayPage() {
             <WaveIcon className="h-5 w-5" />
           </span>
         }
-        title={t('today.quick.breathe')}
-        meta={t('pages.breathing.subtitle')}
+        title={t('pages.calm.title')}
+        meta={t('pages.calm.subtitle')}
       />
 
       <ConfirmActionDialog

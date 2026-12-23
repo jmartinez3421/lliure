@@ -112,6 +112,7 @@ export const en = {
     },
   },
   pages: {
+    calm: { title: 'Calm', subtitle: 'Breathe, meditate or sit in silence.' },
     today: {
       title: 'Path',
       subtitle: 'Check-in, recommendation and plan.',
@@ -125,10 +126,6 @@ export const en = {
     progress: {
       title: 'Progress',
       subtitle: 'Adherence, volume, assessments and trends.',
-    },
-    breathing: {
-      title: 'Guided breathing',
-      subtitle: 'Box, 4-7-8, relaxation and your own patterns.',
     },
     explore: {
       title: 'Explore',
@@ -1174,58 +1171,66 @@ export const en = {
       },
     },
   },
-  breathing: {
-    selectorLabel: 'Type of breathing',
-    patternLabel: 'Pattern',
-    durationLabel: 'Duration',
+  calm: {
+    pending: 'You left this halfway',
+    continue: 'Continue',
+    filter: 'Filter by length',
+    any: 'All',
     minutes: '{{count}} min',
-    start: 'Start breathing',
-    disclaimer:
-      'Guided breathing may help you relax. It is not a medical treatment and does not replace professional care.',
-    presets: {
-      box: {
-        name: 'Box breathing',
-        description: 'Equal 4-second phases: inhale, hold, exhale and hold.',
-        uses: 'Useful to lower activation and improve focus in stressful moments.',
-      },
-      '478': {
-        name: '4-7-8 breathing',
-        description: 'Inhale 4 s, hold 7 s and exhale 8 s.',
-        uses: 'Aimed at relaxation and helping calm before sleep or in mildly anxious moments.',
-      },
-      relax: {
-        name: 'Relaxation breathing',
-        description: 'Slow diaphragmatic breathing with a longer exhale.',
-        uses: 'Focused on general relaxation, reducing tension and breathing more efficiently.',
-      },
-      custom: {
-        name: 'Custom breathing',
-        description: 'Set your own pace and save it as a preset.',
-      },
+    orMore: '{{count}}+ min',
+    range: '{{from}}–{{to}} min',
+    none: 'Nothing with that length.',
+    kinds: { breathing: 'Breathe', meditation: 'Meditate', timer: 'Your way' },
+    custom: {
+      name: 'Your own pace',
+      summary: 'Set the phases and save them.',
     },
+    disclaimer:
+      'These practices may help you slow down. They are not a treatment and do not replace professional care.',
+    howLong: 'How long?',
+    exactMinutes: 'Exact minutes',
+    interval: 'Interval bell',
+    every: 'Every {{count}} min',
+    noInterval: 'None',
+    pace: 'Pace (seconds)',
+    paces: { normal: 'Normal', soft: 'Gentle', advanced: 'Advanced' },
+    options: {
+      title: 'Sound and vibration',
+      bells: 'Bells',
+      ambient: 'Arctic breeze',
+      haptics: 'Vibration',
+      voice: 'Voice',
+    },
+    start: 'Start',
+    holdWarning:
+      'This one holds the breath: if you are pregnant or have a heart or breathing condition, check first or choose another practice.',
+    safety:
+      'Not while driving or in water. Stop if you get dizzy or feel worse.',
+    left: 'Time left',
+    stopTitle: 'Finish now?',
+    stopMessage: 'What you have done is saved if it is over half a minute.',
+    done: 'Done',
+    logged: '{{count}} min of Calm',
+    tooShort: 'That was too short to save.',
+    back: 'Back to Calm',
+    floki: {
+      done: 'See how good it is not to rush. Save a bit of this for later.',
+      partial: 'Short counts too. Come back whenever you like.',
+    },
+  },
+  breathing: {
     phases: {
       inhale: 'Inhale',
+      'inhale-top': 'One more sip',
       'hold-in': 'Hold',
       exhale: 'Exhale',
       'hold-out': 'Hold empty',
     },
     session: {
-      noSession: 'No breathing session.',
-      ready: 'Get ready',
-      back: 'Back',
       cycle: 'Cycle {{current}} / {{total}}',
-      elapsed: '{{count}} s',
       stopHint: 'Stop if you feel dizzy, uncomfortable or short of breath.',
-      hideAnimation: 'Hide animation',
-      showAnimation: 'Show animation',
-      abortConfirm: 'End the breathing session?',
-      abortWarning:
-        'The partial practice (minutes and cycles) will be saved and you will return to the setup.',
       abortYes: 'Yes, end',
       abortNo: 'Keep going',
-      completed: 'Breathing completed',
-      cyclesDone: '{{count}} cycles',
-      partial: 'Breathing finished early. Your progress was saved.',
     },
     custom: {
       title: 'Custom breathing',
@@ -1251,7 +1256,7 @@ export const en = {
     },
     evolution: {
       title: 'Progress over time',
-      help: 'Minutes breathed per day.',
+      help: 'Minutes of Calm per day.',
       rangeLabel: 'Time range',
       range: {
         '7': '7 days',
@@ -1261,9 +1266,9 @@ export const en = {
       },
       previous: 'Previous period',
       next: 'Next period',
-      empty: 'No breathing sessions in this period yet.',
+      empty: 'No Calm practice in this period yet.',
       total: '{{count}} min total',
-      summary: 'Minutes breathed: {{count}} min',
+      summary: 'Minutes of Calm: {{count}} min',
     },
     validation: {
       inhaleRange: 'Inhale must be between 1 and 60 s.',

@@ -1,5 +1,7 @@
 import { dayKey } from '../session/checkin'
-import type { BreathingSessionLog } from './types'
+
+/** Lo que necesita la gráfica de cualquier práctica de Calma. */
+export type TimedPractice = { startedAt: string; minutes: number }
 
 export type BreathingDay = {
   /** Clave local YYYY-MM-DD. */
@@ -30,7 +32,7 @@ function endOfDay(date: Date): Date {
 
 /** Minutos respirados agrupados por día local. */
 export function breathingMinutesByDay(
-  sessions: BreathingSessionLog[],
+  sessions: TimedPractice[],
 ): Map<string, number> {
   const totals = new Map<string, number>()
   for (const session of sessions) {
@@ -42,7 +44,7 @@ export function breathingMinutesByDay(
 }
 
 export function earliestBreathingDate(
-  sessions: BreathingSessionLog[],
+  sessions: TimedPractice[],
 ): Date | undefined {
   let earliest: Date | undefined
   for (const session of sessions) {
@@ -62,7 +64,7 @@ export function breathingWindow(
   now: Date,
   range: BreathingRangeId,
   offset: number,
-  sessions: BreathingSessionLog[] = [],
+  sessions: TimedPractice[] = [],
 ): { start: Date; end: Date } {
   if (range === 'all') {
     const earliest = earliestBreathingDate(sessions)
@@ -81,7 +83,7 @@ export function breathingWindow(
 
 /** Serie diaria completa (incluye días a 0) entre `start` y `end`. */
 export function breathingSeries(
-  sessions: BreathingSessionLog[],
+  sessions: TimedPractice[],
   start: Date,
   end: Date,
 ): BreathingDay[] {
@@ -103,7 +105,7 @@ export function breathingWindowTotal(days: BreathingDay[]): number {
 
 /** Si queda historial anterior al inicio de la ventana actual. */
 export function canGoBackInTime(
-  sessions: BreathingSessionLog[],
+  sessions: TimedPractice[],
   start: Date,
 ): boolean {
   const earliest = earliestBreathingDate(sessions)

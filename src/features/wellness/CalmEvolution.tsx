@@ -16,22 +16,19 @@ import {
   canGoBackInTime,
   type BreathingRangeId,
 } from '@/domain/breathing'
-import type { BreathingSessionLog } from '@/domain/breathing/types'
+import type { TimedPractice } from '@/domain/breathing/metrics'
 
-type BreathingEvolutionProps = {
-  sessions: BreathingSessionLog[]
+type CalmEvolutionProps = {
+  sessions: TimedPractice[]
   nowMs: number
 }
 
 /**
- * Evolución de minutos respirados. Permite moverse por ventanas temporales
+ * Evolución de los minutos de Calma. Permite moverse por ventanas temporales
  * (7/30/90 días e histórico) hacia atrás y hacia delante, no solo la semana
  * actual. Muestra un empty state por ventana cuando no hay datos.
  */
-export function BreathingEvolution({
-  sessions,
-  nowMs,
-}: BreathingEvolutionProps) {
+export function CalmEvolution({ sessions, nowMs }: CalmEvolutionProps) {
   const { t } = useTranslation()
   const [range, setRange] = useState<BreathingRangeId>('7')
   const [offset, setOffset] = useState(0)

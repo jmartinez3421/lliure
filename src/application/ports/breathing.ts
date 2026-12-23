@@ -1,10 +1,12 @@
 import type {
   BreathingSessionLog,
   CustomBreathingPreset,
-  PersistedBreathing,
 } from '@/domain/breathing/types'
 
-/** Presets personalizados y sesiones de respiración (completas o parciales). */
+/**
+ * Presets propios y el historial de respiración anterior a la 2.0. Las prácticas
+ * nuevas se guardan con `WellnessRepository`.
+ */
 export interface BreathingRepository {
   listPresets(): Promise<CustomBreathingPreset[]>
   savePreset(preset: CustomBreathingPreset): Promise<void>
@@ -13,11 +15,4 @@ export interface BreathingRepository {
   saveSession(session: BreathingSessionLog): Promise<void>
   removeSession(id: string): Promise<void>
   clearSessions(): Promise<void>
-}
-
-/** Snapshot de una respiración activa, restaurable tras cierre/background. */
-export interface ActiveBreathingStore {
-  load(): Promise<PersistedBreathing | undefined>
-  save(snapshot: PersistedBreathing): Promise<void>
-  clear(): Promise<void>
 }

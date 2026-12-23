@@ -1,4 +1,4 @@
-import type { BreathPattern, FixedBreathingPreset } from './types'
+import type { BreathPattern } from './types'
 
 /**
  * Límites conservadores. Evitan configuraciones absurdas (fases de 0 s en
@@ -22,61 +22,6 @@ export const DEFAULT_CUSTOM_PATTERN: BreathPattern = {
 }
 
 export const DEFAULT_CUSTOM_CYCLES = 10
-
-/**
- * Los tres modos fijos. El copy usa lenguaje prudente ("útil para", "orientada
- * a", "puede ayudar") y nunca promete curar nada.
- */
-export const FIXED_BREATHING_PRESETS: FixedBreathingPreset[] = [
-  {
-    id: 'box',
-    pattern: {
-      inhaleSeconds: 4,
-      holdInSeconds: 4,
-      exhaleSeconds: 4,
-      holdOutSeconds: 4,
-    },
-    defaultCycles: 8,
-    nameKey: 'breathing.presets.box.name',
-    descriptionKey: 'breathing.presets.box.description',
-    usesKey: 'breathing.presets.box.uses',
-  },
-  {
-    id: '478',
-    pattern: {
-      inhaleSeconds: 4,
-      holdInSeconds: 7,
-      exhaleSeconds: 8,
-      holdOutSeconds: 0,
-    },
-    defaultCycles: 6,
-    nameKey: 'breathing.presets.478.name',
-    descriptionKey: 'breathing.presets.478.description',
-    usesKey: 'breathing.presets.478.uses',
-  },
-  {
-    id: 'relax',
-    pattern: {
-      inhaleSeconds: 4,
-      holdInSeconds: 2,
-      exhaleSeconds: 6,
-      holdOutSeconds: 0,
-    },
-    defaultCycles: 10,
-    nameKey: 'breathing.presets.relax.name',
-    descriptionKey: 'breathing.presets.relax.description',
-    usesKey: 'breathing.presets.relax.uses',
-  },
-]
-
-export function fixedBreathingPreset(
-  id: FixedBreathingPreset['id'],
-): FixedBreathingPreset {
-  return (
-    FIXED_BREATHING_PRESETS.find((preset) => preset.id === id) ??
-    FIXED_BREATHING_PRESETS[0]!
-  )
-}
 
 function clampSeconds(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min
@@ -179,4 +124,12 @@ export function patternLabel(pattern: BreathPattern): string {
     pattern.exhaleSeconds,
     pattern.holdOutSeconds,
   ].join('-')
+}
+
+/** Duración redondeada, con un mínimo de 1 minuto para no mostrar 0. */
+export function breathingDurationMinutes(
+  pattern: BreathPattern,
+  cycles: number,
+): number {
+  return Math.max(1, Math.round((breathCycleSeconds(pattern) * cycles) / 60))
 }

@@ -71,7 +71,6 @@ export function createExportImportService(
         db.gamificationState,
         db.wellnessLogs,
         db.activeSessions,
-        db.activeBreathing,
         db.activeWellness,
       ],
       async () => {
@@ -93,7 +92,6 @@ export function createExportImportService(
           db.gamificationState.clear(),
           db.wellnessLogs.clear(),
           db.activeSessions.clear(),
-          db.activeBreathing.clear(),
           db.activeWellness.clear(),
         ])
       },

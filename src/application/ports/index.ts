@@ -12,7 +12,7 @@ export type {
 } from './repositories'
 export type { AnalyticsRepository, AnalyticsSink } from './analytics'
 export type { ActiveSessionStore } from './active-session'
-export type { ActiveBreathingStore, BreathingRepository } from './breathing'
+export type { BreathingRepository } from './breathing'
 export type { GamificationRepository } from './gamification'
 export type { ActiveWellnessStore, WellnessRepository } from './wellness'
 export type { ReminderRepository } from './reminders'

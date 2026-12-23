@@ -114,6 +114,10 @@ export const es: Translations = {
     },
   },
   pages: {
+    calm: {
+      title: 'Calma',
+      subtitle: 'Respira, medita o quédate en silencio.',
+    },
     today: {
       title: 'Senda',
       subtitle: 'Check-in, recomendación y plan.',
@@ -127,10 +131,6 @@ export const es: Translations = {
     progress: {
       title: 'Progreso',
       subtitle: 'Adherencia, volumen, evaluaciones y tendencias.',
-    },
-    breathing: {
-      title: 'Respiración guiada',
-      subtitle: 'Box, 4-7-8, relajación y tus propios patrones.',
     },
     explore: {
       title: 'Explorar',
@@ -1195,61 +1195,66 @@ export const es: Translations = {
       },
     },
   },
-  breathing: {
-    selectorLabel: 'Tipo de respiración',
-    patternLabel: 'Patrón',
-    durationLabel: 'Duración',
+  calm: {
+    pending: 'Lo dejaste a medias',
+    continue: 'Continuar',
+    filter: 'Filtrar por duración',
+    any: 'Todo',
     minutes: '{{count}} min',
-    start: 'Empezar respiración',
-    disclaimer:
-      'La respiración guiada puede ayudarte a relajarte. No es un tratamiento médico ni sustituye la atención profesional.',
-    presets: {
-      box: {
-        name: 'Box breathing',
-        description:
-          'Fases iguales de 4 segundos: inhalar, mantener, exhalar y mantener.',
-        uses: 'Útil para bajar la activación y mejorar el foco en momentos de estrés.',
-      },
-      '478': {
-        name: '4-7-8',
-        description: 'Inhala 4 s, mantén 7 s y exhala 8 s.',
-        uses: 'Orientada a la relajación y a facilitar la calma antes de dormir o en momentos de ansiedad leve.',
-      },
-      relax: {
-        name: 'Respiración de relajación',
-        description:
-          'Respiración diafragmática lenta, con una exhalación más larga.',
-        uses: 'Enfocada a la relajación general, a reducir tensión y a respirar de forma más eficiente.',
-      },
-      custom: {
-        name: 'Respiración personalizada',
-        description: 'Define tu propio ritmo y guárdalo como preset.',
-      },
+    orMore: '{{count}}+ min',
+    range: '{{from}}–{{to}} min',
+    none: 'Nada con esa duración.',
+    kinds: { breathing: 'Respirar', meditation: 'Meditar', timer: 'A tu aire' },
+    custom: {
+      name: 'Tu propio ritmo',
+      summary: 'Define las fases y guárdalas.',
     },
+    disclaimer:
+      'Estas prácticas pueden ayudarte a bajar el ritmo. No son un tratamiento ni sustituyen la atención profesional.',
+    howLong: '¿Cuánto tiempo?',
+    exactMinutes: 'Minutos exactos',
+    interval: 'Campana intermedia',
+    every: 'Cada {{count}} min',
+    noInterval: 'Ninguna',
+    pace: 'Ritmo (segundos)',
+    paces: { normal: 'Normal', soft: 'Suave', advanced: 'Avanzado' },
+    options: {
+      title: 'Sonido y vibración',
+      bells: 'Campanas',
+      ambient: 'Brisa ártica',
+      haptics: 'Vibración',
+      voice: 'Voz',
+    },
+    start: 'Empezar',
+    holdWarning:
+      'Aquí se retiene el aire: si estás embarazada o tienes un problema cardiaco o respiratorio, consulta antes o elige otra práctica.',
+    safety:
+      'No lo hagas al volante ni en el agua. Para si te mareas o te sientes peor.',
+    left: 'Tiempo restante',
+    stopTitle: '¿Terminar ya?',
+    stopMessage: 'Se guardará lo que has hecho si pasa de medio minuto.',
+    done: 'Hecho',
+    logged: '{{count}} min de Calma',
+    tooShort: 'Ha sido muy corto y no se ha guardado.',
+    back: 'Volver a Calma',
+    floki: {
+      done: 'Mira qué bien se está sin correr. Guarda un poco de esto para luego.',
+      partial: 'Corto también cuenta. Vuelve cuando quieras.',
+    },
+  },
+  breathing: {
     phases: {
       inhale: 'Inhala',
+      'inhale-top': 'Un sorbo más',
       'hold-in': 'Mantén',
       exhale: 'Exhala',
       'hold-out': 'Mantén vacío',
     },
     session: {
-      noSession: 'No hay sesión de respiración.',
-      ready: 'Prepárate',
-      back: 'Volver',
       cycle: 'Ciclo {{current}} / {{total}}',
-      elapsed: '{{count}} s',
       stopHint: 'Detente si sientes mareo, molestia o falta de aire.',
-      hideAnimation: 'Ocultar animación',
-      showAnimation: 'Mostrar animación',
-      abortConfirm: '¿Terminar la respiración?',
-      abortWarning:
-        'Se guardará la práctica parcial (minutos y ciclos) y volverás a la configuración.',
       abortYes: 'Sí, terminar',
       abortNo: 'Seguir',
-      completed: 'Respiración completada',
-      cyclesDone: '{{count}} ciclos',
-      partial:
-        'Respiración finalizada antes de tiempo. Tu progreso se ha guardado.',
     },
     custom: {
       title: 'Respiración personalizada',
@@ -1275,7 +1280,7 @@ export const es: Translations = {
     },
     evolution: {
       title: 'Evolución',
-      help: 'Minutos respirados por día.',
+      help: 'Minutos de Calma por día.',
       rangeLabel: 'Rango temporal',
       range: {
         '7': '7 días',
@@ -1285,9 +1290,9 @@ export const es: Translations = {
       },
       previous: 'Periodo anterior',
       next: 'Periodo siguiente',
-      empty: 'Aún no hay sesiones de respiración en este periodo.',
+      empty: 'Aún no hay prácticas de Calma en este periodo.',
       total: '{{count}} min en total',
-      summary: 'Minutos respirados: {{count}} min',
+      summary: 'Minutos de Calma: {{count}} min',
     },
     validation: {
       inhaleRange: 'La inhalación debe estar entre 1 y 60 s.',

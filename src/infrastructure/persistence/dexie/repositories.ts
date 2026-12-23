@@ -12,10 +12,7 @@ import type {
 } from '@/application/ports/repositories'
 import type { AnalyticsRepository } from '@/application/ports/analytics'
 import type { ActiveSessionStore } from '@/application/ports/active-session'
-import type {
-  ActiveBreathingStore,
-  BreathingRepository,
-} from '@/application/ports/breathing'
+import type { BreathingRepository } from '@/application/ports/breathing'
 import type { GamificationRepository } from '@/application/ports/gamification'
 import type {
   ActiveWellnessStore,
@@ -261,30 +258,6 @@ export function createAnalyticsRepository(
     },
     clear: async () => {
       await db.analyticsEvents.clear()
-    },
-  }
-}
-
-export function createActiveBreathingStore(
-  db: LliureDatabase,
-): ActiveBreathingStore {
-  return {
-    load: async () => {
-      const record = await db.activeBreathing.get('active-breathing')
-      if (!record) return undefined
-      return {
-        plan: record.plan,
-        status: record.status,
-        stepIndex: record.stepIndex,
-        remainingMs: record.remainingMs,
-        savedAtMs: record.savedAtMs,
-      }
-    },
-    save: async (snapshot) => {
-      await db.activeBreathing.put({ id: 'active-breathing', ...snapshot })
-    },
-    clear: async () => {
-      await db.activeBreathing.delete('active-breathing')
     },
   }
 }

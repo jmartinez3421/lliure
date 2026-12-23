@@ -41,6 +41,9 @@ async function renderAt(path: string) {
 const PATHS = [
   '/',
   '/wellness',
+  '/wellness/play/box',
+  '/wellness/play/arctic-timer',
+  '/wellness/play/custom',
   '/explore',
   '/explore?tab=programs',
   '/explore?tab=exercises',

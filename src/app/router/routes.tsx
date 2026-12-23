@@ -43,13 +43,13 @@ const loadCustomExerciseEditor = () =>
   import('@/features/exercises/CustomExerciseForm').then((m) => ({
     default: m.CustomExerciseEditorPage,
   }))
-const loadBreathing = () =>
-  import('@/features/breathing/BreathingPage').then((m) => ({
-    default: m.BreathingPage,
+const loadCalm = () =>
+  import('@/features/wellness/CalmPage').then((m) => ({
+    default: m.CalmPage,
   }))
-const loadBreathingSession = () =>
-  import('@/features/breathing/BreathingSessionPage').then((m) => ({
-    default: m.BreathingSessionPage,
+const loadWellnessPlay = () =>
+  import('@/features/wellness/WellnessPlayPage').then((m) => ({
+    default: m.WellnessPlayPage,
   }))
 const loadProgress = () =>
   import('@/features/progress/ProgressPage').then((m) => ({
@@ -99,6 +99,7 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
 const legacyRedirects: RouteObject[] = [
   ['today', '/'],
   ['breathe', '/wellness'],
+  ['breathe/session', '/wellness'],
   ['profile', '/settings'],
   ['routines', '/explore'],
   ['programs', '/explore?tab=programs'],
@@ -112,7 +113,7 @@ export const routes: RouteObject[] = [
     errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: page(loadToday) },
-      { path: 'wellness', element: page(loadBreathing) },
+      { path: 'wellness', element: page(loadCalm) },
       { path: 'explore', element: page(loadExplore) },
       { path: 'den', element: page(loadDen) },
       { path: 'settings', element: page(loadSettings) },
@@ -146,8 +147,8 @@ export const routes: RouteObject[] = [
     errorElement: <RouteErrorPage />,
   },
   {
-    path: '/breathe/session',
-    element: page(loadBreathingSession),
+    path: '/wellness/play/:slug',
+    element: page(loadWellnessPlay),
     errorElement: <RouteErrorPage />,
   },
   ...devRoutes,

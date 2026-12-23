@@ -83,7 +83,7 @@ describe('progress', () => {
     expect(await screen.findByText('Evolución')).toBeInTheDocument()
     expect(
       await screen.findByText(
-        'Aún no hay sesiones de respiración en este periodo.',
+        'Aún no hay prácticas de Calma en este periodo.',
       ),
     ).toBeInTheDocument()
   })

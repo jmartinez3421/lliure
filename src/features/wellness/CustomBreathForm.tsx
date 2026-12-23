@@ -23,7 +23,7 @@ import type {
 import { newId } from '@/lib/id'
 import { nowIso } from '@/lib/time'
 
-type BreathingCustomFormProps = {
+type CustomBreathFormProps = {
   presets: CustomBreathingPreset[]
   onSavePreset: (preset: CustomBreathingPreset) => Promise<void> | void
   onDeletePreset: (id: string) => Promise<void> | void
@@ -77,12 +77,12 @@ const PHASE_FIELDS: {
  * Configuración de la respiración personalizada + presets guardados. La lógica
  * de validación es pura (dominio); aquí solo se orquesta el formulario.
  */
-export function BreathingCustomForm({
+export function CustomBreathForm({
   presets,
   onSavePreset,
   onDeletePreset,
   onStart,
-}: BreathingCustomFormProps) {
+}: CustomBreathFormProps) {
   const { t } = useTranslation()
   const [draft, setDraft] = useState<Draft>(INITIAL_DRAFT)
   const [pendingPreset, setPendingPreset] =

@@ -7,6 +7,8 @@ type WolfAnimationProps = {
   paused?: boolean
   /** Punto del ciclo (0..1) marcado desde fuera, p. ej. la respiración. */
   progress?: number
+  /** Lo mismo, consultado en cada fotograma (movimiento continuo). */
+  progressAt?: () => number
   onEnd?: () => void
   outfit?: WolfOutfit
   mirror?: boolean
@@ -21,11 +23,17 @@ export function WolfAnimation({
   clip,
   paused,
   progress,
+  progressAt,
   onEnd,
   showHighlights = false,
   ...rig
 }: WolfAnimationProps) {
-  const { ref, frame } = useWolfAnimation(clip, { paused, progress, onEnd })
+  const { ref, frame } = useWolfAnimation(clip, {
+    paused,
+    progress,
+    progressAt,
+    onEnd,
+  })
   return (
     <WolfRig
       ref={ref}

@@ -3,20 +3,14 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import i18n from '@/app/i18n'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
-import type { BreathingPlan } from '@/domain/breathing/types'
 import type { BreathingSessionLog } from '@/domain/breathing/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
-import { phaseTone } from '@/features/breathing/phaseTone'
-import { beep } from '@/infrastructure/media/beep'
-import { vibrate } from '@/infrastructure/haptics'
-
-vi.mock('@/infrastructure/haptics', () => ({ vibrate: vi.fn() }))
-vi.mock('@/infrastructure/media/beep', () => ({ beep: vi.fn() }))
+import { phaseTone } from '@/features/wellness/phaseTone'
 
 const databases: LliureDatabase[] = []
 
@@ -32,16 +26,16 @@ afterEach(async () => {
   await Promise.all(databases.splice(0).map((db) => db.delete()))
 })
 
-async function renderBreathe() {
+async function renderCalm(path = '/wellness', heading = 'Calma') {
   await i18n.changeLanguage('es')
   const repositories = makeRepositories()
-  const router = createMemoryRouter(routes, { initialEntries: ['/breathe'] })
+  const router = createMemoryRouter(routes, { initialEntries: [path] })
   render(
     <AppProviders repositories={repositories}>
       <RouterProvider router={router} />
     </AppProviders>,
   )
-  await screen.findByRole('heading', { name: 'Respiración guiada' })
+  await screen.findByRole('heading', { name: heading })
   return repositories
 }
 
@@ -75,22 +69,11 @@ describe('breathing phase colours', () => {
   })
 })
 
-describe('breathing page', () => {
-  it('shows the fixed presets with their pattern', async () => {
-    await renderBreathe()
-    expect(
-      screen.getAllByRole('button', { name: /Box breathing/ }).length,
-    ).toBeGreaterThan(0)
-    expect(screen.getAllByText('4-4-4-4').length).toBeGreaterThan(0)
-    expect(
-      screen.getByRole('button', { name: /Empezar respiración/ }),
-    ).toBeInTheDocument()
-  })
-
+describe('calm history and custom breathing', () => {
   it('saves a custom preset from the form', async () => {
-    const repositories = await renderBreathe()
-    await userEvent.click(
-      screen.getByRole('button', { name: /Respiración personalizada/ }),
+    const repositories = await renderCalm(
+      '/wellness/play/custom',
+      'Tu propio ritmo',
     )
 
     await userEvent.type(
@@ -109,48 +92,11 @@ describe('breathing page', () => {
     expect(await screen.findByText('Calma nocturna')).toBeInTheDocument()
   })
 
-  it('lets the user adjust cycles before starting', async () => {
-    await renderBreathe()
-    // Box breathing arranca con 8 ciclos por defecto.
-    expect(screen.getByText('8')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Más' }))
-    expect(screen.getByText('9')).toBeInTheDocument()
-  })
-
-  it('plays feedback between phases even without saved settings', async () => {
-    const plan: BreathingPlan = {
-      sessionId: 'b1',
-      mode: 'box',
-      custom: false,
-      presetId: 'box',
-      presetNameKey: 'breathing.presets.box.name',
-      pattern: {
-        inhaleSeconds: 4,
-        holdInSeconds: 4,
-        exhaleSeconds: 4,
-        holdOutSeconds: 4,
-      },
-      cycles: 1,
-    }
-    const router = createMemoryRouter(routes, {
-      initialEntries: [{ pathname: '/breathe/session', state: { plan } }],
-    })
-    render(
-      <AppProviders repositories={makeRepositories()}>
-        <RouterProvider router={router} />
-      </AppProviders>,
-    )
-    await waitFor(() => {
-      expect(beep).toHaveBeenCalled()
-    })
-    expect(vibrate).toHaveBeenCalled()
-  })
-
   it('sums breathed minutes for the current window', async () => {
     const repositories = makeRepositories()
     await i18n.changeLanguage('es')
     await repositories.breathing.saveSession(oldSession(1, 7))
-    const router = createMemoryRouter(routes, { initialEntries: ['/breathe'] })
+    const router = createMemoryRouter(routes, { initialEntries: ['/wellness'] })
     render(
       <AppProviders repositories={repositories}>
         <RouterProvider router={router} />
@@ -164,7 +110,7 @@ describe('breathing page', () => {
     const repositories = makeRepositories()
     await i18n.changeLanguage('es')
     await repositories.breathing.saveSession(oldSession(40, 4))
-    const router = createMemoryRouter(routes, { initialEntries: ['/breathe'] })
+    const router = createMemoryRouter(routes, { initialEntries: ['/wellness'] })
     render(
       <AppProviders repositories={repositories}>
         <RouterProvider router={router} />
@@ -191,16 +137,14 @@ describe('breathing page', () => {
   })
 
   it('shows an empty state when there is no data', async () => {
-    await renderBreathe()
+    await renderCalm()
     expect(
-      await screen.findByText(
-        'Aún no hay sesiones de respiración en este periodo.',
-      ),
+      await screen.findByText('Aún no hay prácticas de Calma en este periodo.'),
     ).toBeInTheDocument()
   })
 
   it('switches ranges with accessible pressed state', async () => {
-    await renderBreathe()
+    await renderCalm()
     const month = screen.getByRole('button', { name: '30 días' })
     expect(month).toHaveAttribute('aria-pressed', 'false')
     await userEvent.click(month)

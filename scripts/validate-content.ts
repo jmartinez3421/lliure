@@ -1,11 +1,14 @@
 import { contentManifest } from '../src/content/content-manifest'
 import { exerciseClips } from '../src/content/animations'
 import { validateAnimations } from '../src/content/animations/validate'
+import { wellnessProtocols } from '../src/content/wellness'
+import { validateWellness } from '../src/content/wellness/validate'
 import { validateContent } from '../src/content/validation'
 
 const issues = [
   ...validateContent(contentManifest),
   ...validateAnimations(contentManifest.exercises, exerciseClips),
+  ...validateWellness(wellnessProtocols),
 ]
 const errors = issues.filter((issue) => issue.level === 'error')
 const warnings = issues.filter((issue) => issue.level === 'warning')
@@ -21,7 +24,8 @@ const summary = [
   `${contentManifest.exercises.length} ejercicios,`,
   `${contentManifest.routines.length} rutinas,`,
   `${contentManifest.assessments.length} evaluaciones,`,
-  `${exerciseClips.length} animaciones.`,
+  `${exerciseClips.length} animaciones,`,
+  `${wellnessProtocols.length} prácticas de Calma.`,
 ].join(' ')
 
 console.log(`\n${summary}`)

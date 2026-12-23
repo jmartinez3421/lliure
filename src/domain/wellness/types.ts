@@ -1,4 +1,17 @@
+import type {
+  BreathPhase as BasicPhase,
+  BreathPattern,
+} from '../breathing/types'
+
 export type WellnessKind = 'breathing' | 'meditation' | 'timer'
+
+/** Fases de la respiración; `inhale-top` es el segundo sorbo del suspiro. */
+export type WellnessPhase = BasicPhase | 'inhale-top'
+
+export type BreathStep = {
+  readonly phase: WellnessPhase
+  readonly seconds: number
+}
 
 /** Práctica de Calma, completa o parcial. Nunca guarda texto libre. */
 export type WellnessSessionLog = {
@@ -13,17 +26,33 @@ export type WellnessSessionLog = {
   completed: boolean
 }
 
-/**
- * Snapshot de una práctica de Calma en curso. La posición es el tiempo
- * transcurrido, así que sirve para cualquier línea temporal.
- */
-export type PersistedWellness = {
+/** Sonido y tacto elegidos para una práctica. */
+export type WellnessOptions = {
+  bells: boolean
+  ambient: boolean
+  haptics: boolean
+  voice: boolean
+}
+
+/** Todo lo necesario para reconstruir una práctica. */
+export type WellnessConfig = {
   sessionId: string
   kind: WellnessKind
   slug: string
+  /** Duración elegida. */
+  seconds: number
+  /** Ritmo elegido de un protocolo de respiración. */
+  pace?: string
+  /** Patrón propio, con su nombre si es un preset guardado. */
+  custom?: { pattern: BreathPattern; name?: string }
+  /** Campana cada tantos minutos (temporizador). */
+  intervalMinutes?: number
+  options?: WellnessOptions
+}
+
+/** Práctica en curso, restaurable tras un cierre. */
+export type PersistedWellness = {
+  config: WellnessConfig
   startedAt: string
-  status: 'running' | 'paused'
-  targetMs: number
   elapsedMs: number
-  savedAtMs: number
 }

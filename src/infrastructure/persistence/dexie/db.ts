@@ -17,7 +17,6 @@ import type { PersistedPlayer } from '@/domain/session/player'
 import type {
   BreathingSessionLog,
   CustomBreathingPreset,
-  PersistedBreathing,
 } from '@/domain/breathing/types'
 import type { GamificationEvent } from '@/domain/gamification'
 import type {
@@ -26,7 +25,7 @@ import type {
 } from '@/domain/wellness/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 14
+export const SCHEMA_VERSION = 15
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -47,6 +46,7 @@ export const MIGRATIONS = [
   '012_reduced_motion',
   '013_custom_exercises',
   '014_gamification_and_wellness',
+  '015_unified_wellness',
 ] as const
 
 export type SyncMeta = {
@@ -57,8 +57,6 @@ export type SyncMeta = {
 export type StoredSettings = AppSettings & { id: string }
 
 export type ActiveSessionRecord = PersistedPlayer & { id: string }
-
-export type ActiveBreathingRecord = PersistedBreathing & { id: string }
 
 export type ActiveWellnessRecord = PersistedWellness & { id: string }
 
@@ -77,7 +75,6 @@ export class LliureDatabase extends Dexie {
   reminders!: Table<Reminder, string>
   breathingPresets!: Table<CustomBreathingPreset, string>
   breathingSessions!: Table<BreathingSessionLog, string>
-  activeBreathing!: Table<ActiveBreathingRecord, string>
   programs!: Table<ProgramEnrollment, string>
   analyticsEvents!: Table<StoredAnalyticsEvent, string>
   gamificationState!: Table<GamificationEvent, string>
@@ -213,6 +210,12 @@ export class LliureDatabase extends Dexie {
       gamificationState: 'id',
       wellnessLogs: 'id, startedAt',
       activeWellness: 'id',
+    })
+
+    // 015_unified_wellness: `activeWellness` sustituye a la respiración activa,
+    // que solo guardaba una práctica a medias. El historial no se toca.
+    this.version(15).stores({
+      activeBreathing: null,
     })
   }
 }

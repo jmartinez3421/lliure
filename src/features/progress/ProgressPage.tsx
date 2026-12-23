@@ -8,7 +8,8 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import type { AssessmentResult } from '@/domain/assessment/types'
-import type { BreathingSessionLog } from '@/domain/breathing/types'
+import { calmLogs } from '@/domain/wellness/logs'
+import type { WellnessSessionLog } from '@/domain/wellness/types'
 import {
   DEFAULT_WEEKLY_GOAL,
   activityStreak,
@@ -27,7 +28,7 @@ import {
 } from '@/domain/progress/metrics'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import { suggestedAssessmentIds, sportCatalog } from '@/domain/sports'
-import { BreathingEvolution } from '@/features/breathing/BreathingEvolution'
+import { CalmEvolution } from '@/features/wellness/CalmEvolution'
 import { useProfile } from '@/hooks/useProfile'
 import { AssessmentSection } from './AssessmentSection'
 import { FollowUpSection } from './FollowUpSection'
@@ -48,9 +49,7 @@ export function ProgressPage() {
   const repositories = useRepositoriesOrNull()
   const { profile } = useProfile()
   const [sessions, setSessions] = useState<SessionLog[]>([])
-  const [breathingSessions, setBreathingSessions] = useState<
-    BreathingSessionLog[]
-  >([])
+  const [calmSessions, setCalmSessions] = useState<WellnessSessionLog[]>([])
   const [assessments, setAssessments] = useState<AssessmentResult[]>([])
   const [checkIns, setCheckIns] = useState<DailyCheckIn[]>([])
   const [nowMs, setNowMs] = useState(0)
@@ -66,6 +65,7 @@ export function ProgressPage() {
       repositories.assessments.list().catch(() => []),
       repositories.checkIns.list().catch(() => []),
       repositories.breathing.listSessions().catch(() => []),
+      repositories.wellness.listSessions().catch(() => []),
       repositories.settings.get().catch(() => undefined),
     ]).then(
       ([
@@ -73,12 +73,13 @@ export function ProgressPage() {
         loadedAssessments,
         loadedCheckIns,
         loadedBreathing,
+        loadedWellness,
         loadedSettings,
       ]) => {
         setSessions(loadedSessions)
         setAssessments(loadedAssessments)
         setCheckIns(loadedCheckIns)
-        setBreathingSessions(loadedBreathing)
+        setCalmSessions(calmLogs(loadedBreathing, loadedWellness))
         setSettings(loadedSettings)
         setNowMs(Date.now())
         setLoaded(true)
@@ -228,7 +229,7 @@ export function ProgressPage() {
 
       <TrendsSection sessions={sessions} checkIns={checkIns} nowMs={nowMs} />
 
-      <BreathingEvolution sessions={breathingSessions} nowMs={nowMs} />
+      <CalmEvolution sessions={calmSessions} nowMs={nowMs} />
 
       <ProgressionSection sessions={sessions} />
 

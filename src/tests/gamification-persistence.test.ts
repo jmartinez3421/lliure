@@ -46,14 +46,14 @@ const wellness: WellnessSessionLog = {
   completed: true,
 }
 const active: PersistedWellness = {
-  sessionId: 'w2',
-  kind: 'timer',
-  slug: 'free-timer',
+  config: {
+    sessionId: 'w2',
+    kind: 'timer',
+    slug: 'arctic-timer',
+    seconds: 600,
+  },
   startedAt: '2026-11-01T20:00:00.000Z',
-  status: 'paused',
-  targetMs: 600_000,
   elapsedMs: 90_000,
-  savedAtMs: 1_000,
 }
 
 describe('persistencia del juego y de Calma', () => {
@@ -96,6 +96,25 @@ describe('persistencia del juego y de Calma', () => {
     expect(await repositories.sessions.list()).toHaveLength(1)
     expect(await repositories.gamification.list()).toEqual([])
   })
+})
+
+it('la v15 retira la respiración a medias y conserva el historial', async () => {
+  const databaseName = name()
+  const legacy = new Dexie(databaseName)
+  legacy.version(14).stores({
+    breathingSessions: 'id, startedAt, mode',
+    activeBreathing: 'id',
+  })
+  await legacy.table('activeBreathing').put({ id: 'active-breathing' })
+  await legacy
+    .table('breathingSessions')
+    .put({ id: 'b1', startedAt: '2026-01-01', mode: 'box', minutes: 3 })
+  legacy.close()
+
+  const repositories = open(databaseName)
+  expect(await repositories.breathing.listSessions()).toHaveLength(1)
+  const db = databases.at(-1)!
+  expect(db.tables.map((table) => table.name)).not.toContain('activeBreathing')
 })
 
 describe('exportación v4', () => {

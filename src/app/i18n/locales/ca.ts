@@ -114,6 +114,7 @@ export const ca: Translations = {
     },
   },
   pages: {
+    calm: { title: 'Calma', subtitle: 'Respira, medita o queda’t en silenci.' },
     today: {
       title: 'Senda',
       subtitle: 'Check-in, recomanació i pla.',
@@ -127,10 +128,6 @@ export const ca: Translations = {
     progress: {
       title: 'Progrés',
       subtitle: 'Adherència, volum, avaluacions i tendències.',
-    },
-    breathing: {
-      title: 'Respiració guiada',
-      subtitle: 'Box, 4-7-8, relaxació i els teus propis patrons.',
     },
     explore: {
       title: 'Explora',
@@ -1193,60 +1190,70 @@ export const ca: Translations = {
       },
     },
   },
-  breathing: {
-    selectorLabel: 'Tipus de respiració',
-    patternLabel: 'Patró',
-    durationLabel: 'Durada',
+  calm: {
+    pending: 'Ho vas deixar a mitges',
+    continue: 'Continuar',
+    filter: 'Filtrar per durada',
+    any: 'Tot',
     minutes: '{{count}} min',
-    start: 'Comença a respirar',
-    disclaimer:
-      'La respiració guiada et pot ajudar a relaxar-te. No és un tractament mèdic ni substitueix l’atenció professional.',
-    presets: {
-      box: {
-        name: 'Box breathing',
-        description:
-          'Fases iguals de 4 segons: inhalar, mantenir, exhalar i mantenir.',
-        uses: 'Útil per baixar l’activació i millorar el focus en moments d’estrès.',
-      },
-      '478': {
-        name: '4-7-8',
-        description: 'Inhala 4 s, mantén 7 s i exhala 8 s.',
-        uses: 'Orientada a la relaxació i a facilitar la calma abans de dormir o en moments d’ansietat lleu.',
-      },
-      relax: {
-        name: 'Respiració de relaxació',
-        description:
-          'Respiració diafragmàtica lenta, amb una exhalació més llarga.',
-        uses: 'Enfocada a la relaxació general, a reduir tensió i a respirar de manera més eficient.',
-      },
-      custom: {
-        name: 'Respiració personalitzada',
-        description: 'Defineix el teu propi ritme i desa’l com a preset.',
-      },
+    orMore: '{{count}}+ min',
+    range: '{{from}}–{{to}} min',
+    none: 'Res amb aquesta durada.',
+    kinds: {
+      breathing: 'Respirar',
+      meditation: 'Meditar',
+      timer: 'Al teu aire',
     },
+    custom: {
+      name: 'El teu propi ritme',
+      summary: 'Defineix les fases i desa-les.',
+    },
+    disclaimer:
+      'Aquestes pràctiques poden ajudar-te a abaixar el ritme. No són un tractament ni substitueixen l’atenció professional.',
+    howLong: 'Quant de temps?',
+    exactMinutes: 'Minuts exactes',
+    interval: 'Campana intermèdia',
+    every: 'Cada {{count}} min',
+    noInterval: 'Cap',
+    pace: 'Ritme (segons)',
+    paces: { normal: 'Normal', soft: 'Suau', advanced: 'Avançat' },
+    options: {
+      title: 'So i vibració',
+      bells: 'Campanes',
+      ambient: 'Brisa àrtica',
+      haptics: 'Vibració',
+      voice: 'Veu',
+    },
+    start: 'Començar',
+    holdWarning:
+      'Aquí es reté l’aire: si estàs embarassada o tens un problema cardíac o respiratori, consulta-ho abans o tria una altra pràctica.',
+    safety:
+      'No ho facis al volant ni a l’aigua. Para si et mareges o et trobes pitjor.',
+    left: 'Temps restant',
+    stopTitle: 'Acabar ja?',
+    stopMessage: 'Es desarà el que has fet si passa de mig minut.',
+    done: 'Fet',
+    logged: '{{count}} min de Calma',
+    tooShort: 'Ha estat molt curt i no s’ha desat.',
+    back: 'Tornar a Calma',
+    floki: {
+      done: 'Mira que bé s’està sense córrer. Guarda una mica d’això per a després.',
+      partial: 'Curt també compta. Torna quan vulguis.',
+    },
+  },
+  breathing: {
     phases: {
       inhale: 'Inhala',
+      'inhale-top': 'Un glop més',
       'hold-in': 'Mantén',
       exhale: 'Exhala',
       'hold-out': 'Mantén buit',
     },
     session: {
-      noSession: 'No hi ha cap sessió de respiració.',
-      ready: 'Prepara’t',
-      back: 'Torna',
       cycle: 'Cicle {{current}} / {{total}}',
-      elapsed: '{{count}} s',
       stopHint: 'Atura’t si sents mareig, molèstia o falta d’aire.',
-      hideAnimation: 'Amagar animació',
-      showAnimation: 'Mostrar animació',
-      abortConfirm: 'Vols acabar la respiració?',
-      abortWarning:
-        'Es desarà la pràctica parcial (minuts i cicles) i tornaràs a la configuració.',
       abortYes: 'Sí, acabar',
       abortNo: 'Continuar',
-      completed: 'Respiració completada',
-      cyclesDone: '{{count}} cicles',
-      partial: 'Respiració acabada abans d’hora. El teu progrés s’ha desat.',
     },
     custom: {
       title: 'Respiració personalitzada',
@@ -1271,7 +1278,7 @@ export const ca: Translations = {
     },
     evolution: {
       title: 'Evolució',
-      help: 'Minuts respirats per dia.',
+      help: 'Minuts de Calma per dia.',
       rangeLabel: 'Rang temporal',
       range: {
         '7': '7 dies',
@@ -1281,9 +1288,9 @@ export const ca: Translations = {
       },
       previous: 'Període anterior',
       next: 'Període següent',
-      empty: 'Encara no hi ha sessions de respiració en aquest període.',
+      empty: 'Encara no hi ha pràctiques de Calma en aquest període.',
       total: '{{count}} min en total',
-      summary: 'Minuts respirats: {{count}} min',
+      summary: 'Minuts de Calma: {{count}} min',
     },
     validation: {
       inhaleRange: 'La inhalació ha d’estar entre 1 i 60 s.',
