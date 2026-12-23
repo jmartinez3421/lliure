@@ -35,7 +35,9 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).
 - `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.
 - `src/tests/onboarding-model.test.ts` — validación por paso, frecuencia por defecto, plan inicial determinista y semana ISO.
-- `src/tests/onboarding.test.tsx` — flujo completo del wizard con repositorios reales sobre `fake-indexeddb` (crea y guarda el perfil) y prefill en modo edición.
+- `src/tests/onboarding.test.tsx` — onboarding de 3 pasos con repositorios reales sobre `fake-indexeddb`.
+- `src/tests/profile-editor.test.tsx` — edición del perfil sin perder identidad ni ajustes.
+- `src/tests/quick-checkin.test.ts` y `today-quick-checkin.test.tsx` — chips, señales del motor y protección del dolor registrado.
 - `src/tests/recommendation.test.ts` — casos obligatorios del motor (bandera roja, dolor 6, dolor 4, kickboxing en 2 h + aductor, overhead, día doble, noche, DOMS de gemelo antes de montaña) y determinismo.
 - `src/tests/recommendation-invariants.test.ts` — invariantes (determinismo, sin duplicados, equipo disponible, sin regiones evitadas, duración acotada), traza explicable, tolerancia y **golden cases versionados**.
 - `src/tests/program.test.ts` — progreso recalculado desde sesiones realizadas, rotación del siguiente paso, descarga, elegibilidad y conteo de sesiones del programa.

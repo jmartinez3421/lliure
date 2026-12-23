@@ -128,11 +128,9 @@ export const ca: Translations = {
     },
     routines: {
       title: 'Rutines',
-      subtitle: 'Col·leccions, filtres i les teves rutines.',
     },
     exercises: {
       title: 'Exercicis',
-      subtitle: 'Biblioteca local amb cerca i filtres.',
     },
     progress: {
       title: 'Progrés',
@@ -156,7 +154,6 @@ export const ca: Translations = {
     },
     programs: {
       title: 'Programes',
-      subtitle: 'Plans de diverses setmanes per objectiu.',
     },
     data: {
       title: 'Dades i privacitat',
@@ -927,7 +924,6 @@ export const ca: Translations = {
     errors: 'Cal un nom i almenys un exercici.',
   },
   programs: {
-    title: 'Programes',
     available: 'Disponibles',
     empty: 'No hi ha programes per al teu perfil.',
     start: 'Comença',

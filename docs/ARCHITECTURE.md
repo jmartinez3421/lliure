@@ -58,14 +58,20 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
   si no hay IndexedDB, `status = 'unavailable'` y la app degrada sin romperse. Las features
   usan `useRepositories()` (estricto) o `useRepositoriesOrNull()`/`useProfile()` (tolerante).
 
-## Onboarding (Fase 4)
+## Navegación (ADR 0040)
 
-- Wizard de 9 pasos (`src/features/onboarding`): límites → deportes → semana → objetivos →
-  equipo → zonas sensibles → preferencias → evaluación → plan.
-- La lógica pura vive en `model.ts` (validación por paso, `buildProfile`, `buildInitialPlan`,
-  `planReasons`) y es la que se testea; la UI solo orquesta.
-- Es **editable**: si ya existe perfil, el wizard se rellena con `draftFromProfile`.
-- Al finalizar guarda `UserProfile`, `WeeklyPlan` y `AppSettings` y navega a Hoy.
+- Cuatro destinos: Senda (`/`), Calma (`/wellness`), Explorar (`/explore?tab=`) y Guarida
+  (`/den`). `activeNavId` (`src/app/layout/nav-items.ts`) decide el activo.
+- Las rutas de la 1.x redirigen (`legacyRedirects` en `src/app/router/routes.tsx`).
+
+## Onboarding y editor de perfil (ADR 0040)
+
+- Onboarding de 3 pasos (`src/features/onboarding`): objetivo y aviso → minutos → deportes
+  opcionales. Guarda `UserProfile`, `WeeklyPlan` y `AppSettings` y navega a Senda.
+- El perfil se edita en `/settings/profile` (`features/profile/ProfileEditorPage.tsx`):
+  deportes → semana → objetivos → equipo → zonas sensibles → preferencias → evaluación →
+  plan. `mergeProfileEdit` conserva `id` y fecha de alta; no toca `AppSettings`.
+- La lógica pura de ambos vive en `onboarding/model.ts` y es la que se testea.
 
 ## Internacionalización (i18n)
 
@@ -147,6 +153,9 @@ bajo demanda en Hoy).
 
 ## Check-in y restricciones (ADR 0024)
 
+- **Check-in de un toque** (`features/today/QuickCheckIn.tsx`, dominio en
+  `src/domain/session/quick-checkin.ts`, ADR 0040): tres chips que guardan y uno, la
+  molestia, que abre el formulario. Ningún chip borra dolor o detalle ya registrado.
 - **Check-in en dos niveles** (`features/today/CheckInForm.tsx`): rápido (dolor, fatiga,
   rigidez, minutos, actividad, zonas con dolor y señales de alarma) y ampliado opcional
   (energía, recuperación, rigidez/agujetas por zona). «Prefiero no responder» omite lo
@@ -283,7 +292,7 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
   recalcula desde las **sesiones realizadas** (no el calendario).
 - **Persistencia**: `ProgramEnrollment` en la tabla `programs` (esquema Dexie **v8**) tras el
   puerto `ProgramRepository`; incluido en export/import.
-- **UI**: `/programs` (enlazada desde Rutinas) con inscripción, semana/foco/siguiente paso,
+- **UI**: pestaña Programas de Explorar (`/explore?tab=programs`) con inscripción, semana/foco/siguiente paso,
   pausar/reanudar y salir sin perder rutinas ni historial.
 
 ## Biblioteca y rutinas

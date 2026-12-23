@@ -126,11 +126,9 @@ export const en = {
     },
     routines: {
       title: 'Routines',
-      subtitle: 'Collections, filters and your own routines.',
     },
     exercises: {
       title: 'Exercises',
-      subtitle: 'Local library with search and filters.',
     },
     progress: {
       title: 'Progress',
@@ -153,7 +151,6 @@ export const en = {
     },
     programs: {
       title: 'Programs',
-      subtitle: 'Multi-week plans by goal.',
     },
     data: {
       title: 'Data and privacy',
@@ -919,7 +916,6 @@ export const en = {
     errors: 'A name and at least one exercise are required.',
   },
   programs: {
-    title: 'Programs',
     available: 'Available',
     empty: 'No programs for your profile.',
     start: 'Start',

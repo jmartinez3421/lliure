@@ -105,8 +105,8 @@ radio queda concéntrico con el de la cápsula.
   accesos secundarios de Hoy.
 - **Etiquetas**: `Tag` (`neutral`, `accent`, `secondary`) para regiones, método y estado.
 - **Hoy**: una sola tarjeta con una sola acción primaria; el detalle (motivos,
-  ejercicios, alternativas, cambios) se abre en una hoja inferior. El check-in es un
-  botón («¿Cómo te encuentras hoy?») que abre su propia hoja.
+  ejercicios, alternativas, cambios) se abre en una hoja inferior. El check-in son
+  cuatro chips encima de la tarjeta; el formulario completo se abre en su propia hoja.
 
 ## Tipografía y forma
 

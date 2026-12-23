@@ -128,11 +128,9 @@ export const es: Translations = {
     },
     routines: {
       title: 'Rutinas',
-      subtitle: 'Colecciones, filtros y tus rutinas.',
     },
     exercises: {
       title: 'Ejercicios',
-      subtitle: 'Biblioteca local con búsqueda y filtros.',
     },
     progress: {
       title: 'Progreso',
@@ -155,7 +153,6 @@ export const es: Translations = {
     },
     programs: {
       title: 'Programas',
-      subtitle: 'Planes de varias semanas por objetivo.',
     },
     data: {
       title: 'Datos y privacidad',
@@ -926,7 +923,6 @@ export const es: Translations = {
     errors: 'Hacen falta un nombre y al menos un ejercicio.',
   },
   programs: {
-    title: 'Programas',
     available: 'Disponibles',
     empty: 'No hay programas para tu perfil.',
     start: 'Empezar',
