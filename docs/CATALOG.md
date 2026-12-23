@@ -2,7 +2,7 @@
 
 > Generado automáticamente desde `src/content` con `bun run content:docs`. No editar a mano.
 
-Contenido v1.5.0 (2026-11-11).
+Contenido v1.6.0 (2026-12-23).
 
 ## Ejercicios (118)
 
@@ -12,7 +12,7 @@ Contenido v1.5.0 (2026-11-11).
 | `soleus-stretch` | Estiramiento de sóleo | ankle-foot | static | 2 × 30 seconds por lado, descanso 15s |  |
 | `gastrocnemius-stretch` | Estiramiento de gemelo | ankle-foot | static | 2 × 30 seconds por lado, descanso 15s |  |
 | `ankle-dorsiflexion-isometric` | Isométrico de dorsiflexión | ankle-foot | isometric | 3 × 20 seconds por lado, descanso 30s |  |
-| `ankle-dorsiflexion-rock` | Balanceo de dorsiflexión | ankle-foot | dynamic | 2 × 12 reps por lado, descanso 15s |  |
+| `ankle-dorsiflexion-rock` | Balanceo de dorsiflexión | ankle-foot | dynamic | 2 × 12 reps por lado, descanso 15s | knee-to-wall |
 | `ankle-circle` | Círculos de tobillo | ankle-foot | car | 2 × 6 reps por lado, descanso 10s |  |
 | `hip-90-90-switch` | Cambios 90/90 | hip-adductors | dynamic | 2 × 8 reps por lado, descanso 20s |  |
 | `hip-90-90-lift-off` | Elevación 90/90 | hip-adductors | isometric | 3 × 5 reps por lado, descanso 30s |  |
@@ -45,13 +45,13 @@ Contenido v1.5.0 (2026-11-11).
 | `reverse-nordic` | Reverse Nordic | knee | eccentric | 2 × 6 reps, descanso 60s |  |
 | `terminal-knee-extension` | Extensión terminal de rodilla | knee | isometric | 3 × 20 seconds por lado, descanso 30s |  |
 | `step-down-slow` | Bajada de escalón lenta | knee | eccentric | 3 × 6 reps por lado, descanso 60s |  |
-| `breathing-360` | Respiración 360° | full-body | breathing | 1 × 5 breaths |  |
-| `box-breathing` | Respiración cuadrada | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
-| `crocodile-breathing` | Respiración del cocodrilo | full-body, thoracic-spine | breathing | 2 × 6 breaths, descanso 10s |  |
-| `ankle-knee-to-wall` | Rodilla a la pared en carga | ankle-foot | dynamic | 2 × 10 reps por lado, descanso 15s |  |
+| `breathing-360` | Respiración 360° | full-body | breathing | 1 × 15 breaths |  |
+| `box-breathing` | Respiración cuadrada | full-body, thoracic-spine | breathing | 1 × 96 seconds |  |
+| `crocodile-breathing` | Respiración del cocodrilo | full-body, thoracic-spine | breathing | 1 × 12 breaths, descanso 10s |  |
+| `ankle-knee-to-wall` | Rodilla a la pared en carga | ankle-foot | dynamic | 2 × 10 reps por lado, descanso 15s | knee-to-wall |
 | `bent-knee-soleus-mobilization` | Movilización de sóleo con rodilla flexionada | ankle-foot | dynamic | 2 × 10 reps por lado, descanso 15s |  |
 | `straight-knee-calf-mobilization` | Movilización de gemelo con rodilla extendida | ankle-foot | dynamic | 2 × 10 reps por lado, descanso 15s |  |
-| `tibialis-raises` | Elevaciones de tibial anterior | ankle-foot | loaded-rom, eccentric | 3 × 12 reps por lado, descanso 30s |  |
+| `tibialis-raises` | Elevaciones de tibial anterior | ankle-foot | loaded-rom, eccentric | 3 × 12 reps, descanso 30s |  |
 | `short-foot-hold` | Sostén de pie corto | ankle-foot | isometric | 3 × 20 seconds por lado, descanso 20s |  |
 | `toe-yoga` | Toe yoga | ankle-foot | car | 2 × 8 reps por lado, descanso 10s |  |
 | `single-leg-balance-reach` | Equilibrio a una pierna con alcance | ankle-foot, knee | dynamic | 2 × 6 reps por lado, descanso 20s |  |
@@ -111,7 +111,7 @@ Contenido v1.5.0 (2026-11-11).
 | `wall-angel` | Ángel en pared | shoulder-scapula, thoracic-spine | dynamic | 2 × 8 reps, descanso 20s |  |
 | `deep-neck-flexor-hold` | Sostén de flexores profundos del cuello | neck | isometric | 3 × 15 seconds, descanso 20s |  |
 | `seated-thoracic-rotation` | Rotación torácica sentado | thoracic-spine | dynamic | 2 × 8 reps por lado, descanso 15s |  |
-| `90-90-breathing` | Respiración 90/90 | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
+| `90-90-breathing` | Respiración 90/90 | full-body, thoracic-spine | breathing | 1 × 15 breaths |  |
 | `single-leg-hamstring-bridge` | Puente de isquios a una pierna | knee, hip-adductors | eccentric, loaded-rom | 3 × 6 reps por lado, descanso 30s |  |
 | `adductor-squeeze-isometric` | Squeeze de aductores | hip-adductors | isometric | 3 × 25 seconds, descanso 30s |  |
 | `lateral-band-walk` | Paseo lateral con banda | hip-adductors, knee | loaded-rom | 3 × 10 reps, descanso 30s |  |
@@ -122,60 +122,65 @@ Contenido v1.5.0 (2026-11-11).
 | `grip-carry` | Paseo de agarre | wrist-elbow, full-body | loaded-rom | 3 × 25 seconds por lado, descanso 45s |  |
 | `finger-extension-band` | Extensión de dedos con banda | wrist-elbow | loaded-rom | 2 × 12 reps por lado, descanso 20s |  |
 | `farmer-carry` | Paseo del granjero | full-body, wrist-elbow | loaded-rom | 3 × 35 seconds, descanso 45s |  |
-| `side-lying-breathing` | Respiración tumbado de lado | full-body, thoracic-spine | breathing | 1 × 6 breaths |  |
+| `side-lying-breathing` | Respiración tumbado de lado | full-body, thoracic-spine | breathing | 1 × 15 breaths |  |
 | `lateral-shuffle-brake` | Desplazamiento lateral con frenado | knee, ankle-foot | dynamic | 3 × 5 reps, descanso 45s |  |
 | `levator-scapulae-stretch` | Estiramiento del elevador de la escápula | neck | static | 2 × 30 seconds por lado, descanso 15s |  |
 | `heel-walk` | Caminata de talones | ankle-foot | loaded-rom | 3 × 20 reps, descanso 30s |  |
 
-## Rutinas (45)
+## Rutinas (50)
 
 | id | nombre (es) | tipo | min | items |
 | --- | --- | --- | --- | --- |
 | `morning-7` | Mañana 7 min | morning | 7 | 8 |
 | `night-10` | Noche 10 min | night | 10 | 8 |
-| `pre-crossfit-8` | Pre-CrossFit 8 min | pre-crossfit | 8 | 7 |
-| `pre-combat-10` | Pre-kickboxing/MMA 10 min | pre-combat | 10 | 9 |
+| `pre-crossfit-8` | Pre-CrossFit 8 min | pre-crossfit | 8 | 8 |
+| `pre-combat-10` | Pre-kickboxing/MMA 10 min | pre-combat | 10 | 10 |
 | `ankle-12` | Tobillo 12 min | focus | 12 | 6 |
 | `hip-kicks-15` | Cadera para patadas 15 min | focus | 15 | 7 |
-| `overhead-front-rack-12` | Overhead/front rack 12 min | focus | 12 | 7 |
-| `recovery-soft-15` | Recuperación suave 15 min | recovery | 15 | 6 |
-| `wrist-forearm-6` | Muñeca y antebrazo 6 min | focus | 6 | 5 |
-| `neck-desk-7` | Cuello y espalda alta 7 min | focus | 7 | 5 |
-| `shoulder-posterior-12` | Hombro posterior y escápula 12 min | focus | 12 | 5 |
-| `posterior-chain-13` | Cadena posterior 13 min | focus | 13 | 6 |
+| `overhead-front-rack-12` | Overhead/front rack 12 min | focus | 12 | 8 |
+| `recovery-soft-15` | Recuperación suave 15 min | recovery | 15 | 10 |
+| `wrist-forearm-6` | Muñeca y antebrazo 6 min | focus | 6 | 6 |
+| `neck-desk-7` | Cuello y espalda alta 7 min | focus | 7 | 7 |
+| `shoulder-posterior-12` | Hombro posterior y escápula 12 min | focus | 12 | 7 |
+| `posterior-chain-13` | Cadena posterior 13 min | focus | 13 | 8 |
 | `breathing-reset-6` | Reinicio con respiración 6 min | recovery | 6 | 5 |
-| `morning-brief` | Movilidad matinal breve | morning | 6 | 5 |
-| `full-body-reset` | Reset de cuerpo completo | recovery | 15 | 6 |
-| `before-sleep` | Antes de dormir | night | 8 | 5 |
-| `ramp-universal` | RAMP universal | pre-workout | 10 | 8 |
-| `travel-no-equipment` | Viaje sin material | mobility | 10 | 6 |
-| `pre-running` | Pre-running | pre-workout | 10 | 5 |
-| `post-run` | Recuperación tras carrera | post-workout | 12 | 5 |
-| `pre-cycling` | Preparación para ciclismo | pre-workout | 10 | 5 |
-| `post-cycling` | Reset post-ciclismo | post-workout | 10 | 4 |
-| `swim-dryland` | Dry-land de natación | focus | 12 | 6 |
-| `overhead-shoulder` | Hombro por encima de la cabeza | focus | 12 | 6 |
-| `pre-football` | Pre-fútbol / fútbol sala | pre-workout | 12 | 6 |
-| `pre-basketball` | Pre-baloncesto | pre-workout | 12 | 5 |
-| `pre-volleyball` | Pre-voleibol | pre-workout | 12 | 5 |
-| `pre-racket` | Pre-tenis / pádel | pre-workout | 12 | 5 |
-| `pre-golf` | Pre-golf | pre-workout | 10 | 5 |
-| `strength-lower` | Fuerza: tren inferior | focus | 12 | 5 |
-| `strength-upper` | Fuerza: tren superior | focus | 12 | 5 |
-| `pre-weightlifting` | Pre-halterofilia | pre-workout | 12 | 5 |
-| `pre-crossfit` | Pre-CrossFit / funcional | pre-crossfit | 10 | 5 |
-| `pre-striking` | Pre-striking | pre-combat | 10 | 5 |
-| `pre-grappling` | Pre-grappling | pre-combat | 12 | 5 |
-| `pre-climbing` | Pre-escalada | pre-workout | 10 | 5 |
-| `pre-hiking` | Pre-senderismo | pre-workout | 10 | 5 |
-| `post-hiking` | Recuperación de montaña | post-workout | 12 | 5 |
-| `pre-gymnastics` | Pre-gimnasia / calistenia | pre-workout | 12 | 6 |
-| `pre-ski` | Pre-esquí / snowboard | pre-workout | 12 | 5 |
-| `posterior-chain-resilience-20` | Cadena posterior resiliente | focus | 20 | 5 |
-| `overhead-neck-reset-10` | Hombro overhead y cuello | focus | 10 | 6 |
-| `hip-knee-control-25` | Cadera y rodilla con control | focus | 26 | 6 |
-| `daily-essentials-15` | Esenciales diarios | focus | 15 | 6 |
-| `wrist-grip-20` | Muñeca y agarre | focus | 21 | 5 |
+| `morning-brief` | Movilidad matinal breve | morning | 6 | 8 |
+| `full-body-reset` | Reset de cuerpo completo | recovery | 15 | 12 |
+| `before-sleep` | Antes de dormir | night | 8 | 7 |
+| `ramp-universal` | RAMP universal | pre-workout | 10 | 9 |
+| `travel-no-equipment` | Viaje sin material | mobility | 10 | 9 |
+| `pre-running` | Pre-running | pre-workout | 9 | 8 |
+| `post-run` | Recuperación tras carrera | post-workout | 11 | 8 |
+| `pre-cycling` | Preparación para ciclismo | pre-workout | 9 | 9 |
+| `post-cycling` | Reset post-ciclismo | post-workout | 10 | 8 |
+| `swim-dryland` | Dry-land de natación | focus | 12 | 9 |
+| `overhead-shoulder` | Hombro por encima de la cabeza | focus | 12 | 8 |
+| `pre-football` | Pre-fútbol / fútbol sala | pre-workout | 11 | 9 |
+| `pre-basketball` | Pre-baloncesto | pre-workout | 10 | 9 |
+| `pre-volleyball` | Pre-voleibol | pre-workout | 11 | 9 |
+| `pre-racket` | Pre-tenis / pádel | pre-workout | 11 | 10 |
+| `pre-golf` | Pre-golf | pre-workout | 9 | 9 |
+| `strength-lower` | Fuerza: tren inferior | focus | 13 | 8 |
+| `strength-upper` | Fuerza: tren superior | focus | 12 | 8 |
+| `pre-weightlifting` | Pre-halterofilia | pre-workout | 12 | 9 |
+| `pre-crossfit` | Pre-CrossFit / funcional | pre-crossfit | 9 | 10 |
+| `pre-striking` | Pre-striking | pre-combat | 9 | 8 |
+| `pre-grappling` | Pre-grappling | pre-combat | 11 | 10 |
+| `pre-climbing` | Pre-escalada | pre-workout | 9 | 10 |
+| `pre-hiking` | Pre-senderismo | pre-workout | 9 | 9 |
+| `post-hiking` | Recuperación de montaña | post-workout | 11 | 8 |
+| `pre-gymnastics` | Pre-gimnasia / calistenia | pre-workout | 11 | 11 |
+| `pre-ski` | Pre-esquí / snowboard | pre-workout | 10 | 9 |
+| `posterior-chain-resilience-20` | Cadena posterior resiliente | focus | 18 | 7 |
+| `overhead-neck-reset-10` | Hombro overhead y cuello | focus | 9 | 6 |
+| `hip-knee-control-25` | Cadera y rodilla con control | focus | 25 | 8 |
+| `daily-essentials-15` | Esenciales diarios | focus | 14 | 9 |
+| `wrist-grip-20` | Muñeca y agarre | focus | 20 | 8 |
+| `foot-ankle-strength-12` | Pie y tobillo con fuerza | focus | 12 | 8 |
+| `knee-strength-15` | Rodilla: fuerza y control | focus | 13 | 8 |
+| `core-trunk-12` | Tronco estable | focus | 11 | 8 |
+| `thoracic-mobility-10` | Espalda alta con movimiento | focus | 9 | 7 |
+| `landing-control-12` | Aterrizajes y frenadas | focus | 12 | 9 |
 
 ## Evaluaciones (11)
 
@@ -197,14 +202,14 @@ Contenido v1.5.0 (2026-11-11).
 
 | id | nombre (es) | semanas | sesiones/semana | bloques |
 | --- | --- | --- | --- | --- |
-| `program-ankle-squat` | Tobillo y sentadilla | 6 | 3 | 2 |
-| `program-overhead-scapula` | Overhead y escápula | 6 | 3 | 2 |
-| `program-hip-rotation` | Cadera y rotación | 6 | 3 | 2 |
+| `program-ankle-squat` | Tobillo y sentadilla | 6 | 3 | 3 |
+| `program-overhead-scapula` | Overhead y escápula | 6 | 3 | 3 |
+| `program-hip-rotation` | Cadera y rotación | 6 | 3 | 3 |
 | `program-morning-sleep` | Mañana y antes de dormir | 4 | 4 | 1 |
 | `program-travel` | Viaje sin material | 4 | 3 | 1 |
-| `program-posterior-chain` | Cadena posterior y control | 6 | 3 | 2 |
-| `program-overhead-neck` | Overhead y cuello | 6 | 3 | 2 |
-| `program-racket-rotation` | Raqueta: hombro y rotación | 6 | 3 | 2 |
+| `program-posterior-chain` | Cadena posterior y control | 6 | 3 | 3 |
+| `program-overhead-neck` | Overhead y cuello | 6 | 3 | 3 |
+| `program-racket-rotation` | Raqueta: hombro y rotación | 6 | 3 | 3 |
 
 ## Cobertura de metadatos (ejercicios)
 
@@ -219,4 +224,4 @@ Contenido v1.5.0 (2026-11-11).
 - alternativas: 118/118
 - media: 0/118
 - evidencia: 118/118
-- duplicados documentados: 6/118
+- duplicados documentados: 8/118

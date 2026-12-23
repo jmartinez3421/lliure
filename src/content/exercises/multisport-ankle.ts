@@ -56,6 +56,7 @@ export const multisportAnkleExercises = [
       'weightlifting',
     ],
     timing: ['morning', 'pre-workout', 'pre-crossfit'],
+    duplicateOf: 'knee-to-wall',
     equipment: ['wall'],
     alternatives: ['knee-to-wall', 'ankle-dorsiflexion-rock'],
     regressions: ['ankle-dorsiflexion-rock', 'gastrocnemius-stretch'],
@@ -261,7 +262,7 @@ export const multisportAnkleExercises = [
     actions: ['gait'],
     phases: ['main', 'potentiate'],
     complexity: 1,
-    prescription: reps(3, 12, true, 30, [4, 6]),
+    prescription: reps(3, 12, false, 30, [4, 6]),
     evidenceLevel: 'limited',
   }),
 

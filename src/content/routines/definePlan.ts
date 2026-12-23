@@ -36,6 +36,8 @@ export type PlanItemSeed =
 
 export type PlanSeed = {
   id: string
+  /** Sube al cambiar los items de una rutina publicada (por defecto, 1). */
+  version?: number
   name: Trio
   summary: Trio
   kind: RoutineKind
@@ -54,12 +56,9 @@ function listNote(value: Trio): LocalizedList {
   return { es: [value.es], ca: [value.ca], en: [value.en] }
 }
 
-/**
- * Constructor de plantillas de plan. Mantiene el contenido legible y garantiza
- * los campos que el validador exige (es/ca/en, notas de seguridad, dosis).
- */
-export function definePlan(seed: PlanSeed): RoutineTemplate {
-  const items: RoutineItem[] = seed.items.map((item) => {
+/** Traduce la forma compacta de los items a la del dominio. */
+export function routineItems(seeds: PlanItemSeed[]): RoutineItem[] {
+  return seeds.map((item) => {
     if ('ref' in item) {
       return {
         kind: 'exercise',
@@ -77,11 +76,17 @@ export function definePlan(seed: PlanSeed): RoutineTemplate {
       phase: item.phase,
     }
   })
+}
 
+/**
+ * Constructor de plantillas de plan. Mantiene el contenido legible y garantiza
+ * los campos que el validador exige (es/ca/en, notas de seguridad, dosis).
+ */
+export function definePlan(seed: PlanSeed): RoutineTemplate {
   return {
     id: seed.id,
     slug: seed.id,
-    version: 1,
+    version: seed.version ?? 1,
     name: toText(seed.name),
     summary: toText(seed.summary),
     kind: seed.kind,
@@ -89,7 +94,7 @@ export function definePlan(seed: PlanSeed): RoutineTemplate {
     timing: seed.timing,
     estimatedMinutes: seed.estimatedMinutes,
     equipment: seed.equipment ?? ['none'],
-    items,
+    items: routineItems(seed.items),
     evidence: [{ level: seed.evidenceLevel ?? 'expert-practice' }],
     safetyNotes: listNote(seed.safetyNotes),
     goal: seed.goal,

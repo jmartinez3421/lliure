@@ -31,7 +31,10 @@ export function isProgramEligible(
 }
 
 function programRoutineIds(program: TrainingProgram): Set<string> {
-  return new Set(program.blocks.flatMap((block) => block.routineIds))
+  return new Set([
+    ...program.blocks.flatMap((block) => block.routineIds),
+    ...(program.legacyRoutineIds ?? []),
+  ])
 }
 
 /** Sesiones completadas atribuibles al programa desde la inscripción. */

@@ -549,7 +549,7 @@ export const multisportShoulderExercises = [
     goals: ['scapular-control', 'end-range-strength'],
     sports: ['crossfit', 'weightlifting', 'general', 'bodybuilding', 'judo'],
     timing: ['dedicated'],
-    equipment: ['kettlebell', 'dumbbell'],
+    equipment: ['kettlebell'],
     alternatives: ['overhead-carry', 'wall-slide-liftoff'],
     regressions: [
       'farmer-carry',
@@ -628,7 +628,7 @@ export const multisportShoulderExercises = [
       'bodybuilding',
     ],
     timing: ['dedicated'],
-    equipment: ['dumbbell', 'kettlebell'],
+    equipment: ['dumbbell'],
     alternatives: ['bottoms-up-carry', 'wall-slide-liftoff'],
     regressions: [
       'bird-dog-reach',

@@ -67,7 +67,7 @@ export const breathingExercises: Exercise[] = [
     defaultPrescription: {
       mode: 'breaths',
       sets: 1,
-      value: 5,
+      value: 15,
       unit: 'breaths',
       perSide: false,
       restSeconds: 0,
@@ -151,10 +151,10 @@ export const breathingExercises: Exercise[] = [
     },
     contraindicationTags: [],
     defaultPrescription: {
-      mode: 'breaths',
+      mode: 'duration',
       sets: 1,
-      value: 6,
-      unit: 'breaths',
+      value: 96,
+      unit: 'seconds',
       perSide: false,
       restSeconds: 0,
       targetRpe: [1, 2],
@@ -227,8 +227,8 @@ export const breathingExercises: Exercise[] = [
     contraindicationTags: [],
     defaultPrescription: {
       mode: 'breaths',
-      sets: 2,
-      value: 6,
+      sets: 1,
+      value: 12,
       unit: 'breaths',
       perSide: false,
       restSeconds: 10,

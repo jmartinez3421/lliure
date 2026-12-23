@@ -190,7 +190,7 @@ export const p2Exercises = [
     complexity: 1,
     impact: 'none',
     unilateral: false,
-    prescription: breaths(1, 6),
+    prescription: breaths(1, 15),
     alternatives: ['breathing-360', '90-90-breathing'],
     progressions: ['dead-bug-breathing'],
     evidenceLevel: 'limited',

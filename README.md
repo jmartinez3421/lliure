@@ -13,7 +13,7 @@ El contexto de producto y las reglas de dosis, seguridad, lenguaje y evidencia e
 [`context/guia-movilidad.md`](context/guia-movilidad.md). Es la fuente de verdad del
 contenido y de las decisiones funcionales.
 
-Contenido validado en build (**v1.5.0**): **118 ejercicios**, **45 rutinas**, **11 evaluaciones**
+Contenido validado en build (**v1.6.0**): **118 ejercicios**, **50 rutinas**, **11 evaluaciones**
 y **5 programas de varias semanas**, en español, catalán e inglés; y un catálogo dirigido
 por datos de **~36 deportes**. Además, **118 animaciones** y **13 prácticas de Calma**.
 Persistencia Dexie **v15** con export/import y gestión en `/data`.

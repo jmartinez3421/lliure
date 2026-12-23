@@ -11,6 +11,7 @@ const SAFE = {
 export const advancedPlans = [
   definePlan({
     id: 'hip-knee-control-25',
+    version: 2,
     name: {
       es: 'Cadera y rodilla con control',
       ca: 'Maluc i genoll amb control',
@@ -26,14 +27,12 @@ export const advancedPlans = [
     level: 'intermediate',
     regions: ['hip-adductors', 'knee'],
     timing: ['pre-workout', 'dedicated'],
-    estimatedMinutes: 26,
-    equipment: ['band'],
+    estimatedMinutes: 25,
+    equipment: ['wall', 'band'],
     items: [
+      { ref: 'hip-cars', prescription: reps(1, 5, true, 5), phase: 'mobilise' },
       { ref: 'lateral-band-walk', prescription: reps(3, 10, false, 30) },
-      {
-        ref: 'side-lying-hip-abduction',
-        prescription: reps(3, 12, true, 30),
-      },
+      { ref: 'side-lying-hip-abduction', prescription: reps(3, 12, true, 30) },
       {
         ref: 'adductor-squeeze-isometric',
         prescription: hold(3, 25, false, 30),
@@ -44,6 +43,7 @@ export const advancedPlans = [
       },
       { ref: 'spanish-squat-isometric', prescription: hold(3, 35, false, 45) },
       { ref: 'split-squat-isometric', prescription: hold(3, 20, true, 30) },
+      { ref: 'piriformis-stretch', prescription: hold(1, 40, true, 0) },
     ],
     safetyNotes: SAFE,
     evidenceLevel: 'limited',
@@ -51,33 +51,34 @@ export const advancedPlans = [
 
   definePlan({
     id: 'daily-essentials-15',
+    version: 2,
     name: {
       es: 'Esenciales diarios',
       ca: 'Essencials diaris',
       en: 'Daily essentials',
     },
     summary: {
-      es: 'Agarre, respiración, cuello, frenado y pie en una sesión.',
-      ca: 'Agarre, respiració, coll, frenada i peu en una sessió.',
-      en: 'Grip, breathing, neck, braking and foot in one session.',
+      es: 'Cadera, agarre, cuello, equilibrio y pie en una sesión.',
+      ca: 'Maluc, agarre, coll, equilibri i peu en una sessió.',
+      en: 'Hips, grip, neck, balance and feet in one session.',
     },
     kind: 'focus',
     goal: 'general-mobility',
     level: 'beginner',
     regions: ['wrist-elbow', 'neck', 'ankle-foot', 'full-body'],
     timing: ['dedicated', 'morning'],
-    estimatedMinutes: 15,
-    equipment: ['band', 'dumbbell'],
+    estimatedMinutes: 14,
+    equipment: ['dumbbell', 'band'],
     items: [
-      { ref: 'finger-extension-band', prescription: reps(2, 12, true, 20) },
-      { ref: 'farmer-carry', prescription: hold(3, 35, false, 45) },
-      { ref: 'side-lying-breathing', prescription: breaths(1, 6) },
-      {
-        ref: 'lateral-shuffle-brake',
-        prescription: reps(3, 5, false, 45),
-      },
-      { ref: 'levator-scapulae-stretch', prescription: hold(2, 30, true, 15) },
-      { ref: 'heel-walk', prescription: reps(3, 20, false, 30) },
+      { ref: 'cat-camel', prescription: reps(1, 10, false, 5) },
+      { ref: 'hip-90-90-switch', prescription: reps(1, 10, false, 5) },
+      { ref: 'chin-tuck', prescription: breaths(2, 5, 5) },
+      { ref: 'single-leg-balance-reach', prescription: reps(1, 5, true, 5) },
+      { ref: 'heel-walk', prescription: reps(2, 20, false, 15) },
+      { ref: 'farmer-carry', prescription: hold(3, 35, false, 30) },
+      { ref: 'finger-extension-band', prescription: reps(2, 12, true, 10) },
+      { ref: 'levator-scapulae-stretch', prescription: hold(1, 30, true, 5) },
+      { ref: 'side-lying-breathing', prescription: breaths(1, 12) },
     ],
     safetyNotes: SAFE,
     evidenceLevel: 'limited',
@@ -85,6 +86,7 @@ export const advancedPlans = [
 
   definePlan({
     id: 'wrist-grip-20',
+    version: 2,
     name: {
       es: 'Muñeca y agarre',
       ca: 'Canell i agarre',
@@ -100,17 +102,20 @@ export const advancedPlans = [
     level: 'beginner',
     regions: ['wrist-elbow'],
     timing: ['dedicated', 'pre-workout'],
-    estimatedMinutes: 21,
-    equipment: ['dumbbell'],
+    estimatedMinutes: 20,
+    equipment: ['dumbbell', 'band'],
     items: [
-      { ref: 'wrist-car', prescription: reps(2, 6, true, 15) },
       {
         ref: 'forearm-pronation-supination',
-        prescription: reps(2, 8, true, 15),
+        prescription: reps(2, 8, true, 10),
       },
+      { ref: 'wrist-flexion-rock', prescription: reps(1, 10, false, 5) },
+      { ref: 'wrist-extension-rock', prescription: reps(1, 10, false, 5) },
       { ref: 'eccentric-wrist-extension', prescription: reps(3, 10, true, 30) },
       { ref: 'grip-carry', prescription: hold(3, 25, true, 45) },
-      { ref: 'wrist-flexor-stretch', prescription: hold(2, 30, true, 15) },
+      { ref: 'finger-extension-band', prescription: reps(2, 12, true, 15) },
+      { ref: 'wrist-flexor-stretch', prescription: hold(2, 30, true, 10) },
+      { ref: 'wrist-extensor-stretch', prescription: hold(2, 30, true, 10) },
     ],
     safetyNotes: SAFE,
     evidenceLevel: 'limited',

@@ -280,7 +280,7 @@ export const shoulderExercises: Exercise[] = [
     goals: ['scapular-control'],
     sports: ['crossfit', 'kickboxing', 'mma'],
     timing: ['pre-crossfit', 'dedicated'],
-    equipment: ['none'],
+    equipment: ['pull-up-bar'],
     alternatives: ['scapular-push-up', 'prone-y-t-w'],
     capacities: ['scapular-control', 'posterior-shoulder-endurance'],
     actions: ['pull'],

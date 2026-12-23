@@ -1,13 +1,17 @@
 import type { RoutineTemplate } from '../../domain/routine/types'
+import { breaths, hold, reps } from '../exercises/defineExercise'
 import { advancedPlans } from './advanced-plans'
+import { routineItems } from './definePlan'
 import { evidencePlans } from './evidence-plans'
+import { focusPlans } from './focus-plans'
+import { LABELS } from './labels'
 import { multisportPlans } from './multisport-plans'
 
 const baseRoutines: RoutineTemplate[] = [
   {
     id: 'morning-7',
     slug: 'morning-7',
-    version: 1,
+    version: 2,
     name: {
       es: 'Mañana 7 min',
       ca: 'Matí 7 min',
@@ -24,127 +28,17 @@ const baseRoutines: RoutineTemplate[] = [
     regions: ['full-body', 'thoracic-spine', 'hip-adductors', 'ankle-foot'],
     timing: ['morning'],
     estimatedMinutes: 7,
-    equipment: ['none', 'wall'],
-    items: [
-      {
-        kind: 'label',
-        phase: 'raise',
-        label: {
-          es: 'Respiración 360°',
-          ca: 'Respiració 360°',
-          en: '360° breathing',
-        },
-        note: {
-          es: 'Respiración 360°',
-          ca: 'Respiració diafragmàtica lenta, expandint les costelles.',
-          en: 'Slow diaphragmatic breathing, expanding the ribs.',
-        },
-        prescription: {
-          mode: 'breaths',
-          sets: 1,
-          value: 5,
-          unit: 'breaths',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Cat–camel segmentado',
-          ca: 'Cat–camel segmentat',
-          en: 'Segmented cat–camel',
-        },
-        note: {
-          es: 'Cat–camel segmentado',
-          ca: 'Mobilitza la columna segment a segment, alternant flexió i extensió.',
-          en: 'Mobilise the spine segment by segment, alternating flexion and extension.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'thoracic-rotation-quadruped',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 5,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'hip-90-90-switch',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'knee-to-wall',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Deep squat pry asistido',
-          ca: 'Deep squat pry assistit',
-          en: 'Assisted deep squat pry',
-        },
-        note: {
-          es: 'Deep squat pry asistido',
-          ca: 'En esquat profund, obre els genolls amb els colzes i busca rang còmode.',
-          en: 'In a deep squat, open the knees with your elbows and find comfortable range.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 40,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'shoulder-car',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 2,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'wrist-car',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 2,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-    ],
+    equipment: ['wall'],
+    items: routineItems([
+      { ref: 'breathing-360', prescription: breaths(1, 8), phase: 'raise' },
+      { ref: 'cat-camel', prescription: reps(1, 10, false, 5) },
+      { ref: 'thoracic-rotation-quadruped', prescription: reps(1, 8, true, 5) },
+      { ref: 'hip-90-90-switch', prescription: reps(1, 12, false, 5) },
+      { ref: 'knee-to-wall', prescription: reps(1, 10, true, 5) },
+      { ref: 'deep-squat-pry', prescription: hold(1, 45, false, 5) },
+      { ref: 'shoulder-car', prescription: reps(1, 5, true, 5) },
+      { ref: 'wrist-car', prescription: reps(1, 6, true, 5) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['No persigas máximos nada más levantarte; busca movimiento cómodo.'],
@@ -157,7 +51,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'night-10',
     slug: 'night-10',
-    version: 1,
+    version: 2,
     name: {
       es: 'Noche 10 min',
       ca: 'Nit 10 min',
@@ -174,137 +68,17 @@ const baseRoutines: RoutineTemplate[] = [
     regions: ['full-body', 'hip-adductors', 'thoracic-spine', 'ankle-foot'],
     timing: ['night'],
     estimatedMinutes: 10,
-    equipment: ['none', 'wall'],
-    items: [
-      {
-        kind: 'label',
-        phase: 'cooldown',
-        label: {
-          es: 'Respiración lenta',
-          ca: 'Respiració lenta',
-          en: 'Slow breathing',
-        },
-        note: {
-          es: 'Respiración lenta',
-          ca: "Respiració lenta i allargada per baixar l'activació.",
-          en: 'Slow, lengthened breathing to lower arousal.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 120,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'open-book',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'cooldown',
-        label: {
-          es: "Child's pose lateral",
-          ca: "Child's pose lateral",
-          en: "Side child's pose",
-        },
-        note: {
-          es: 'Postura del niño desplazada a un costado para estirar el costado y el dorsal.',
-          ca: 'Postura del nen desplaçada a un costat per estirar el costat i el dorsal.',
-          en: "Child's pose shifted to one side to stretch the flank and lats.",
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'couch-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 40,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'adductor-rock-back',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'recovery',
-        label: {
-          es: 'Sostén 90/90',
-          ca: 'Sosteniment 90/90',
-          en: '90/90 hold',
-        },
-        note: {
-          es: 'Sostén 90/90',
-          ca: 'Mantén la posició 90/90 de manera relaxada, sense forçar.',
-          en: 'Hold the 90/90 position relaxed, without forcing.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 40,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'soleus-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'recovery',
-        label: {
-          es: 'Supine twist cómodo',
-          ca: 'Supine twist còmode',
-          en: 'Comfortable supine twist',
-        },
-        note: {
-          es: 'Supine twist cómodo',
-          ca: 'Estirat, deixa caure els genolls a un costat amb un gir suau.',
-          en: 'Lying down, let the knees fall to one side in a gentle twist.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-    ],
+    equipment: ['wall'],
+    items: routineItems([
+      { ref: 'breathing-360', prescription: breaths(1, 15), phase: 'cooldown' },
+      { ref: 'open-book', prescription: reps(1, 8, true, 5) },
+      { ...LABELS.sideChildsPose, prescription: hold(1, 30, true, 5) },
+      { ref: 'couch-stretch', prescription: hold(1, 40, true, 5) },
+      { ref: 'adductor-rock-back', prescription: reps(1, 8, true, 5) },
+      { ...LABELS.ninetyNinetyHold, prescription: hold(1, 40, true, 5) },
+      { ref: 'soleus-stretch', prescription: hold(1, 30, true, 5) },
+      { ...LABELS.supineTwist, prescription: hold(1, 30, true, 5) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Evita explosivos, dolor y alta activación antes de dormir.'],
@@ -315,7 +89,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'pre-crossfit-8',
     slug: 'pre-crossfit-8',
-    version: 1,
+    version: 2,
     name: {
       es: 'Pre-CrossFit 8 min',
       ca: 'Pre-CrossFit 8 min',
@@ -337,109 +111,17 @@ const baseRoutines: RoutineTemplate[] = [
     ],
     timing: ['pre-crossfit'],
     estimatedMinutes: 8,
-    equipment: ['none', 'wall'],
-    items: [
-      {
-        kind: 'label',
-        phase: 'raise',
-        label: {
-          es: 'Raise (remo, bici, cuerda o desplazamientos)',
-          ca: 'Raise (remo, bici, corda o desplaçaments)',
-          en: 'Raise (row, bike, rope or locomotion)',
-        },
-        note: {
-          es: 'Raise (remo, bici, cuerda o desplazamientos)',
-          ca: 'Eleva la temperatura i el pols 2–4 min amb activitat general.',
-          en: 'Raise temperature and pulse for 2–4 min with general activity.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 90,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'knee-to-wall',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'cossack-squat',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 5,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'thoracic-rotation-quadruped',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'wall-slide-liftoff',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'potentiate',
-        label: {
-          es: 'Goblet squat pausada ligera',
-          ca: 'Goblet squat pausat lleuger',
-          en: 'Light paused goblet squat',
-        },
-        note: {
-          es: 'Goblet squat pausada ligera',
-          ca: 'Esquat lleuger amb pausa per escalfar el patró.',
-          en: 'Light squat with a pause to warm up the pattern.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 5,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'potentiate',
-        label: {
-          es: 'Dos series específicas de aproximación',
-          ca: "Dues sèries específiques d'aproximació",
-          en: 'Two specific ramp-up sets',
-        },
-        note: {
-          es: 'Dos series específicas de aproximación',
-          ca: "Sèries d'aproximació del gest principal, pujant càrrega.",
-          en: 'Ramp-up sets of the main movement, increasing load.',
-        },
-      },
-    ],
+    equipment: ['wall'],
+    items: routineItems([
+      { ...LABELS.raise, prescription: hold(1, 90, false, 5) },
+      { ref: 'knee-to-wall', prescription: reps(1, 8, true, 5) },
+      { ref: 'thoracic-rotation-quadruped', prescription: reps(1, 6, true, 5) },
+      { ref: 'deep-squat-pry', prescription: hold(1, 30, false, 5) },
+      { ref: 'wall-slide-liftoff', prescription: reps(1, 8, false, 5) },
+      { ref: 'cossack-squat', prescription: reps(1, 5, true, 5) },
+      { ...LABELS.gobletSquat, prescription: reps(2, 5, false, 20) },
+      { ...LABELS.approachSets, prescription: hold(1, 120, false, 0) },
+    ]),
     evidence: [{ level: 'moderate' }],
     safetyNotes: {
       es: [
@@ -459,7 +141,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'pre-combat-10',
     slug: 'pre-combat-10',
-    version: 1,
+    version: 2,
     name: {
       es: 'Pre-kickboxing/MMA 10 min',
       ca: 'Pre-kickboxing/MMA 10 min',
@@ -482,153 +164,18 @@ const baseRoutines: RoutineTemplate[] = [
     timing: ['pre-combat'],
     estimatedMinutes: 10,
     equipment: ['none'],
-    items: [
-      {
-        kind: 'label',
-        phase: 'raise',
-        label: {
-          es: 'Desplazamientos y shadowboxing',
-          ca: 'Desplaçaments i shadowboxing',
-          en: 'Locomotion and shadowboxing',
-        },
-        note: {
-          es: 'Desplazamientos y shadowboxing',
-          ca: "Mou-te i llança cops a l'aire per activar patrons de combat.",
-          en: 'Move and throw air strikes to activate combat patterns.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 120,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'raise',
-        label: {
-          es: 'Pogo suave y pivotes',
-          ca: 'Pogo suau i pivots',
-          en: 'Light pogo and pivots',
-        },
-        note: {
-          es: 'Pogo suave y pivotes',
-          ca: 'Salts petits i girs de peu per a turmell i maluc.',
-          en: 'Small hops and foot pivots for ankle and hip.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 25,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'hip-90-90-switch',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'adductor-rock-back',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Leg swings controlados',
-          ca: 'Leg swings controlats',
-          en: 'Controlled leg swings',
-        },
-        note: {
-          es: 'Leg swings controlados',
-          ca: 'Balancejos de cama controlats en flexió i extensió.',
-          en: 'Controlled leg swings in flexion and extension.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'hip-airplane',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 4,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'potentiate',
-        label: {
-          es: 'Rotación torácica y golpes progresivos',
-          ca: 'Rotació toràcica i cops progressius',
-          en: 'Thoracic rotation and progressive strikes',
-        },
-        note: {
-          es: 'Rotación torácica y golpes progresivos',
-          ca: 'Rota el tronc i colpeja augmentant la intensitat progressivament.',
-          en: 'Rotate the torso and strike, increasing intensity progressively.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'potentiate',
-        label: {
-          es: 'Patadas técnicas al 40 %, 60 % y 80 %',
-          ca: 'Puntades tècniques al 40 %, 60 % i 80 %',
-          en: 'Technical kicks at 40%, 60% and 80%',
-        },
-        note: {
-          es: 'Patadas técnicas al 40 %, 60 % y 80 %',
-          ca: 'Puntades tècniques pujant intensitat per preparar maluc i adductors.',
-          en: 'Technical kicks ramping intensity to prepare hip and adductors.',
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'potentiate',
-        label: {
-          es: 'Sprawls / cambios de nivel (si corresponde)',
-          ca: 'Sprawls / canvis de nivell (si escau)',
-          en: 'Sprawls / level changes (if applicable)',
-        },
-        note: {
-          es: 'Sprawls / cambios de nivel (si corresponde)',
-          ca: 'Canvis de nivell i sprawls progressius si la sessió ho requereix.',
-          en: 'Level changes and progressive sprawls if the session requires it.',
-        },
-      },
-    ],
+    items: routineItems([
+      { ...LABELS.shadowboxing, prescription: hold(1, 120, false, 5) },
+      { ...LABELS.pogoPivots, prescription: hold(1, 30, false, 5) },
+      { ref: 'hip-90-90-switch', prescription: reps(1, 10, false, 5) },
+      { ref: 'adductor-rock-back', prescription: reps(1, 8, true, 5) },
+      { ...LABELS.legSwings, prescription: reps(1, 10, true, 5) },
+      { ref: 'hip-airplane', prescription: reps(1, 4, true, 5) },
+      { ref: 'quadruped-thoracic-rotation', prescription: reps(1, 6, true, 5) },
+      { ref: 'shadow-swing-progression', prescription: reps(2, 6, true, 10) },
+      { ref: 'shadow-kick-progression', prescription: reps(2, 5, true, 10) },
+      { ...LABELS.sprawls, prescription: hold(1, 45, false, 0) },
+    ]),
     evidence: [{ level: 'moderate' }],
     safetyNotes: {
       es: ['Evita patadas máximas en frío y PNF intenso antes de combatir.'],
@@ -639,7 +186,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'ankle-12',
     slug: 'ankle-12',
-    version: 1,
+    version: 2,
     name: {
       es: 'Tobillo 12 min',
       ca: 'Turmell 12 min',
@@ -656,116 +203,15 @@ const baseRoutines: RoutineTemplate[] = [
     regions: ['ankle-foot'],
     timing: ['dedicated'],
     estimatedMinutes: 12,
-    equipment: ['none', 'wall', 'foam-roller'],
-    items: [
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Foam rolling opcional',
-          ca: 'Foam rolling opcional',
-          en: 'Optional foam rolling',
-        },
-        note: {
-          es: 'Foam rolling opcional',
-          ca: 'Rulo 30–60 s per zona a pressió tolerable, opcional.',
-          en: 'Foam roll 30–60 s per area at tolerable pressure, optional.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 45,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'knee-to-wall',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 10,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'soleus-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'main',
-        label: {
-          es: 'Split squat con avance de rodilla',
-          ca: 'Split squat amb avanç de genoll',
-          en: 'Split squat with knee forward',
-        },
-        note: {
-          es: 'Split squat con avance de rodilla',
-          ca: 'Esquat búlgar portant el genoll endavant per al turmell.',
-          en: 'Split squat driving the knee forward for ankle range.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'main',
-        label: {
-          es: 'Calf raise desde déficit (excéntrica 3 s)',
-          ca: 'Calf raise des de dèficit (excèntrica 3 s)',
-          en: 'Deficit calf raise (3 s eccentric)',
-        },
-        note: {
-          es: 'Calf raise desde déficit (excéntrica 3 s)',
-          ca: 'Elevació de taló amb excèntrica lenta per a bessó i tendó.',
-          en: 'Heel raise with slow eccentric for calf and tendon.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 3,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-          tempo: '3-1-1',
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'main',
-        label: {
-          es: 'Tibialis raise',
-          ca: 'Tibialis raise',
-          en: 'Tibialis raise',
-        },
-        note: {
-          es: 'Tibialis raise',
-          ca: 'Eleva la punta del peu per enfortir el tibial anterior.',
-          en: 'Lift the toes to strengthen the tibialis anterior.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 15,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-    ],
+    equipment: ['wall'],
+    items: routineItems([
+      { ...LABELS.foamRoll, prescription: hold(1, 45, true, 5) },
+      { ref: 'knee-to-wall', prescription: reps(2, 10, true, 10) },
+      { ...LABELS.kneeForwardSplitSquat, prescription: reps(2, 8, true, 20) },
+      { ref: 'controlled-calf-raise', prescription: reps(2, 10, false, 20) },
+      { ref: 'tibialis-raises', prescription: reps(2, 15, false, 20) },
+      { ref: 'soleus-stretch', prescription: hold(2, 30, true, 5) },
+    ]),
     evidence: [{ level: 'moderate' }],
     safetyNotes: {
       es: [
@@ -780,7 +226,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'hip-kicks-15',
     slug: 'hip-kicks-15',
-    version: 1,
+    version: 2,
     name: {
       es: 'Cadera para patadas 15 min',
       ca: 'Maluc per a puntades 15 min',
@@ -797,106 +243,16 @@ const baseRoutines: RoutineTemplate[] = [
     regions: ['hip-adductors', 'ankle-foot'],
     timing: ['dedicated'],
     estimatedMinutes: 15,
-    equipment: ['none'],
-    items: [
-      {
-        kind: 'exercise',
-        exerciseId: 'hip-90-90-switch',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 6,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'cossack-squat',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'adductor-rock-back',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'main',
-        label: {
-          es: 'Split squat profundo',
-          ca: 'Split squat profund',
-          en: 'Deep split squat',
-        },
-        note: {
-          es: 'Split squat profundo',
-          ca: 'Esquat búlgar profund per a rang i control de maluc.',
-          en: 'Deep split squat for hip range and control.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 3,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'hip-90-90-lift-off',
-        prescription: {
-          mode: 'reps',
-          sets: 3,
-          value: 5,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'main',
-        label: {
-          es: 'Elevación activa de pierna',
-          ca: 'Elevació activa de cama',
-          en: 'Active straight leg raise',
-        },
-        note: {
-          es: 'Elevación activa de pierna',
-          ca: 'Eleva la cama recta de manera activa i controlada.',
-          en: 'Lift the straight leg actively and under control.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 3,
-          value: 5,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'couch-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-    ],
+    equipment: ['wall'],
+    items: routineItems([
+      { ref: 'hip-90-90-switch', prescription: reps(2, 8, false, 10) },
+      { ref: 'adductor-rock-back', prescription: reps(2, 8, true, 10) },
+      { ref: 'dynamic-hamstring-sweep', prescription: reps(2, 8, true, 10) },
+      { ref: 'hip-90-90-lift-off', prescription: reps(3, 5, true, 15) },
+      { ref: 'cossack-squat', prescription: reps(2, 6, true, 15) },
+      { ...LABELS.deepSplitSquat, prescription: reps(3, 6, true, 15) },
+      { ref: 'couch-stretch', prescription: hold(2, 30, true, 10) },
+    ]),
     evidence: [{ level: 'moderate' }],
     safetyNotes: {
       es: ['No acumules gran volumen excéntrico antes de una sesión clave.'],
@@ -907,7 +263,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'overhead-front-rack-12',
     slug: 'overhead-front-rack-12',
-    version: 1,
+    version: 2,
     name: {
       es: 'Overhead/front rack 12 min',
       ca: 'Overhead/front rack 12 min',
@@ -924,106 +280,17 @@ const baseRoutines: RoutineTemplate[] = [
     regions: ['thoracic-spine', 'shoulder-scapula', 'wrist-elbow'],
     timing: ['dedicated', 'pre-crossfit'],
     estimatedMinutes: 12,
-    equipment: ['none', 'bench', 'band', 'bar'],
-    items: [
-      {
-        kind: 'exercise',
-        exerciseId: 'bench-thoracic-extension',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 6,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'open-book',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'wall-slide-liftoff',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'scapular-pull-up',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'band-external-rotation',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 12,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Front-rack stretch suave',
-          ca: 'Front-rack stretch suau',
-          en: 'Gentle front-rack stretch',
-        },
-        note: {
-          es: 'Front-rack stretch suave',
-          ca: 'Estirament suau de canell i espatlla en posició de front rack.',
-          en: 'Gentle wrist and shoulder stretch in the front-rack position.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 25,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'potentiate',
-        label: {
-          es: 'Overhead carry ligero',
-          ca: 'Overhead carry lleuger',
-          en: 'Light overhead carry',
-        },
-        note: {
-          es: 'Overhead carry ligero',
-          ca: 'Camina amb càrrega lleugera per sobre del cap, costelles avall.',
-          en: 'Walk with a light load overhead, ribs down.',
-        },
-        prescription: {
-          mode: 'distance',
-          sets: 3,
-          value: 20,
-          unit: 'meters',
-          perSide: false,
-        },
-      },
-    ],
+    equipment: ['bench', 'wall', 'pull-up-bar', 'band', 'dumbbell'],
+    items: routineItems([
+      { ref: 'wrist-extension-rock', prescription: reps(1, 10, false, 5) },
+      { ref: 'bench-thoracic-extension', prescription: reps(2, 6, false, 15) },
+      { ref: 'open-book', prescription: reps(1, 8, true, 5) },
+      { ref: 'wall-slide-liftoff', prescription: reps(2, 8, false, 15) },
+      { ref: 'scapular-pull-up', prescription: reps(2, 8, false, 30) },
+      { ref: 'band-external-rotation', prescription: reps(2, 12, true, 10) },
+      { ref: 'overhead-carry', prescription: hold(3, 20, true, 15) },
+      { ...LABELS.frontRackStretch, prescription: hold(2, 25, true, 5) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Mantén las costillas abajo y evita compensar con la lumbar.'],
@@ -1034,7 +301,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'recovery-soft-15',
     slug: 'recovery-soft-15',
-    version: 1,
+    version: 2,
     name: {
       es: 'Recuperación suave 15 min',
       ca: 'Recuperació suau 15 min',
@@ -1052,94 +319,21 @@ const baseRoutines: RoutineTemplate[] = [
     timing: ['post-workout', 'night'],
     estimatedMinutes: 15,
     equipment: ['none'],
-    items: [
+    items: routineItems([
+      { ...LABELS.walkOrBike, prescription: hold(1, 240, false, 5) },
+      { ref: 'shoulder-car', prescription: reps(1, 4, true, 5) },
+      { ref: 'wrist-car', prescription: reps(1, 6, true, 5) },
+      { ref: 'hip-90-90-switch', prescription: reps(1, 10, false, 5) },
+      { ref: 'open-book', prescription: reps(1, 8, true, 5) },
+      { ref: 'segmental-roll-down', prescription: reps(1, 8, false, 5) },
+      { ref: 'assisted-deep-squat-hold', prescription: hold(1, 40, false, 5) },
       {
-        kind: 'label',
-        phase: 'recovery',
-        label: {
-          es: 'Caminata o bici suave',
-          ca: 'Caminada o bici suau',
-          en: 'Walk or easy bike',
-        },
-        note: {
-          es: 'Caminata o bici suave',
-          ca: 'Moviment suau per baixar pulsacions i relaxar.',
-          en: 'Gentle movement to lower the pulse and relax.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 240,
-          unit: 'seconds',
-          perSide: false,
-        },
+        ref: 'cross-body-posterior-shoulder-stretch',
+        prescription: hold(1, 30, true, 5),
       },
-      {
-        kind: 'exercise',
-        exerciseId: 'shoulder-car',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 3,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'wrist-car',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 5,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'hip-90-90-switch',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'open-book',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'recovery',
-        label: {
-          es: 'Respiración lenta',
-          ca: 'Respiració lenta',
-          en: 'Slow breathing',
-        },
-        note: {
-          es: 'Respiración lenta',
-          ca: "Respiració lenta i allargada per baixar l'activació.",
-          en: 'Slow, lengthened breathing to lower arousal.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 180,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-    ],
+      { ref: 'piriformis-stretch', prescription: hold(1, 30, true, 5) },
+      { ref: 'breathing-360', prescription: breaths(1, 25) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: [
@@ -1156,7 +350,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'wrist-forearm-6',
     slug: 'wrist-forearm-6',
-    version: 1,
+    version: 2,
     name: {
       es: 'Muñeca y antebrazo 6 min',
       ca: 'Canell i avantbraç 6 min',
@@ -1174,77 +368,17 @@ const baseRoutines: RoutineTemplate[] = [
     timing: ['dedicated', 'morning', 'post-workout'],
     estimatedMinutes: 6,
     equipment: ['none'],
-    items: [
+    items: routineItems([
+      { ref: 'wrist-car', prescription: reps(1, 6, true, 5) },
       {
-        kind: 'exercise',
-        exerciseId: 'wrist-car',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-          restSeconds: 10,
-        },
+        ref: 'forearm-pronation-supination',
+        prescription: reps(2, 8, true, 5),
       },
-      {
-        kind: 'exercise',
-        exerciseId: 'forearm-pronation-supination',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: true,
-          restSeconds: 10,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'wrist-flexor-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 10,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'wrist-extensor-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 10,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Extensión de muñeca sobre la pared',
-          ca: 'Extensió de canell sobre la paret',
-          en: 'Wrist extension against the wall',
-        },
-        note: {
-          es: 'Apoya la palma en la pared y lleva el peso suavemente hacia la extensión de muñeca.',
-          ca: 'Recolza el palmell a la paret i porta el pes suaument cap a l’extensió de canell.',
-          en: 'Place the palm on the wall and gently shift weight into wrist extension.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-    ],
+      { ref: 'wrist-extension-rock', prescription: reps(1, 10, false, 5) },
+      { ref: 'finger-tendon-glides', prescription: reps(1, 8, false, 5) },
+      { ref: 'wrist-flexor-stretch', prescription: hold(1, 30, true, 5) },
+      { ref: 'wrist-extensor-stretch', prescription: hold(1, 30, true, 5) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Sin dolor en la muñeca; progresa despacio el rango.'],
@@ -1255,7 +389,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'neck-desk-7',
     slug: 'neck-desk-7',
-    version: 1,
+    version: 2,
     name: {
       es: 'Cuello y espalda alta 7 min',
       ca: 'Coll i esquena alta 7 min',
@@ -1273,87 +407,15 @@ const baseRoutines: RoutineTemplate[] = [
     timing: ['morning', 'dedicated', 'post-workout'],
     estimatedMinutes: 7,
     equipment: ['chair'],
-    items: [
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Respiración y barbilla al pecho',
-          ca: 'Respiració i barbeta al pit',
-          en: 'Breathing and chin to chest',
-        },
-        note: {
-          es: 'Respira despacio y baja la barbilla al pecho con suavidad para relajar la nuca.',
-          ca: 'Respira a poc a poc i baixa la barbeta al pit amb suavitat per relaxar el clatell.',
-          en: 'Breathe slowly and bring the chin to the chest gently to relax the neck.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'chin-tuck',
-        prescription: {
-          mode: 'breaths',
-          sets: 2,
-          value: 6,
-          unit: 'breaths',
-          perSide: false,
-          restSeconds: 20,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'cervical-rotation',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 6,
-          unit: 'reps',
-          perSide: true,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'upper-trap-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 25,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'mobilise',
-        label: {
-          es: 'Extensión torácica en la silla',
-          ca: 'Extensió toràcica a la cadira',
-          en: 'Thoracic extension on the chair',
-        },
-        note: {
-          es: 'Con las manos en la nuca, extiende la espalda alta sobre el respaldo sin arquear la lumbar.',
-          ca: 'Amb les mans al clatell, estén l’esquena alta sobre el respatller sense arquejar la lumbar.',
-          en: 'With hands behind the head, extend the upper back over the chair without arching the low back.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-          restSeconds: 15,
-        },
-      },
-    ],
+    items: routineItems([
+      { ...LABELS.chinToChest, prescription: hold(1, 30, false, 5) },
+      { ref: 'cervical-rotation', prescription: reps(2, 6, true, 10) },
+      { ref: 'seated-thoracic-rotation', prescription: reps(1, 8, true, 5) },
+      { ...LABELS.chairExtension, prescription: reps(1, 10, false, 5) },
+      { ref: 'chin-tuck', prescription: breaths(2, 5, 10) },
+      { ref: 'upper-trap-stretch', prescription: hold(2, 25, true, 5) },
+      { ref: 'levator-scapulae-stretch', prescription: hold(1, 30, true, 5) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: [
@@ -1370,7 +432,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'shoulder-posterior-12',
     slug: 'shoulder-posterior-12',
-    version: 1,
+    version: 2,
     name: {
       es: 'Hombro posterior y escápula 12 min',
       ca: 'Espatlla posterior i escàpula 12 min',
@@ -1387,69 +449,19 @@ const baseRoutines: RoutineTemplate[] = [
     regions: ['shoulder-scapula', 'thoracic-spine'],
     timing: ['dedicated', 'post-workout'],
     estimatedMinutes: 12,
-    equipment: ['none', 'wall', 'band'],
-    items: [
+    equipment: ['wall', 'band'],
+    items: routineItems([
+      { ref: 'shoulder-car', prescription: reps(1, 4, true, 5) },
+      { ref: 'wall-slide-liftoff', prescription: reps(2, 8, false, 20) },
+      { ref: 'prone-y-raise', prescription: reps(2, 8, false, 20) },
+      { ref: 'band-external-rotation', prescription: reps(2, 12, true, 20) },
+      { ref: 'band-face-pull', prescription: reps(2, 12, false, 20) },
+      { ref: 'sleeper-stretch', prescription: hold(2, 25, true, 5) },
       {
-        kind: 'exercise',
-        exerciseId: 'shoulder-car',
-        prescription: {
-          mode: 'reps',
-          sets: 1,
-          value: 3,
-          unit: 'reps',
-          perSide: true,
-          restSeconds: 10,
-        },
+        ref: 'cross-body-posterior-shoulder-stretch',
+        prescription: hold(1, 30, true, 5),
       },
-      {
-        kind: 'exercise',
-        exerciseId: 'wall-slide-liftoff',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-          restSeconds: 30,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'prone-y-raise',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-          restSeconds: 40,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'band-external-rotation',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 12,
-          unit: 'reps',
-          perSide: true,
-          restSeconds: 30,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'sleeper-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 25,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 15,
-        },
-      },
-    ],
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Trabaja sin dolor; evita forzar el rango posterior del hombro.'],
@@ -1462,7 +474,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'posterior-chain-13',
     slug: 'posterior-chain-13',
-    version: 1,
+    version: 2,
     name: {
       es: 'Cadena posterior 13 min',
       ca: 'Cadena posterior 13 min',
@@ -1480,90 +492,16 @@ const baseRoutines: RoutineTemplate[] = [
     timing: ['post-workout', 'dedicated'],
     estimatedMinutes: 13,
     equipment: ['none'],
-    items: [
-      {
-        kind: 'exercise',
-        exerciseId: 'cat-camel',
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'piriformis-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'hamstring-hinge-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'adductor-sumo-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 30,
-          unit: 'seconds',
-          perSide: false,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'couch-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 2,
-          value: 40,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'main',
-        label: {
-          es: 'Bisagra de cadera con banda',
-          ca: 'Frontissa de maluc amb banda',
-          en: 'Hip hinge with band',
-        },
-        note: {
-          es: 'Practica la bisagra de cadera con una banda para sentir el patrón sin cargar la espalda.',
-          ca: 'Practica la frontissa de maluc amb una banda per sentir el patró sense carregar l’esquena.',
-          en: 'Practise the hip hinge with a band to feel the pattern without loading the back.',
-        },
-        prescription: {
-          mode: 'reps',
-          sets: 2,
-          value: 8,
-          unit: 'reps',
-          perSide: false,
-          restSeconds: 30,
-        },
-      },
-    ],
+    items: routineItems([
+      { ref: 'cat-camel', prescription: reps(1, 10, false, 5) },
+      { ref: 'dynamic-hamstring-sweep', prescription: reps(2, 8, true, 10) },
+      { ref: 'glute-bridge-march', prescription: reps(2, 8, true, 15) },
+      { ...LABELS.bandHinge, prescription: reps(2, 8, false, 15) },
+      { ref: 'hamstring-walkout', prescription: reps(2, 5, false, 30) },
+      { ref: 'hamstring-hinge-stretch', prescription: hold(2, 30, true, 5) },
+      { ref: 'piriformis-stretch', prescription: hold(1, 40, true, 5) },
+      { ref: 'adductor-sumo-stretch', prescription: hold(1, 40, false, 5) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Busca tirantez cómoda, nunca dolor en la parte posterior.'],
@@ -1574,7 +512,7 @@ const baseRoutines: RoutineTemplate[] = [
   {
     id: 'breathing-reset-6',
     slug: 'breathing-reset-6',
-    version: 1,
+    version: 2,
     name: {
       es: 'Reinicio con respiración 6 min',
       ca: 'Reinici amb respiració 6 min',
@@ -1591,76 +529,14 @@ const baseRoutines: RoutineTemplate[] = [
     regions: ['full-body', 'thoracic-spine'],
     timing: ['night', 'post-workout'],
     estimatedMinutes: 6,
-    equipment: ['none'],
-    items: [
-      {
-        kind: 'exercise',
-        exerciseId: 'crocodile-breathing',
-        prescription: {
-          mode: 'breaths',
-          sets: 2,
-          value: 6,
-          unit: 'breaths',
-          perSide: false,
-          restSeconds: 10,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'breathing-360',
-        prescription: {
-          mode: 'breaths',
-          sets: 1,
-          value: 5,
-          unit: 'breaths',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'piriformis-stretch',
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-          restSeconds: 15,
-        },
-      },
-      {
-        kind: 'exercise',
-        exerciseId: 'box-breathing',
-        prescription: {
-          mode: 'breaths',
-          sets: 1,
-          value: 6,
-          unit: 'breaths',
-          perSide: false,
-        },
-      },
-      {
-        kind: 'label',
-        phase: 'recovery',
-        label: {
-          es: 'Supine twist cómodo',
-          ca: 'Supine twist còmode',
-          en: 'Comfortable supine twist',
-        },
-        note: {
-          es: 'Estirado, deja caer las rodillas a un costado con un giro suave y respira.',
-          ca: 'Estirat, deixa caure els genolls a un costat amb un gir suau i respira.',
-          en: 'Lying down, let the knees fall to one side in a gentle twist and breathe.',
-        },
-        prescription: {
-          mode: 'duration',
-          sets: 1,
-          value: 30,
-          unit: 'seconds',
-          perSide: true,
-        },
-      },
-    ],
+    equipment: ['chair'],
+    items: routineItems([
+      { ref: 'crocodile-breathing', prescription: breaths(1, 12) },
+      { ref: 'segmental-roll-down', prescription: reps(1, 6, false, 5) },
+      { ref: 'piriformis-stretch', prescription: hold(1, 30, true, 5) },
+      { ...LABELS.supineTwist, prescription: hold(1, 30, true, 5) },
+      { ref: 'box-breathing', prescription: hold(1, 96, false, 0) },
+    ]),
     evidence: [{ level: 'low' }],
     safetyNotes: {
       es: ['Movimiento relajante; no promete recuperación acelerada.'],
@@ -1675,4 +551,5 @@ export const routines: RoutineTemplate[] = [
   ...multisportPlans,
   ...evidencePlans,
   ...advancedPlans,
+  ...focusPlans,
 ]

@@ -751,6 +751,8 @@ export const es: Translations = {
       doubleDay: 'Día doble: solo preparación mínima.',
       recentLoad:
         'Se tiene en cuenta la carga reciente para no sobrecargar el mismo tejido.',
+      variety:
+        'Mantiene los ejercicios centrales de tu objetivo y cambia los demás respecto a tus últimos días.',
       duration: 'Unos {{minutes}} minutos.',
       notEnoughTime: 'No hay tiempo suficiente para una rutina segura.',
       persistentPain:
@@ -809,6 +811,8 @@ export const es: Translations = {
       soreness: 'Evita cargar zonas con agujetas.',
       tolerance: 'Lo has saltado a menudo; se penaliza.',
       complement: 'Complementa lo que ya trabaja tu programa.',
+      core: 'Pieza central de tu objetivo: vuelve cada pocos días.',
+      rotation: 'Lo has hecho hace poco; deja sitio a otros.',
     },
     exclusion: {
       method: 'Método excluido hoy.',
@@ -817,6 +821,8 @@ export const es: Translations = {
       equipment: 'Falta equipo.',
       duplicate: 'Variante duplicada de otro ejercicio.',
       painImpact: 'Salto o impacto sobre una zona con dolor.',
+      level: 'Todavía exige demasiada técnica para tu nivel.',
+      impact: 'Hoy no toca impacto.',
     },
     routine: {
       primary: 'Rutina principal',
@@ -1067,6 +1073,7 @@ export const es: Translations = {
       overheadStrength: 'Overhead con fuerza',
       hipBase: 'Base de cadera',
       hipStrength: 'Cadera con fuerza',
+      deload: 'Semana de descarga',
       maintenance: 'Mantenimiento',
     },
     step: {

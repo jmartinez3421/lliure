@@ -366,6 +366,7 @@ export const ankleExercises: Exercise[] = [
     goals: ['ankle-dorsiflexion'],
     sports: ['crossfit', 'kickboxing', 'mma', 'hiking'],
     timing: ['morning', 'pre-crossfit', 'dedicated'],
+    duplicateOf: 'knee-to-wall',
     equipment: ['wall'],
     alternatives: ['knee-to-wall', 'ankle-knee-to-wall'],
     capacities: ['foot-ankle-dorsiflexion'],

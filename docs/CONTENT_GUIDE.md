@@ -10,7 +10,7 @@ src/content/
   exercises/{ankle,hip,thoracic,shoulder,wrist,neck,knee}.ts   # Exercise[] base
   exercises/multisport-*.ts    # Exercise[] por familia deportiva
   exercises/index.ts           # agrega y exporta exercisesById
-  routines/routines.ts         # RoutineTemplate[] base (28)
+  routines/routines.ts         # RoutineTemplate[] base
   routines/multisport-plans.ts # planes por deporte/familia
   routines/evidence-plans.ts   # 2 rutinas que usan los ejercicios nuevos
   routines/advanced-plans.ts   # 2 rutinas P1 de cadera/rodilla y muñeca
@@ -62,8 +62,14 @@ Contenido inválido **rompe el build**.
 - Usa `RoutineTemplate` con `items` de dos formas:
   - `{ kind: 'exercise', exerciseId, prescription }` — referencia a la biblioteca.
   - `{ kind: 'label', label }` — bloque genérico de calentamiento (raise, respiración…).
-- `estimatedMinutes` debe ser coherente con la suma de prescripciones (el validador avisa
-  si se desborda).
+- Los bloques compartidos viven en `routines/labels.ts`. Si el movimiento ya es un ejercicio
+  de la biblioteca, usa el ejercicio: trae animación y cuenta en el historial.
+- El validador rompe el build (ADR 0049) si `estimatedMinutes` se aleja más de un 20 % (o
+  1,5 min) de la suma de dosis, si falta material en `equipment`, si se usa un ejercicio con
+  `duplicateOf` o si dos rutinas comparten más del 45 % de los ejercicios.
+- Al cambiar los items de una rutina publicada, sube su `version` y conserva el `id`.
+- Al quitar una rutina de un programa, añádela a `legacyRoutineIds`: las sesiones ya hechas
+  siguen contando.
 
 ## Media (opcional)
 

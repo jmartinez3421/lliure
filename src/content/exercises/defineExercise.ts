@@ -185,12 +185,17 @@ export function hold(
   }
 }
 
-export function breaths(sets: number, value: number): Prescription {
+export function breaths(
+  sets: number,
+  value: number,
+  restSeconds?: number,
+): Prescription {
   return {
     mode: 'breaths',
     sets,
     value,
     unit: 'breaths',
     perSide: false,
+    ...(restSeconds === undefined ? {} : { restSeconds }),
   }
 }

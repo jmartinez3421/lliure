@@ -731,6 +731,8 @@ export const en = {
       doubleDay: 'Double day: minimal preparation only.',
       recentLoad:
         'Recent load considered to avoid overloading the same tissue.',
+      variety:
+        'Keeps the core exercises of your goal and changes the rest compared with your last few days.',
       duration: 'About {{minutes}} minutes.',
       notEnoughTime: 'Not enough time for a safe routine.',
       persistentPain:
@@ -787,6 +789,8 @@ export const en = {
       soreness: 'Avoids loading sore areas.',
       tolerance: 'You skipped it often; penalised.',
       complement: 'Complements what your program already works.',
+      core: 'Core piece of your goal: it comes back every few days.',
+      rotation: 'You did it recently; it makes room for others.',
     },
     exclusion: {
       method: 'Method excluded today.',
@@ -795,6 +799,8 @@ export const en = {
       equipment: 'Missing equipment.',
       duplicate: 'Duplicate variant of another exercise.',
       painImpact: 'Jump or impact on a painful area.',
+      level: 'It still needs too much skill for your level.',
+      impact: 'No impact work today.',
     },
     routine: {
       primary: 'Main routine',
@@ -1044,6 +1050,7 @@ export const en = {
       overheadStrength: 'Overhead with strength',
       hipBase: 'Hip base',
       hipStrength: 'Hip with strength',
+      deload: 'Deload week',
       maintenance: 'Maintenance',
     },
     step: {

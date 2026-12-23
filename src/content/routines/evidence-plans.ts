@@ -14,6 +14,7 @@ const SAFE = {
 export const evidencePlans = [
   definePlan({
     id: 'posterior-chain-resilience-20',
+    version: 2,
     name: {
       es: 'Cadena posterior resiliente',
       ca: 'Cadena posterior resilient',
@@ -29,9 +30,12 @@ export const evidencePlans = [
     level: 'intermediate',
     regions: ['knee', 'hip-adductors', 'ankle-foot'],
     timing: ['pre-workout', 'dedicated'],
-    estimatedMinutes: 20,
-    equipment: ['bench', 'band'],
+    estimatedMinutes: 18,
+    equipment: ['band', 'bench'],
     items: [
+      { ref: 'dynamic-hamstring-sweep', prescription: reps(1, 10, true, 5) },
+      { ref: 'ankle-eversion-isometric', prescription: hold(3, 25, true, 20) },
+      { ref: 'single-leg-balance-y-reach', prescription: reps(2, 5, true, 30) },
       {
         ref: 'nordic-hamstring-curl-assisted',
         prescription: reps(3, 5, false, 60),
@@ -40,15 +44,8 @@ export const evidencePlans = [
         ref: 'copenhagen-adduction-long-lever',
         prescription: hold(2, 18, true, 40),
       },
-      {
-        ref: 'single-leg-balance-y-reach',
-        prescription: reps(2, 5, true, 30),
-      },
-      {
-        ref: 'ankle-eversion-isometric',
-        prescription: hold(3, 25, true, 20),
-      },
       { ref: 'single-leg-rdl-reach', prescription: reps(3, 8, true, 30) },
+      { ref: 'hamstring-hinge-stretch', prescription: hold(1, 40, true, 0) },
     ],
     safetyNotes: SAFE,
     evidenceLevel: 'moderate',
@@ -56,6 +53,7 @@ export const evidencePlans = [
 
   definePlan({
     id: 'overhead-neck-reset-10',
+    version: 2,
     name: {
       es: 'Hombro overhead y cuello',
       ca: 'Espatlla overhead i coll',
@@ -71,15 +69,15 @@ export const evidencePlans = [
     level: 'beginner',
     regions: ['shoulder-scapula', 'thoracic-spine', 'neck'],
     timing: ['dedicated', 'pre-workout'],
-    estimatedMinutes: 10,
-    equipment: ['band', 'wall'],
+    estimatedMinutes: 9,
+    equipment: ['wall', 'band', 'chair'],
     items: [
-      { ref: 'wall-angel', prescription: reps(2, 8, false, 20) },
-      { ref: 'prone-external-rotation', prescription: reps(3, 10, true, 30) },
-      { ref: 'band-face-pull', prescription: reps(3, 12, false, 30) },
-      { ref: 'seated-thoracic-rotation', prescription: reps(2, 8, true, 15) },
-      { ref: 'deep-neck-flexor-hold', prescription: hold(3, 15, false, 20) },
-      { ref: '90-90-breathing', prescription: breaths(1, 6) },
+      { ref: 'wall-angel', prescription: reps(2, 8, false, 15) },
+      { ref: 'seated-thoracic-rotation', prescription: reps(1, 8, true, 5) },
+      { ref: 'deep-neck-flexor-hold', prescription: hold(3, 15, false, 10) },
+      { ref: 'prone-external-rotation', prescription: reps(2, 10, true, 15) },
+      { ref: 'band-face-pull', prescription: reps(2, 12, false, 15) },
+      { ref: '90-90-breathing', prescription: breaths(1, 12) },
     ],
     safetyNotes: SAFE,
     evidenceLevel: 'limited',

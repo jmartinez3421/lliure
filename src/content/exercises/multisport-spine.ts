@@ -286,7 +286,7 @@ export const multisportSpineExercises = [
     goals: ['thoracic-extension'],
     sports: ['swimming', 'crossfit', 'weightlifting', 'golf', 'general'],
     timing: ['morning', 'pre-workout', 'night'],
-    equipment: ['wall', 'foam-roller'],
+    equipment: ['wall'],
     alternatives: ['bench-thoracic-extension', 'foam-roller-thoracic'],
     regressions: ['foam-roller-thoracic'],
     progressions: ['overhead-carry'],

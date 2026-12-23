@@ -49,7 +49,12 @@ export type TrainingProgram = {
   eligibility: ProgramEligibility
   blocks: ProgramBlock[]
   progressionRules: ProgramProgressionRule[]
-  /** Si existe, la última semana es de descarga. */
+  /**
+   * Rutinas de versiones anteriores del programa. Ya no se proponen, pero sus
+   * sesiones siguen contando para quien se inscribió antes del cambio.
+   */
+  legacyRoutineIds?: string[]
+  /** Semanas de carga: a partir de la siguiente, el programa es de descarga. */
   deloadAfterWeeks?: number
   /** Ids de evaluación (protocolos) para medir el resultado. */
   outcomeMeasures: string[]

@@ -8,6 +8,7 @@ import {
   prescriptionMatchesMode,
 } from '../domain/exercise/prescription'
 import type { LocalizedList, LocalizedText } from '../domain/shared/localized'
+import type { RoutineTemplate } from '../domain/routine/types'
 import type { ContentManifest } from './content-manifest'
 
 /** Tipos y estados válidos de un recurso externo. */
@@ -67,6 +68,28 @@ export type ContentIssue = {
 }
 
 const MAX_ROUTINE_MINUTES = 60
+/** Desvío admitido entre la duración declarada y la suma de sus dosis. */
+const ROUTINE_DURATION_SLACK = 0.2
+const ROUTINE_DURATION_SLACK_MINUTES = 1.5
+/** Proporción máxima de ejercicios compartidos entre dos rutinas (Jaccard). */
+export const MAX_ROUTINE_OVERLAP = 0.45
+
+function routineExerciseIds(routine: RoutineTemplate): Set<string> {
+  return new Set(
+    routine.items.flatMap((item) =>
+      item.kind === 'exercise' ? [item.exerciseId] : [],
+    ),
+  )
+}
+
+/** Ejercicios comunes sobre el total de ambas rutinas (0–1). */
+export function routineOverlap(a: RoutineTemplate, b: RoutineTemplate): number {
+  const idsA = routineExerciseIds(a)
+  const idsB = routineExerciseIds(b)
+  const shared = [...idsA].filter((id) => idsB.has(id)).length
+  const total = idsA.size + idsB.size - shared
+  return total === 0 ? 0 : shared / total
+}
 
 /**
  * Valida el contenido de forma determinista. Debe ser la única fuente de
@@ -465,16 +488,61 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
       }
     }
 
+    // La duración es una promesa: ni se queda corta ni se pasa.
     const estimatedMinutes = estimatedSeconds / 60
-    if (estimatedMinutes > routine.estimatedMinutes * 1.5 + 2) {
+    const tolerance = Math.max(
+      ROUTINE_DURATION_SLACK_MINUTES,
+      routine.estimatedMinutes * ROUTINE_DURATION_SLACK,
+    )
+    if (Math.abs(estimatedMinutes - routine.estimatedMinutes) > tolerance) {
       add(
-        'warning',
-        'duration-overflow',
-        `La duración estimada (${estimatedMinutes.toFixed(1)} min) supera la declarada (${routine.estimatedMinutes} min)`,
+        'error',
+        'routine-duration-mismatch',
+        `La rutina declara ${routine.estimatedMinutes} min y sus dosis suman ${estimatedMinutes.toFixed(1)}`,
         ref,
       )
     }
+
+    for (const id of routineExerciseIds(routine)) {
+      const exercise = exerciseById.get(id)
+      if (exercise?.duplicateOf) {
+        add(
+          'error',
+          'routine-uses-duplicate',
+          `Usa ${id}; el ejercicio canónico es ${exercise.duplicateOf}`,
+          ref,
+        )
+      }
+      for (const equipment of exercise?.equipment ?? []) {
+        if (equipment === 'none' || routine.equipment.includes(equipment)) {
+          continue
+        }
+        add(
+          'error',
+          'routine-equipment-missing',
+          `${id} necesita ${equipment} y la rutina no lo declara`,
+          ref,
+        )
+      }
+    }
   }
+
+  // Dos rutinas con casi los mismos ejercicios no dan variedad: sobra una.
+  const visibleRoutines = manifest.routines.filter(
+    (routine) => !routine.deprecated,
+  )
+  visibleRoutines.forEach((routine, index) => {
+    for (const other of visibleRoutines.slice(index + 1)) {
+      const overlap = routineOverlap(routine, other)
+      if (overlap <= MAX_ROUTINE_OVERLAP) continue
+      add(
+        'error',
+        'routine-overlap',
+        `Comparte el ${Math.round(overlap * 100)} % de los ejercicios con ${other.id}`,
+        `routine:${routine.id}`,
+      )
+    }
+  })
 
   // Higiene del grafo de sustituciones de rutinas: una rutina puede quedar
   // deprecada, pero su `replacedBy` debe existir y no puede formar ciclos.
@@ -606,6 +674,27 @@ export function validateContent(manifest: ContentManifest): ContentIssue[] {
         `Los bloques suman ${blockWeeks} semanas y el programa declara ${program.durationWeeks}`,
         ref,
       )
+    }
+    if (
+      program.deloadAfterWeeks !== undefined &&
+      program.deloadAfterWeeks >= program.durationWeeks
+    ) {
+      add(
+        'error',
+        'unreachable-deload',
+        'La semana de descarga queda fuera de la duración del programa',
+        ref,
+      )
+    }
+    for (const id of program.legacyRoutineIds ?? []) {
+      if (!routineIds.has(id)) {
+        add(
+          'error',
+          'unknown-routine-ref',
+          `legacyRoutineIds apunta a una rutina inexistente: ${id}`,
+          ref,
+        )
+      }
     }
     for (const block of program.blocks) {
       if (block.routineIds.length === 0) {

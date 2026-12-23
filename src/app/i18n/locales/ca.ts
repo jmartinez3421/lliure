@@ -746,6 +746,8 @@ export const ca: Translations = {
       doubleDay: 'Dia doble: només preparació mínima.',
       recentLoad:
         'Es té en compte la càrrega recent per no sobrecarregar el mateix teixit.',
+      variety:
+        'Manté els exercicis centrals del teu objectiu i canvia la resta respecte als teus últims dies.',
       duration: 'Uns {{minutes}} minuts.',
       notEnoughTime: 'No hi ha prou temps per a una rutina segura.',
       persistentPain:
@@ -804,6 +806,8 @@ export const ca: Translations = {
       soreness: 'Evita carregar zones amb agulletes.',
       tolerance: "L'has saltat sovint; es penalitza.",
       complement: 'Complementa el que ja treballa el teu programa.',
+      core: 'Peça central del teu objectiu: torna cada pocs dies.',
+      rotation: 'L’has fet fa poc; deixa lloc a altres.',
     },
     exclusion: {
       method: 'Mètode exclòs avui.',
@@ -812,6 +816,8 @@ export const ca: Translations = {
       equipment: 'Falta equip.',
       duplicate: "Variant duplicada d'un altre exercici.",
       painImpact: 'Salt o impacte sobre una zona amb dolor.',
+      level: 'Encara exigeix massa tècnica per al teu nivell.',
+      impact: 'Avui no toca impacte.',
     },
     routine: {
       primary: 'Rutina principal',
@@ -1062,6 +1068,7 @@ export const ca: Translations = {
       overheadStrength: 'Overhead amb força',
       hipBase: 'Base de maluc',
       hipStrength: 'Maluc amb força',
+      deload: 'Setmana de descàrrega',
       maintenance: 'Manteniment',
     },
     step: {

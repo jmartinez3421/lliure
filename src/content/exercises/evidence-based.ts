@@ -650,7 +650,7 @@ export const evidenceBasedExercises = [
     complexity: 1,
     impact: 'none',
     unilateral: false,
-    prescription: breaths(1, 6),
+    prescription: breaths(1, 15),
     alternatives: ['breathing-360', 'box-breathing'],
     progressions: ['dead-bug-breathing'],
     evidenceLevel: 'limited',
