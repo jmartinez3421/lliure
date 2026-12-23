@@ -94,15 +94,18 @@ function runner(
     Partial<Stance> & {
       yaw?: number
       lean?: number
-      /** Brazo que va delante. */
-      front: 'L' | 'R'
+      /** Brazo que va delante; sin él, los dos abiertos. */
+      front?: 'L' | 'R'
     },
 ): Stance {
   const facing = around([0, 1, 0], yaw)
   const arm = (side: 'L' | 'R') => {
     const out = side === 'L' ? 1 : -1
-    const local: Vec3 =
-      front === side ? [out * 24, 60, 52] : [out * 40, 34, -12]
+    const local: Vec3 = !front
+      ? [out * 64, 38, 16]
+      : front === side
+        ? [out * 26, 48, 54]
+        : [out * 46, 22, -20]
     const [x, y, z] = rotate(local, facing)
     return {
       to: [pelvis[0] + x, pelvis[1] + y, pelvis[2] + z] as const,
@@ -120,9 +123,15 @@ function runner(
   }
 }
 /** Dos pasos, frenada con el pie de fuera, giro y salida en otra dirección. */
+const PLANTED_L = {
+  to: [18, 13, 0],
+  bend: [0.2, 0, 1],
+  end: 'flat',
+  yaw: 0,
+} as const
 const BRAKE: Stance['legs'] = {
-  L: { to: [22, 13, -30], bend: [0.3, 0, 1], end: 'flat', yaw: 10 },
-  R: { to: [-58, 13, 30], bend: [-0.45, 0, 1], end: 'flat', yaw: -12 },
+  L: PLANTED_L,
+  R: { to: [-58, 13, 34], bend: [-0.45, 0, 1], end: 'flat', yaw: -12 },
 }
 const CUT: Depth = {
   kind: 'own',
@@ -132,47 +141,121 @@ const CUT: Depth = {
       pelvis: [-6, 125, -44],
       front: 'L',
       legs: {
-        L: { to: [14, 30, -98], bend: [0, 0, 1] },
+        L: {
+          to: [14, 34, -96],
+          bend: [0, 0, 1],
+          end: 'flat',
+          yaw: 0,
+          pitch: 62,
+        },
         R: { to: [-16, 13, -22], bend: [0, 0, 1], end: 'flat', yaw: 0 },
       },
       expression: 'focused',
     }),
     runner(0.16, {
-      pelvis: [-2, 122, -14],
+      pelvis: [-2, 122, -16],
       front: 'R',
       legs: {
-        L: { to: [16, 13, 14], bend: [0, 0, 1], end: 'flat', yaw: 0 },
-        R: { to: [-18, 42, -58], bend: [0, 0, 1] },
+        L: PLANTED_L,
+        R: {
+          to: [-18, 42, -62],
+          bend: [0, 0, 1],
+          end: 'flat',
+          yaw: 0,
+          pitch: 58,
+        },
       },
     }),
     runner(0.34, {
-      pelvis: [-8, 94, -4],
+      pelvis: [-8, 96, 0],
       lean: 24,
       front: 'L',
       legs: BRAKE,
       expression: 'effort',
     }),
-    runner(0.46, { pelvis: [-6, 92, -4], lean: 24, front: 'L', legs: BRAKE }),
-    runner(0.6, {
-      pelvis: [12, 106, 0],
-      yaw: 62,
+    runner(0.46, { pelvis: [-6, 94, 0], lean: 24, front: 'L', legs: BRAKE }),
+    // Mientras gira, los brazos se abren para no cruzar el tronco.
+    runner(0.54, {
+      pelvis: [4, 100, 0],
+      yaw: 32,
+      lean: 20,
+      legs: {
+        L: {
+          to: [26, 26, 0],
+          bend: [0.7, 0.1, 0.7],
+          end: 'flat',
+          yaw: 34,
+          pitch: 14,
+        },
+        R: {
+          to: [-58, 14, 34],
+          bend: [0, 0, 1],
+          end: 'flat',
+          yaw: 14,
+          pitch: 8,
+        },
+      },
+    }),
+    runner(0.64, {
+      pelvis: [14, 108, 0],
+      yaw: 66,
       lean: 18,
       front: 'R',
       legs: {
-        L: { to: [44, 40, 2], bend: [1, 0.2, 0.4] },
-        R: { to: [-58, 18, 30], bend: [0.5, 0, 0.8] },
+        L: {
+          to: [46, 38, 2],
+          bend: [1, 0.2, 0.4],
+          end: 'flat',
+          yaw: 72,
+          pitch: 10,
+        },
+        R: {
+          to: [-56, 22, 34],
+          bend: [0.5, 0, 0.8],
+          end: 'flat',
+          yaw: 50,
+          pitch: 34,
+        },
       },
     }),
-    runner(0.76, {
+    runner(0.8, {
       pelvis: [34, 122, 8],
       yaw: 74,
       lean: 10,
       front: 'L',
       legs: {
         L: { to: [40, 13, -4], bend: [1, 0, 0.3], end: 'flat', yaw: 74 },
-        R: { to: [44, 58, 26], bend: [1, 0.3, 0.3] },
+        R: {
+          to: [44, 58, 26],
+          bend: [1, 0.3, 0.3],
+          end: 'flat',
+          yaw: 74,
+          pitch: 30,
+        },
       },
       expression: 'focused',
+    }),
+    // Vuelve al principio también con los brazos abiertos.
+    runner(0.9, {
+      pelvis: [14, 124, -18],
+      yaw: 37,
+      lean: 8,
+      legs: {
+        L: {
+          to: [30, 26, -50],
+          bend: [0.5, 0, 0.8],
+          end: 'flat',
+          yaw: 37,
+          pitch: 30,
+        },
+        R: {
+          to: [10, 36, 4],
+          bend: [0.5, 0.2, 0.8],
+          end: 'flat',
+          yaw: 37,
+          pitch: 14,
+        },
+      },
     }),
   ],
 }

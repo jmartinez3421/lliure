@@ -1,4 +1,4 @@
-import { sampleDepth } from './depth'
+import { BACKDROP, isBackdrop, sampleDepth } from './depth'
 import {
   FINGER_JOINT,
   HEAD_SIZE,
@@ -66,16 +66,24 @@ function throughWall(
   { scene = [], view }: WolfAnimationClip,
   { position, rotation }: BonePose,
 ): number {
-  if (view !== 'side') return 0
   let deepest = 0
+  const skull = HEAD.map(([x, y, z, radius]) => ({
+    z: add(
+      position,
+      rotate([x * HEAD_SIZE, y * HEAD_SIZE, z * HEAD_SIZE], rotation),
+    )[2],
+    radius: radius * HEAD_SIZE,
+  }))
+  if (view === 'front') {
+    if (!scene.some(isBackdrop)) return 0
+    return Math.max(...skull.map(({ z, radius }) => BACKDROP - z + radius))
+  }
   for (const prop of scene) {
     if (prop.kind !== 'wall') continue
     const face = prop.x - STAGE / 2
     const side = prop.facing === 'left' ? 1 : -1
-    for (const [x, y, z, radius] of HEAD) {
-      const local: Vec3 = [x * HEAD_SIZE, y * HEAD_SIZE, z * HEAD_SIZE]
-      const at = add(position, rotate(local, rotation))
-      deepest = Math.max(deepest, (at[2] - face) * side + radius * HEAD_SIZE)
+    for (const { z, radius } of skull) {
+      deepest = Math.max(deepest, (z - face) * side + radius)
     }
   }
   return deepest

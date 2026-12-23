@@ -128,7 +128,7 @@ function normalize(q: Quat): Quat {
 }
 
 /** Giro más corto que lleva un hueso en reposo (hacia abajo) a su dirección. */
-function pointing(direction: Vec3): Quat {
+export function pointing(direction: Vec3): Quat {
   const w = 1 + dot(DOWN, direction)
   if (w < 1e-6) return [1, 0, 0, 0]
   return normalize([...cross(DOWN, direction), w])

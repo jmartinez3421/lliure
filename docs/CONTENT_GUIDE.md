@@ -171,6 +171,9 @@ frente. Si el dibujo no puede contar el gesto, escríbelo entero con `kind: 'own
   los mismos campos.
 - **`hands`/`feet`**: `to` va en el escenario o, con `on: 'head' | 'chest' | …`, pegado a ese hueso.
   Sin `tilt` la mano sigue al antebrazo.
+  Con `aligned` la mano sigue la línea del brazo; con `straight`, el codo va estirado.
+- **`pivot`** gira la pelvis sobre la cadera de apoyo sin mover la rodilla; **`straight`** desliza los
+  hombros para que los brazos queden rectos; **`elbows`** fija hacia dónde doblan los codos.
 - **Objetos** (`scene`): pared, cajón o mesa, silla, barra, pelota o rulo, banda y pesas se dibujan
   solos. Una pared entre la cámara y Floki se vuelve cristal.
 - `content:validate` falla si un apoyo no llega, una mano de apoyo flota, algo cruza el suelo, la

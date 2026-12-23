@@ -10,7 +10,9 @@ import {
   around,
   fromAxes,
   fromTurn,
+  length,
   multiply,
+  pointing,
   rotate,
   solvePose3d,
   subtract,
@@ -22,7 +24,12 @@ import {
   type Vec3,
 } from './pose3d'
 import { GROUND_Y, STAGE, solveSkeleton, type BoneId } from './skeleton'
-import type { Side, WolfAnimationClip, WolfExpression } from './types'
+import type {
+  SceneProp,
+  Side,
+  WolfAnimationClip,
+  WolfExpression,
+} from './types'
 
 /** Desde dónde se mira: grados, altura del centro y lo que abarca. */
 export type Camera3d = {
@@ -39,6 +46,8 @@ export type LimbKey = {
   readonly bend: Vec3
   /** Pie plano, palma en el suelo o (por defecto) lo que siga al miembro. */
   readonly end?: 'flat' | 'follow' | 'palm'
+  /** Con el pie `flat`, lo que cae la punta, en grados. */
+  readonly pitch?: number
   /** Hacia dónde apuntan los dedos, en grados: 0 es hacia delante. */
   readonly yaw?: number
 }
@@ -70,6 +79,10 @@ export type Placed = {
   readonly bend?: Vec3
   /** Giro de la mano (0 cuelga, 180 dedos arriba); si falta, sigue al hueso. */
   readonly tilt?: number
+  /** La mano sigue la línea del brazo, sin girar sobre sí al apuntar arriba. */
+  readonly aligned?: boolean
+  /** Codo estirado: `to` marca solo la dirección. */
+  readonly straight?: boolean
 }
 
 type PerSide<T> = { readonly L?: T; readonly R?: T }
@@ -88,6 +101,12 @@ export type Extra = {
   }>
   readonly toes?: PerSide<number>
   readonly bigToes?: PerSide<number>
+  /** Hacia dónde doblan los codos: hacia fuera, arriba y delante. */
+  readonly elbows?: Vec3
+  /** La pelvis gira sobre esta cadera, que no se mueve. */
+  readonly pivot?: Side
+  /** Brazos estirados: el hombro se desliza en este sentido lo que falte. */
+  readonly straight?: 'forward' | 'up'
   /** Lo que se mueve el cuerpo entero. */
   readonly shift?: Vec3
   /** Escápulas: hacia delante (separarlas) y hacia las orejas. */
@@ -142,23 +161,77 @@ export type Depth =
 type Profile = Extract<Depth, { kind: 'profile' }>
 type Front = Extract<Depth, { kind: 'front' }>
 
+/** Cara de la pared que queda a la espalda en las vistas de frente. */
+export const BACKDROP = -42
+/** Una caja alta, de frente, es esa pared; una baja, un banco. */
+export const isBackdrop = (prop: SceneProp) =>
+  prop.kind === 'box' && prop.h > 250
 /** Giro de cabeza o tronco que el dibujo de frente cuenta de -1 a 1. */
 const FULL_TURN = 35
 const LEVEL: Turn = [0, 0, 0]
 /** Apertura de un pie plano si no se dice otra. */
 const TOE_OUT = 24
 
+const inverse = ([x, y, z, w]: Quat): Quat => [0 - x, 0 - y, 0 - z, w]
+
 /** Lleva manos y pies a donde diga el ejercicio, ya con el tronco colocado. */
-function placed({ hands, feet }: Extra, pose: Pose3d): Pose3d {
+function placed({ hands, feet, straight }: Extra, start: Pose3d): Pose3d {
+  const pose = limbsPlaced({ hands, feet }, start)
+  return straight ? stretched(pose, straight) : pose
+}
+
+/** Un brazo estirado mide esto; del todo recto parecería un palo. */
+const ARM = 89.6
+const GLIDE = 16
+
+/** Desliza los hombros sobre el tórax hasta dejar los brazos estirados. */
+function stretched(pose: Pose3d, way: 'forward' | 'up'): Pose3d {
+  const slid = (amount: number): Pose3d => ({
+    ...pose,
+    shoulders: { forward: 0, up: 0, [way]: amount },
+  })
+  const reach = (amount: number) => {
+    const { bones } = solvePose3d(slid(amount))
+    const side = (key: Side) =>
+      length(subtract(pose.arms[key].target, bones[`upperArm${key}`].position))
+    return (side('L') + side('R')) / 2
+  }
+  // Al deslizarlos hacia las manos, la distancia baja.
+  let [near, far] = [0 - GLIDE, GLIDE]
+  for (let i = 0; i < 14; i += 1) {
+    const middle = (near + far) / 2
+    if (reach(middle) > ARM) near = middle
+    else far = middle
+  }
+  return slid((near + far) / 2)
+}
+
+function limbsPlaced({ hands, feet }: Extra, pose: Pose3d): Pose3d {
   if (!hands && !feet) return pose
   const { bones } = solvePose3d(pose)
-  const move = (limb: LimbPose, spot: Placed | undefined): LimbPose => {
+  const move = (
+    limb: LimbPose,
+    spot: Placed | undefined,
+    root: Vec3,
+  ): LimbPose => {
     if (!spot) return limb
     const { to, on, bend = limb.bend, tilt } = spot
     const parent = on && bones[on]
+    const target = parent
+      ? add(parent.position, rotate(to, parent.rotation))
+      : to
+    const way = unit(subtract(target, root))
     return {
-      target: parent ? add(parent.position, rotate(to, parent.rotation)) : to,
+      target: spot.straight && way ? add(root, way, ARM) : target,
       bend: parent && spot.bend ? rotate(bend, parent.rotation) : bend,
+      ...(spot.aligned &&
+        parent &&
+        way && {
+          end: multiply(
+            parent.rotation,
+            pointing(rotate(way, inverse(parent.rotation))),
+          ),
+        }),
       ...(tilt !== undefined && {
         end: multiply(parent?.rotation ?? around(X, 0), around(X, tilt)),
       }),
@@ -167,12 +240,17 @@ function placed({ hands, feet }: Extra, pose: Pose3d): Pose3d {
   return {
     ...pose,
     arms: {
-      L: move(pose.arms.L, hands?.L),
-      R: move(pose.arms.R, hands?.R),
+      L: move(pose.arms.L, hands?.L, bones.upperArmL.position),
+      R: move(pose.arms.R, hands?.R, bones.upperArmR.position),
     },
-    legs: { L: move(pose.legs.L, feet?.L), R: move(pose.legs.R, feet?.R) },
+    legs: {
+      L: move(pose.legs.L, feet?.L, bones.thighL.position),
+      R: move(pose.legs.R, feet?.R, bones.thighR.position),
+    },
   }
 }
+
+const BACKWARD: Vec3 = [0.35, 0.2, -1]
 
 function profilePose(
   clip: WolfAnimationClip,
@@ -200,14 +278,22 @@ function profilePose(
     }
     return [out('wrist', side), GROUND_Y - spot[1], spot[0] - STAGE / 2]
   }
-  const arm = (side: Side): LimbPose => ({
-    target: support(side) ?? point(`paw${side}`, out('wrist', side)),
-    bend: subtract(
-      point(`forearm${side}`, out('elbow', side)),
-      point(`upperArm${side}`, OUT[side] * SHOULDER),
-    ),
-    end: tilt(bones[`paw${side}`].rot),
-  })
+  const arm = (side: Side): LimbPose => {
+    const planted = support(side)
+    // Con la mano en el suelo el codo mira siempre atrás: el del dibujo, casi
+    // recto, cambiaba de lado de golpe.
+    const elbow = extra.elbows ?? (planted && BACKWARD)
+    return {
+      target: planted ?? point(`paw${side}`, out('wrist', side)),
+      bend: elbow
+        ? [OUT[side] * elbow[0], elbow[1], elbow[2]]
+        : subtract(
+            point(`forearm${side}`, out('elbow', side)),
+            point(`upperArm${side}`, OUT[side] * SHOULDER),
+          ),
+      end: tilt(bones[`paw${side}`].rot),
+    }
+  }
   const leg = (side: Side): LimbPose => {
     const { flex, roll = 0, yaw = 0 } = extra.foot?.[side] ?? {}
     const rot =
@@ -237,10 +323,16 @@ function profilePose(
     L: extra.toes?.L ?? joints.toeL,
     R: extra.toes?.R ?? joints.toeR,
   }
+  const upright = tilt(bones.pelvis.rot)
+  const turn = multiply(upright, fromTurn(extra.pelvis ?? LEVEL))
+  const socket: Vec3 = [extra.pivot ? OUT[extra.pivot] * HIP : 0, -6, 0]
+  const held: Vec3 = extra.pivot
+    ? subtract(rotate(socket, upright), rotate(socket, turn))
+    : [0, 0, 0]
   return {
     pose: placed(extra, {
-      pelvis: add(point('pelvis', 0), extra.shift ?? [0, 0, 0]),
-      turn: multiply(tilt(bones.pelvis.rot), fromTurn(extra.pelvis ?? LEVEL)),
+      pelvis: add(add(point('pelvis', 0), held), extra.shift ?? [0, 0, 0]),
+      turn,
       spine: turned('spine', joints.spineRot),
       chest: turned('chest', joints.chestRot),
       neck: turned('neck', joints.neckRot + neckLift),
@@ -342,7 +434,10 @@ function endTurn(
   if (!end || end === 'follow') return undefined
   const rest = end === 'flat' ? OUT[side] * TOE_OUT : 0
   const yaw = mixAngle(from.yaw ?? rest, to.yaw ?? rest, t)
-  if (end === 'flat') return around(Y, yaw)
+  if (end === 'flat') {
+    const pitch = mix(from.pitch ?? 0, to.pitch ?? 0, t)
+    return multiply(around(Y, yaw), around(X, pitch))
+  }
   // Palma abajo: los dedos, que en reposo cuelgan, apuntan a `yaw`.
   const angle = (yaw * Math.PI) / 180
   const wrist: Vec3 = [-Math.sin(angle), 0, -Math.cos(angle)]

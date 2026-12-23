@@ -144,21 +144,21 @@ const STRETCHED: Pose = {
 }
 /** Enhebrar la aguja: brazo por debajo, mano en el suelo y brazo al techo. */
 const THREADED: Extra = {
-  pelvis: [14, 0, 0],
+  pelvis: [11, 0, 0],
   spine: [0, 12, 0],
   chest: [0, 26, 0],
-  neck: [-26, 10, 0],
+  neck: [-23, 10, 0],
   hands: {
-    R: { on: 'chest', to: [-8, 28, 66], bend: [-1, 0, -0.4] },
+    R: { on: 'chest', to: [-8, 28, 61], bend: [-0.4, -1, 0], aligned: true },
   },
 }
 const PLANTED: Extra = {
-  pelvis: [13, 0, 0],
+  pelvis: [8, 0, 0],
   spine: [0, 0, 0],
   chest: [0, 0, 0],
-  neck: [-13, 0, 0],
+  neck: [-8, 0, 0],
   hands: {
-    R: { on: 'chest', to: [-34, 40, 71], bend: [-1, 0, -0.4] },
+    R: { on: 'chest', to: [-34, 40, 62], bend: [-0.4, -1, 0], aligned: true },
   },
 }
 const OPENED: Extra = {
@@ -167,7 +167,17 @@ const OPENED: Extra = {
   chest: [0, -44, 0],
   neck: [-6, -20, 0],
   hands: {
-    R: { on: 'chest', to: [-104, 32, -42], bend: [-1, 0, -0.4] },
+    R: { on: 'chest', to: [-104, 32, -42], bend: [-0.4, -1, 0], aligned: true },
+  },
+}
+/** De camino, el brazo va por fuera: nunca se encoge contra el hombro. */
+const SWEEPING: Extra = {
+  pelvis: [9, 0, 0],
+  spine: [0, -8, 0],
+  chest: [0, -22, 0],
+  neck: [-9, -10, 0],
+  hands: {
+    R: { on: 'chest', to: [-94, 36, 34], bend: [-0.4, -1, 0], aligned: true },
   },
 }
 const REACH_FROM: Extra = {
@@ -219,7 +229,8 @@ export const spineClips = [
     view: 'side',
     ms: 6000,
     on: ['thoracic', 'shoulders'],
-    rig: quadNear,
+    // Con la altura fija, las rodillas no se levantan al pasar el brazo.
+    rig: { ...quadNear, anchor: { ...quadNear.anchor, y: 348.5 } },
     frames: [
       [
         0,
@@ -258,8 +269,10 @@ export const spineClips = [
       extra: keys([
         [0, THREADED],
         [0.25, PLANTED],
+        [0.38, SWEEPING],
         [0.5, OPENED],
         [0.62, OPENED],
+        [0.72, SWEEPING],
         [0.82, PLANTED],
       ]),
     }),

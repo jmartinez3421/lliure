@@ -156,7 +156,11 @@ export const ankleClips = [
       { pelvisRot: 10, hipR: -29 },
       { hold: 0.1 },
     ),
-    depth: standing({ ...aligned, camera: facingWall }),
+    depth: standing({
+      ...aligned,
+      camera: facingWall,
+      extra: () => ({ elbows: [0.5, -1, 0] }),
+    }),
   }),
   clip('bent-knee-soleus-mobilization', {
     view: 'side',
@@ -353,7 +357,7 @@ export const ankleClips = [
     view: 'side',
     ms: 5200,
     on: ['ankles', 'knees'],
-    rig: { anchor: { bone: 'footR', x: 200 }, flat: ['R'] },
+    rig: { anchor: { bone: 'footR', x: 200, y: FOOT }, flat: ['R'] },
     frames: [
       [
         0,
@@ -378,6 +382,17 @@ export const ankleClips = [
         },
       ],
       [
+        0.5,
+        {
+          pelvisRot: 8,
+          hipR: 17,
+          kneeR: 13,
+          hipL: 8,
+          kneeL: 52,
+          ...both({ shoulder: 37, elbow: 22 }),
+        },
+      ],
+      [
         0.66,
         {
           pelvisRot: 16,
@@ -387,6 +402,17 @@ export const ankleClips = [
           kneeL: 8,
           ankleL: -20,
           ...both({ shoulder: 50, elbow: 14 }),
+        },
+      ],
+      [
+        0.83,
+        {
+          pelvisRot: 8,
+          hipR: 20,
+          kneeR: 18,
+          hipL: 34,
+          kneeL: 62,
+          ...both({ shoulder: 45, elbow: 18 }),
         },
       ],
     ],
@@ -404,7 +430,7 @@ export const ankleClips = [
     view: 'side',
     ms: 6000,
     on: ['ankles', 'knees'],
-    rig: { anchor: { bone: 'footR', x: 200 }, flat: ['R'] },
+    rig: { anchor: { bone: 'footR', x: 200, y: FOOT }, flat: ['R'] },
     frames: [
       [
         0,
@@ -430,16 +456,40 @@ export const ankleClips = [
         },
       ],
       [
+        0.5,
+        {
+          pelvisRot: 17,
+          hipR: 40,
+          kneeR: 37,
+          hipL: 18,
+          kneeL: 74,
+          neckRot: -8,
+          ...both({ shoulder: 50, elbow: 30 }),
+        },
+      ],
+      [
         0.66,
         {
           pelvisRot: 34,
           hipR: 66,
           kneeR: 54,
           hipL: -14,
-          kneeL: 10,
+          kneeL: 24,
           ankleL: -20,
           neckRot: -20,
           ...both({ shoulder: 70, elbow: 20 }),
+        },
+      ],
+      [
+        0.83,
+        {
+          pelvisRot: 20,
+          hipR: 48,
+          kneeR: 46,
+          hipL: 58,
+          kneeL: 86,
+          neckRot: -8,
+          ...both({ shoulder: 60, elbow: 20 }),
         },
       ],
     ],

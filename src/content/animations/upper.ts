@@ -120,31 +120,31 @@ const handUp = standing({
 
 /** Isométricos de cuello: cada mano, en la cabeza o descansando. */
 const ASIDE = {
-  L: { on: 'head', to: [42, -96, 4], bend: [1, 0, -0.6] },
-  R: { on: 'head', to: [-42, -96, 4], bend: [-1, 0, -0.6] },
+  L: { on: 'head', to: [42, -96, 4], bend: [1, 0, -0.6], tilt: 0 },
+  R: { on: 'head', to: [-42, -96, 4], bend: [-1, 0, -0.6], tilt: 0 },
 } as const
 const FOREHEAD: Extra = {
   hands: {
     L: ASIDE.L,
-    R: { on: 'head', to: [-14, 46, 44], bend: [-1, -0.4, 0.5] },
+    R: { on: 'head', to: [-14, 46, 44], bend: [-1, -0.4, 0.5], tilt: -180 },
   },
 }
 const RIGHT_SIDE: Extra = {
   hands: {
     L: ASIDE.L,
-    R: { on: 'head', to: [-52, 34, 6], bend: [-1, -0.2, 0.3] },
+    R: { on: 'head', to: [-52, 34, 6], bend: [-1, -0.2, 0.3], tilt: -180 },
   },
 }
 const NAPE: Extra = {
   hands: {
     L: ASIDE.L,
-    R: { on: 'head', to: [-12, 30, -42], bend: [-1, 0.1, 0] },
+    R: { on: 'head', to: [-12, 30, -42], bend: [-1, 0.1, 0], tilt: -180 },
   },
 }
 const LEFT_SIDE: Extra = {
   hands: {
     R: ASIDE.R,
-    L: { on: 'head', to: [52, 34, 6], bend: [1, -0.2, 0.3] },
+    L: { on: 'head', to: [52, 34, 6], bend: [1, -0.2, 0.3], tilt: -180 },
   },
 }
 
@@ -152,20 +152,20 @@ const LEFT_SIDE: Extra = {
 const AROUND_FRONT: Extra = {
   hands: {
     L: ASIDE.L,
-    R: { on: 'head', to: [-48, 40, 40], bend: [-1, -0.3, 0.4] },
+    R: { on: 'head', to: [-48, 40, 40], bend: [-1, -0.3, 0.4], tilt: -180 },
   },
 }
 const AROUND_BACK: Extra = {
   hands: {
     L: ASIDE.L,
-    R: { on: 'head', to: [-50, 32, -36], bend: [-1, 0, 0.1] },
+    R: { on: 'head', to: [-50, 32, -36], bend: [-1, 0, 0.1], tilt: -180 },
   },
 }
 /** De camino, la mano rodea el hombro por fuera. */
 const BETWEEN: Extra = {
   hands: {
-    L: { on: 'head', to: [72, -30, 6], bend: [1, -0.4, -0.3] },
-    R: { on: 'head', to: [-72, -30, 6], bend: [-1, -0.4, -0.3] },
+    L: { on: 'head', to: [92, -10, -6], bend: [0, -1, -0.3], tilt: -90 },
+    R: { on: 'head', to: [-92, -10, -6], bend: [0, -1, -0.3], tilt: -90 },
   },
 }
 
@@ -450,7 +450,7 @@ export const upperClips = [
   }),
   clip('neck-isometric-four-way', {
     view: 'front',
-    ms: 9000,
+    ms: 12000,
     on: ['neck'],
     rig: { ...upright, flipElbow: ['L', 'R'], armsOver: true },
     camera: [200, 130, 240],
@@ -480,11 +480,11 @@ export const upperClips = [
         [0.43, RIGHT_SIDE],
         [0.48, AROUND_BACK],
         [0.53, NAPE],
-        [0.69, NAPE],
-        [0.735, BETWEEN],
-        [0.79, LEFT_SIDE],
-        [0.92, LEFT_SIDE],
-        [0.96, BETWEEN],
+        [0.67, NAPE],
+        [0.74, BETWEEN],
+        [0.81, LEFT_SIDE],
+        [0.88, LEFT_SIDE],
+        [0.94, BETWEEN],
       ]),
     }),
   }),

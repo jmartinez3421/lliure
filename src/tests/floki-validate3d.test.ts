@@ -165,6 +165,16 @@ describe('validación del 3D', () => {
     }
   })
 
+  it('con la pared a la espalda, la cabeza tampoco la cruza', () => {
+    const angel = exerciseClips.find(({ id }) => id === 'wall-angel')!
+    const front = angel.depth as Extract<Depth, { kind: 'front' }>
+    const back = {
+      ...angel,
+      depth: { ...front, extra: () => ({ shift: [0, 0, -16] as const }) },
+    }
+    expect(depthIssues(back)).toContain('la cabeza atraviesa la pared')
+  })
+
   it('un 3D imposible hace fallar la validación del contenido', () => {
     const broken = altered(() => ({ pelvis: [0, 5, -14] }))
     const issues = validateAnimations(

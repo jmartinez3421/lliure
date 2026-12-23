@@ -1,3 +1,4 @@
+import type { Extra } from '../../domain/mascot/depth'
 import type { SceneProp } from '../../domain/mascot/types'
 import { facing, lowered, onAllFours, standing } from './depth-presets'
 import {
@@ -63,6 +64,16 @@ const slideRig = {
 
 /** De 0 a 1 y vuelta, para lo que acompaña a una repetición. */
 const swell = (at: number) => Math.sin(Math.PI * at) ** 2
+
+/** Una mano en la pared; la otra se despega con el codo estirado. */
+const PRESSED: Extra = {
+  shift: [0, 0, 8],
+  hands: { R: { on: 'chest', to: [-34, 92, 62], straight: true } },
+}
+const LIFTED: Extra = {
+  shift: [0, 0, 8],
+  hands: { R: { on: 'chest', to: [-58, 112, 8], straight: true } },
+}
 
 const plankRig = {
   anchor: { bone: 'footR', x: 84 },
@@ -166,9 +177,9 @@ export const shoulderClips = [
       toeOut: 0,
       // El brazo que se despega se abre un poco para no perderse tras la cabeza.
       extra: keys([
-        [0, { hands: { R: { on: 'chest', to: [-34, 92, 62] } } }],
-        [0.425, { hands: { R: { on: 'chest', to: [-58, 112, 8] } } }],
-        [0.575, { hands: { R: { on: 'chest', to: [-58, 112, 8] } } }],
+        [0, PRESSED],
+        [0.425, LIFTED],
+        [0.575, LIFTED],
       ]),
     }),
   }),
@@ -184,8 +195,8 @@ export const shoulderClips = [
     ),
     depth: facing({
       camera: { azimuth: -24, focus: 172, size: 410 },
-      forward: { elbow: -30, wrist: -25 },
-      extra: () => ({ shift: [0, 0, -10] }),
+      forward: { elbow: -33, wrist: -31 },
+      extra: () => ({ shift: [0, 0, -5] }),
     }),
   }),
   clip('wall-angel', {
@@ -201,8 +212,8 @@ export const shoulderClips = [
     ),
     depth: facing({
       camera: { azimuth: -24, focus: 172, size: 410 },
-      forward: { elbow: -30, wrist: -22 },
-      extra: () => ({ shift: [0, 1, -10] }),
+      forward: { elbow: -33, wrist: -27 },
+      extra: () => ({ shift: [0, 1, -6] }),
     }),
   }),
   clip('band-external-rotation', {
@@ -378,7 +389,7 @@ export const shoulderClips = [
       // Codos rectos: lo que sube es el cuerpo, al bajar los hombros.
       extra: (at) => ({
         shift: [0, 12 - 2 * swell(at), 0],
-        shoulders: { forward: 0, up: 9 - 15 * swell(at) },
+        straight: 'up',
         hands: {
           L: { to: [66, 320, 0] },
           R: { to: [-66, 320, 0] },
@@ -414,7 +425,7 @@ export const shoulderClips = [
       camera: { azimuth: -66, focus: 80, size: 390 },
       extra: (at) => ({
         ...lowered(-2 - 6 * swell(at)),
-        shoulders: { forward: -7 + 15 * swell(at), up: 0 },
+        straight: 'forward',
       }),
     }),
   }),
@@ -444,10 +455,10 @@ export const shoulderClips = [
     depth: onAllFours({
       camera: { azimuth: -68 },
       extra: (at) => {
-        const lower = 9 - 5 * swell(at)
+        const lower = 11 - 6 * swell(at)
         return {
           ...lowered(lower),
-          shoulders: { forward: -7 + 15 * swell(at), up: 0 },
+          straight: 'forward',
         }
       },
     }),

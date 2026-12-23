@@ -403,7 +403,7 @@ export const hipClips = [
       extra: (at) => {
         const open = 12 - 34 * Math.cos(2 * Math.PI * at)
         return {
-          shift: [-10, -7, 0],
+          pivot: 'R',
           pelvis: [0, open, 0],
           chest: [0, -open * 0.4, 0],
           neck: [0, -open * 0.3, 0],

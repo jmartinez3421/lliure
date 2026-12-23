@@ -162,11 +162,11 @@ export const kneeClips = [
         {
           pelvisRot: 28,
           neckRot: -12,
-          hipR: 84,
-          kneeR: 90,
+          hipR: 88,
+          kneeR: 104,
           ...both({ shoulder: -20, elbow: 40 }),
         },
-        { feet: { L: [226, FOOT] } },
+        { feet: { L: [218, FOOT] } },
       ],
     ],
     depth: standing({
@@ -179,7 +179,7 @@ export const kneeClips = [
     ms: 5000,
     on: ['knees'],
     rig: {
-      anchor: { bone: 'pelvis', x: 146, y: 288 },
+      anchor: { bone: 'pelvis', x: 147, y: 264 },
       feet: { L: [198, FOOT], R: [192, FOOT] },
       flat: ['L', 'R'],
     },

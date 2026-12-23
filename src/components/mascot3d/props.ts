@@ -23,6 +23,7 @@ import {
   type Solved3d,
   type Vec3,
 } from '@/domain/mascot/pose3d'
+import { BACKDROP, isBackdrop } from '@/domain/mascot/depth'
 import { GROUND_Y, STAGE } from '@/domain/mascot/skeleton'
 import type { SceneProp, Target, WolfView } from '@/domain/mascot/types'
 import { INK } from './face'
@@ -134,17 +135,40 @@ function finish(
   }
 }
 
-function wall({ x, facing }: Kind<'wall'>): Prop3d {
-  // `left`: Floki la tiene delante; `right`: a la espalda.
-  const side = facing === 'left' ? 1 : -1
-  const face = ahead(x)
-  const slab = block([190, 250, 10], [0, 125, face + side * 5], WALL)
-  const base = block([190, 16, 3], [0, 8, face - side * 1.5], SKIRTING)
+/** `side`: 1 si Floki la tiene delante y -1 si la tiene a la espalda. */
+function panel(
+  kind: SceneProp['kind'],
+  {
+    face,
+    side,
+    across = 0,
+    width = 190,
+    top = 250,
+    bottom = 0,
+  }: {
+    face: number
+    side: 1 | -1
+    across?: number
+    width?: number
+    top?: number
+    bottom?: number
+  },
+): Prop3d {
+  const slab = block(
+    [width, top - bottom, 10],
+    [across, (top + bottom) / 2, face + side * 5],
+    WALL,
+  )
+  const base = block(
+    [width, 16, 3],
+    [across, bottom + 8, face - side * 1.5],
+    SKIRTING,
+  )
   const plaster = slab.children[0] as Mesh<BufferGeometry, MeshToonMaterial>
   plaster.name = 'wall'
   plaster.material.transparent = true
   const outline = slab.children[1]!
-  return finish('wall', [slab, base], ({ eye }) => {
+  return finish(kind, [slab, base], ({ eye }) => {
     // Con la cámara al otro lado, un cristal: se sabe que está y no tapa.
     const behind = (eye.z - face) * side > 0
     plaster.material.opacity = behind ? GLASS : 1
@@ -155,15 +179,25 @@ function wall({ x, facing }: Kind<'wall'>): Prop3d {
   })
 }
 
-function box({ x, y, w, h }: Kind<'box'>, { view }: Setting): Prop3d {
+const wall = ({ x, facing }: Kind<'wall'>): Prop3d =>
+  panel('wall', { face: ahead(x), side: facing === 'left' ? 1 : -1 })
+
+function box(prop: Kind<'box'>, { view }: Setting): Prop3d {
+  const { x, y, w, h } = prop
   if (view === 'front') {
-    // Alta es una pared a la espalda; baja, un banco a su lado.
-    const backdrop = h > 250
-    return finish('box', [
-      backdrop
-        ? block([w, h, 8], [ahead(x) + w / 2, height(y) - h / 2, -40], WALL)
-        : block([w, h, 74], [ahead(x) + w / 2, height(y) - h / 2, 0]),
-    ])
+    const across = ahead(x) + w / 2
+    if (isBackdrop(prop)) {
+      const top = height(y)
+      return panel('box', {
+        face: BACKDROP,
+        side: -1,
+        across,
+        width: w,
+        top,
+        bottom: Math.max(0, top - h),
+      })
+    }
+    return finish('box', [block([w, h, 74], [across, height(y) - h / 2, 0])])
   }
   const at = ahead(x) + w / 2
   // Un poste es estrecho, para agarrarlo sin tapar a Floki.

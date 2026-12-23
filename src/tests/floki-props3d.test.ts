@@ -67,15 +67,17 @@ describe('objetos en 3D', () => {
     expect(setUp(find('couch-stretch')).box.max.z).toBeCloseTo(-88, -1)
   })
 
-  it('la pared se vuelve cristal con la cámara detrás', () => {
-    const wall = find('knee-to-wall')
+  it.each([
+    ['knee-to-wall', 600],
+    ['wall-angel', -600],
+  ])('%s: la pared se vuelve cristal con la cámara detrás', (id, behind) => {
     const opacity = (z: number) => {
-      const { prop } = setUp(wall, { from: new Vector3(-300, 200, z) })
+      const { prop } = setUp(find(id), { from: new Vector3(-300, 200, z) })
       const { material } = prop.object.getObjectByName('wall') as Mesh
       return (material as { opacity: number }).opacity
     }
     expect(opacity(0)).toBe(1)
-    expect(opacity(600)).toBeLessThan(0.3)
+    expect(opacity(behind)).toBeLessThan(0.3)
   })
 
   it('el peso va en su mano y en espejo cambia a la otra', () => {
