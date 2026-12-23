@@ -1,8 +1,8 @@
-import { Button } from '@heroui/react'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { TactileButton } from '@/components/gamification/TactileButton'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { findProtocol, type WellnessProtocol } from '@/content/wellness'
 import type { SupportedLocale } from '@/domain/shared/locales'
@@ -92,16 +92,20 @@ function WellnessPlay({
         )
       ) : run.status === 'finished' ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-          <h1 className="text-2xl font-semibold">{t('calm.done')}</h1>
-          <p className="text-sm text-muted">
+          <h1 className="text-3xl">{t('calm.done')}</h1>
+          <p className="text-[15px] text-muted">
             {log
               ? t('calm.logged', { count: log.minutes })
               : t('calm.tooShort')}
           </p>
           {log ? <Celebration practice={{ kind: 'calm', log }} /> : null}
-          <Button variant="primary" onPress={() => void navigate('/wellness')}>
+          <TactileButton
+            variant="primary"
+            className="w-full"
+            onPress={() => void navigate('/wellness')}
+          >
             {t('calm.back')}
-          </Button>
+          </TactileButton>
         </div>
       ) : (
         <WellnessSession

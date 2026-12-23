@@ -11,11 +11,11 @@ type DailyQuestsProps = {
 export function DailyQuests({ quests, onClaim }: DailyQuestsProps) {
   const { t } = useTranslation()
   return (
-    <section aria-labelledby="daily-quests" className="flex flex-col gap-2">
-      <h2
-        id="daily-quests"
-        className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted"
-      >
+    <section
+      aria-labelledby="daily-quests"
+      className="panel flex flex-col gap-4 p-4 pt-3"
+    >
+      <h2 id="daily-quests" className="pl-18 text-xl leading-tight">
         {t('gamification.questsTitle')}
       </h2>
       {quests.map((quest) => (

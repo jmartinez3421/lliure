@@ -1,10 +1,12 @@
-import { Card } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { ProgressTrack } from '@/components/gamification/ProgressTrack'
+import { IconTile } from '@/components/ui/IconTile'
+import { BoxIcon, ChartIcon, GearIcon } from '@/components/ui/icons'
 import { ListRow } from '@/components/ui/ListRow'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
-import { SectionTitle } from '@/components/ui/SectionTitle'
+import { SectionHeading } from '@/components/ui/SectionHeading'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import {
   DEFAULT_WEEKLY_GOAL,
@@ -74,7 +76,7 @@ export function DenPage() {
   const streak = activityStreak(data.sessions, now)
 
   return (
-    <section className="flex flex-col gap-5">
+    <section className="tone-amber flex flex-col gap-5">
       <ScreenHeader
         title={t('pages.den.title')}
         description={t('pages.den.subtitle')}
@@ -84,49 +86,70 @@ export function DenPage() {
 
       <Badges badges={game.achievements} />
 
-      <Card>
-        <Card.Header>
-          <SectionTitle>{t('progress.goal.title')}</SectionTitle>
-        </Card.Header>
-        <Card.Content className="flex flex-col gap-2 text-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-muted">
-              {goal.kind === 'sessions'
-                ? t('progress.goal.kindSessions')
-                : t('progress.goal.kindMinutes')}
-            </span>
-            <span className="tabular-nums">
+      <section className="tone-mint panel flex flex-col gap-2 p-4">
+        <SectionHeading
+          action={
+            <span className="font-display text-lg text-tone-text tabular-nums">
               {t('progress.goal.progress', {
                 done: progress.done,
                 target: progress.target,
               })}
             </span>
-          </div>
-          <p className="text-xs text-muted">
-            {t(summary.actionKey, summary.params)}
-          </p>
-          <p className="text-xs text-muted">
-            {t('progress.goal.streakDays', { count: streak.activeDays })} ·{' '}
-            {t('progress.goal.streakWeeks', { count: streak.activeWeeks })}
-          </p>
-          <p className="text-xs text-muted">
-            {t('floki.calmWeek', { count: calmMinutes })}
-          </p>
-        </Card.Content>
-      </Card>
+          }
+        >
+          {t('progress.goal.title')}
+        </SectionHeading>
+        <ProgressTrack
+          label={
+            goal.kind === 'sessions'
+              ? t('progress.goal.kindSessions')
+              : t('progress.goal.kindMinutes')
+          }
+          current={progress.done}
+          target={progress.target}
+        />
+        <p className="mt-1 text-[15px] font-medium">
+          {t(summary.actionKey, summary.params)}
+        </p>
+        <p className="text-sm text-muted">
+          {t('progress.goal.streakDays', { count: streak.activeDays })} ·{' '}
+          {t('progress.goal.streakWeeks', { count: streak.activeWeeks })}
+        </p>
+        <p className="text-sm text-muted">
+          {t('floki.calmWeek', { count: calmMinutes })}
+        </p>
+      </section>
 
-      <div>
+      <div className="flex flex-col gap-3">
         <ListRow
+          variant="card"
+          icon={
+            <IconTile tone="glacier">
+              <ChartIcon />
+            </IconTile>
+          }
           to="/progress"
           title={t('pages.progress.title')}
           meta={t('pages.progress.subtitle')}
         />
         <ListRow
+          variant="card"
+          icon={
+            <IconTile tone="aurora">
+              <GearIcon />
+            </IconTile>
+          }
           to="/settings"
           title={t('pages.settings.title')}
           meta={t('pages.settings.subtitle')}
         />
         <ListRow
+          variant="card"
+          icon={
+            <IconTile tone="ember">
+              <BoxIcon />
+            </IconTile>
+          }
           to="/data"
           title={t('pages.data.title')}
           meta={t('pages.data.subtitle')}

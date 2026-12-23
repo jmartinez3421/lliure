@@ -7,16 +7,22 @@ type XPBarProps = {
   current: number
   /** XP que pide el nivel. */
   target: number
+  /** Dentro de un bloque de color. */
+  onTone?: boolean
+  /** Sobre papel: texto del tono en vez del gris del tema. */
+  onPaper?: boolean
 }
 
-export function XPBar({ level, current, target }: XPBarProps) {
+export function XPBar({ level, current, target, onTone, onPaper }: XPBarProps) {
   const { t } = useTranslation()
   const label = t('gamification.level', { level })
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className={`flex flex-col gap-1.5 ${onTone ? '' : 'tone-amber'}`}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold">{label}</span>
-        <span className="text-xs tabular-nums text-muted">
+        <span className="font-display text-lg">{label}</span>
+        <span
+          className={`text-sm font-medium tabular-nums ${onTone || onPaper ? '' : 'text-muted'}`}
+        >
           {t('gamification.xp', { current, target })}
         </span>
       </div>
@@ -24,7 +30,7 @@ export function XPBar({ level, current, target }: XPBarProps) {
         label={label}
         current={current}
         target={target}
-        fill="bg-xp-amber"
+        onTone={onTone}
       />
     </div>
   )

@@ -63,14 +63,14 @@ export function WellnessSession({
         } as CSSProperties
       }
     >
-      <header className="flex w-full items-center justify-between text-sm text-muted">
-        <h1 className="font-medium">{title}</h1>
-        <span className="tabular-nums">
+      <header className="flex w-full items-center justify-between text-lg">
+        <h1>{title}</h1>
+        <span className="font-display tabular-nums">
           <span className="sr-only">{t('calm.left')}</span>
           <span>{clockLabel(timeline.totalMs - elapsedMs)}</span>
         </span>
       </header>
-      <div className="h-1 w-full overflow-hidden rounded-full bg-surface-secondary">
+      <div className="h-3 w-full overflow-hidden rounded-full bg-surface-tertiary">
         <div
           className="h-full rounded-full bg-(--breath-tone)"
           style={{ width: `${(elapsedMs / timeline.totalMs) * 100}%` }}
@@ -96,10 +96,10 @@ export function WellnessSession({
       <div className="flex min-h-28 w-full max-w-sm flex-col items-center justify-center text-center">
         {breathing ? (
           <>
-            <p className="text-3xl font-semibold text-(--breath-tone)">
+            <p className="font-display text-5xl text-(--breath-tone)">
               {segment?.phase ? t(`breathing.phases.${segment.phase}`) : ''}
             </p>
-            <p className="mt-1 text-sm tabular-nums text-muted">
+            <p className="mt-1 text-base tabular-nums text-muted">
               {t('breathing.session.cycle', {
                 current: (segment?.cycle ?? 0) + 1,
                 total: cycles,
@@ -116,7 +116,7 @@ export function WellnessSession({
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="text-lg leading-snug"
+                  className="text-xl leading-snug font-medium"
                 >
                   {cueText}
                 </motion.p>

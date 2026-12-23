@@ -193,7 +193,7 @@ export function RestrictionsSection() {
           ) : null}
 
           {formOpen ? (
-            <div className="flex flex-col gap-3 rounded-md border border-border p-3">
+            <div className="flex flex-col gap-3 rounded-3xl border-2 border-border p-4">
               <label
                 className="flex flex-col gap-1"
                 htmlFor="restriction-region"

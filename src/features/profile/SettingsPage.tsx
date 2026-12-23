@@ -4,10 +4,13 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { useAppTheme, type AppTheme } from '@/app/providers/theme'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
+import { IconTile } from '@/components/ui/IconTile'
+import { BoxIcon } from '@/components/ui/icons'
+import { ListRow } from '@/components/ui/ListRow'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { Select } from '@/components/ui/Select'
 import { PageSkeleton } from '@/components/ui/Skeleton'
@@ -46,7 +49,7 @@ function ChipGroup({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="text-xs uppercase tracking-wide text-muted">{label}</p>
+      <p className="text-sm font-medium text-muted">{label}</p>
       <Chips>{children}</Chips>
     </div>
   )
@@ -66,7 +69,7 @@ function ProfileSummary({
     <Card>
       <Card.Content className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
-          <p className="text-xs uppercase tracking-wide text-muted">
+          <p className="text-sm font-medium text-muted">
             {t('profileDetails.overview')}
           </p>
           <Button size="sm" variant="secondary" onPress={onEdit}>
@@ -136,13 +139,13 @@ function CheckRow({
   onChange: (checked: boolean) => void
 }) {
   return (
-    <label className="flex items-center justify-between gap-3">
+    <label className="flex min-h-11 items-center justify-between gap-3">
       <span>{label}</span>
       <input
         type="checkbox"
+        className="switch"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        style={{ accentColor: 'var(--accent)' }}
       />
     </label>
   )
@@ -373,12 +376,7 @@ function SetRestSection() {
               onClick={() => {
                 void update(value)
               }}
-              className={[
-                'min-h-9 rounded-full border px-3 text-sm tabular-nums transition-colors',
-                rest === value
-                  ? 'border-accent bg-accent-soft text-accent'
-                  : 'border-field-border text-muted',
-              ].join(' ')}
+              className="chip-key tabular-nums"
             >
               {value} {t('units.seconds')}
             </button>
@@ -395,7 +393,7 @@ export function SettingsPage() {
   const { profile, loaded } = useProfile()
 
   return (
-    <section className="flex flex-col gap-6">
+    <section className="flex flex-col gap-5">
       <ScreenHeader
         title={t('pages.settings.title')}
         description={t('pages.settings.subtitle')}
@@ -433,16 +431,17 @@ export function SettingsPage() {
       <SettingsSection />
       <SetRestSection />
       <RemindersSection />
-      <Card>
-        <Card.Content>
-          <Link
-            to="/data"
-            className="text-sm text-accent underline-offset-2 hover:underline"
-          >
-            {t('data.title')}
-          </Link>
-        </Card.Content>
-      </Card>
+      <ListRow
+        variant="card"
+        icon={
+          <IconTile tone="ember">
+            <BoxIcon />
+          </IconTile>
+        }
+        to="/data"
+        title={t('data.title')}
+        meta={t('pages.data.subtitle')}
+      />
     </section>
   )
 }

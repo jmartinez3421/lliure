@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   activityStreak,
   suggestDurationAdjustment,
+  weekTrail,
   weeklyGoalProgress,
   weeklySummary,
 } from '@/domain/profile/goals'
@@ -128,5 +129,41 @@ describe('duration adjustment', () => {
         20,
       ),
     ).toBeUndefined()
+  })
+})
+
+describe('weekTrail', () => {
+  // Miércoles; la semana empieza el lunes 21.
+  const now = new Date(2026, 11, 23, 10)
+  const on = (day: number, completed = true) =>
+    ({
+      id: `s${day}`,
+      startedAt: new Date(2026, 11, day, 8).toISOString(),
+      completedAt: completed
+        ? new Date(2026, 11, day, 9).toISOString()
+        : undefined,
+      plannedItems: [],
+      completedItems: [],
+    }) satisfies SessionLog
+
+  it('va de lunes a domingo y marca solo lo hecho', () => {
+    const week = weekTrail([on(20), on(21), on(22, false)], now)
+    expect(week.map((day) => day.state)).toEqual([
+      'done',
+      'quiet',
+      'today',
+      'ahead',
+      'ahead',
+      'ahead',
+      'ahead',
+    ])
+    expect(week[0]!.date.getDay()).toBe(1)
+  })
+
+  it('hoy cuenta como hecho en cuanto hay sesión', () => {
+    expect(weekTrail([on(23)], now)[2]).toMatchObject({
+      state: 'done',
+      isToday: true,
+    })
   })
 })

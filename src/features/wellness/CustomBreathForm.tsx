@@ -238,7 +238,7 @@ export function CustomBreathForm({
             {presets.map((preset) => (
               <li
                 key={preset.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface p-3 text-sm"
+                className="flex items-center justify-between gap-2 rounded-2xl border-2 border-border bg-surface p-3 text-sm"
               >
                 <span className="min-w-0">
                   <span className="block truncate font-medium">

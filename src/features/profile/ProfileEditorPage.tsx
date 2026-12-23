@@ -274,7 +274,7 @@ function ProfileEditor({ profile }: { profile: UserProfile }) {
             />
             {families.map(([family, list]) => (
               <div key={family} className="flex flex-col gap-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">
+                <h3 className="font-display text-base">
                   {t(`sports.families.${family}.name`)}
                 </h3>
                 {list.map((sport) => {
@@ -316,7 +316,7 @@ function ProfileEditor({ profile }: { profile: UserProfile }) {
                                   },
                                 }))
                               }
-                              className="h-10 w-10 rounded-full bg-surface-secondary text-lg leading-none text-foreground"
+                              className="size-11 rounded-full bg-surface-secondary text-lg leading-none text-foreground"
                             >
                               −
                             </button>
@@ -337,7 +337,7 @@ function ProfileEditor({ profile }: { profile: UserProfile }) {
                                   },
                                 }))
                               }
-                              className="h-10 w-10 rounded-full bg-surface-secondary text-lg leading-none text-foreground"
+                              className="size-11 rounded-full bg-surface-secondary text-lg leading-none text-foreground"
                             >
                               +
                             </button>

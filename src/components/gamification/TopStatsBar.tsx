@@ -6,6 +6,7 @@ import {
   FlameIcon,
   ShieldIcon,
 } from '@/components/ui/icons'
+import { toneClass, type Tone } from '@/components/ui/tones'
 
 type TopStatsBarProps = {
   streakDays: number
@@ -15,16 +16,20 @@ type TopStatsBarProps = {
 }
 
 function Stat({
+  tone,
   icon,
   value,
   label,
 }: {
+  tone: Tone
   icon: ReactNode
   value: number
   label: string
 }) {
   return (
-    <li className="flex h-8 items-center gap-1 rounded-full bg-surface px-2.5 text-[13px] font-semibold tabular-nums">
+    <li
+      className={`${toneClass(tone)} flex items-center gap-1 font-display text-lg text-tone-text tabular-nums`}
+    >
       {icon}
       <span aria-hidden>{value}</span>
       <span className="sr-only">{label}</span>
@@ -32,7 +37,7 @@ function Stat({
   )
 }
 
-/** Racha, escudos, cristales y nivel en píldoras compactas. */
+/** Racha, escudos, cristales y nivel, siempre a la vista. */
 export function TopStatsBar({
   streakDays,
   shields,
@@ -43,25 +48,29 @@ export function TopStatsBar({
   return (
     <ul
       aria-label={t('gamification.stats')}
-      className="flex flex-wrap items-center gap-1.5"
+      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1"
     >
       <Stat
-        icon={<FlameIcon className="h-4 w-4 text-streak-ember" />}
+        tone="ember"
+        icon={<FlameIcon className="tone-icon size-7" />}
         value={streakDays}
         label={t('gamification.streak', { count: streakDays })}
       />
       <Stat
-        icon={<ShieldIcon className="h-4 w-4 text-frost-crystal" />}
+        tone="aurora"
+        icon={<ShieldIcon className="tone-icon size-7" />}
         value={shields}
         label={t('gamification.shields', { value: shields })}
       />
       <Stat
-        icon={<CrystalIcon className="h-4 w-4 text-frost-crystal" />}
+        tone="glacier"
+        icon={<CrystalIcon className="tone-icon size-7" />}
         value={crystals}
         label={t('gamification.crystals', { value: crystals })}
       />
       <Stat
-        icon={<BoltIcon className="h-4 w-4 text-xp-amber" />}
+        tone="amber"
+        icon={<BoltIcon className="tone-icon size-7" />}
         value={level}
         label={t('gamification.level', { level })}
       />

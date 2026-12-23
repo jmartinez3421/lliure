@@ -1,15 +1,28 @@
-import { Button, Card } from '@heroui/react'
+import { Button } from '@heroui/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { TactileButton } from '@/components/gamification/TactileButton'
 import { TopStatsBar } from '@/components/gamification/TopStatsBar'
+import { TrailStep } from '@/components/gamification/TrailStep'
+import { WeekTrail } from '@/components/gamification/WeekTrail'
+import { FlokiIdle } from '@/components/mascot/FlokiIdle'
+import { TundraScene } from '@/components/mascot/TundraScene'
 import { SafetyBanner } from '@/components/feedback/SafetyBanner'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
+import { IconTile } from '@/components/ui/IconTile'
+import {
+  BoltIcon,
+  LotusIcon,
+  PlayIcon,
+  StarIcon,
+  TargetIcon,
+} from '@/components/ui/icons'
 import { ListRow } from '@/components/ui/ListRow'
-import { SectionTitle } from '@/components/ui/SectionTitle'
-import { Tag } from '@/components/ui/Tag'
+import { SectionHeading } from '@/components/ui/SectionHeading'
+import { ScreenHeader } from '@/components/ui/ScreenHeader'
+import { goalTone } from '@/components/ui/tones'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { exercises, programs, routines } from '@/content'
 import {
@@ -21,7 +34,11 @@ import type { ProgramEnrollment } from '@/domain/program/types'
 import { estimatedXp, flokiLine, suggestCalm } from '@/domain/gamification'
 import { moodOf } from '@/domain/session/quick-checkin'
 import { weeklyAdherence } from '@/domain/progress/metrics'
-import { DEFAULT_WEEKLY_GOAL, weeklyGoalProgress } from '@/domain/profile/goals'
+import {
+  DEFAULT_WEEKLY_GOAL,
+  weekTrail,
+  weeklyGoalProgress,
+} from '@/domain/profile/goals'
 import { hasTrainingSchedule } from '@/domain/profile/schedule'
 import type {
   AppSettings,
@@ -66,6 +83,7 @@ import { CalmCard } from './CalmCard'
 import { FlokiStage } from './FlokiStage'
 import { DailyQuests } from './DailyQuests'
 import { QuickCheckIn } from './QuickCheckIn'
+import { SessionCard } from './SessionCard'
 import { YourRoutines } from './YourRoutines'
 
 const WEEKDAY_BY_INDEX: Weekday[] = [
@@ -389,38 +407,43 @@ export function TodayPage() {
 
   if (!profile) {
     return (
-      <section className="flex flex-col gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{t('pages.today.title')}</h1>
-          <p className="text-sm text-muted">{t('pages.today.subtitle')}</p>
+      <section className="flex flex-col gap-5">
+        <ScreenHeader
+          title={t('pages.today.title')}
+          description={t('pages.today.subtitle')}
+        />
+        <div className="tone-mint block-tone relative flex flex-col items-center gap-3 overflow-hidden p-5 text-center">
+          <TundraScene />
+          <FlokiIdle className="relative w-48" />
+          <p className="relative text-lg font-medium">
+            {t('today.noProfile.body')}
+          </p>
+          <TactileButton
+            variant="primary"
+            className="relative w-full"
+            onPress={() => {
+              void navigate('/onboarding')
+            }}
+          >
+            {t('onboarding.start')}
+          </TactileButton>
         </div>
-        <Card>
-          <Card.Header>
-            <Card.Description>{t('today.noProfile.body')}</Card.Description>
-          </Card.Header>
-          <Card.Content>
-            <Button
-              variant="primary"
-              onPress={() => {
-                void navigate('/onboarding')
-              }}
-            >
-              {t('onboarding.start')}
-            </Button>
-          </Card.Content>
-        </Card>
       </section>
     )
   }
 
   const mood = todayCheckIn && moodOf(todayCheckIn)
+  const hurting =
+    recommendation?.status === 'stop' ||
+    (todayCheckIn !== undefined &&
+      (todayCheckIn.pain > 0 || todayCheckIn.painRegions.length > 0))
+  // Con molestias no se empuja: el color también baja el tono.
+  const sessionTone =
+    hurting || recommendation?.status !== 'ready' ? 'glacier' : 'ember'
   const line = flokiLine({
     date: game.date,
     hour,
-    hurting:
-      recommendation?.status === 'stop' ||
-      (todayCheckIn !== undefined &&
-        (todayCheckIn.pain > 0 || todayCheckIn.painRegions.length > 0)),
+    hurting,
     mood,
     movedToday: game.today.movement,
     calmToday: game.today.calm,
@@ -432,57 +455,49 @@ export function TodayPage() {
   return (
     <section className="flex flex-col gap-5">
       {activeSession ? (
-        <Card>
-          <Card.Header>
-            <SectionTitle>{t('today.resume.title')}</SectionTitle>
-            <Card.Description>{t('today.resume.body')}</Card.Description>
-          </Card.Header>
-          <Card.Content className="flex flex-wrap gap-2">
-            <Button
-              variant="primary"
-              size="sm"
-              onPress={() => void navigate('/player')}
-            >
+        <section className="tone-glacier block-tone flex flex-col gap-3 p-4">
+          <div>
+            <h2 className="text-xl leading-tight">{t('today.resume.title')}</h2>
+            <p className="text-[15px]">{t('today.resume.body')}</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="primary" onPress={() => void navigate('/player')}>
               {t('today.resume.resume')}
             </Button>
             <Button
               variant="tertiary"
-              size="sm"
               onPress={() => setConfirmingDiscard(true)}
             >
               {t('today.resume.discard')}
             </Button>
-          </Card.Content>
-        </Card>
+          </div>
+        </section>
       ) : null}
 
-      <header className="flex flex-col gap-3">
-        <TopStatsBar
-          streakDays={game.streak.days}
-          shields={game.streak.shields}
-          crystals={game.crystals}
-          level={game.level.level}
-        />
-        <div>
-          <p className="text-xs text-muted">{dateLabel}</p>
-          <h1 className="mt-0.5 text-[26px] leading-tight font-semibold tracking-tight">
-            {t(greetingKey)}
-          </h1>
-        </div>
-        {activeActivities.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
-            {activeActivities.map((activity) => (
-              <Tag key={activity} tone="accent">
-                {t(sportNameKey(sportCatalog, activity))}
-              </Tag>
-            ))}
-          </div>
-        ) : hasSchedule ? (
-          <p className="text-sm text-muted">{t('today.plan.rest')}</p>
-        ) : null}
-      </header>
+      <TopStatsBar
+        streakDays={game.streak.days}
+        shields={game.streak.shields}
+        crystals={game.crystals}
+        level={game.level.level}
+      />
 
-      <FlokiStage line={line} outfit={game.equipped} />
+      <FlokiStage
+        title={t(greetingKey)}
+        date={dateLabel}
+        hour={hour}
+        line={line}
+        outfit={game.equipped}
+      >
+        {activeActivities.length > 0 ? (
+          <p className="mt-1 text-sm font-semibold">
+            {activeActivities
+              .map((activity) => t(sportNameKey(sportCatalog, activity)))
+              .join(' · ')}
+          </p>
+        ) : hasSchedule ? (
+          <p className="mt-1 text-sm font-semibold">{t('today.plan.rest')}</p>
+        ) : null}
+      </FlokiStage>
 
       <QuickCheckIn
         checkIn={todayCheckIn}
@@ -501,139 +516,155 @@ export function TodayPage() {
         />
       ) : null}
 
-      {programIsPrimary && programRoutine && enrolledProgram && programState ? (
-        <Card>
-          <Card.Header>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-              {localize(enrolledProgram.title, locale)}
-            </p>
-            <SectionTitle>{localize(programRoutine.name, locale)}</SectionTitle>
-            <Card.Description>
-              {t('programs.week', {
-                current: programState.week,
-                total: enrolledProgram.durationWeeks,
-              })}
-              {' · '}
-              {t('routines.minutes', {
-                count: estimateRoutineMinutes(programRoutine.items),
-              })}
-              {' · '}
-              {t('floki.xp', {
-                value: estimatedXp(
-                  estimateRoutineMinutes(programRoutine.items),
-                ),
-              })}
-            </Card.Description>
-          </Card.Header>
-          <Card.Content className="flex flex-col gap-4">
-            <TactileButton
-              variant="primary"
-              className="w-full"
-              isDisabled={Boolean(enrollment?.pausedAt)}
-              onPress={() => startProgramRoutine(programStep?.routineId)}
+      <div className="flex flex-col">
+        <TrailStep
+          first
+          tone={sessionTone}
+          icon={<BoltIcon />}
+          done={game.today.movement}
+        >
+          {programIsPrimary &&
+          programRoutine &&
+          enrolledProgram &&
+          programState ? (
+            <SessionCard
+              tone={sessionTone}
+              kicker={localize(enrolledProgram.title, locale)}
+              title={localize(programRoutine.name, locale)}
+              meta={[
+                t('programs.week', {
+                  current: programState.week,
+                  total: enrolledProgram.durationWeeks,
+                }),
+                t('routines.minutes', {
+                  count: estimateRoutineMinutes(programRoutine.items),
+                }),
+                t('floki.xp', {
+                  value: estimatedXp(
+                    estimateRoutineMinutes(programRoutine.items),
+                  ),
+                }),
+              ].join(' · ')}
             >
-              {t('programs.startNext')}
-            </TactileButton>
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-              <Link
-                to="/explore?tab=programs"
-                className="text-sm font-medium text-muted underline-offset-4 hover:underline"
+              <TactileButton
+                variant="primary"
+                className="w-full"
+                isDisabled={Boolean(enrollment?.pausedAt)}
+                onPress={() => startProgramRoutine(programStep?.routineId)}
               >
-                {t('today.program.manage')}
-              </Link>
-              {recommendation?.primary ? (
-                <button
-                  type="button"
-                  onClick={() => setSheetMode('alternatives')}
-                  className="text-sm font-medium text-muted underline-offset-4 hover:underline"
+                <PlayIcon />
+                {t('programs.startNext')}
+              </TactileButton>
+              <div className="flex flex-wrap items-center justify-center gap-x-4">
+                <Link
+                  to="/explore?tab=programs"
+                  className="flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
                 >
-                  {t('today.session.program')}
-                </button>
-              ) : null}
+                  {t('today.program.manage')}
+                </Link>
+                {recommendation?.primary ? (
+                  <button
+                    type="button"
+                    onClick={() => setSheetMode('alternatives')}
+                    className="flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
+                  >
+                    {t('today.session.program')}
+                  </button>
+                ) : null}
+              </div>
+            </SessionCard>
+          ) : recommendation ? (
+            <div className="flex flex-col gap-3">
+              <RecommendationView
+                recommendation={recommendation}
+                tone={sessionTone}
+                onStart={startSession}
+                checkIn={recommendationCheckIn}
+                onOpenWhy={() => setSheetMode('why')}
+                onOpenAlternatives={() => setSheetMode('alternatives')}
+                onAdjust={() => setAdjustOpen(true)}
+                startVariant={recommendationIsPrimary ? 'primary' : 'secondary'}
+              />
+
+              <AdjustDrawer
+                isOpen={adjustOpen}
+                onOpenChange={setAdjustOpen}
+                minutes={minutesOverride}
+                onMinutesChange={setMinutesOverride}
+                focusGoal={focusGoal}
+                onFocusGoalChange={setFocusGoal}
+                onReset={resetAdjust}
+                onRecalculate={recalculate}
+                result={
+                  recommendation.primary
+                    ? {
+                        minutes: recommendation.primary.estimatedMinutes,
+                        exercises: recommendation.primary.items.filter(
+                          (item) => item.kind === 'exercise',
+                        ).length,
+                      }
+                    : undefined
+                }
+              />
             </div>
-          </Card.Content>
-        </Card>
-      ) : recommendation ? (
-        <div className="flex flex-col gap-3">
-          <RecommendationView
+          ) : null}
+        </TrailStep>
+
+        {recommendation ? (
+          <RecommendationSheet
+            isOpen={sheetMode !== null}
+            mode={sheetMode ?? 'why'}
+            onOpenChange={(open) => {
+              if (!open) setSheetMode(null)
+            }}
             recommendation={recommendation}
             onStart={startSession}
             checkIn={recommendationCheckIn}
-            onOpenWhy={() => setSheetMode('why')}
-            onOpenAlternatives={() => setSheetMode('alternatives')}
-            onAdjust={() => setAdjustOpen(true)}
-            startVariant={recommendationIsPrimary ? 'primary' : 'secondary'}
+            changes={changes}
+            includePrimary={programIsPrimary}
           />
+        ) : null}
 
-          <AdjustDrawer
-            isOpen={adjustOpen}
-            onOpenChange={setAdjustOpen}
-            minutes={minutesOverride}
-            onMinutesChange={setMinutesOverride}
-            focusGoal={focusGoal}
-            onFocusGoalChange={setFocusGoal}
-            onReset={resetAdjust}
-            onRecalculate={recalculate}
-            result={
-              recommendation.primary
-                ? {
-                    minutes: recommendation.primary.estimatedMinutes,
-                    exercises: recommendation.primary.items.filter(
-                      (item) => item.kind === 'exercise',
-                    ).length,
-                  }
-                : undefined
-            }
-          />
-        </div>
-      ) : null}
+        <TrailStep tone="aurora" icon={<LotusIcon />} done={game.today.calm}>
+          <CalmCard suggestion={calm} />
+        </TrailStep>
 
-      {recommendation ? (
-        <RecommendationSheet
-          isOpen={sheetMode !== null}
-          mode={sheetMode ?? 'why'}
-          onOpenChange={(open) => {
-            if (!open) setSheetMode(null)
-          }}
-          recommendation={recommendation}
-          onStart={startSession}
-          checkIn={recommendationCheckIn}
-          changes={changes}
-          includePrimary={programIsPrimary}
-        />
-      ) : null}
+        <TrailStep
+          tone="amber"
+          icon={<StarIcon />}
+          done={game.quests.every((quest) => quest.status === 'claimed')}
+        >
+          <DailyQuests quests={game.quests} onClaim={claim} />
+        </TrailStep>
+      </div>
 
-      <CalmCard suggestion={calm} />
-
-      <DailyQuests quests={game.quests} onClaim={claim} />
-
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-            {t('today.week.caption')}
-          </span>
-          <span className="text-xs tabular-nums text-muted">
-            {ringDone}/{ringTarget}
-          </span>
-        </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-surface-secondary">
-          <div
-            className="h-full rounded-full bg-accent"
-            style={{
-              width: `${Math.min(100, (ringDone / Math.max(ringTarget, 1)) * 100)}%`,
-            }}
-          />
-        </div>
-        <p className="text-xs text-muted">
+      <section className="panel flex flex-col gap-3 p-4">
+        <SectionHeading
+          action={
+            <span className="font-display text-lg text-accent tabular-nums">
+              {ringDone}/{ringTarget}
+            </span>
+          }
+        >
+          {t('today.week.title')}
+        </SectionHeading>
+        {now ? <WeekTrail days={weekTrail(sessions, now)} /> : null}
+        <p className="text-sm text-muted">
           {t('today.week.sessions')}: {weekSessions} · {t('today.week.minutes')}
           : {weekMinutes}
         </p>
-      </div>
+      </section>
 
       <YourRoutines />
 
       {enrolledProgram && programState && !programIsPrimary ? (
         <ListRow
+          variant="card"
+          icon={
+            <IconTile tone={goalTone(enrolledProgram.goal)}>
+              <TargetIcon />
+            </IconTile>
+          }
           to="/explore?tab=programs"
           title={localize(enrolledProgram.title, locale)}
           meta={`${t('programs.week', {

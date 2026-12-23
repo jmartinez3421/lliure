@@ -1,8 +1,13 @@
-import { Button, Card } from '@heroui/react'
+import { Button } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
-import { ProgressRing } from '@/components/charts/ProgressRing'
-import { SectionTitle } from '@/components/ui/SectionTitle'
+import { EmptyState } from '@/components/feedback/EmptyState'
+import { ProgressTrack } from '@/components/gamification/ProgressTrack'
+import { TactileButton } from '@/components/gamification/TactileButton'
+import { GoalIcon } from '@/components/ui/GoalIcon'
+import { PlayIcon } from '@/components/ui/icons'
+import { SectionHeading } from '@/components/ui/SectionHeading'
 import { PageSkeleton } from '@/components/ui/Skeleton'
+import { goalTone, toneClass } from '@/components/ui/tones'
 import { programs, routines } from '@/content'
 import {
   isProgramEligible,
@@ -53,64 +58,62 @@ function ActiveProgramCard({
   const paused = Boolean(enrollment.pausedAt)
 
   return (
-    <Card>
-      <Card.Header>
-        <SectionTitle>{localize(program.title, locale)}</SectionTitle>
-        <Card.Description>
+    <section
+      className={`${toneClass(goalTone(program.goal))} block-tone flex flex-col gap-4 p-4`}
+    >
+      <div>
+        <p className="font-display text-sm">
+          {t('programs.active')} ·{' '}
           {t('programs.week', {
             current: progress.week,
             total: program.durationWeeks,
           })}
-        </Card.Description>
-      </Card.Header>
-      <Card.Content className="flex flex-col gap-3">
-        <div className="flex items-center gap-3">
-          <ProgressRing
-            value={done}
-            max={Math.max(total, 1)}
-            centerLabel={`${done}/${total}`}
-            caption={t('programs.sessions')}
-            ariaLabel={`${t('programs.sessions')}: ${done} / ${total}`}
-          />
-          <div className="min-w-0 flex-1 text-sm">
-            <p className="font-medium">
-              {t(progress.block?.focusKey ?? 'programs.focus.maintenance')}
-            </p>
-            <p className="text-xs text-muted">
-              {t('programs.nextStep')}:{' '}
-              {routine ? localize(routine.name, locale) : '—'}
-            </p>
-            <p className="text-xs text-muted">{t(step.reasonKey)}</p>
-            {progression ? (
-              <p className="text-xs text-muted">{t(progression.reasonKey)}</p>
-            ) : null}
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="primary"
-            size="sm"
-            isDisabled={!routine || paused}
-            onPress={() => onStart(step.routineId)}
-          >
-            {t('programs.startNext')}
-          </Button>
-          {paused ? (
-            <Button variant="secondary" size="sm" onPress={onResume}>
-              {t('programs.resume')}
-            </Button>
-          ) : (
-            <Button variant="secondary" size="sm" onPress={onPause}>
-              {t('programs.pause')}
-            </Button>
-          )}
-          <Button variant="ghost" size="sm" onPress={onLeave}>
-            <span className="text-danger">{t('programs.leave')}</span>
-          </Button>
-        </div>
-        <p className="text-xs text-muted">{t('programs.leaveHint')}</p>
-      </Card.Content>
-    </Card>
+        </p>
+        <h2 className="text-2xl leading-tight">
+          {localize(program.title, locale)}
+        </h2>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <ProgressTrack
+          label={t('programs.sessions')}
+          current={done}
+          target={total}
+          onTone
+        />
+        <p className="text-sm font-semibold tabular-nums">
+          {t('programs.done', { done, total })}
+        </p>
+      </div>
+      <div className="text-[15px] leading-snug">
+        <p className="font-semibold">
+          {t(progress.block?.focusKey ?? 'programs.focus.maintenance')}
+        </p>
+        <p>
+          {t('programs.nextStep')}:{' '}
+          {routine ? localize(routine.name, locale) : '—'}
+        </p>
+        <p>{t(step.reasonKey)}</p>
+        {progression ? <p>{t(progression.reasonKey)}</p> : null}
+      </div>
+      <TactileButton
+        variant="primary"
+        className="w-full"
+        isDisabled={!routine || paused}
+        onPress={() => onStart(step.routineId)}
+      >
+        <PlayIcon />
+        {t('programs.startNext')}
+      </TactileButton>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="secondary" onPress={paused ? onResume : onPause}>
+          {paused ? t('programs.resume') : t('programs.pause')}
+        </Button>
+        <Button variant="secondary" onPress={onLeave}>
+          {t('programs.leave')}
+        </Button>
+      </div>
+      <p className="text-sm">{t('programs.leaveHint')}</p>
+    </section>
   )
 }
 
@@ -131,6 +134,10 @@ export function ProgramsPanel() {
   const eligible = profile
     ? programs.filter((program) => isProgramEligible(program, profile))
     : programs
+
+  const others = eligible.filter(
+    (program) => program.id !== enrolledProgram?.id,
+  )
 
   function startRoutine(routineId: string | undefined) {
     if (!routineId) return
@@ -158,50 +165,54 @@ export function ProgramsPanel() {
         />
       ) : null}
 
-      <Card>
-        <Card.Header>
-          <SectionTitle>{t('programs.available')}</SectionTitle>
-        </Card.Header>
-        <Card.Content>
-          {eligible.length === 0 ? (
-            <p className="text-sm text-muted">{t('programs.empty')}</p>
-          ) : (
-            <ul className="flex flex-col gap-3">
-              {eligible.map((program) => (
-                <li
-                  key={program.id}
-                  className="flex flex-col gap-2 rounded-lg border border-border p-3"
+      <section className="flex flex-col gap-3">
+        <SectionHeading>{t('programs.available')}</SectionHeading>
+        {others.length === 0 ? (
+          <EmptyState message={t('programs.empty')} />
+        ) : (
+          <ul className="flex flex-col gap-4">
+            {others.map((program) => (
+              <li
+                key={program.id}
+                className={`${toneClass(goalTone(program.goal))} block-tone relative flex flex-col items-start gap-3 overflow-hidden p-4`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-6 -bottom-6 opacity-15 [&_svg]:size-32"
                 >
-                  <div className="min-w-0">
-                    <p className="font-medium">
-                      {localize(program.title, locale)}
-                    </p>
-                    <p className="text-xs text-muted">
-                      {localize(program.summary, locale)}
-                    </p>
-                    <p className="text-xs text-muted">
-                      {t('programs.meta', {
-                        weeks: program.durationWeeks,
-                        perWeek: program.sessionsPerWeek,
-                      })}
-                    </p>
-                  </div>
+                  <GoalIcon goal={program.goal} />
+                </span>
+                <div className="relative">
+                  <p className="font-display text-sm">
+                    {t('programs.meta', {
+                      weeks: program.durationWeeks,
+                      perWeek: program.sessionsPerWeek,
+                    })}
+                  </p>
+                  <h3 className="text-xl leading-tight">
+                    {localize(program.title, locale)}
+                  </h3>
+                  <p className="mt-1 pr-14 text-[15px] leading-snug">
+                    {localize(program.summary, locale)}
+                  </p>
+                </div>
+                {/* Con un programa en marcha no se ofrece empezar otro. */}
+                {enrollment ? null : (
                   <Button
-                    size="sm"
-                    variant="secondary"
-                    isDisabled={Boolean(enrollment)}
+                    variant="primary"
+                    className="relative"
                     onPress={() =>
                       void start(program.id, profile?.trainingDays ?? [])
                     }
                   >
-                    {enrollment ? t('programs.enrolled') : t('programs.start')}
+                    {t('programs.start')}
                   </Button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card.Content>
-      </Card>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   )
 }

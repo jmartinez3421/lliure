@@ -52,13 +52,13 @@ export function ListRow({
   const card = variant === 'card'
   const content = (
     <>
-      {icon ? <span className="shrink-0 text-muted">{icon}</span> : null}
+      {icon ? <span className="shrink-0">{icon}</span> : null}
       <span className="min-w-0 flex-1">
-        <span id={titleId} className="block truncate text-[15px] font-medium">
+        <span id={titleId} className="block truncate text-base font-semibold">
           {title}
         </span>
         {meta ? (
-          <span className="mt-0.5 block truncate text-[12.5px] text-muted">
+          <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-muted">
             {meta}
           </span>
         ) : null}
@@ -72,7 +72,7 @@ export function ListRow({
       className={[
         'flex gap-3',
         card
-          ? 'items-start rounded-2xl bg-surface p-3.5'
+          ? 'panel pressable items-center p-3'
           : 'items-center border-b border-border last:border-b-0',
       ].join(' ')}
     >
@@ -82,7 +82,7 @@ export function ListRow({
           aria-labelledby={titleId}
           className={[
             'flex min-w-0 flex-1 items-center gap-3',
-            card ? '-my-3.5 -ml-3.5 py-3.5 pl-3.5' : 'min-h-14 py-2',
+            card ? '-my-3 -ml-3 min-h-16 py-3 pl-3' : 'min-h-14 py-2',
           ].join(' ')}
         >
           {content}
@@ -94,7 +94,7 @@ export function ListRow({
           aria-labelledby={titleId}
           className={[
             'flex min-w-0 flex-1 items-center gap-3 text-left',
-            card ? '-my-3.5 -ml-3.5 py-3.5 pl-3.5' : 'min-h-14 py-2',
+            card ? '-my-3 -ml-3 min-h-16 py-3 pl-3' : 'min-h-14 py-2',
           ].join(' ')}
         >
           {content}
@@ -110,9 +110,7 @@ export function ListRow({
         </div>
       )}
       {trailing ? (
-        <span className={card ? '-mt-1.5 -mr-1.5 shrink-0' : 'shrink-0'}>
-          {trailing}
-        </span>
+        <span className={card ? '-mr-1 shrink-0' : 'shrink-0'}>{trailing}</span>
       ) : null}
     </div>
   )

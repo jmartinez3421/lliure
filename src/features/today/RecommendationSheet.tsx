@@ -131,7 +131,7 @@ export function RecommendationSheet({
 
                     {recommendation.excludedMethods.length > 0 ? (
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                        <p className="font-display text-base">
                           {t('recommendation.excluded')}
                         </p>
                         <ul className="mt-1.5 flex flex-col gap-1 text-xs text-muted">
@@ -146,7 +146,7 @@ export function RecommendationSheet({
                     ) : null}
 
                     {changes && hasChanges(changes) ? (
-                      <div className="rounded-lg bg-surface-secondary p-3 text-xs text-muted">
+                      <div className="rounded-2xl bg-surface-secondary p-3 text-sm text-muted">
                         <p className="font-medium text-foreground">
                           {t('recommendation.changes.title')}
                         </p>

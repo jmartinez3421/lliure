@@ -13,6 +13,7 @@ type TactileButtonProps = Omit<ComponentProps<typeof Button>, 'className'> & {
 export function TactileButton({
   className = '',
   sound = 'tap',
+  size,
   onPress,
   ...props
 }: TactileButtonProps) {
@@ -20,7 +21,8 @@ export function TactileButton({
   return (
     <Button
       {...props}
-      className={`tactile min-h-12 rounded-2xl ${className}`}
+      size={size}
+      className={`${size === 'sm' ? 'min-h-12' : 'min-h-14 text-lg'} ${className}`}
       onPress={(event) => {
         feedback({ sound, haptic: true })
         onPress?.(event)

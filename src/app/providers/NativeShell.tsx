@@ -7,8 +7,8 @@ import { useAppTheme } from './theme'
 
 /** Colores del chrome nativo, alineados con los tokens de `lliure-theme.css`. */
 const STATUS_BAR_BACKGROUND = {
-  dark: '#0C1315',
-  light: '#F5F6F5',
+  dark: '#0D171A',
+  light: '#F3F7F6',
 } as const
 
 /**

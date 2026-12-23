@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { RegionIcon } from './RegionIcon'
 import { BODY_REGIONS, type BodyRegion } from '@/domain/shared/taxonomy'
 
 /**
@@ -22,10 +23,6 @@ export function BodyMap({
   tone = 'default',
 }: BodyMapProps) {
   const { t } = useTranslation()
-  const selectedClass =
-    tone === 'danger'
-      ? 'border-danger bg-danger-soft text-danger'
-      : 'border-accent bg-accent-soft text-accent'
 
   return (
     <fieldset className="flex flex-col gap-2">
@@ -39,11 +36,9 @@ export function BodyMap({
               type="button"
               aria-pressed={isSelected}
               onClick={() => onToggle(region, !isSelected)}
-              className={[
-                'min-h-11 rounded-md border px-3 py-2 text-left text-sm transition-colors',
-                isSelected ? selectedClass : 'border-field-border text-muted',
-              ].join(' ')}
+              className={`chip-key py-2 text-left ${tone === 'danger' ? '[--tone-soft:var(--danger-soft)] [--tone-text:var(--danger)]' : ''}`}
             >
+              <RegionIcon region={region} className="size-6 shrink-0" />
               {t(`enums.regions.${region}`)}
             </button>
           )

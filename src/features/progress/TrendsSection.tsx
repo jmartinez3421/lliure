@@ -38,7 +38,7 @@ function VolumeBars({
           <span className="w-32 shrink-0 text-muted">{labelFor(item.key)}</span>
           <span className="h-2 flex-1 rounded bg-surface-secondary">
             <span
-              className="block h-2 rounded bg-accent"
+              className="block h-3 rounded-full bg-accent"
               style={{
                 width: `${max > 0 ? Math.round((item.minutes / max) * 100) : 0}%`,
               }}
@@ -100,7 +100,7 @@ export function TrendsSection({
         <div
           role="tablist"
           aria-label={t('progress.trends.title')}
-          className="mb-4 flex gap-1 rounded-full bg-surface-secondary p-1"
+          className="mb-4 segment"
         >
           {TABS.map((value) => (
             <button
@@ -109,12 +109,6 @@ export function TrendsSection({
               role="tab"
               aria-selected={tab === value}
               onClick={() => setTab(value)}
-              className={[
-                'min-h-10 flex-1 rounded-full px-3 text-[12.5px] font-medium transition-colors',
-                tab === value
-                  ? 'bg-surface text-foreground shadow-sm'
-                  : 'text-muted hover:text-foreground',
-              ].join(' ')}
             >
               {t(`progress.trends.tabs.${value}`)}
             </button>

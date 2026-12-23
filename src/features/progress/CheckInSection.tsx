@@ -226,12 +226,7 @@ export function CheckInTrendContent({
             type="button"
             aria-pressed={range === option}
             onClick={() => setRange(option)}
-            className={[
-              'min-h-9 rounded-full border px-3 text-xs transition-colors',
-              range === option
-                ? 'border-accent bg-accent-soft text-accent'
-                : 'border-field-border text-muted',
-            ].join(' ')}
+            className="chip-key"
           >
             {t(`progress.range.${option}`)}
           </button>

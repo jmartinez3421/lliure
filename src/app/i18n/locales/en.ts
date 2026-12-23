@@ -151,6 +151,15 @@ export const en = {
     },
   },
   explore: {
+    collections: {
+      before: 'Before training',
+      focus: 'Zone by zone',
+      day: 'From sun to moon',
+      recover: 'Loosen up and recover',
+    },
+    seeAll: 'See all {{count}}',
+    back: 'All collections',
+    zones: 'By area',
     create: 'Create',
     tabs: 'What to explore',
   },
@@ -397,6 +406,12 @@ export const en = {
       evening: 'Good evening',
     },
     week: {
+      title: 'Your week on the trail',
+      done: 'done',
+      quiet: 'no session',
+      today: 'today',
+      ahead: 'ahead',
+      doneToday: 'done today',
       sessions: 'Sessions',
       minutes: 'Minutes',
       caption: 'Week',
@@ -439,6 +454,18 @@ export const en = {
     minutesValue: '{{count}} min',
   },
   enums: {
+    routineKinds: {
+      morning: 'For the morning',
+      night: 'For the evening',
+      'pre-workout': 'Before training',
+      'pre-crossfit': 'Before CrossFit',
+      'pre-combat': 'Before combat',
+      'post-workout': 'After training',
+      focus: 'Zone by zone',
+      recovery: 'Recover',
+      mobility: 'Mobility',
+      universal: 'For any day',
+    },
     regions: {
       'ankle-foot': 'Ankle & foot',
       knee: 'Knee',
@@ -1032,6 +1059,8 @@ export const en = {
     errors: 'A name and at least one exercise are required.',
   },
   programs: {
+    done: 'Sessions: {{done}} of {{total}}',
+    active: 'Your programme',
     available: 'Available',
     empty: 'No programs for your profile.',
     start: 'Start',

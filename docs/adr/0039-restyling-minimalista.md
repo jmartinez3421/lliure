@@ -1,6 +1,6 @@
 # ADR 0039 — Restyling minimalista (sistema visual v2)
 
-- Estado: aceptado
+- Estado: aceptado; sustituido en lo visual por ADR 0050
 - Fecha: 2026-11-12
 - Sustituye en lo visual a: ADR 0025 (UI y tema)
 - Diseño: `docs/superpowers/specs/2026-11-12-restyling-minimalista-design.md`

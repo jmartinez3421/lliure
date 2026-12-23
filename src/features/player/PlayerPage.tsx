@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import { FlokiBubble } from '@/components/gamification/FlokiBubble'
+import { TactileButton } from '@/components/gamification/TactileButton'
 import { ExerciseDemo } from '@/components/mascot/ExerciseDemo'
+import { FlokiIdle } from '@/components/mascot/FlokiIdle'
 import { pageVariants } from '@/components/motion/variants'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
@@ -36,6 +38,7 @@ export function PlayerPage() {
   const { byId } = useExerciseCatalog()
   const startedRef = useRef(false)
   const [confirmingAbandon, setConfirmingAbandon] = useState(false)
+  const [settled, setSettled] = useState(false)
   const [skipPrompt, setSkipPrompt] = useState(false)
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
 
@@ -47,9 +50,11 @@ export function PlayerPage() {
       if (plan.items.some((item) => item.kind === 'exercise')) {
         player.start(plan)
       }
-    } else {
-      void player.restore()
     }
+    // «Sin sesión» solo se dice cuando ya se sabe: si no, parpadea al entrar.
+    void Promise.resolve(plan ? undefined : player.restore()).then(() =>
+      setSettled(true),
+    )
   }, [location.state, player])
 
   const { state, currentItem, currentStep } = player
@@ -142,20 +147,23 @@ export function PlayerPage() {
         paddingBottom: 'calc(var(--app-safe-bottom) + 1rem)',
       }}
     >
-      {state.status === 'idle' ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-          <p className="text-sm text-muted">{t('player.noSession')}</p>
-          <Button variant="primary" onPress={goToday}>
+      {state.status === 'idle' && settled ? (
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+          <FlokiIdle className="w-48" />
+          <p className="text-lg font-medium">{t('player.noSession')}</p>
+          <TactileButton variant="primary" className="w-full" onPress={goToday}>
             {t('player.goToday')}
-          </Button>
+          </TactileButton>
         </div>
       ) : null}
 
       {running && currentItem ? (
         <>
-          <header className="flex items-center justify-between text-xs text-muted">
-            <span>{planTitle}</span>
-            <span className="tabular-nums">
+          <header className="flex items-center justify-between gap-3 text-base">
+            <span className="truncate font-semibold text-muted">
+              {planTitle}
+            </span>
+            <span className="shrink-0 font-display tabular-nums">
               {t('player.progress', {
                 current: player.progress.index,
                 total: player.progress.total,
@@ -163,9 +171,9 @@ export function PlayerPage() {
             </span>
           </header>
 
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-secondary">
+          <div className="h-4 w-full overflow-hidden rounded-full bg-surface-tertiary">
             <div
-              className="bg-accent h-full rounded-full transition-[width] duration-300"
+              className="tone-mint h-full rounded-full bg-tone transition-[width] duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -175,61 +183,54 @@ export function PlayerPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="flex flex-1 flex-col items-center justify-center gap-5 text-center"
+            className="flex flex-1 flex-col items-center justify-center gap-3 text-center"
           >
             {currentStep?.isRest ? (
-              <>
-                <span className="rounded-full bg-surface-secondary px-3 py-1 text-sm text-muted">
-                  {t('player.rest')}
-                </span>
-
+              <div className="tone-glacier block-tone flex w-full flex-col items-center gap-4 p-5">
+                <p className="font-display text-2xl">{t('player.rest')}</p>
                 <PlayerTimer
                   remainingMs={player.currentRemainingMs}
                   durationMs={player.currentDurationMs}
+                  size={184}
+                  onTone
                 />
-
-                {nextExercise ? (
-                  <ExerciseDemo
-                    exercise={nextExercise}
-                    side={nextStep?.side}
-                    paused={isPaused}
-                    className="h-44"
-                  />
-                ) : null}
-
                 {nextName ? (
-                  <p className="text-sm text-muted">
+                  <p className="text-lg font-semibold">
                     {t('player.nextUp', { name: nextName })}
                   </p>
                 ) : null}
-
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onPress={() => player.skip()}
-                >
+                {nextExercise ? (
+                  <div className="rounded-3xl bg-surface text-foreground [--surface-tertiary:var(--border)]">
+                    <ExerciseDemo
+                      exercise={nextExercise}
+                      side={nextStep?.side}
+                      paused={isPaused}
+                      className="h-40"
+                    />
+                  </div>
+                ) : null}
+                <Button variant="primary" onPress={() => player.skip()}>
                   {t('player.skipRest')}
                 </Button>
-              </>
+              </div>
             ) : (
               <>
-                {currentStep?.side ? (
-                  <span className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent">
-                    {t(`player.side.${currentStep.side}`)}
-                  </span>
-                ) : null}
-
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <h1 className="text-3xl leading-[1.1] tracking-tight text-balance">
                   {itemName(currentItem)}
                 </h1>
 
                 {currentItem.kind === 'exercise' ? (
                   <span className="flex flex-wrap items-center justify-center gap-2">
-                    <span className="rounded-full bg-surface-tertiary px-3 py-1 text-sm tabular-nums text-foreground">
+                    {currentStep?.side ? (
+                      <span className="tone-amber rounded-xl bg-tone px-3.5 py-1.5 font-display text-base text-tone-ink">
+                        {t(`player.side.${currentStep.side}`)}
+                      </span>
+                    ) : null}
+                    <span className="rounded-xl bg-accent-soft px-3.5 py-1.5 font-display text-lg text-accent tabular-nums">
                       {formatPrescription(currentItem.prescription, t)}
                     </span>
                     {typeof currentStep?.setIndex === 'number' ? (
-                      <span className="rounded-full bg-surface-secondary px-3 py-1 text-sm tabular-nums text-muted">
+                      <span className="rounded-xl bg-surface-tertiary px-3.5 py-1.5 font-display text-base tabular-nums">
                         {t('player.set', {
                           current: currentStep.setIndex + 1,
                           total: currentItem.prescription.sets,
@@ -252,7 +253,7 @@ export function PlayerPage() {
                   <PlayerTimer
                     remainingMs={player.currentRemainingMs}
                     durationMs={player.currentDurationMs}
-                    size={104}
+                    size={112}
                   />
                   {cue ? (
                     <div className="flex-1">
@@ -274,7 +275,7 @@ export function PlayerPage() {
                         <p className="mb-2 text-sm text-muted">
                           {itemDescription}
                         </p>
-                        <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
+                        <ol className="list-decimal space-y-1.5 pl-5 text-base">
                           {instructions.map((step) => (
                             <motion.li
                               key={step}
@@ -291,7 +292,7 @@ export function PlayerPage() {
                     <button
                       type="button"
                       aria-expanded={showAllInstructions}
-                      className="min-h-11 text-sm font-medium text-accent"
+                      className="min-h-11 w-full font-display text-base text-accent"
                       onClick={() =>
                         setExpandedId(
                           showAllInstructions
@@ -318,7 +319,9 @@ export function PlayerPage() {
             >
               <Card>
                 <Card.Content>
-                  <p className="text-sm">{t('player.skipReason.title')}</p>
+                  <p className="font-display text-xl">
+                    {t('player.skipReason.title')}
+                  </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {SKIP_REASONS.map((reason) => (
                       <Button
@@ -365,7 +368,7 @@ export function PlayerPage() {
           transition={{ duration: 0.3, ease: 'easeOut' }}
           className="flex flex-1 flex-col gap-4"
         >
-          <h1 className="text-xl font-semibold">{t('player.completed')}</h1>
+          <h1 className="text-center text-3xl">{t('player.completed')}</h1>
           {player.lastLog ? (
             <Celebration practice={{ kind: 'movement', log: player.lastLog }} />
           ) : null}
@@ -380,10 +383,11 @@ export function PlayerPage() {
           transition={{ duration: 0.3, ease: 'easeOut' }}
           className="flex flex-1 flex-col items-center justify-center gap-3 text-center"
         >
-          <p className="text-sm text-muted">{t('player.abandoned')}</p>
-          <Button variant="primary" onPress={goToday}>
+          <FlokiIdle className="w-48" />
+          <p className="text-lg font-medium">{t('player.abandoned')}</p>
+          <TactileButton variant="primary" className="w-full" onPress={goToday}>
             {t('player.goToday')}
-          </Button>
+          </TactileButton>
         </motion.div>
       ) : null}
 

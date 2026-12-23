@@ -30,11 +30,7 @@ export function OptionToggles({
           type="button"
           aria-pressed={options[name]}
           onClick={() => onChange({ ...options, [name]: !options[name] })}
-          className={`min-h-11 rounded-full border px-4 text-sm ${
-            options[name]
-              ? 'border-accent bg-accent-soft text-accent'
-              : 'border-field-border text-foreground'
-          }`}
+          className="chip-key"
         >
           {t(`calm.options.${name}`)}
         </button>

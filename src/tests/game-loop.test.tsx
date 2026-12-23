@@ -10,6 +10,7 @@ import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
 import { exercises } from '@/content'
 import { crystalBalance, type GamificationEvent } from '@/domain/gamification'
+import { baselineCheckIn } from '@/domain/session/checkin'
 import type { SessionLog } from '@/domain/session/types'
 import { Celebration } from '@/features/gamification/Celebration'
 import { buildProfile, createQuickDraft } from '@/features/onboarding/model'
@@ -121,6 +122,28 @@ describe('Senda', () => {
     ).toBeInTheDocument()
   })
 
+  it('con molestias, aunque sean leves, la sesión no va en color de empuje', async () => {
+    const repositories = await setup()
+    const card = async () =>
+      (await screen.findByRole('button', { name: 'Iniciar rutina' })).closest(
+        '.block-tone',
+      )
+    const first = open('/', repositories)
+    expect(await card()).toHaveClass('tone-ember')
+    first.unmount()
+
+    await repositories.checkIns.save({
+      ...baselineCheckIn({
+        id: 'c1',
+        createdAt: new Date().toISOString(),
+        availableMinutes: 10,
+      }),
+      painRegions: ['knee'],
+    })
+    open('/', repositories)
+    expect(await card()).toHaveClass('tone-glacier')
+  })
+
   it('se adapta a tu energía en cuanto la marcas', async () => {
     open('/', await setup())
     await userEvent.click(
@@ -145,6 +168,30 @@ describe('celebración', () => {
     expect(screen.getByText('+110 XP')).toBeInTheDocument()
     expect(screen.getByText('Racha: 1 día')).toBeInTheDocument()
     expect(screen.getByText('Primer Aullido')).toBeInTheDocument()
+  })
+
+  it('lanza confeti, salvo si algo se dejó por molestias', async () => {
+    const { container, unmount } = show(session(10), await setup())
+    await screen.findByText('+110 XP')
+    expect(container.querySelector('.confetti-piece')).not.toBeNull()
+    unmount()
+
+    const log = session(10, 's2')
+    const hurt = {
+      ...log.completedItems[0]!,
+      completedSets: 0,
+      completedSeconds: 0,
+      skipped: true,
+      status: 'skipped' as const,
+      skippedReason: 'pain' as const,
+    }
+    const second = show(
+      { ...log, completedItems: [...log.completedItems, hurt] },
+      await setup(),
+    )
+    // Saltar por dolor no resta: la XP es la misma.
+    await screen.findByText('+110 XP')
+    expect(second.container.querySelector('.confetti-piece')).toBeNull()
   })
 
   it('no cuenta dos veces una sesión ya guardada', async () => {

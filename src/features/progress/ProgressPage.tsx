@@ -29,6 +29,7 @@ import {
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import { suggestedAssessmentIds, sportCatalog } from '@/domain/sports'
 import { CalmEvolution } from '@/features/wellness/CalmEvolution'
+import { EmptyState } from '@/components/feedback/EmptyState'
 import { useProfile } from '@/hooks/useProfile'
 import { AssessmentSection } from './AssessmentSection'
 import { FollowUpSection } from './FollowUpSection'
@@ -38,8 +39,10 @@ import { TrendsSection } from './TrendsSection'
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="text-center">
-      <p className="text-lg font-semibold tabular-nums">{value}</p>
-      <p className="text-xs text-muted">{label}</p>
+      <p className="font-display text-2xl leading-tight tabular-nums">
+        {value}
+      </p>
+      <p className="text-xs font-medium">{label}</p>
     </div>
   )
 }
@@ -142,38 +145,36 @@ export function ProgressPage() {
   if (!loaded) return <PageSkeleton />
 
   return (
-    <section className="flex flex-col gap-6">
+    <section className="tone-glacier flex flex-col gap-5">
       <ScreenHeader
         title={t('pages.progress.title')}
         description={t('pages.progress.subtitle')}
         backTo="/den"
       />
 
-      <Card>
-        <Card.Content className="flex items-center gap-4">
-          <ProgressRing
-            value={weekSessions}
-            max={Math.max(planned, 1)}
-            size={104}
-            centerLabel={`${weekSessions}/${planned}`}
-            caption={t('progress.summary.thisWeek')}
-            ariaLabel={`${t('progress.summary.thisWeek')}: ${weekSessions} / ${planned}`}
+      <section className="tone-glacier block-tone flex flex-col items-center gap-4 p-5">
+        <ProgressRing
+          value={weekSessions}
+          max={Math.max(planned, 1)}
+          size={148}
+          centerLabel={`${weekSessions}/${planned}`}
+          caption={t('progress.summary.thisWeek')}
+          ariaLabel={`${t('progress.summary.thisWeek')}: ${weekSessions} / ${planned}`}
+        />
+        <div className="grid w-full grid-cols-3 gap-2 rounded-3xl bg-tone-paper p-3 text-tone-deep">
+          <Stat
+            label={t('progress.summary.sessions')}
+            value={String(averages.count)}
           />
-          <div className="grid flex-1 grid-cols-3 gap-2">
-            <Stat
-              label={t('progress.summary.sessions')}
-              value={String(averages.count)}
-            />
-            <Stat label={t('progress.summary.minutes')} value={String(total)} />
-            <Stat
-              label={t('progress.summary.avgPain')}
-              value={
-                averages.avgPain !== undefined ? String(averages.avgPain) : '—'
-              }
-            />
-          </div>
-        </Card.Content>
-      </Card>
+          <Stat label={t('progress.summary.minutes')} value={String(total)} />
+          <Stat
+            label={t('progress.summary.avgPain')}
+            value={
+              averages.avgPain !== undefined ? String(averages.avgPain) : '—'
+            }
+          />
+        </div>
+      </section>
 
       <Card>
         <Card.Header>
@@ -258,7 +259,7 @@ export function ProgressPage() {
         </Card.Header>
         <Card.Content>
           {sessions.length === 0 ? (
-            <p className="text-sm text-muted">{t('progress.sessions.empty')}</p>
+            <EmptyState message={t('progress.sessions.empty')} />
           ) : (
             <ul className="flex flex-col gap-1 text-sm">
               {sessions.slice(0, historyLimit).map((session) => {
@@ -290,7 +291,7 @@ export function ProgressPage() {
                     <button
                       type="button"
                       onClick={() => setPendingSessionId(session.id)}
-                      className="rounded border border-field-border px-2 py-0.5 text-xs"
+                      className="min-h-11 px-2 text-sm font-semibold text-danger"
                     >
                       {t('progress.sessions.delete')}
                     </button>

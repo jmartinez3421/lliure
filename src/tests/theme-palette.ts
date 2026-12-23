@@ -42,34 +42,34 @@ export type Palette = {
 
 export const DARK: Palette = {
   name: 'dark',
-  background: '#0c1315',
-  surface: '#131d1f',
+  background: '#0d171a',
+  surface: '#17242a',
   foreground: '#eef4f3',
-  muted: '#94a6a5',
-  accent: '#65dec8',
+  muted: '#a3b5b6',
+  accent: '#5fe0c8',
   accentForeground: '#06211c',
   brandSecondary: '#b9adfa',
   danger: '#ff9a9d',
   warning: '#f3c77b',
   success: '#8fd6a2',
-  border: '#223133',
-  fieldBorder: '#5a6e71',
+  border: '#2a3d44',
+  fieldBorder: '#6d8388',
 }
 
 export const LIGHT: Palette = {
   name: 'light',
-  background: '#f5f6f5',
+  background: '#f3f7f6',
   surface: '#ffffff',
   foreground: '#10191a',
-  muted: '#5e6b6d',
-  accent: '#0d5f51',
+  muted: '#566466',
+  accent: '#08705d',
   accentForeground: '#ffffff',
   brandSecondary: '#5b4fb0',
   danger: '#a3241d',
   warning: '#7a5200',
   success: '#1b6b3a',
-  border: '#e3e7e6',
-  fieldBorder: '#7e8b8a',
+  border: '#dbe4e1',
+  fieldBorder: '#74817f',
 }
 
 export const AA = 4.5
