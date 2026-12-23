@@ -11,9 +11,26 @@ const STATUS_BAR_BACKGROUND = {
   light: '#F3F7F6',
 } as const
 
+/** Cierra el panel abierto, si lo hay, como haría la tecla Escape. */
+function closeTopDialog(): boolean {
+  const dialogs = document.querySelectorAll(
+    '[role="dialog"], [role="alertdialog"]',
+  )
+  const top = dialogs[dialogs.length - 1]
+  if (!top) return false
+  const target = top.contains(document.activeElement)
+    ? document.activeElement!
+    : top
+  target.dispatchEvent(
+    new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+  )
+  return true
+}
+
 /**
  * Ajustes nativos al arrancar: oculta el splash, ajusta la barra de estado al
- * tema resuelto y gestiona el botón atrás de Android (recular o salir). En web
+ * tema resuelto y gestiona el botón atrás de Android (cerrar el panel
+ * abierto, recular o salir). En web
  * no hace nada.
  */
 export function NativeShell() {
@@ -41,6 +58,7 @@ export function NativeShell() {
     if (!Capacitor.isNativePlatform()) return
 
     const listener = CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      if (closeTopDialog()) return
       if (canGoBack) {
         window.history.back()
       } else {

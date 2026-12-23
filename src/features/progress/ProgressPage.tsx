@@ -24,7 +24,6 @@ import {
   sessionCompletionSummary,
   sessionMinutes,
   totalMinutes,
-  weeklyAdherence,
 } from '@/domain/progress/metrics'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 import { suggestedAssessmentIds, sportCatalog } from '@/domain/sports'
@@ -94,10 +93,6 @@ export function ProgressPage() {
     refresh()
   }, [refresh])
 
-  const weeks = useMemo(
-    () => weeklyAdherence(sessions, new Date(nowMs), 4),
-    [sessions, nowMs],
-  )
   const averages = useMemo(() => postSessionAverages(sessions), [sessions])
   const total = useMemo(() => totalMinutes(sessions), [sessions])
 
@@ -132,10 +127,6 @@ export function ProgressPage() {
     [sessions, nowMs, profile],
   )
 
-  const thisWeek = weeks[weeks.length - 1]
-  const planned = profile?.trainingDays.length || DEFAULT_WEEKLY_GOAL.target
-  const weekSessions = thisWeek?.sessions ?? 0
-
   async function removeSession(id: string) {
     if (!repositories) return
     await repositories.sessions.remove(id).catch(() => undefined)
@@ -154,12 +145,12 @@ export function ProgressPage() {
 
       <section className="tone-glacier block-tone flex flex-col items-center gap-4 p-5">
         <ProgressRing
-          value={weekSessions}
-          max={Math.max(planned, 1)}
+          value={goalProgress.done}
+          max={Math.max(goalProgress.target, 1)}
           size={148}
-          centerLabel={`${weekSessions}/${planned}`}
+          centerLabel={`${goalProgress.done}/${goalProgress.target}`}
           caption={t('progress.summary.thisWeek')}
-          ariaLabel={`${t('progress.summary.thisWeek')}: ${weekSessions} / ${planned}`}
+          ariaLabel={`${t('progress.summary.thisWeek')}: ${goalProgress.done} / ${goalProgress.target}`}
         />
         <div className="grid w-full grid-cols-3 gap-2 rounded-3xl bg-tone-paper p-3 text-tone-deep">
           <Stat

@@ -478,7 +478,7 @@ function ProfileEditor({ profile }: { profile: UserProfile }) {
                             </label>
                           ) : null}
                           <label
-                            className="flex items-center justify-between gap-3"
+                            className="flex flex-col gap-1"
                             htmlFor={`next-${sport.id}`}
                           >
                             <span className="text-muted">
