@@ -2,12 +2,9 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Card } from '@heroui/react'
 import { DailyBars } from '@/components/charts/DailyBars'
+import { EmptyState } from '@/components/feedback/EmptyState'
 import { SectionTitle } from '@/components/ui/SectionTitle'
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  WaveIcon,
-} from '@/components/ui/icons'
+import { ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/icons'
 import {
   BREATHING_RANGES,
   breathingSeries,
@@ -48,7 +45,7 @@ export function CalmEvolution({ sessions, nowMs }: CalmEvolutionProps) {
   const canForward = range !== 'all' && offset > 0
 
   return (
-    <Card>
+    <Card className="tone-aurora">
       <Card.Header>
         <SectionTitle>{t('breathing.evolution.title')}</SectionTitle>
         <Card.Description>{t('breathing.evolution.help')}</Card.Description>
@@ -57,7 +54,7 @@ export function CalmEvolution({ sessions, nowMs }: CalmEvolutionProps) {
         <div
           role="group"
           aria-label={t('breathing.evolution.rangeLabel')}
-          className="flex gap-1 rounded-full bg-surface-secondary p-1"
+          className="segment"
         >
           {BREATHING_RANGES.map((option) => (
             <button
@@ -68,12 +65,6 @@ export function CalmEvolution({ sessions, nowMs }: CalmEvolutionProps) {
                 setRange(option.id)
                 setOffset(0)
               }}
-              className={[
-                'min-h-10 flex-1 rounded-full px-2 text-[12.5px] font-medium transition-colors',
-                range === option.id
-                  ? 'bg-surface text-foreground shadow-sm'
-                  : 'text-muted hover:text-foreground',
-              ].join(' ')}
             >
               {t(`breathing.evolution.range.${option.id}`)}
             </button>
@@ -108,14 +99,7 @@ export function CalmEvolution({ sessions, nowMs }: CalmEvolutionProps) {
         </div>
 
         {isEmpty ? (
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-4 py-8 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-secondary text-accent">
-              <WaveIcon className="h-6 w-6" />
-            </span>
-            <p className="text-sm text-muted">
-              {t('breathing.evolution.empty')}
-            </p>
-          </div>
+          <EmptyState mood="lotus" message={t('breathing.evolution.empty')} />
         ) : (
           <>
             <DailyBars

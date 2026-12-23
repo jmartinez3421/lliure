@@ -1,10 +1,15 @@
-import { Button, Card } from '@heroui/react'
+import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { ExerciseDemo } from '@/components/mascot/ExerciseDemo'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import { PageHeader } from '@/components/ui/PageHeader'
-import { SectionTitle } from '@/components/ui/SectionTitle'
+import { TactileButton } from '@/components/gamification/TactileButton'
+import { FavoriteButton } from '@/components/ui/FavoriteButton'
+import { PlayIcon } from '@/components/ui/icons'
+import { SectionHeading } from '@/components/ui/SectionHeading'
+import { Tag } from '@/components/ui/Tag'
+import { REGION_TONE, toneClass } from '@/components/ui/tones'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -33,15 +38,12 @@ function RelatedLinks({
     )
   if (related.length === 0) return null
   return (
-    <div>
-      <h2 className="text-sm font-medium">{title}</h2>
-      <ul className="mt-1 flex flex-wrap gap-2">
+    <div className="flex flex-col gap-1">
+      <SectionHeading>{title}</SectionHeading>
+      <ul className="flex flex-wrap gap-2.5">
         {related.map((exercise) => (
           <li key={exercise.id}>
-            <Link
-              to={`/exercises/${exercise.slug}`}
-              className="text-sm text-accent underline-offset-2 hover:underline"
-            >
+            <Link to={`/exercises/${exercise.slug}`} className="chip-key py-2">
               {localize(exercise.name, locale)}
             </Link>
           </li>
@@ -96,49 +98,65 @@ export function ExerciseDetailPage() {
         title={localize(exercise.name, locale)}
         description={localize(exercise.summary, locale)}
       >
-        <button
-          type="button"
-          aria-pressed={favorite}
-          aria-label={favorite ? t('favorites.remove') : t('favorites.add')}
-          onClick={() => {
-            void toggle('exercise', exercise.id)
-          }}
-          className="text-2xl leading-none"
-        >
-          {favorite ? '★' : '☆'}
-        </button>
+        <FavoriteButton
+          selected={favorite}
+          onToggle={() => void toggle('exercise', exercise.id)}
+          className="tone-amber text-tone-edge"
+        />
       </PageHeader>
 
-      <ExerciseDemo exercise={exercise} className="h-64" />
-
-      <div className="flex flex-wrap gap-1">
-        {custom ? (
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent">
-            {t('customExercises.own')}
-          </span>
-        ) : null}
-        {exercise.regions.map((item) => (
-          <span
-            key={item}
-            className="rounded-full bg-surface-secondary px-2 py-0.5 text-xs text-muted"
+      <div
+        className={`${toneClass(REGION_TONE[exercise.regions[0] ?? 'full-body'])} block-tone p-2`}
+      >
+        <div className="rounded-[1.35rem] bg-surface text-foreground [--surface-tertiary:var(--tone-soft)]">
+          <ExerciseDemo exercise={exercise} className="h-64" />
+        </div>
+        <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-2">
+          <p>
+            <span className="block text-sm">
+              {t('exercises.detail.prescription')}
+            </span>
+            <span className="font-display text-xl">
+              {formatPrescription(exercise.defaultPrescription, t)}
+            </span>
+          </p>
+          <TactileButton
+            variant="primary"
+            onPress={() =>
+              startSession({
+                titleKey: 'player.title',
+                items: [
+                  {
+                    kind: 'exercise',
+                    exerciseId: exercise.id,
+                    prescription: exercise.defaultPrescription,
+                  },
+                ],
+              })
+            }
           >
-            {t(`enums.regions.${item}`)}
-          </span>
+            <PlayIcon />
+            {t('exercises.detail.practice')}
+          </TactileButton>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        {custom ? <Tag tone="accent">{t('customExercises.own')}</Tag> : null}
+        {exercise.regions.map((item) => (
+          <Tag key={item}>{t(`enums.regions.${item}`)}</Tag>
         ))}
         {exercise.methods.map((item) => (
-          <span
-            key={item}
-            className="rounded-full bg-brand-secondary/15 px-2 py-0.5 text-xs text-brand-secondary"
-          >
+          <Tag key={item} tone="secondary">
             {t(`enums.methods.${item}`)}
-          </span>
+          </Tag>
         ))}
       </div>
 
       {custom ? (
         <p
           role="note"
-          className="rounded-lg bg-accent-soft p-3 text-sm text-accent"
+          className="rounded-3xl bg-accent-soft px-4 py-3 text-[15px] text-accent"
         >
           {t('customExercises.unreviewed')}
         </p>
@@ -148,7 +166,7 @@ export function ExerciseDetailPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             to={`/exercises/${exercise.slug}/edit`}
-            className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent"
+            className="button button--secondary"
           >
             {t('customExercises.edit')}
           </Link>
@@ -168,36 +186,6 @@ export function ExerciseDetailPage() {
 
       <ExerciseInstructions exercise={exercise} locale={relatedLocale} />
 
-      <Card>
-        <Card.Header>
-          <SectionTitle>{t('exercises.detail.prescription')}</SectionTitle>
-        </Card.Header>
-        <Card.Content>
-          <p className="text-sm">
-            {formatPrescription(exercise.defaultPrescription, t)}
-          </p>
-          <div className="mt-3">
-            <Button
-              variant="primary"
-              onPress={() =>
-                startSession({
-                  titleKey: 'player.title',
-                  items: [
-                    {
-                      kind: 'exercise',
-                      exerciseId: exercise.id,
-                      prescription: exercise.defaultPrescription,
-                    },
-                  ],
-                })
-              }
-            >
-              {t('exercises.detail.practice')}
-            </Button>
-          </div>
-        </Card.Content>
-      </Card>
-
       <RelatedLinks
         title={t('exercises.detail.regressions')}
         ids={exercise.regressions}
@@ -216,9 +204,7 @@ export function ExerciseDetailPage() {
 
       {exercise.externalResources && exercise.externalResources.length > 0 ? (
         <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium">
-            {t('exercises.resources.title')}
-          </h2>
+          <h2 className="text-lg">{t('exercises.resources.title')}</h2>
           <ul className="flex flex-col gap-2 text-sm">
             {exercise.externalResources.map((resource) => (
               <li key={resource.url} className="flex flex-col gap-0.5">

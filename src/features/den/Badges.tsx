@@ -2,7 +2,7 @@ import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BadgeCard } from '@/components/gamification/BadgeCard'
-import { SectionTitle } from '@/components/ui/SectionTitle'
+import { SectionHeading } from '@/components/ui/SectionHeading'
 import type { AchievementProgress } from '@/domain/gamification'
 
 const PREVIEW = 4
@@ -18,13 +18,16 @@ export function Badges({ badges }: { badges: AchievementProgress[] }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between gap-2">
-        <SectionTitle>{t('floki.badges.title')}</SectionTitle>
-        <span className="text-xs tabular-nums text-muted">
-          {t('floki.badges.count', { done, total: badges.length })}
-        </span>
-      </div>
-      <div className="grid grid-cols-2 gap-2">
+      <SectionHeading
+        action={
+          <span className="font-display text-lg text-tone-text tabular-nums">
+            {t('floki.badges.count', { done, total: badges.length })}
+          </span>
+        }
+      >
+        {t('floki.badges.title')}
+      </SectionHeading>
+      <div className="grid grid-cols-2 gap-3">
         {(all ? sorted : sorted.slice(0, PREVIEW)).map((badge) => (
           <BadgeCard
             key={badge.id}

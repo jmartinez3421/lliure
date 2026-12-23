@@ -289,7 +289,7 @@ export function RoutineBuilderPage() {
           <button
             type="button"
             onClick={() => setFiltersOpen(true)}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-4 text-[13.5px] font-medium"
+            className="chip-key shrink-0"
           >
             <FiltersIcon className="h-4 w-4" />
             {t('exercises.filters.open')}

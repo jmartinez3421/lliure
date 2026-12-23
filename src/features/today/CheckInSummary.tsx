@@ -59,7 +59,7 @@ export function CheckInSummary({
         </div>
 
         {trend.length >= 2 ? (
-          <div className="mt-4 rounded-lg border border-border p-3">
+          <div className="mt-4 rounded-2xl border-2 border-border p-3">
             <p className="text-xs text-muted">{t('today.trend.title')}</p>
             <div className="mt-1">
               <Sparkline

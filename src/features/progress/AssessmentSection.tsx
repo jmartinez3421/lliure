@@ -107,7 +107,7 @@ export function AssessmentSection({
                       setProtocolId(id)
                       setShowForm(true)
                     }}
-                    className="min-h-9 rounded-full border border-field-border px-3 text-xs text-muted transition-colors hover:text-foreground"
+                    className="chip-key"
                   >
                     {protocolName(id)}
                   </button>

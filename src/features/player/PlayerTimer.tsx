@@ -5,6 +5,8 @@ type PlayerTimerProps = {
   durationMs: number
   /** Lado en píxeles. */
   size?: number
+  /** Sobre un bloque de color: el anillo toma el color del texto. */
+  onTone?: boolean
 }
 
 const RADIUS = 54
@@ -14,6 +16,7 @@ export function PlayerTimer({
   remainingMs,
   durationMs,
   size = 140,
+  onTone = false,
 }: PlayerTimerProps) {
   const total = Math.max(durationMs, 1)
   const ratio = Math.max(0, Math.min(1, remainingMs / total))
@@ -33,30 +36,24 @@ export function PlayerTimer({
         height={size}
         viewBox="0 0 140 140"
         aria-hidden="true"
-        className="-rotate-90"
+        className={`-rotate-90 ${onTone ? '' : 'text-accent'}`}
       >
-        <defs>
-          <linearGradient id="timer-ring" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--accent)" />
-            <stop offset="100%" stopColor="var(--brand-secondary)" />
-          </linearGradient>
-        </defs>
         <circle
           cx="70"
           cy="70"
           r={RADIUS}
           fill="none"
           stroke="currentColor"
-          strokeOpacity="0.15"
-          strokeWidth="8"
+          strokeOpacity="0.18"
+          strokeWidth="13"
         />
         <motion.circle
           cx="70"
           cy="70"
           r={RADIUS}
           fill="none"
-          stroke={urgent ? 'var(--warning)' : 'url(#timer-ring)'}
-          strokeWidth="8"
+          stroke={urgent && !onTone ? 'var(--warning)' : 'currentColor'}
+          strokeWidth="13"
           strokeLinecap="round"
           strokeDasharray={CIRCUMFERENCE}
           initial={false}
@@ -69,7 +66,7 @@ export function PlayerTimer({
         initial={{ opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
-        className="absolute text-3xl font-semibold tabular-nums"
+        className={`absolute font-display tabular-nums ${size > 120 ? 'text-6xl' : 'text-4xl'}`}
       >
         {seconds}
       </motion.span>

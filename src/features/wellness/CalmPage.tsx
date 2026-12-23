@@ -1,10 +1,14 @@
-import { Button, Card } from '@heroui/react'
+import { Button } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { ListRow } from '@/components/ui/ListRow'
-import { ScreenHeader } from '@/components/ui/ScreenHeader'
-import { SectionTitle } from '@/components/ui/SectionTitle'
+import { FlokiIdle } from '@/components/mascot/FlokiIdle'
+import { TundraScene } from '@/components/mascot/TundraScene'
+import { Carousel } from '@/components/ui/Carousel'
+import { ColorCard } from '@/components/ui/ColorCard'
+import { LotusIcon, MoonIcon, TimerIcon, WaveIcon } from '@/components/ui/icons'
+import { SectionHeading } from '@/components/ui/SectionHeading'
+import { wellnessTone } from '@/components/ui/tones'
 import {
   findProtocol,
   wellnessProtocols,
@@ -27,6 +31,11 @@ function fits(protocol: WellnessProtocol, filter: Filter | undefined): boolean {
 }
 
 const KINDS = ['breathing', 'meditation', 'timer'] as const
+const KIND_ICONS = {
+  breathing: WaveIcon,
+  meditation: LotusIcon,
+  timer: TimerIcon,
+} as const
 
 export function CalmPage() {
   const { t, i18n } = useTranslation()
@@ -44,36 +53,46 @@ export function CalmPage() {
   const query = filter ? `?min=${filter}` : ''
 
   return (
-    <section className="flex flex-col gap-5">
-      <ScreenHeader
-        title={t('pages.calm.title')}
-        description={t('pages.calm.subtitle')}
-      />
+    <section className="tone-aurora flex flex-col gap-5">
+      <div className="block-tone relative overflow-hidden">
+        <TundraScene night />
+        <div className="relative flex items-end">
+          <header className="flex-1 self-center py-5 pl-5">
+            <h1 className="text-3xl leading-tight tracking-tight">
+              {t('pages.calm.title')}
+            </h1>
+            <p className="mt-1 text-[15px] leading-snug">
+              {t('pages.calm.subtitle')}
+            </p>
+          </header>
+          <FlokiIdle mood="lotus" className="-mt-4 w-48 shrink-0" />
+        </div>
+      </div>
 
       {pending && pendingName ? (
-        <Card>
-          <Card.Header>
-            <SectionTitle>{t('calm.pending')}</SectionTitle>
-            <Card.Description>{pendingName}</Card.Description>
-          </Card.Header>
-          <Card.Content className="flex flex-row flex-wrap items-center gap-2">
+        <section className="tone-glacier block-tone flex flex-col gap-3 p-4">
+          <div>
+            <h2 className="text-xl leading-tight">{t('calm.pending')}</h2>
+            <p className="text-[15px]">{pendingName}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               to={`/wellness/play/${pending}`}
-              className="flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground"
+              className="button button--primary"
             >
               {t('calm.continue')}
             </Link>
             <Button variant="tertiary" onPress={() => void discardActive()}>
               {t('today.resume.discard')}
             </Button>
-          </Card.Content>
-        </Card>
+          </div>
+        </section>
       ) : null}
 
       <div
         role="group"
         aria-label={t('calm.filter')}
-        className="flex flex-wrap gap-2"
+        className="carousel -my-1"
       >
         {[undefined, ...FILTERS].map((option) => (
           <button
@@ -81,11 +100,7 @@ export function CalmPage() {
             type="button"
             aria-pressed={filter === option}
             onClick={() => setFilter(option)}
-            className={`min-h-11 rounded-full px-4 text-sm font-medium transition-colors ${
-              filter === option
-                ? 'bg-accent-soft text-accent'
-                : 'bg-surface-secondary text-muted'
-            }`}
+            className="chip-key"
           >
             {option === undefined
               ? t('calm.any')
@@ -100,44 +115,56 @@ export function CalmPage() {
         const items = wellnessProtocols.filter(
           (protocol) => protocol.kind === kind && fits(protocol, filter),
         )
+        const Icon = KIND_ICONS[kind]
+        if (items.length === 0) {
+          return (
+            <div key={kind}>
+              <SectionHeading>{t(`calm.kinds.${kind}`)}</SectionHeading>
+              <p className="text-[15px] text-muted">{t('calm.none')}</p>
+            </div>
+          )
+        }
         return (
-          <div key={kind} className="flex flex-col gap-2">
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-              {t(`calm.kinds.${kind}`)}
-            </h2>
-            {items.length === 0 ? (
-              <p className="text-sm text-muted">{t('calm.none')}</p>
-            ) : null}
+          <Carousel
+            key={kind}
+            title={t(`calm.kinds.${kind}`)}
+            itemClassName="w-[44vw] max-w-48"
+          >
             {items.map((protocol) => (
-              <ListRow
+              <ColorCard
                 key={protocol.slug}
                 to={`/wellness/play/${protocol.slug}${query}`}
-                variant="card"
-                title={protocol.name[locale]}
-                meta={protocol.summary[locale]}
-                trailing={
-                  <span className="text-xs tabular-nums text-wellness-aurora">
-                    {t('calm.range', {
-                      from: protocol.minutes[0],
-                      to: protocol.minutes.at(-1),
-                    })}
-                  </span>
+                tone={wellnessTone(protocol.slug)}
+                icon={
+                  protocol.kind === 'meditation' &&
+                  protocol.posture === 'supine' ? (
+                    <MoonIcon />
+                  ) : (
+                    <Icon />
+                  )
                 }
+                title={protocol.name[locale]}
+                summary={protocol.summary[locale]}
+                meta={t('calm.range', {
+                  from: protocol.minutes[0],
+                  to: protocol.minutes.at(-1),
+                })}
               />
             ))}
             {kind === 'timer' ? (
-              <ListRow
+              <ColorCard
                 to={`/wellness/play/${CUSTOM_SLUG}`}
-                variant="card"
+                tone="amber"
+                icon={<WaveIcon />}
                 title={t('calm.custom.name')}
-                meta={t('calm.custom.summary')}
+                summary={t('calm.custom.summary')}
               />
             ) : null}
-          </div>
+          </Carousel>
         )
       })}
 
-      <p className="text-xs text-muted">{t('calm.disclaimer')}</p>
+      <p className="text-sm text-muted">{t('calm.disclaimer')}</p>
 
       <CalmEvolution sessions={sessions} nowMs={nowMs} />
     </section>

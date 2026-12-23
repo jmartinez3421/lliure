@@ -17,13 +17,10 @@ export function ChoiceChips<T extends string | number>({
   const id = useId()
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-sm font-medium">{title}</legend>
+      <legend className="mb-2 font-display text-lg">{title}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
-          <label
-            key={option.value}
-            className="flex min-h-11 cursor-pointer items-center rounded-full border border-field-border px-4 text-sm has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
-          >
+          <label key={option.value} className="chip-key">
             <input
               type="radio"
               name={id}

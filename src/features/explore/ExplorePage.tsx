@@ -2,6 +2,7 @@ import { Drawer, Tabs, useOverlayState } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
+import { PlusIcon } from '@/components/ui/icons'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { ExercisesPanel } from '@/features/exercises/ExercisesPanel'
 import { ProgramsPanel } from '@/features/programs/ProgramsPanel'
@@ -13,9 +14,6 @@ const PANELS = {
   programs: ProgramsPanel,
   exercises: ExercisesPanel,
 } as const
-
-const CREATE_LINK =
-  'flex min-h-12 items-center justify-center rounded-2xl bg-accent-soft px-4 text-sm font-semibold text-accent'
 
 /** Rutinas, programas y ejercicios en una sola pantalla con pestañas. */
 export function ExplorePage() {
@@ -29,16 +27,16 @@ export function ExplorePage() {
   const selected = parseExploreTab(params.get('tab'))
 
   return (
-    <section className="flex flex-col gap-4">
+    <section className="tone-glacier flex flex-col gap-4">
       <ScreenHeader
         title={t('pages.explore.title')}
         action={
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="flex min-h-11 items-center gap-1 text-sm font-medium text-accent"
+            className="chip-key font-display text-tone-text"
           >
-            <span aria-hidden>+</span>
+            <PlusIcon className="size-4" />
             {t('explore.create')}
           </button>
         }
@@ -76,7 +74,7 @@ export function ExplorePage() {
           <Drawer.Content placement="bottom">
             <Drawer.Dialog className="bg-surface">
               <Drawer.Header className="flex items-center justify-between gap-3">
-                <Drawer.Heading className="text-xl font-semibold tracking-tight">
+                <Drawer.Heading className="font-display text-2xl">
                   {t('explore.create')}
                 </Drawer.Heading>
                 <Drawer.CloseTrigger
@@ -84,11 +82,17 @@ export function ExplorePage() {
                   className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-muted"
                 />
               </Drawer.Header>
-              <Drawer.Body className="flex flex-col gap-2 pb-[calc(1rem+var(--app-safe-bottom))]">
-                <Link to="/routines/new" className={CREATE_LINK}>
+              <Drawer.Body className="flex flex-col gap-3 pb-[calc(1rem+var(--app-safe-bottom))]">
+                <Link
+                  to="/routines/new"
+                  className="button button--primary min-h-14 w-full"
+                >
                   {t('routines.new')}
                 </Link>
-                <Link to="/exercises/new" className={CREATE_LINK}>
+                <Link
+                  to="/exercises/new"
+                  className="button button--secondary min-h-14 w-full"
+                >
                   {t('customExercises.new')}
                 </Link>
               </Drawer.Body>

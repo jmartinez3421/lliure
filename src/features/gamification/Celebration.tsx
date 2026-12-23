@@ -1,11 +1,13 @@
-import { useReducedMotionConfig } from 'framer-motion'
+import { motion, useReducedMotionConfig } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BadgeCard } from '@/components/gamification/BadgeCard'
+import { Confetti } from '@/components/gamification/Confetti'
 import { FlokiBubble } from '@/components/gamification/FlokiBubble'
 import { QuestRow } from '@/components/gamification/QuestRow'
 import { XPBar } from '@/components/gamification/XPBar'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
+import { TundraScene } from '@/components/mascot/TundraScene'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { CrystalIcon, FlameIcon } from '@/components/ui/icons'
 import { useFeedback } from '@/hooks/useFeedback'
@@ -74,28 +76,43 @@ export function Celebration({ practice }: { practice: FreshPractice }) {
       ? 'floki.celebration.line.badge'
       : 'floki.celebration.line.done'
 
-  return (
-    <div className="flex w-full flex-col items-center gap-4 text-center">
-      <WolfAnimation
-        clip={won ? HOWL : REBEL}
-        outfit={summary.equipped}
-        className="w-full max-w-60"
-      />
+  // Si algo se dejó por molestias, el cierre es igual de amable y más sobrio.
+  const hurting =
+    practice.kind === 'movement' &&
+    practice.log.completedItems.some((item) => item.skippedReason === 'pain')
 
-      {won ? (
-        <>
-          <div role="status" className="flex flex-col items-center gap-1">
+  return (
+    <div className="flex w-full flex-col gap-5 text-center">
+      <section
+        className={`${won ? (calm ? 'tone-aurora' : 'tone-amber') : 'tone-glacier'} block-tone relative flex flex-col items-center overflow-hidden px-4 pb-5`}
+      >
+        <TundraScene night={calm} />
+        <WolfAnimation
+          clip={won ? HOWL : REBEL}
+          outfit={summary.equipped}
+          className="relative w-full max-w-60"
+        />
+        {won ? (
+          <div
+            role="status"
+            className="relative flex w-full flex-col items-center gap-2 rounded-3xl bg-tone-paper p-4 text-tone-deep"
+          >
             {rewards.leveledUp ? (
-              <p className="text-2xl font-semibold text-xp-amber">
+              <p className="font-display text-2xl">
                 {t('floki.celebration.level', { level: rewards.after.level })}
               </p>
             ) : null}
-            <p className="text-xl font-semibold tabular-nums">
+            <motion.p
+              initial={reduced ? false : { scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 16 }}
+              className="font-display text-5xl leading-none tabular-nums"
+            >
               {t('floki.celebration.xp', { value: rewards.xp })}
-            </p>
+            </motion.p>
             {rewards.streak.grew ? (
-              <p className="flex items-center gap-1 text-sm">
-                <FlameIcon className="h-4 w-4 text-streak-ember" />
+              <p className="tone-ember flex items-center gap-1.5 font-display text-lg text-tone-deep">
+                <FlameIcon className="tone-icon size-7" />
                 <span>
                   {t('floki.celebration.streak', {
                     count: rewards.streak.days,
@@ -104,27 +121,33 @@ export function Celebration({ practice }: { practice: FreshPractice }) {
               </p>
             ) : null}
           </div>
-          <div className="w-full">
+        ) : (
+          <p className="relative rounded-3xl bg-tone-paper p-4 text-base font-medium text-tone-deep">
+            {t('floki.celebration.nothing')}
+          </p>
+        )}
+        {won && !hurting ? <Confetti /> : null}
+      </section>
+
+      {won ? (
+        <>
+          <div className="panel w-full p-4 text-left">
             <XPBar
               level={bar.level}
               current={bar.current}
               target={bar.target}
             />
           </div>
-          <div className="w-full text-left">
+          <div className="w-full pl-2 text-left">
             <FlokiBubble>{t(line)}</FlokiBubble>
           </div>
         </>
-      ) : (
-        <p className="text-sm text-muted">{t('floki.celebration.nothing')}</p>
-      )}
+      ) : null}
 
       {rewards.unlocked.length > 0 ? (
         <section className="flex w-full flex-col gap-2">
-          <h2 className="text-left text-sm font-semibold">
-            {t('floki.celebration.badges')}
-          </h2>
-          <div className="grid grid-cols-2 gap-2">
+          <h2 className="text-left text-xl">{t('floki.celebration.badges')}</h2>
+          <div className="grid grid-cols-2 gap-3">
             {rewards.unlocked.map((badge) => (
               <BadgeCard
                 key={badge.id}
@@ -138,13 +161,11 @@ export function Celebration({ practice }: { practice: FreshPractice }) {
       ) : null}
 
       {rewards.quests.length > 0 ? (
-        <section className="flex w-full flex-col gap-2 text-left">
+        <section className="panel flex w-full flex-col gap-4 p-4 text-left">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold">
-              {t('floki.celebration.quests')}
-            </h2>
-            <span className="flex items-center gap-1 text-sm font-medium text-frost-crystal">
-              <CrystalIcon className="h-4 w-4" />
+            <h2 className="text-xl">{t('floki.celebration.quests')}</h2>
+            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap font-display text-base text-frost-crystal">
+              <CrystalIcon className="tone-glacier tone-icon size-5" />
               <span>
                 {t('floki.armory.balance', { count: summary.crystals })}
               </span>

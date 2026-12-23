@@ -133,6 +133,10 @@ function LevelSlider({
   )
 }
 
+/** Seleccionada en rojo: señales de alarma. */
+const DANGER_CHIP =
+  '[--tone-soft:var(--danger-soft)] [--tone-text:var(--danger)]'
+
 function Chip({
   label,
   selected,
@@ -144,19 +148,12 @@ function Chip({
   onToggle: (selected: boolean) => void
   tone?: 'default' | 'danger'
 }) {
-  const selectedClass =
-    tone === 'danger'
-      ? 'border-danger bg-danger-soft text-danger'
-      : 'border-accent bg-accent-soft text-accent'
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={() => onToggle(!selected)}
-      className={[
-        'min-h-9 rounded-full border px-3 text-xs transition-colors',
-        selected ? selectedClass : 'border-field-border text-muted',
-      ].join(' ')}
+      className={`chip-key ${tone === 'danger' ? DANGER_CHIP : ''}`}
     >
       {label}
     </button>
@@ -265,7 +262,7 @@ export function CheckInForm({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-md border border-border p-4">
+    <div className="flex flex-col gap-3 rounded-3xl border-2 border-border p-4">
       <div>
         <h2 className="text-lg font-medium">{t('checkIn.title')}</h2>
         <p className="text-xs text-muted">{t('checkIn.help')}</p>
@@ -372,7 +369,7 @@ export function CheckInForm({
       </fieldset>
 
       {active.length > 0 ? (
-        <div className="rounded-md bg-surface-secondary p-2 text-xs text-muted">
+        <div className="rounded-2xl bg-surface-secondary p-3 text-xs text-muted">
           <p className="font-medium text-foreground">
             {t('checkIn.activeRestrictions')}
           </p>

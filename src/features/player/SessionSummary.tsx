@@ -1,5 +1,6 @@
 import { Button, Card } from '@heroui/react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
+import { TactileButton } from '@/components/gamification/TactileButton'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAnalytics } from '@/hooks/useAnalytics'
@@ -22,11 +23,13 @@ function Rating({
   onChange: (value: number) => void
 }) {
   return (
-    <label
-      className="flex items-center justify-between gap-3 text-sm"
-      htmlFor={id}
-    >
-      <span>{label}</span>
+    <label className="flex flex-col text-base font-semibold" htmlFor={id}>
+      <span className="flex items-baseline justify-between gap-3">
+        {label}
+        <span aria-hidden="true" className="font-display text-xl text-accent">
+          {value}
+        </span>
+      </span>
       <input
         id={id}
         type="range"
@@ -34,7 +37,7 @@ function Rating({
         max={10}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="w-40"
+        className="w-full"
       />
     </label>
   )
@@ -72,9 +75,10 @@ export function SessionSummary({ onSave, onDone }: SessionSummaryProps) {
             value={usefulness}
             onChange={setUsefulness}
           />
-          <div className="flex gap-2">
-            <Button
+          <div className="flex flex-col gap-3">
+            <TactileButton
               variant="primary"
+              className="w-full"
               onPress={() => {
                 track({ name: 'usefulness_rated', value: usefulness })
                 void Promise.resolve(
@@ -87,8 +91,8 @@ export function SessionSummary({ onSave, onDone }: SessionSummaryProps) {
               }}
             >
               {t('player.save')}
-            </Button>
-            <Button variant="tertiary" onPress={onDone}>
+            </TactileButton>
+            <Button variant="ghost" className="self-center" onPress={onDone}>
               {t('player.done')}
             </Button>
           </div>

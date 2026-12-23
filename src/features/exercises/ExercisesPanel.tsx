@@ -1,16 +1,22 @@
+import { Button } from '@heroui/react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
-import { FiltersIcon } from '@/components/ui/icons'
+import { EmptyState } from '@/components/feedback/EmptyState'
+import { FavoriteButton } from '@/components/ui/FavoriteButton'
+import { IconTile } from '@/components/ui/IconTile'
+import { CheckIcon, FiltersIcon } from '@/components/ui/icons'
+import { RegionIcon } from '@/components/ui/RegionIcon'
 import { SearchField } from '@/components/ui/SearchField'
 import { Tag } from '@/components/ui/Tag'
+import { REGION_TONE } from '@/components/ui/tones'
 import { useFavorites } from '@/hooks/useFavorites'
 import { useProfile } from '@/hooks/useProfile'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
-import type { Method } from '@/domain/shared/taxonomy'
+import { BODY_REGIONS, type Method } from '@/domain/shared/taxonomy'
 import { FilterDrawer } from './FilterDrawer'
 import {
   EMPTY_FILTERS,
@@ -119,8 +125,43 @@ export function ExercisesPanel() {
         label={t('exercises.search')}
       />
 
+      <section aria-labelledby="exercise-zones">
+        <h2 id="exercise-zones" className="sr-only">
+          {t('explore.zones')}
+        </h2>
+        <ul className="carousel">
+          {BODY_REGIONS.map((region) => {
+            const selected = filters.region === region
+            return (
+              <li key={region}>
+                <button
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() =>
+                    setFilters((current) => ({
+                      ...current,
+                      region: selected ? 'all' : region,
+                    }))
+                  }
+                  className={`tone-${REGION_TONE[region]} block-tone pressable flex h-24 w-32 flex-col items-start justify-between p-3 text-left font-display leading-tight ${
+                    selected ? 'ring-4 ring-tone-text/50' : ''
+                  }`}
+                >
+                  {selected ? (
+                    <CheckIcon className="size-9" />
+                  ) : (
+                    <RegionIcon region={region} className="size-9" />
+                  )}
+                  {t(`enums.regions.${region}`)}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
       <div className="flex items-center gap-3">
-        <div className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-muted">
+        <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted">
           {activeCount > 0 ? (
             <>
               <span className="truncate">
@@ -132,7 +173,7 @@ export function ExercisesPanel() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="shrink-0 underline decoration-border underline-offset-4"
+                className="min-h-11 shrink-0 font-semibold underline underline-offset-4"
               >
                 {t('exercises.filters.clear')}
               </button>
@@ -146,7 +187,7 @@ export function ExercisesPanel() {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-surface px-4 text-[13.5px] font-medium"
+          className="chip-key shrink-0"
         >
           <FiltersIcon className="h-4 w-4" />
           {t('exercises.filters.open')}
@@ -158,69 +199,65 @@ export function ExercisesPanel() {
         </button>
       </div>
 
-      <p className="text-xs text-muted">{t('library.disclaimer')}</p>
+      <p className="text-sm text-muted">{t('library.disclaimer')}</p>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-start gap-2 py-6">
-          <p className="text-sm text-muted">{t('exercises.empty')}</p>
-          {activeCount > 0 ? (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="text-sm font-medium text-accent"
-            >
-              {t('exercises.filters.clear')}
-            </button>
-          ) : null}
-        </div>
+        <EmptyState
+          mood="tired"
+          message={t('exercises.empty')}
+          action={
+            activeCount > 0 ? (
+              <Button variant="secondary" onPress={clearFilters}>
+                {t('exercises.filters.clear')}
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
-        <StaggerList className="flex flex-col gap-2">
+        <StaggerList className="flex flex-col gap-3">
           {filtered.map((exercise) => {
-            const favorite = isFavorite('exercise', exercise.id)
             return (
               <StaggerItem key={exercise.id}>
-                <div className="flex items-start gap-3 rounded-2xl bg-surface p-3.5">
+                <div className="panel pressable flex items-center gap-1 p-3">
                   <Link
                     to={`/exercises/${exercise.slug}`}
                     aria-labelledby={`exercise-${exercise.id}`}
-                    className="min-w-0 flex-1"
+                    className="flex min-w-0 flex-1 items-center gap-3"
                   >
-                    <span
-                      id={`exercise-${exercise.id}`}
-                      className="block truncate text-[15px] font-semibold tracking-tight"
+                    <IconTile
+                      tone={REGION_TONE[exercise.regions[0] ?? 'full-body']}
                     >
-                      {localize(exercise.name, locale)}
-                    </span>
-                    <span className="mt-0.5 block truncate text-[12.5px] text-muted">
-                      {localize(exercise.summary, locale)}
-                    </span>
-                    <span className="mt-2 flex flex-wrap gap-1.5">
-                      {customIds.has(exercise.id) ? (
-                        <Tag tone="accent">{t('customExercises.own')}</Tag>
-                      ) : null}
-                      {exercise.regions.slice(0, 2).map((item) => (
-                        <Tag key={item}>{t(`enums.regions.${item}`)}</Tag>
-                      ))}
-                      {exercise.methods.slice(0, 1).map((item) => (
-                        <Tag key={item} tone="secondary">
-                          {t(`enums.methods.${item}`)}
-                        </Tag>
-                      ))}
+                      <RegionIcon region={exercise.regions[0] ?? 'full-body'} />
+                    </IconTile>
+                    <span className="min-w-0 flex-1">
+                      <span
+                        id={`exercise-${exercise.id}`}
+                        className="line-clamp-2 text-base leading-tight font-semibold"
+                      >
+                        {localize(exercise.name, locale)}
+                      </span>
+                      <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-muted">
+                        {localize(exercise.summary, locale)}
+                      </span>
+                      <span className="mt-2 flex flex-wrap gap-1.5">
+                        {customIds.has(exercise.id) ? (
+                          <Tag tone="accent">{t('customExercises.own')}</Tag>
+                        ) : null}
+                        {exercise.regions.slice(0, 2).map((item) => (
+                          <Tag key={item}>{t(`enums.regions.${item}`)}</Tag>
+                        ))}
+                        {exercise.methods.slice(0, 1).map((item) => (
+                          <Tag key={item} tone="secondary">
+                            {t(`enums.methods.${item}`)}
+                          </Tag>
+                        ))}
+                      </span>
                     </span>
                   </Link>
-                  <button
-                    type="button"
-                    aria-pressed={favorite}
-                    aria-label={
-                      favorite ? t('favorites.remove') : t('favorites.add')
-                    }
-                    onClick={() => {
-                      void toggle('exercise', exercise.id)
-                    }}
-                    className="relative -mt-1.5 -mr-1.5 flex size-8 shrink-0 items-center justify-center rounded-full text-lg before:absolute before:-inset-1.5 before:content-['']"
-                  >
-                    <span aria-hidden>{favorite ? '★' : '☆'}</span>
-                  </button>
+                  <FavoriteButton
+                    selected={isFavorite('exercise', exercise.id)}
+                    onToggle={() => void toggle('exercise', exercise.id)}
+                  />
                 </div>
               </StaggerItem>
             )

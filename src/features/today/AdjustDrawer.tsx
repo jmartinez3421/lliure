@@ -41,14 +41,6 @@ export function AdjustDrawer({
   const state = useOverlayState({ isOpen, onOpenChange })
   const hasAdjustments = minutes !== undefined || focusGoal !== undefined
 
-  const chipClass = (active: boolean) =>
-    [
-      'min-h-11 rounded-full border px-3 text-xs',
-      active
-        ? 'border-accent bg-accent-soft font-semibold text-accent'
-        : 'border-border text-muted',
-    ].join(' ')
-
   const textAction =
     'text-xs font-medium text-muted underline-offset-4 hover:underline'
 
@@ -80,7 +72,7 @@ export function AdjustDrawer({
                     type="button"
                     aria-pressed={minutes === value}
                     onClick={() => onMinutesChange(value)}
-                    className={chipClass(minutes === value)}
+                    className="chip-key"
                   >
                     {t('today.adjust.minutes', { count: value })}
                   </button>
@@ -96,7 +88,7 @@ export function AdjustDrawer({
                     onClick={() =>
                       onFocusGoalChange(focusGoal === goal ? undefined : goal)
                     }
-                    className={chipClass(focusGoal === goal)}
+                    className="chip-key"
                   >
                     {t(`enums.goals.${goal}`)}
                   </button>

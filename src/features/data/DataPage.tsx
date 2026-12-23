@@ -321,7 +321,7 @@ export function DataPage() {
             accept="application/json,.json"
             aria-label={t('data.importFile')}
             onChange={(event) => void onFile(event)}
-            className="text-xs"
+            className="min-h-12 text-sm file:mr-3 file:min-h-11 file:rounded-2xl file:border-0 file:bg-surface-tertiary file:px-4 file:font-display file:text-base file:text-foreground"
           />
           {fileName ? <p className="text-xs text-muted">{fileName}</p> : null}
 

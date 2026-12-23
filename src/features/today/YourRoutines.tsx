@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { ListRow } from '@/components/ui/ListRow'
+import { Carousel } from '@/components/ui/Carousel'
+import { ColorCard } from '@/components/ui/ColorCard'
+import { RoutineKindIcon } from '@/components/ui/RoutineKindIcon'
+import { routineTone } from '@/components/ui/tones'
 import { routines } from '@/content'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
-import type { RoutineItem } from '@/domain/routine/types'
+import type { RoutineItem, RoutineKind } from '@/domain/routine/types'
+import type { BodyRegion } from '@/domain/shared/taxonomy'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 import { useFavorites } from '@/hooks/useFavorites'
@@ -15,6 +19,8 @@ type Entry = {
   id: string
   name: string
   items: RoutineItem[]
+  kind: RoutineKind
+  region?: BodyRegion
 }
 
 /** Acceso rápido a las rutinas favoritas del usuario, en tarjetas compactas. */
@@ -57,6 +63,8 @@ export function YourRoutines() {
         id: template?.id ?? custom?.id ?? favorite.refId,
         name: localize(name, locale),
         items,
+        kind: template?.kind ?? custom?.kind ?? 'focus',
+        region: template?.regions[0],
       }
     })
     .filter((entry): entry is Entry => Boolean(entry))
@@ -65,26 +73,29 @@ export function YourRoutines() {
   if (entries.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-2">
-      <div className="flex items-end justify-between gap-2">
-        <h2 className="text-[15px] font-semibold">{t('today.yours.title')}</h2>
-        <Link to="/explore" className="text-xs font-medium text-muted">
+    <Carousel
+      title={t('today.yours.title')}
+      action={
+        <Link
+          to="/explore"
+          className="flex min-h-11 items-center font-display text-[15px] text-accent"
+        >
           {t('today.yours.all')}
         </Link>
-      </div>
-      <div className="flex flex-col gap-2">
-        {entries.map((entry) => (
-          <ListRow
-            key={entry.id}
-            to={`/routines/${entry.id}`}
-            title={entry.name}
-            meta={t('routines.minutes', {
-              count: estimateRoutineMinutes(entry.items),
-            })}
-            variant="card"
-          />
-        ))}
-      </div>
-    </section>
+      }
+    >
+      {entries.map((entry) => (
+        <ColorCard
+          key={entry.id}
+          to={`/routines/${entry.id}`}
+          tone={routineTone(entry.kind, entry.region)}
+          icon={<RoutineKindIcon kind={entry.kind} region={entry.region} />}
+          title={entry.name}
+          meta={t('routines.minutes', {
+            count: estimateRoutineMinutes(entry.items),
+          })}
+        />
+      ))}
+    </Carousel>
   )
 }

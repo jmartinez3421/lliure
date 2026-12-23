@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { TactileButton } from '@/components/gamification/TactileButton'
+import { FlokiIdle } from '@/components/mascot/FlokiIdle'
+import { PlayIcon } from '@/components/ui/icons'
 import { NumberInput } from '@/components/ui/NumberInput'
 import { PageHeader } from '@/components/ui/PageHeader'
+import { toneClass, wellnessTone } from '@/components/ui/tones'
 import {
   TIMER_INTERVALS,
   TIMER_LIMITS,
@@ -78,11 +81,16 @@ export function WellnessSetup({
   )
 
   return (
-    <section className="flex flex-col gap-5">
-      <PageHeader
-        title={protocol.name[locale]}
-        description={protocol.about[locale]}
-      />
+    <section
+      className={`${toneClass(wellnessTone(protocol.slug))} flex flex-1 flex-col gap-5`}
+    >
+      <PageHeader title={protocol.name[locale]} />
+      <div className="block-tone flex items-center gap-1 pr-4">
+        <FlokiIdle mood="lotus" className="w-36 shrink-0" />
+        <p className="py-4 text-[15px] leading-snug">
+          {protocol.about[locale]}
+        </p>
+      </div>
 
       <ChoiceChips
         title={t('calm.howLong')}
@@ -149,7 +157,7 @@ export function WellnessSetup({
       />
 
       <TactileButton
-        className="w-full"
+        className="mt-auto w-full"
         onPress={() =>
           onStart({
             sessionId: newId(),
@@ -162,6 +170,7 @@ export function WellnessSetup({
           })
         }
       >
+        <PlayIcon />
         {t('calm.start')}
       </TactileButton>
 
