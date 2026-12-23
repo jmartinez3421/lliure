@@ -320,7 +320,7 @@ describe('sentado y cuello', () => {
       expect(length(gap)).toBeGreaterThan(70)
     }
   })
-  it('el elevador mira hacia abajo y a la axila contraria', () => {
+  it('el elevador mira hacia abajo, a la axila del lado que no se estira', () => {
     const { bones } = at('levator-scapulae-stretch', 0.5)
     const face = rotate([0, 0, 1], bones.head.rotation)
     expect(face[1]).toBeLessThan(-0.45)
@@ -348,8 +348,11 @@ describe('sentado y cuello', () => {
       const { shinL, shinR } = at('adductor-squeeze-isometric', step).bones
       return shinL.position[0] - shinR.position[0]
     }
-    expect(gap(0) - gap(0.5)).toBeGreaterThan(6)
-    expect(gap(0.5)).toBeGreaterThan(50)
+    expect(gap(0) - gap(0.5)).toBeGreaterThan(5)
+    // Pelota de 17 y rodillas de 12,5: siempre en contacto, algo apretada.
+    expect(gap(0)).toBeLessThan(62)
+    expect(gap(0.5)).toBeLessThan(57)
+    expect(gap(0.5)).toBeGreaterThan(48)
   })
 })
 
@@ -588,6 +591,109 @@ describe('flecos de la fase 4', () => {
           }
         }
       }
+    }
+  })
+})
+
+describe('lo que toca, toca', () => {
+  /** Un punto en coordenadas de un hueso. */
+  const inside = (id: string, step: number, name: 'chest') => {
+    const { bones } = at(id, step)
+    const [x, y, z, w] = bones[name].rotation
+    return (point: Vec3) =>
+      rotate(subtract(point, bones[name].position), [0 - x, 0 - y, 0 - z, w])
+  }
+  /** Lo más bajo del cráneo. */
+  const skull = (id: string, step: number) => {
+    const { head } = at(id, step).bones
+    return head.position[1] + rotate([0, 45, 0], head.rotation)[1] - 39
+  }
+
+  it.each(['cossack-squat', 'lateral-lunge-shift'])(
+    '%s: las manos quedan delante del pecho',
+    (id) => {
+      for (const step of steps) {
+        const local = inside(id, step, 'chest')
+        for (const paw of ['pawL', 'pawR'] as const) {
+          const [x, y, z] = local(at(id, step).bones[paw].position)
+          const depth = Math.hypot(x / 33, (y - 18) / 31, z / 26)
+          expect(depth).toBeGreaterThan(1.25)
+        }
+      }
+    },
+  )
+  it('la mano que ayuda en la excéntrica rodea la mesa', () => {
+    for (let step = 0; step < 200; step += 1) {
+      const { pawL } = at('eccentric-wrist-extension', step / 200).bones
+      const [x, y, z] = pawL.position
+      const overTable = Math.abs(x) < 52 && z > -10 && z < 76
+      if (overTable) expect(y, `en ${step / 200}`).toBeGreaterThan(159)
+    }
+  })
+  it('en la Copenhague corta la rodilla descansa sobre el banco', () => {
+    for (const step of steps) {
+      const { shinL } = at('copenhagen-plank-short-lever', step).bones
+      const gap = shinL.position[1] - 12.5 - 94
+      expect(gap).toBeGreaterThan(-4)
+      expect(gap).toBeLessThan(12)
+    }
+  })
+  it('en prono el brazo se apoya en la camilla hasta el codo', () => {
+    for (const step of steps) {
+      const { forearmR } = at('prone-external-rotation', step).bones
+      const gap = forearmR.position[1] - 10.5 - 74
+      expect(Math.abs(gap)).toBeLessThan(5)
+    }
+  })
+  it('Y-T-W no levanta la cabeza', () => {
+    const start = skull('prone-y-t-w', 0)
+    for (const step of steps) {
+      expect(skull('prone-y-t-w', step)).toBeLessThan(start + 4)
+    }
+  })
+  it('el piriforme deja la cabeza en el suelo', () => {
+    for (const step of steps) {
+      expect(skull('piriformis-stretch', step)).toBeLessThan(5)
+    }
+  })
+  it('el balanceo de aductores no levanta la rodilla de apoyo', () => {
+    for (const step of steps) {
+      expect(
+        at('adductor-rock-back', step).bones.shinL.position[1],
+      ).toBeLessThan(16)
+    }
+  })
+  it('el libro abierto en rotación llega al suelo', () => {
+    expect(at('open-book-rotation', 0.54).bones.pawL.position[1]).toBeLessThan(
+      18,
+    )
+  })
+  it('la eversión isométrica no mueve el pie', () => {
+    const turn = track((step) => {
+      const { footR } = at('ankle-eversion-isometric', step).bones
+      return rotate([0, 0, 20], footR.rotation)
+    })
+    expect(spread(turn)).toBeLessThan(0.1)
+  })
+  it('al volver del frenado el pie se levanta, no patina', () => {
+    const id = 'lateral-shuffle-brake'
+    for (let step = 136; step < 200; step += 1) {
+      const [now, next] = [step, step + 1].map(
+        (n) => at(id, (n % 200) / 200).bones.footR.position,
+      )
+      // Apoyado del todo; al despegar o posarse sí avanza.
+      if (now![1] < 13.5 && next![1] < 13.5) {
+        expect(Math.abs(next![0] - now![0])).toBeLessThan(1)
+      }
+    }
+  })
+  it('el CAR de cadera no arrastra el pie', () => {
+    const id = 'hip-cars'
+    for (const step of steps) {
+      const [now, next] = [step, step + 0.02].map(
+        (n) => at(id, n % 1).bones.footR.position,
+      )
+      if (now![1] < 16) expect(length(subtract(next!, now!))).toBeLessThan(2)
     }
   })
 })

@@ -256,13 +256,14 @@ const opened = (at: number, amount: number, hand: Vec3) =>
     },
     expression: 'focused',
   })
-const OPEN_BOOK = onSide([
-  opened(0, 0, [6, 31, 84]),
-  opened(0.25, 0.4, [98, 31, 52]),
-  opened(0.48, 1, [112, 31, -32]),
-  opened(0.6, 1, [112, 31, -32]),
-  opened(0.8, 0.4, [98, 31, 52]),
-])
+const openBook = (hand: Vec3) =>
+  onSide([
+    opened(0, 0, [6, 31, 84]),
+    opened(0.25, 0.4, [98, 31, 52]),
+    opened(0.48, 1, hand),
+    opened(0.6, 1, hand),
+    opened(0.8, 0.4, [98, 31, 52]),
+  ])
 
 const REACH_FROM: Extra = {
   ...lowered(12),
@@ -402,7 +403,7 @@ export const spineClips = [
     rig: lyingRig,
     frames: openArm(128),
     still: 0.5,
-    depth: OPEN_BOOK,
+    depth: openBook([112, 31, -32]),
   }),
   clip('open-book-rotation', {
     view: 'front',
@@ -411,7 +412,7 @@ export const spineClips = [
     rig: lyingRig,
     frames: openArm(122),
     still: 0.5,
-    depth: OPEN_BOOK,
+    depth: openBook([94, 31, -61]),
   }),
   clip('thoracic-windmill', {
     view: 'front',

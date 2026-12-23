@@ -163,6 +163,8 @@ const lifted = (
   palm: Vec3,
   lift = -10,
 ): Extra => ({
+  // El dibujo subía la cabeza al extender el pecho.
+  neck: [lift < 0 ? 20 : 0, 0, 0],
   palms: palmsTo(palm, 'chest'),
   hands: {
     L: { on: 'chest', to: [x, y, lift], bend },
@@ -179,7 +181,17 @@ const LETTER_Y = [
   [1, 0, 0],
 ] as const
 const LETTER_T = lifted([117, 31], [0, -1, 0], [0, 1, 0])
-const LETTER_W = lifted([74, 60], [0.2, -1, 0], [0.6, 1, 0])
+const LETTER_W: Extra = {
+  ...lifted([74, 60], [0.2, -1, 0], [0.6, 1, 0]),
+  neck: [24, 0, 0],
+  // El dibujo levantaba el cuerpo entero para doblar los codos.
+  shift: [0, -9, 0],
+}
+const LOWERING: Extra = {
+  ...lifted(...LETTER_Y, 0),
+  neck: [18, 0, 0],
+  shift: [0, -15, 0],
+}
 
 const plankRig = {
   anchor: { bone: 'footR', x: 84 },
@@ -699,9 +711,11 @@ export const shoulderClips = [
         [0.14, lifted(...LETTER_Y)],
         [0.24, lifted(...LETTER_Y)],
         [0.42, LETTER_T],
-        [0.52, LETTER_T],
-        [0.68, LETTER_W],
-        [0.8, LETTER_W],
+        [0.56, LETTER_T],
+        [0.72, LETTER_W],
+        [0.86, LETTER_W],
+        [0.92, LOWERING],
+        [0.96, { ...LOWERING, shift: [0, -8, 0] }],
       ]),
     }),
   }),
@@ -727,8 +741,8 @@ export const shoulderClips = [
             L: { to: [40, 83, 28], bend: [1, 0.4, 0] },
             R: {
               on: 'chest',
-              to: [-76, 31 + 44 * Math.sin(angle), 44 * Math.cos(angle)],
-              bend: [-1, 0, 0],
+              to: [-75, 31 + 44 * Math.sin(angle), 14 + 44 * Math.cos(angle)],
+              bend: [-45, 0, 14],
             },
           },
         }
@@ -807,6 +821,7 @@ export const shoulderClips = [
     depth: facing({
       camera: { azimuth: -16, focus: 172, size: 410 },
       extra: (at) => ({
+        shoulders: { forward: 9, up: 0 },
         palms: {
           L: { on: 'chest', to: [0, 0, -1] },
           R: { on: 'chest', to: [0, -1, 0] },
@@ -814,12 +829,12 @@ export const shoulderClips = [
         hands: {
           R: {
             on: 'chest',
-            to: [48, 29, 42 - 6 * swell(at)],
+            to: [42, 29, 51 - 5 * swell(at)],
             bend: [0, -1, 0.3],
           },
           L: {
             on: 'chest',
-            to: [20, 28, 46 - 6 * swell(at)],
+            to: [18, 28, 56 - 5 * swell(at)],
             bend: [0.8, -1, 0.3],
           },
         },

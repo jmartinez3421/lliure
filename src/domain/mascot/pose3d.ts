@@ -153,7 +153,7 @@ export function fromAxes(x: Vec3, y: Vec3, z: Vec3): Quat {
   return [(z[0] + x[2]) / s, (z[1] + y[2]) / s, s / 4, (x[1] - y[0]) / s]
 }
 
-function between(a: Quat, b: Quat, t: number): Quat {
+export function between(a: Quat, b: Quat, t: number): Quat {
   let cos = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]
   const sign = cos < 0 ? -1 : 1
   cos *= sign

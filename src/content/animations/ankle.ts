@@ -235,7 +235,8 @@ export const ankleClips = [
         return chairStance({
           at,
           arms,
-          legs: { ...legs, R: { ...legs.R, yaw: at ? -14 : -9 } },
+          legs: { ...legs, R: { ...legs.R, yaw: -9 } },
+          breath: at ? 1 : 0,
           expression: 'effort',
         })
       }),

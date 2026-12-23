@@ -7,6 +7,7 @@ import {
   Y,
   Z,
   across,
+  between,
   cross,
   add,
   around,
@@ -65,7 +66,12 @@ export type HandTurn = {
   /** Muñeca doblada, en grados: hacia el dorso y hacia fuera. */
   readonly bent?: PerSide<readonly [back: number, out: number]>
   /** Hacia dónde mira la palma. */
-  readonly palms?: PerSide<{ readonly to: Vec3; readonly on?: Placed['on'] }>
+  readonly palms?: PerSide<{
+    readonly to: Vec3
+    readonly on?: Placed['on']
+    /** De 0 (como caiga) a 1 (del todo). */
+    readonly much?: number
+  }>
 }
 
 export type LimbKey = Placed & {
@@ -207,7 +213,11 @@ function handsTurned(pose: Pose3d, { palms, roll, bent }: Extra): Pose3d {
       // Si apunta justo a lo largo de la mano, no hay giro que valga.
       if (back) {
         const z: Vec3 = [0 - back[0], 0 - back[1], 0 - back[2]]
-        rotation = fromAxes(cross(wrist, z), wrist, z)
+        rotation = between(
+          rotation,
+          fromAxes(cross(wrist, z), wrist, z),
+          palm.much ?? 1,
+        )
       }
     }
     return {
@@ -522,10 +532,15 @@ function ownPose({
     L: spot(from[name].L, to[name].L),
     R: spot(from[name].R, to[name].R),
   })
+  /** Si solo la tiene una de las dos posturas, se gira poco a poco. */
   const palm = (side: Side) => {
     const [a, b] = [from.palms?.[side], to.palms?.[side]]
-    if (!a || !b) return a
-    return { ...a, to: mix3(a.to, b.to, t) }
+    if (!a) return b && { ...b, much: t }
+    return b ? { ...a, to: mix3(a.to, b.to, t) } : { ...a, much: 1 - t }
+  }
+  const bent = (side: Side) => {
+    const [a, b] = [from.bent?.[side] ?? [0, 0], to.bent?.[side] ?? [0, 0]]
+    return [mix(a[0], b[0], t), mix(a[1], b[1], t)] as const
   }
   const limbs = (name: 'arms' | 'legs') => ({
     L: limb('L', from[name].L, to[name].L),
@@ -567,7 +582,12 @@ function ownPose({
     {
       hands: spots('arms'),
       feet: spots('legs'),
-      ...(from.palms && { palms: { L: palm('L'), R: palm('R') } }),
+      ...((from.palms ?? to.palms) && {
+        palms: { L: palm('L'), R: palm('R') },
+      }),
+      ...((from.bent ?? to.bent) && {
+        bent: { L: bent('L'), R: bent('R') },
+      }),
       ...((from.roll ?? to.roll) && {
         roll: {
           L: mix(from.roll?.L ?? 0, to.roll?.L ?? 0, t),

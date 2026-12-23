@@ -451,6 +451,25 @@ describe('posturas escritas en 3D', () => {
     expect(bones.pawL.position[2]).toBeGreaterThan(80)
   })
 
+  it('la muñeca doblada y una palma que aparece a mitad también cuentan', () => {
+    const base = uprightStance()
+    const palms = { L: { to: [0, 0, 1] } } as const
+    const palm = (clip: WolfAnimationClip, progress: number) =>
+      rotate([0, 0, -1], solve(clip, progress).bones.pawL.rotation)
+    const late = clipOf(base, { ...base, at: 0.5, palms })
+    expect(palm(late, 0.5)[2]).toBeGreaterThan(0.8)
+    // Sin salto al llegar.
+    expect(Math.abs(palm(late, 0.499)[2] - palm(late, 0.5)[2])).toBeLessThan(
+      0.1,
+    )
+    const flexed = clipOf({ ...base, bent: { L: [60, 0] } })
+    const fingers = (clip: WolfAnimationClip) =>
+      rotate([0, -1, 0], solve(clip).bones.pawL.rotation)
+    expect(
+      Math.abs(fingers(flexed)[1] - fingers(clipOf(base))[1]),
+    ).toBeGreaterThan(0.3)
+  })
+
   it('avisa si una mano cambia de hueso entre posturas', () => {
     const base = uprightStance()
     const held = {
@@ -474,6 +493,7 @@ describe('posturas escritas en 3D', () => {
         grip: { L: 3, R: 4 },
         ears: [5, 6],
         roll: { L: 7, R: 8 },
+        bent: { L: [9, 1] },
         palms: { L: { to: [1, 0, 0] } },
       },
       0.5,
@@ -483,6 +503,7 @@ describe('posturas escritas en 3D', () => {
       grip: { L: 4, R: 3 },
       ears: [6, 5],
       roll: { L: 8, R: 7 },
+      bent: { R: [9, 1] },
       palms: { R: { to: [-1, 0, 0] } },
     })
   })

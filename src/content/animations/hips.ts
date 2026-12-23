@@ -166,18 +166,18 @@ const squeezed = (at: number, apart: number) =>
     legs: {
       L: {
         to: [24, 13, 56],
-        bend: [(apart - 19) / 12, 1, 0.8],
+        bend: [(apart - 19) / 33, 1, 0.8],
         end: 'flat',
         yaw: 6,
       },
       R: {
         to: [-24, 13, 56],
-        bend: [(19 - apart) / 12, 1, 0.8],
+        bend: [(19 - apart) / 33, 1, 0.8],
         end: 'flat',
         yaw: -6,
       },
     },
-    expression: apart < 32 ? 'effort' : 'focused',
+    expression: apart < 28 ? 'effort' : 'focused',
   })
 
 /** Desde el 90/90, sube la rodilla de atrás o la de delante. */
@@ -212,7 +212,7 @@ const ninetyPropped = (at: number, front: number) =>
 /** A cuatro patas con la pierna derecha estirada de lado. */
 const rockBack = (at: number, back: number): Stance => ({
   at,
-  pelvis: [5 * back, 72 - 10 * back, -58 - 40 * back],
+  pelvis: [8 * back, 72 - 15 * back, -58 - 37 * back],
   turn: [80 + 8 * back, 0, 0],
   neck: [-34, 0, 0],
   head: [-14, 0, 0],
@@ -247,7 +247,11 @@ const sideSquat = (peak: number, sink: number) =>
         pelvis: [10 + 22 * low, 0, 0],
         neck: [-6 - 8 * low, 0, 0],
         head: [-2 - 8 * low, 0, 0],
-        palms: palmsTo([1, 0, 0]),
+        palms: palmsTo([1, 0, 0], 'chest'),
+        hands: {
+          L: { on: 'chest', to: [6, 17, 39], bend: [1, -0.8, -0.2] },
+          R: { on: 'chest', to: [-6, 17, 39], bend: [-1, -0.8, -0.2] },
+        },
       }
     },
   })
@@ -271,7 +275,7 @@ const hipCircle = (at: number): Extra => {
   const shin = [
     0.05,
     -1,
-    -0.25 - 1.1 * Math.sin(lift) * Math.sin(around),
+    -0.62 - 1.1 * Math.sin(lift) * Math.sin(around),
   ] as const
   const size = Math.hypot(...shin)
   const ankle = ([-14, -6, 0] as const).map(
@@ -294,17 +298,17 @@ const hipCircle = (at: number): Extra => {
 }
 
 /** Plancha lateral con la pierna de arriba en el banco: sube la cadera. */
-const sidePlank = () =>
+const sidePlank = (foot: Vec3, sink: number) =>
   facing({
     camera: { azimuth: -14, polar: 72, focus: 62, size: 430 },
     extra: (at) => {
       const drop = 1 - plateau(at)
       return {
-        shift: [0, 3 - 14 * drop, 0],
-        pelvis: [0, 0, -9 * drop],
+        shift: [0, 5 - sink * drop, 0],
+        pelvis: [0, 0, -0.65 * sink * drop],
         palms: { L: ON_HIPS.L },
         // Encima del banco: en el dibujo se hundía en él.
-        feet: { L: { to: [120, 104, 0], bend: [0, 0.3, 1] } },
+        feet: { L: { to: foot, bend: [0, 1, 0.25] } },
         hands: {
           R: { to: [-76, 10, 44], bend: [0, -1, -0.2] },
           L: { on: 'pelvis', to: [29, 8, 8], bend: [1, 0.2, -0.4] },
@@ -672,9 +676,10 @@ export const hipClips = [
     ),
     depth: lying({
       camera: { azimuth: -56, polar: 62, focus: 52, size: 340 },
-      neckLift: 8,
+      neckLift: 0,
       // Un 4: el tobillo derecho sobre el muslo izquierdo y la rodilla fuera.
       extra: (at) => ({
+        head: [-10, 0, 0],
         feet: {
           L: {
             on: 'pelvis',
@@ -846,7 +851,7 @@ export const hipClips = [
       { ...SIDE_PLANK, hipL: 0, kneeL: 20, hipR: 2, kneeR: 0 },
       { to: { face: 'effort' }, hold: 0.45 },
     ),
-    depth: sidePlank(),
+    depth: sidePlank([120, 105, 0], 9),
   }),
   clip('copenhagen-adduction-long-lever', {
     view: 'front',
@@ -859,7 +864,7 @@ export const hipClips = [
       { ...SIDE_PLANK, hipL: 0, hipR: 0 },
       { to: { face: 'effort' }, hold: 0.45 },
     ),
-    depth: sidePlank(),
+    depth: sidePlank([120, 104, 0], 14),
   }),
   clip('side-lying-hip-abduction', {
     view: 'front',
@@ -912,9 +917,12 @@ export const hipClips = [
       both({ hip: 26, knee: 26, thighLen: 0.32, shinLen: 0.8 }),
       { to: { face: 'effort' }, hold: 0.4 },
     ),
-    depth: inChair([squeezed(0, 34), squeezed(0.3, 29), squeezed(0.7, 29)], {
-      polar: 68,
-    }),
+    depth: inChair(
+      [squeezed(0, 30), squeezed(0.3, 26.5), squeezed(0.7, 26.5)],
+      {
+        polar: 68,
+      },
+    ),
   }),
   clip('lateral-band-walk', {
     view: 'front',

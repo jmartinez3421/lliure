@@ -166,6 +166,7 @@ export function swapStance(stance: Stance, at: number): Stance {
     ...(stance.grip && { grip: { L: stance.grip.R, R: stance.grip.L } }),
     ...(stance.ears && { ears: [stance.ears[1], stance.ears[0]] as const }),
     ...(stance.roll && { roll: across(stance.roll) }),
+    ...(stance.bent && { bent: across(stance.bent) }),
     ...(stance.palms && {
       palms: across({
         L: palm(stance.palms.L),

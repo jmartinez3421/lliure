@@ -228,7 +228,10 @@ function box(prop: Kind<'box'>, { view, mirror }: Setting): Prop3d {
     return finish('box', [block([36, h, w], [0, h / 2, at])])
   }
   // Escalón o cajón, macizo; una mesa, con patas.
-  if (h < 100) return finish('box', [block([92, h, w], [0, h / 2, at])])
+  // Una camilla es más ancha: el brazo se apoya en ella hasta el codo.
+  if (h < 100) {
+    return finish('box', [block([w > 180 ? 128 : 92, h, w], [0, h / 2, at])])
+  }
   return finish('box', bench([92, h, w], [0, at]))
 }
 

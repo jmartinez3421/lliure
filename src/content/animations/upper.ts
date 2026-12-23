@@ -222,11 +222,18 @@ const HELPING: Extra = {
   palms: { L: { to: [-0.6, 1, 0] } },
   hands: { L: { to: [-4, 164, 42], bend: [1, -1, 0] } },
 }
+/** De camino, por fuera de la mesa. */
+const AROUND_TABLE: Extra = {
+  wrist: { R: -12 },
+  chest: [0, -12, 0],
+  palms: { L: { to: [-1, 0.4, 0] } },
+  hands: { L: { to: [66, 168, 2], bend: [1, -0.6, -0.3] } },
+}
 const LETTING_GO: Extra = {
   wrist: { R: -12 },
   chest: [0, -12, 0],
   palms: { L: { to: [-1, 0, 0] } },
-  hands: { L: { to: [36, 122, -14], bend: [1, 0, -0.6] } },
+  hands: { L: { to: [55, 128, -16], bend: [1, 0, -0.6] } },
 }
 
 export const upperClips = [
@@ -399,9 +406,11 @@ export const upperClips = [
       // La otra mano ayuda a subir y suelta para bajar despacio.
       extra: keys([
         [0, HELPING],
-        [0.22, HELPING],
-        [0.36, LETTING_GO],
-        [0.88, LETTING_GO],
+        [0.2, HELPING],
+        [0.29, AROUND_TABLE],
+        [0.38, LETTING_GO],
+        [0.82, LETTING_GO],
+        [0.91, AROUND_TABLE],
       ]),
     }),
   }),
