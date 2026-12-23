@@ -172,19 +172,34 @@ export function swapStance(stance: Stance, at: number): Stance {
 export function keys(
   frames: readonly (readonly [at: number, extra: Extra])[],
 ): (progress: number) => Extra {
-  type Tree = { readonly [name: string]: Tree | number | undefined }
-  const mix = (a: Tree = {}, b: Tree = {}, t: number): Tree =>
-    Object.fromEntries(
-      [...new Set([...Object.keys(a), ...Object.keys(b)])].map((name) => {
-        const [from, to] = [a[name], b[name]]
-        return typeof from === 'object' || typeof to === 'object'
-          ? [name, mix(from as Tree, to as Tree, t)]
-          : [name, (from ?? 0) + ((to ?? 0) - (from ?? 0)) * t]
-      }),
+  type Tree = { readonly [name: string]: unknown }
+  const mix = (a: unknown, b: unknown, t: number): unknown => {
+    const sample = a ?? b
+    if (typeof sample === 'number') {
+      const [from, to] = [Number(a ?? 0), Number(b ?? 0)]
+      return from + (to - from) * t
+    }
+    if (Array.isArray(sample)) {
+      return sample.map((_, index) =>
+        mix(
+          (a as Tree | undefined)?.[index],
+          (b as Tree | undefined)?.[index],
+          t,
+        ),
+      )
+    }
+    if (typeof sample !== 'object') return sample
+    const [from, to] = [(a ?? {}) as Tree, (b ?? {}) as Tree]
+    return Object.fromEntries(
+      [...new Set([...Object.keys(from), ...Object.keys(to)])].map((name) => [
+        name,
+        mix(from[name], to[name], t),
+      ]),
     )
+  }
   const timed = frames.map(([at, extra]) => ({ at, extra }))
   return (progress) => {
     const { from, to, t } = framesAt(timed, progress)
-    return mix(from.extra as Tree, to.extra as Tree, t) as Extra
+    return mix(from.extra, to.extra, t) as Extra
   }
 }

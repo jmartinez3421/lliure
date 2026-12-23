@@ -1,4 +1,4 @@
-import type { Camera3d, Depth } from '../../domain/mascot/depth'
+import type { Camera3d, Depth, Extra } from '../../domain/mascot/depth'
 
 type Profile = Extract<Depth, { kind: 'profile' }>
 type Front = Extract<Depth, { kind: 'front' }>
@@ -57,4 +57,13 @@ export const facing = ({
   kind: 'front',
   camera: { azimuth: -28, polar: 78, focus: 163, size: 385, ...camera },
   forward: { knee: 4, ankle: 0, elbow: -6, wrist: 4, ...forward },
+})
+
+/**
+ * A cuatro patas el dibujo dejaba las manos algo en el aire: el tronco baja lo
+ * justo para apoyarlas y el cuello lo compensa.
+ */
+export const lowered = (degrees: number): Extra => ({
+  pelvis: [degrees, 0, 0],
+  neck: [-degrees, 0, 0],
 })

@@ -1,5 +1,15 @@
 import type { SceneProp } from '../../domain/mascot/types'
-import { HAND, both, clip, hold, rep, type Frame, type Pose } from './build'
+import { facing, lowered, onAllFours, standing } from './depth-presets'
+import {
+  HAND,
+  both,
+  clip,
+  hold,
+  keys,
+  rep,
+  type Frame,
+  type Pose,
+} from './build'
 
 const WALL: SceneProp = { kind: 'wall', x: 276, facing: 'left' }
 /** Pared detrás de Floki, visto de frente. */
@@ -51,6 +61,9 @@ const slideRig = {
   flat: ['L', 'R'],
 } as const
 
+/** De 0 a 1 y vuelta, para lo que acompaña a una repetición. */
+const swell = (at: number) => Math.sin(Math.PI * at) ** 2
+
 const plankRig = {
   anchor: { bone: 'footR', x: 84 },
   tiptoe: ['L', 'R'],
@@ -87,6 +100,11 @@ export const shoulderClips = [
       [0.55, { ...STANCE, pelvisRot: 4 }, { hands: wallArms(76, 248) }],
       [0.68, { ...STANCE, pelvisRot: 4 }, { hands: wallArms(78) }],
     ],
+    depth: standing({
+      camera: { azimuth: -94, focus: 175, size: 410 },
+      toeOut: 2,
+      width: { elbow: 34, wrist: 30 },
+    }),
   }),
   clip('serratus-wall-slide', {
     view: 'side',
@@ -106,6 +124,17 @@ export const shoulderClips = [
         to: { hands: wallArms(94) },
       },
     ),
+    depth: standing({
+      camera: { azimuth: -94, focus: 175, size: 410 },
+      toeOut: 2,
+      width: { elbow: 34, wrist: 30 },
+      extra: (at) => ({
+        shoulders: { forward: 7 * swell(at), up: 3 * swell(at) },
+        spine: [-3 - 3 * swell(at), 0, 0],
+        chest: [-6 * swell(at), 0, 0],
+        neck: [-6 * swell(at), 0, 0],
+      }),
+    }),
   }),
   clip('wall-shoulder-flexion-lift-off', {
     view: 'side',
@@ -132,6 +161,16 @@ export const shoulderClips = [
       },
       { from: { hands: { R: [294, 242] }, face: 'focused' } },
     ),
+    depth: standing({
+      camera: { azimuth: -62, focus: 125, size: 370 },
+      toeOut: 0,
+      // El brazo que se despega se abre un poco para no perderse tras la cabeza.
+      extra: keys([
+        [0, { hands: { R: { on: 'chest', to: [-34, 92, 62] } } }],
+        [0.425, { hands: { R: { on: 'chest', to: [-58, 112, 8] } } }],
+        [0.575, { hands: { R: { on: 'chest', to: [-58, 112, 8] } } }],
+      ]),
+    }),
   }),
   clip('wall-slide', {
     view: 'front',
@@ -143,6 +182,11 @@ export const shoulderClips = [
       { ...STANCE, ...both({ shoulder: 82, elbow: -88 }) },
       { ...STANCE, ...both({ shoulder: 142, elbow: -36 }) },
     ),
+    depth: facing({
+      camera: { azimuth: -24, focus: 172, size: 410 },
+      forward: { elbow: -30, wrist: -25 },
+      extra: () => ({ shift: [0, 0, -10] }),
+    }),
   }),
   clip('wall-angel', {
     view: 'front',
@@ -155,6 +199,11 @@ export const shoulderClips = [
       { ...STANCE, ...both({ shoulder: 158, elbow: -18 }), breath: 0.6 },
       { hold: 0.05 },
     ),
+    depth: facing({
+      camera: { azimuth: -24, focus: 172, size: 410 },
+      forward: { elbow: -30, wrist: -22 },
+      extra: () => ({ shift: [0, 1, -10] }),
+    }),
   }),
   clip('band-external-rotation', {
     view: 'front',
@@ -266,6 +315,7 @@ export const shoulderClips = [
     rig: { anchor: { bone: 'footR', x: 150 }, flat: ['L', 'R'] },
     scene: [
       { kind: 'wall', x: 346, facing: 'left' },
+      { kind: 'band', from: { bone: 'pawL', x: 0, y: 4 }, to: [346, 116] },
       { kind: 'band', from: { bone: 'pawR', x: 0, y: 4 }, to: [346, 116] },
     ],
     frames: rep(
@@ -276,6 +326,32 @@ export const shoulderClips = [
         ...both({ shoulder: 66, elbow: 116, grip: 0.8 }),
       },
     ),
+    depth: standing({
+      camera: { azimuth: -62, focus: 165, size: 430 },
+      extra: keys([
+        [
+          0,
+          {
+            hands: {
+              L: { on: 'chest', to: [18, 42, 84], bend: [1, -0.2, 0] },
+              R: { on: 'chest', to: [-18, 42, 84], bend: [-1, -0.2, 0] },
+            },
+          },
+        ],
+        ...([0.425, 0.575] as const).map(
+          (at) =>
+            [
+              at,
+              {
+                hands: {
+                  L: { on: 'chest', to: [38, 62, 24], bend: [1, 0.1, -0.5] },
+                  R: { on: 'chest', to: [-38, 62, 24], bend: [-1, 0.1, -0.5] },
+                },
+              },
+            ] as const,
+        ),
+      ]),
+    }),
   }),
   clip('scapular-pull-up', {
     view: 'front',
@@ -296,6 +372,23 @@ export const shoulderClips = [
       },
       { to: { face: 'effort' } },
     ),
+    depth: facing({
+      camera: { azimuth: -14, focus: 190, size: 420 },
+      forward: { knee: 6, elbow: 0, wrist: 0 },
+      // Codos rectos: lo que sube es el cuerpo, al bajar los hombros.
+      extra: (at) => ({
+        shift: [0, 12 - 2 * swell(at), 0],
+        shoulders: { forward: 0, up: 9 - 15 * swell(at) },
+        hands: {
+          L: { to: [66, 320, 0] },
+          R: { to: [-66, 320, 0] },
+        },
+        feet: {
+          L: { on: 'pelvis', to: [15, -116, -6] },
+          R: { on: 'pelvis', to: [-15, -116, -6] },
+        },
+      }),
+    }),
   }),
   clip('scapular-push-up', {
     view: 'side',
@@ -317,6 +410,13 @@ export const shoulderClips = [
       },
       { to: { face: 'effort' } },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -66, focus: 80, size: 390 },
+      extra: (at) => ({
+        ...lowered(-2 - 6 * swell(at)),
+        shoulders: { forward: -7 + 15 * swell(at), up: 0 },
+      }),
+    }),
   }),
   clip('serratus-press-up', {
     view: 'side',
@@ -341,6 +441,16 @@ export const shoulderClips = [
         ...both({ hip: 60, knee: 90, ankle: -62 }),
       },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -68 },
+      extra: (at) => {
+        const lower = 9 - 5 * swell(at)
+        return {
+          ...lowered(lower),
+          shoulders: { forward: -7 + 15 * swell(at), up: 0 },
+        }
+      },
+    }),
   }),
   clip('prone-y-raise', {
     view: 'side',
@@ -357,6 +467,18 @@ export const shoulderClips = [
       },
       { hold: 0.25 },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -24, polar: 48, focus: 40, size: 370 },
+      extra: (at) => {
+        const lift = 11 - 22 * swell(at)
+        return {
+          hands: {
+            L: { on: 'chest', to: [82, 98, lift], bend: [1, 0, -0.4] },
+            R: { on: 'chest', to: [-82, 98, lift], bend: [-1, 0, -0.4] },
+          },
+        }
+      },
+    }),
   }),
   clip('prone-y-t-w', {
     view: 'side',

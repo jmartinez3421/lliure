@@ -24,6 +24,8 @@ import type { WolfAnimationClip } from './types'
 const SAMPLES = 40
 /** Lo que una mano o un pie puede quedarse corto sin que se note. */
 const REACH = 1.5
+/** Altura de la muñeca con la palma en el suelo. */
+const PALM = 9
 /** Margen por apoyos blandos, el mismo que en el dibujo. */
 const SINK = 4
 
@@ -151,6 +153,12 @@ export function depthIssues(clip: WolfAnimationClip): string[] {
     }
     if (!(lowestPoint(pose) >= -SINK))
       issues.add('la figura atraviesa el suelo')
+    for (const side of SIDES) {
+      const planted = clip.rig?.palms?.[side] === 'floor'
+      if (planted && bones[`paw${side}`].position[1] > PALM + SINK) {
+        issues.add(`arm${side} no apoya la mano`)
+      }
+    }
     if (throughWall(clip, bones.head) > BRUSH) {
       issues.add('la cabeza atraviesa la pared')
     }

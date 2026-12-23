@@ -23,7 +23,7 @@ const altered = (change: (stance: Stance) => Partial<Stance>) =>
   }) satisfies WolfAnimationClip
 
 /** Altura de las orejas sobre el cuello y desde dónde es un primer plano. */
-const EARS = 74
+const EARS = 95
 const CLOSE_UP = 260
 
 describe('validación del 3D', () => {
@@ -99,6 +99,19 @@ describe('validación del 3D', () => {
     ])
   })
 
+  it('avisa si una mano de apoyo se queda en el aire', () => {
+    const cat = exerciseClips.find(({ id }) => id === 'cat-cow')!
+    const profile = cat.depth as Extract<Depth, { kind: 'profile' }>
+    const lifted = {
+      ...cat,
+      depth: {
+        ...profile,
+        extra: () => ({ hands: { L: { to: [32, 22, 46] as const } } }),
+      },
+    }
+    expect(depthIssues(lifted)).toContain('armL no apoya la mano')
+  })
+
   it('avisa si la cabeza atraviesa una pared', () => {
     const rock = exerciseClips.find(
       ({ id }) => id === 'ankle-dorsiflexion-rock',
@@ -109,7 +122,7 @@ describe('validación del 3D', () => {
     expect(depthIssues(rock)).toEqual([])
   })
 
-  const converted = REVIEW_BATCHES.slice(0, 2).flatMap(({ ids }) => ids)
+  const converted = REVIEW_BATCHES.slice(0, 4).flatMap(({ ids }) => ids)
   it.each(converted)('%s: en 3D, posible y con su zona a la vista', (id) => {
     const clip = exerciseClips.find((item) => item.id === id)!
     expect(clip.depth).toBeDefined()

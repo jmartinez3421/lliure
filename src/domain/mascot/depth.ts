@@ -90,6 +90,8 @@ export type Extra = {
   readonly bigToes?: PerSide<number>
   /** Lo que se mueve el cuerpo entero. */
   readonly shift?: Vec3
+  /** Escápulas: hacia delante (separarlas) y hacia las orejas. */
+  readonly shoulders?: Pose3d['shoulders']
   readonly hands?: PerSide<Placed>
   readonly feet?: PerSide<Placed>
   /** Grados de más: flexión, giro lateral e inclinación. */
@@ -189,8 +191,16 @@ function profilePose(
   /** Separación de una articulación: la del ejercicio más la del momento. */
   const out = (name: keyof typeof width, side: Side) =>
     OUT[side] * (width[name] + (extra[name]?.[side] ?? 0))
+  /** Una mano de apoyo va al punto exacto: al dibujo podía faltarle un poco. */
+  const support = (side: Side): Vec3 | undefined => {
+    const spot = clip.rig?.hands?.[side]
+    if (clip.rig?.palms?.[side] !== 'floor' || !spot || 'bone' in spot) {
+      return undefined
+    }
+    return [out('wrist', side), GROUND_Y - spot[1], spot[0] - STAGE / 2]
+  }
   const arm = (side: Side): LimbPose => ({
-    target: point(`paw${side}`, out('wrist', side)),
+    target: support(side) ?? point(`paw${side}`, out('wrist', side)),
     bend: subtract(
       point(`forearm${side}`, out('elbow', side)),
       point(`upperArm${side}`, OUT[side] * SHOULDER),
@@ -236,6 +246,7 @@ function profilePose(
       head: turned('head', joints.headRot),
       tail: joints.tailRot,
       breath: joints.breath,
+      ...(extra.shoulders && { shoulders: extra.shoulders }),
       ears: [joints.earLRot, joints.earRRot],
       toes,
       ...(extra.bigToes && {
@@ -299,6 +310,7 @@ function frontPose(
       head: lean('head', joints.headRot, joints.headTurn),
       tail: joints.tailRot,
       breath: joints.breath,
+      ...(extra.shoulders && { shoulders: extra.shoulders }),
       ears: [joints.earLRot, joints.earRRot],
       toes: { L: joints.toeL, R: joints.toeR },
       grip: { L: joints.gripL, R: joints.gripR },

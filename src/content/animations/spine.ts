@@ -1,10 +1,21 @@
+import type { Extra } from '../../domain/mascot/depth'
+import {
+  facing,
+  lowered,
+  lying,
+  onAllFours,
+  seated,
+  standing,
+} from './depth-presets'
 import {
   FOOT,
   HAND,
   both,
   clip,
   hold,
+  keys,
   rep,
+  swap,
   type Frame,
   type Pose,
 } from './build'
@@ -117,6 +128,67 @@ const CAT_COW: Frame[] = [
 
 const SUPINE: Pose = { pelvisRot: -90, neckRot: 4, headRot: 6, tailRot: -140 }
 
+/** Boca arriba con brazos y rodillas a 90°. */
+const TABLE_TOP: Pose = {
+  ...SUPINE,
+  ...both({ hip: 90, knee: 90, shoulder: 90, elbow: 0 }),
+  breath: 1,
+}
+const STRETCHED: Pose = {
+  ...TABLE_TOP,
+  hipR: 14,
+  kneeR: 6,
+  shoulderL: 164,
+  breath: 0,
+}
+/** Enhebrar la aguja: brazo por debajo, mano en el suelo y brazo al techo. */
+const THREADED: Extra = {
+  pelvis: [14, 0, 0],
+  spine: [0, 12, 0],
+  chest: [0, 26, 0],
+  neck: [-26, 10, 0],
+  hands: {
+    R: { on: 'chest', to: [-8, 28, 66], bend: [-1, 0, -0.4] },
+  },
+}
+const PLANTED: Extra = {
+  pelvis: [13, 0, 0],
+  spine: [0, 0, 0],
+  chest: [0, 0, 0],
+  neck: [-13, 0, 0],
+  hands: {
+    R: { on: 'chest', to: [-34, 40, 71], bend: [-1, 0, -0.4] },
+  },
+}
+const OPENED: Extra = {
+  pelvis: [6, 0, 0],
+  spine: [0, -16, 0],
+  chest: [0, -44, 0],
+  neck: [-6, -20, 0],
+  hands: {
+    R: { on: 'chest', to: [-104, 32, -42], bend: [-1, 0, -0.4] },
+  },
+}
+const REACH_FROM: Extra = {
+  ...lowered(12),
+  hands: {
+    R: { on: 'chest', to: [-32, 36, 84], bend: [-1, 0, -0.4], tilt: 188 },
+  },
+}
+const REACH_TO: Extra = {
+  ...lowered(12),
+  hands: {
+    R: { on: 'chest', to: [-34, 117, -4], bend: [-1, 0, -0.4], tilt: 180 },
+  },
+}
+/** Manos tras la nuca con los codos abiertos: siguen a la cabeza. */
+const NAPE_HANDS: Extra = {
+  hands: {
+    L: { on: 'head', to: [15, 24, -23], bend: [1, 0.2, 0.25] },
+    R: { on: 'head', to: [-15, 24, -23], bend: [-1, 0.2, 0.25] },
+  },
+}
+
 export const spineClips = [
   clip('cat-camel', {
     view: 'side',
@@ -125,6 +197,10 @@ export const spineClips = [
     rig: quadRig,
     frames: CAT_COW,
     still: 0.5,
+    depth: onAllFours({
+      camera: { azimuth: -68 },
+      extra: (at) => lowered(7 + 7 * Math.cos(2 * Math.PI * at)),
+    }),
   }),
   clip('cat-cow', {
     view: 'side',
@@ -133,6 +209,10 @@ export const spineClips = [
     rig: quadRig,
     frames: CAT_COW,
     still: 0.5,
+    depth: onAllFours({
+      camera: { azimuth: -68 },
+      extra: (at) => lowered(7 + 7 * Math.cos(2 * Math.PI * at)),
+    }),
   }),
   clip('thoracic-rotation-quadruped', {
     view: 'side',
@@ -171,6 +251,17 @@ export const spineClips = [
       [0.82, QUAD, { hands: { R: [240, HAND] } }],
     ],
     still: 0.5,
+    depth: onAllFours({
+      camera: { azimuth: -40, focus: 95, size: 370 },
+      // El brazo pasa por debajo y luego sube: el pecho gira con él.
+      extra: keys([
+        [0, THREADED],
+        [0.25, PLANTED],
+        [0.5, OPENED],
+        [0.62, OPENED],
+        [0.82, PLANTED],
+      ]),
+    }),
   }),
   clip('quadruped-thoracic-rotation', {
     view: 'side',
@@ -188,6 +279,21 @@ export const spineClips = [
         elbowR: 150,
       },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -40, focus: 90, size: 350 },
+      extra: (at) => {
+        const open = 18 - 38 * (1 - Math.cos(2 * Math.PI * at))
+        return {
+          pelvis: [12, 0, 0],
+          spine: [0, open * 0.25, 0],
+          chest: [0, open * 0.75, 0],
+          neck: [-12, open * 0.2, 0],
+          hands: {
+            R: { on: 'head', to: [-17, 24, -21], bend: [-1, 0, 0.15] },
+          },
+        }
+      },
+    }),
   }),
   clip('open-book', {
     view: 'front',
@@ -235,6 +341,10 @@ export const spineClips = [
       { pelvisRot: -50, chestRot: -30, neckRot: -6, tailRot: 70 },
       { hold: 0.3 },
     ),
+    depth: seated({
+      camera: { azimuth: -62, focus: 85, size: 360 },
+      extra: () => NAPE_HANDS,
+    }),
   }),
   clip('foam-roller-thoracic', {
     view: 'side',
@@ -278,6 +388,10 @@ export const spineClips = [
         { pelvisRot: -82, tailRot: -148, chestRot: 4, neckRot: 8, shift: 14 },
       ],
     ],
+    depth: lying({
+      camera: { azimuth: -62, focus: 55, size: 390 },
+      extra: () => NAPE_HANDS,
+    }),
   }),
   clip('half-kneeling-thoracic-rotation', {
     view: 'front',
@@ -355,6 +469,11 @@ export const spineClips = [
       },
       { hold: 0.35 },
     ),
+    depth: standing({
+      camera: { azimuth: -72, focus: 175, size: 410 },
+      // La cabeza, más ancha en 3D, no puede llegar a la pared.
+      extra: () => ({ neck: [26, 0, 0], head: [-4, 0, 0] }),
+    }),
   }),
   clip('segmental-roll-down', {
     view: 'side',
@@ -401,6 +520,7 @@ export const spineClips = [
       ],
     ],
     still: 0.5,
+    depth: standing({ camera: { azimuth: -66 }, toeOut: 4 }),
   }),
   clip('bird-dog-reach', {
     view: 'side',
@@ -432,26 +552,35 @@ export const spineClips = [
         },
       ],
     ],
+    depth: onAllFours({
+      camera: { azimuth: -62, focus: 85, size: 380 },
+      width: { wrist: 30 },
+      // El brazo sale alineado con la espalda, ya con el tronco en su sitio.
+      extra: keys([
+        [0, REACH_FROM],
+        [0.38, REACH_TO],
+        [0.6, REACH_TO],
+      ]),
+    }),
   }),
   clip('dead-bug-breathing', {
     view: 'side',
-    ms: 5600,
+    ms: 11200,
     on: ['lumbar', 'hips'],
     rig: { anchor: { bone: 'pelvis', x: 222 } },
-    frames: rep(
-      {
-        ...SUPINE,
-        ...both({ hip: 90, knee: 90, shoulder: 90, elbow: 0 }),
-        breath: 1,
-      },
-      {
-        ...SUPINE,
-        ...both({ hip: 90, knee: 90, shoulder: 90, elbow: 0 }),
-        hipR: 14,
-        kneeR: 6,
-        shoulderL: 164,
-      },
-    ),
+    // «Alterna»: un lado y luego el otro.
+    frames: [
+      [0, TABLE_TOP, { face: 'focused' }],
+      [0.2, STRETCHED],
+      [0.3, STRETCHED],
+      [0.5, TABLE_TOP],
+      [0.7, swap(STRETCHED)],
+      [0.8, swap(STRETCHED)],
+    ],
+    depth: lying({
+      camera: { focus: 70, size: 380 },
+      width: { wrist: 32, elbow: 32 },
+    }),
   }),
   clip('pallof-press-hold', {
     view: 'front',
@@ -517,6 +646,16 @@ export const spineClips = [
     },
     frames: hold(both({ hip: 76, knee: 152, ankle: -20 }), {
       face: 'zen-closed',
+    }),
+    depth: facing({
+      camera: { azimuth: -20, polar: 76, focus: 105, size: 330 },
+      forward: { knee: 34, ankle: 40 },
+      extra: () => ({
+        hands: {
+          L: { on: 'chest', to: [4, 20, 27], bend: [1, -0.6, -0.2] },
+          R: { on: 'spine', to: [-4, 14, 27], bend: [-1, -0.4, -0.3] },
+        },
+      }),
     }),
   }),
   clip('box-breathing', {
@@ -598,6 +737,15 @@ export const spineClips = [
       { ...SUPINE, ...both({ hip: 90, knee: 90 }) },
       { face: 'zen-closed' },
     ),
+    depth: lying({
+      camera: { focus: 65, size: 350 },
+      extra: () => ({
+        hands: {
+          L: { on: 'spine', to: [11, 22, 24], bend: [1, -0.3, -0.4] },
+          R: { on: 'spine', to: [-11, 22, 24], bend: [-1, -0.3, -0.4] },
+        },
+      }),
+    }),
   }),
   clip('side-lying-breathing', {
     view: 'front',

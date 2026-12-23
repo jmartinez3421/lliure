@@ -134,6 +134,110 @@ describe('cadera y rodilla', () => {
   })
 })
 
+/** Distancia de una mano a un hueso del tronco. */
+const apart = (id: string, step: number, hand: 'pawL' | 'pawR') => {
+  const { bones } = at(id, step)
+  const [x, y, z] = bones[hand].position
+  const near = (bone: 'head' | 'chest' | 'spine') => {
+    const [a, b, c] = bones[bone].position
+    return Math.hypot(x - a, y - b, z - c)
+  }
+  return near
+}
+
+describe('columna y respiración', () => {
+  it('en cuadrupedia, el brazo pasa por debajo y luego mira al techo', () => {
+    const id = 'thoracic-rotation-quadruped'
+    const under = at(id, 0).bones
+    expect(under.pawR.position[0]).toBeGreaterThan(20)
+    expect(under.upperArmR.position[1]).toBeLessThan(
+      under.upperArmL.position[1] - 10,
+    )
+    const open = at(id, 0.55).bones
+    expect(open.pawR.position[1]).toBeGreaterThan(
+      open.upperArmL.position[1] + 80,
+    )
+  })
+  it('a cuatro apoyos, el codo sube con la mano en la nuca', () => {
+    const id = 'quadruped-thoracic-rotation'
+    const [shut, open] = [at(id, 0).bones, at(id, 0.5).bones]
+    expect(open.forearmR.position[1]).toBeGreaterThan(
+      shut.forearmR.position[1] + 50,
+    )
+    for (const step of steps) {
+      expect(apart(id, step, 'pawR')('head')).toBeLessThan(42)
+    }
+  })
+  it.each(['bench-thoracic-extension', 'foam-roller-thoracic'])(
+    '%s: las manos sostienen la cabeza',
+    (id) => {
+      for (const step of steps) {
+        expect(apart(id, step, 'pawL')('head')).toBeLessThan(42)
+        expect(apart(id, step, 'pawR')('head')).toBeLessThan(42)
+      }
+    },
+  )
+  it('el dead bug alterna las dos piernas', () => {
+    for (const foot of ['footL', 'footR'] as const) {
+      const heights = steps.map(
+        (step) => at('dead-bug-breathing', step).bones[foot].position[1],
+      )
+      expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(30)
+    }
+  })
+  it('las respiraciones llevan las manos al cuerpo', () => {
+    expect(apart('breathing-360', 0, 'pawL')('chest')).toBeLessThan(40)
+    expect(apart('breathing-360', 0, 'pawR')('spine')).toBeLessThan(40)
+    for (const hand of ['pawL', 'pawR'] as const) {
+      expect(apart('90-90-breathing', 0, hand)('spine')).toBeLessThan(40)
+    }
+  })
+})
+
+describe('hombro', () => {
+  it('el face pull acaba con los codos abiertos y altos', () => {
+    const { bones } = at('band-face-pull', 0.5)
+    expect(0 - bones.forearmR.position[0]).toBeGreaterThan(60)
+    expect(bones.forearmR.position[1]).toBeGreaterThan(
+      bones.upperArmR.position[1] - 12,
+    )
+  })
+  it.each(['wall-slide', 'wall-angel'])(
+    '%s: codos y muñecas no se separan de la pared',
+    (id) => {
+      for (const step of steps) {
+        const { bones } = at(id, step)
+        expect(bones.forearmL.position[2]).toBeLessThan(-14)
+        expect(bones.pawL.position[2]).toBeLessThan(-18)
+      }
+    },
+  )
+  it.each([
+    ['scapular-push-up', 10],
+    ['serratus-press-up', 10],
+    ['scapular-pull-up', 10],
+  ])('%s: se mueve la escápula con los codos rectos', (id, travel) => {
+    for (const step of steps) {
+      const { pose, bones } = at(id, step)
+      for (const side of ['L', 'R'] as const) {
+        const [x, y, z] = pose.arms[side].target
+        const [a, b, c] = bones[`upperArm${side}`].position
+        // El brazo entero mide 90.
+        expect(Math.hypot(x - a, y - b, z - c)).toBeGreaterThan(84.5)
+      }
+    }
+    const heights = steps.map((step) => at(id, step).bones.chest.position[1])
+    expect(Math.max(...heights) - Math.min(...heights)).toBeGreaterThan(travel)
+  })
+  it('la Y boca abajo abre los brazos en diagonal', () => {
+    const { bones } = at('prone-y-raise', 0.5)
+    expect(bones.pawL.position[0]).toBeGreaterThan(65)
+    expect(bones.pawL.position[2]).toBeGreaterThan(
+      bones.upperArmL.position[2] + 45,
+    )
+  })
+})
+
 describe('encuadre', () => {
   const camera = { azimuth: 0, polar: 90, focus: 100, size: 200 }
   it('mira desde donde se le dice', () => {

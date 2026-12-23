@@ -29,6 +29,8 @@ export type Pose3d = {
   readonly head: Turn
   readonly tail: number
   readonly breath: number
+  /** Lo que se deslizan los hombros sobre el tórax. */
+  readonly shoulders?: { readonly forward: number; readonly up: number }
   /** Orejas en grados: positivo, caídas hacia fuera. */
   readonly ears?: readonly [L: number, R: number]
   /** Dedos de los pies en grados: positivo, hacia arriba. */
@@ -249,8 +251,8 @@ export function solvePose3d(pose: Pose3d): Solved3d {
   const side = (key: Side) => {
     const shoulder = on(chest, [
       OUT[key] * SHOULDER,
-      BONE.chest - 13 + pose.breath * SHRUG,
-      0,
+      BONE.chest - 13 + pose.breath * SHRUG + (pose.shoulders?.up ?? 0),
+      pose.shoulders?.forward ?? 0,
     ])
     const arm = reach(shoulder, pose.arms[key], BONE.upperArm, BONE.forearm)
     const forearm = bone(arm.middle, arm.end)
