@@ -1,192 +1,119 @@
+<div align="center">
+
+<img src="docs/img/icon.png" width="112" alt="Icono de Lliure: una flor que se abre sobre una montaña" />
+
 # Lliure
 
-Aplicación de movilidad, calentamiento y calma que se adapta a decenas de deportes
-(fuerza, resistencia, equipo, raqueta, combate, montaña, etc.), con Floki, un lobo que
-hace los ejercicios contigo.
-Mobile-first, offline-first y de uso personal, preparada para crecer. Empaquetable
-como app Android con Capacitor.
+**Muévete mejor y baja revoluciones, unos minutos al día, con un lobo que no da discursos.**
 
-> Aplicación **educativa, no diagnóstica**. No ofrece diagnóstico, rehabilitación ni
-> garantías de prevención de lesiones.
+Movilidad, calentamientos y calma adaptados a tu deporte y a cómo te levantas hoy.
+Floki, un lobo siberiano, hace los ejercicios contigo.
+Sin cuentas, sin anuncios y sin conexión: todo se queda en tu móvil.
 
-El contexto de producto y las reglas de dosis, seguridad, lenguaje y evidencia están en
-[`context/guia-movilidad.md`](context/guia-movilidad.md). Es la fuente de verdad del
-contenido y de las decisiones funcionales.
+[![Versiones publicadas](https://img.shields.io/badge/Android-Ver%20versiones-0a8f6b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/lliure/releases)
 
-Contenido validado en build (**v1.6.0**): **118 ejercicios**, **50 rutinas**, **11 evaluaciones**
-y **5 programas de varias semanas**, en español, catalán e inglés; y un catálogo dirigido
-por datos de **~36 deportes**. Además, **118 animaciones** y **13 prácticas de Calma**.
-Persistencia Dexie **v15** con export/import y gestión en `/data`.
+Android · Español, catalán e inglés · 100 % local
 
-## Estado — 2.0 sin publicar
+<br />
 
-`package.json` sigue en 1.2.5 hasta el lanzamiento.
+<img src="docs/img/hero.png" width="900" alt="Lliure: Calma, Senda, sesión completada y Explorar" />
 
-- **Navegación** (ADR 0040): Senda, Calma, Explorar y Guarida; onboarding de tres pasos y
-  check-in de un toque.
-- **Juego** (ADR 0041, 0042 y 0046): XP, niveles, racha con escudos, misiones, insignias y
-  armería. Todo se deriva del historial; solo se guardan las decisiones.
-- **Floki** (ADR 0043 y 0044): un dibujo articulado y una animación por ejercicio.
-- **Calma** (ADR 0045): respiraciones, meditaciones y temporizador sin conexión. Evidencia y
-  límites en [`docs/WELLNESS_RESEARCH.md`](docs/WELLNESS_RESEARCH.md).
-- **Cierre** (ADR 0047): recordatorios con la voz de Floki y limpieza.
+</div>
 
-## Historia — hasta 1.2.5
+---
 
-### MVP (Fases 0–13)
+## Por qué Lliure
 
-- **Fase 0 — Auditoría**: completada.
-- **Fase 1 — Bootstrap**: completada. Shell oscuro, navegación de 6 secciones, routing,
-  i18n (es/ca/en), tests y plataforma Android.
-- **Fase 2 — Dominio y contenido**: completada. Dominio tipado (`strict`), política de
-  seguridad, ejercicios/rutinas/evaluaciones validados en build y biblioteca respaldada
-  por contenido.
-- **Fase 3 — Persistencia**: completada. Puertos de repositorio, adaptador Dexie,
-  migraciones forward-only y export/import JSON con backup.
-- **Fase 4 — Onboarding**: completada. Wizard editable y prefillable, selección
-  multideporte con búsqueda y familias, validación por paso y plan inicial explicable.
-- **Fase 5 — Hoy/recomendador**: completada. Check-in rápido, semáforo de seguridad y
-  motor determinista, multideporte y explicable (con alternativas y exclusiones).
-- **Fase 6 — Player**: completada. Reproductor con máquina de estados, temporizador por
-  timestamps, lados/sustitución y persistencia/restauración de la sesión activa.
-- **Fase 7 — Biblioteca y rutinas**: completada. Búsqueda/filtros y detalle de ejercicios,
-  favoritos, rutinas plantilla y propias, y constructor con dosis/duración.
-- **Fase 8 — Progreso**: completada. Adherencia, volumen, evaluaciones con tendencias y
-  seguimiento a 24 h.
-- **Fase 9 — Recordatorios**: completada. Recordatorios locales con permiso al activar.
-- **Fase 10 — Calidad nativa**: completada. Splash/status/teclado, botón atrás, háptica,
-  offline y artefactos Android.
-- **Fase 11 — Endurecimiento**: completada. Accesibilidad con axe, cobertura y revisión
-  editorial del contenido (lenguaje prohibido).
-- **Fase 12 — Multideporte**: completada. Catálogo dirigido por datos (~36 deportes),
-  demandas por región/capacidad, selección multideporte con migración idempotente,
-  copy genérico, planes universales y por familia, y motor multideporte con scoring
-  configurable y tests exhaustivos. Ver [`docs/SPORTS.md`](docs/SPORTS.md).
-- **Fase 13 — Contexto, progresión y privacidad**: completada. Contexto de
-  recomendación con readiness por región (rigidez/agujetas) y banderas de dolor
-  tipadas; editor de perfil por deporte (prioridad, nivel, temporada, lado, próxima
-  sesión); filtros de biblioteca por deporte/capacidad/acción/fase/impacto y
-  alternativas; progresión de una sola variable con respuesta a 24 h y checklist;
-  evaluaciones sugeridas por deporte; y analítica **local opt-in** sin datos
-  sensibles (ADR 0021).
+- 🧭 **Abres y empiezas.** Dices cómo estás con un toque y tienes la sesión de hoy lista.
+- 🔄 **No repites siempre lo mismo.** Unos pocos ejercicios de tu objetivo se mantienen para que progreses; el resto va cambiando cada día.
+- 🐺 **Floki te lo enseña.** Los 118 ejercicios tienen su propia animación.
+- 🌿 **También para parar.** Respiraciones, meditaciones y silencio, sin conexión.
+- 🏔️ **Engancha sin castigar.** Experiencia, rachas y misiones, sin culpa. Saltarte algo por dolor nunca penaliza.
+- 🔒 **Tus datos son tuyos.** Nada sale del teléfono.
 
-### Evolución posterior al MVP
+## Funcionalidades
 
-Roadmap documentado en [`docs/BASELINE.md`](docs/BASELINE.md) y en los ADR (`docs/adr/`).
+### Senda: tu día, paso a paso
 
-- **Integridad del registro de sesión** (ADR 0023): el reproductor registra la ejecución
-  real (serie/lado/tiempo) y las métricas usan el volumen realmente completado; migración
-  Dexie **v6**.
-- **Check-in de baja fricción y restricciones** (ADR 0024): check-in en dos niveles y
-  restricciones temporales por zona (`avoid`/`reduce`, con caducidad); migración Dexie
-  **v7**.
-- **Tema, estados defensivos y Hoy más claro** (ADR 0025): tema `dark`/`light`/`system`
-  con contraste AA verificado por test, esqueletos de carga y una sola acción primaria en
-  Hoy.
-- **Higiene del catálogo** (ADR 0026): duplicados documentados (`Exercise.duplicateOf`),
-  validadores de grafo en `content:validate` y [`docs/CATALOG.md`](docs/CATALOG.md)
-  autogenerado (protegido por test).
-- **Motor de recomendación v2** (ADR 0027): política centralizada (v3.0.0), traza de
-  scoring (`CandidateTrace`), señales de nivel/temporada/tolerancia y composición ordenada
-  por fase de sesión.
-- **Programas de varias semanas** (ADR 0028): contenido `TrainingProgram`, dominio puro y
-  pantalla `/programs`; inscripción en la tabla `programs` (Dexie **v8**).
-- **Evaluaciones y progreso útil** (ADR 0029): métricas separadas de planificado/ejecutado/
-  tolerancia/utilidad, tendencias que no mezclan versiones de protocolo e insights
-  descriptivos.
-- **Adherencia y recordatorios** (ADR 0030): objetivo semanal flexible, constancia
-  compasiva, resumen con una acción y recordatorios con franja de silencio; migración
-  Dexie **v9**.
-- **Respiración integrada** (ADR 0031): sesión de respiración restaurable tras
-  background/cierre (tabla `activeBreathing`, Dexie **v10**), aviso de parada y animación
-  opcional.
-- **Gestión y portabilidad de datos** (ADR 0032): pantalla `/data` para exportar
-  (JSON/CSV), previsualizar e importar (reemplazar/fusionar), borrar por categoría y reset
-  total; validación antes de escribir.
-- **Analítica local** (ADR 0033): `AnalyticsProvider` con consentimiento **off por
-  defecto**, eventos saneados en `analyticsEvents` (Dexie **v11**) e informe de diagnóstico
-  sin datos personales.
-- **Accesibilidad, rendimiento y robustez** (ADR 0034): code-splitting por ruta,
-  movimiento reducido persistido (`AppSettings.reducedMotion`, Dexie **v12**) y prueba de
-  robustez con 1.500 sesiones.
-- **Sensibilidad y filtro de dolor** (ADR 0035): la rigidez general prioriza movilidad y la
-  fatiga modera desde el nivel 4; las zonas con dolor excluyen ese día los ejercicios
-  balísticos/de impacto sin dejar de trabajarlas de forma suave.
+Toca **A tope**, **Oxidado**, **Fundido** o **Molestia puntual** y Lliure adapta la sesión: menos volumen si estás cansado, y sin saltos ni impactos sobre una zona que te molesta. Elige los minutos y el foco, pide otra opción o mira **por qué** te propone esa sesión. El camino sigue con una práctica de Calma y las misiones del día.
 
-### Novedades de 1.2.0
+<p align="center">
+  <img src="docs/img/senda.png" width="230" alt="Senda con la sesión del día" />
+  <img src="docs/img/programa.png" width="230" alt="Senda con un programa activo" />
+  <img src="docs/img/senda-oscuro.png" width="230" alt="Senda en modo oscuro" />
+</p>
 
-- **Instrucciones a un toque**: en los resúmenes de rutina (Hoy y detalle) cada ejercicio
-  abre un diálogo con instrucciones, errores frecuentes y señales de parada.
-- **Cambios bajo demanda**: la recomendación muestra «Ver cambios» respecto al cálculo
-  anterior (`diffRecommendations`).
-- **Programa activo en Hoy** y **complemento** del foco del programa en la rutina diaria;
-  **recalcular** la rutina desde Hoy con confirmación.
+### Entrena sin mirar el móvil
 
-Detalle cronológico en [`CHANGELOG.md`](CHANGELOG.md).
+El reproductor lleva los tiempos, las series, los lados y los descansos. Los sonidos distinguen cuándo toca moverse y cuándo parar, con una cuenta atrás de tres segundos. Puedes cambiar un ejercicio sobre la marcha, y si cierras la app, retomas donde lo dejaste.
 
-## Stack
+<p align="center">
+  <img src="docs/img/reproductor.png" width="230" alt="Reproductor con Floki haciendo el ejercicio" />
+  <img src="docs/img/descanso.png" width="230" alt="Descanso con el siguiente ejercicio" />
+  <img src="docs/img/celebracion.png" width="230" alt="Celebración al terminar la sesión" />
+</p>
 
-React 19 · TypeScript estricto · Vite 8 (Rolldown) · Tailwind CSS v4 · HeroUI v3 ·
-React Router v8 · i18next (español, catalán, inglés) · Dexie (IndexedDB) · Capacitor 8
-(Android). Gestor de paquetes: **Bun**.
+### Explora 50 rutinas y 118 ejercicios
 
-## Comandos
+Antes de entrenar, zona a zona, para empezar el día o para soltar por la noche: cada rutina dice lo que dura de verdad y el material que pide. Hay **8 programas** de varias semanas y contenido para más de 30 deportes, de la fuerza y el running a la escalada, la raqueta o el combate. También puedes crear **tus propias rutinas y ejercicios**.
 
-```bash
-bun install             # instalar dependencias
-bun run dev             # servidor de desarrollo en http://localhost:3000 (0.0.0.0)
-bun run build           # tsc -b && content:validate && vite build (falla si hay errores)
-bun run preview         # sirve dist/
-bun run typecheck       # solo comprobación de tipos (tsc -b)
-bun run lint            # oxlint (bun run lint:fix para autofix)
-bun run format          # prettier --write .
-bun run format:check    # comprueba el formato sin escribir
-bun run test            # vitest run
-bun run test:coverage   # cobertura de dominio/aplicación (V8)
-bun run content:validate # valida el contenido (rompe el build si hay errores)
-bun run content:docs    # regenera docs/CATALOG.md desde src/content
-bun run baseline        # typecheck + lint + format:check + contenido + cobertura + build
-bun run cap:sync        # build + sincronizar con el proyecto Android
-bun run android:open    # abrir el proyecto en Android Studio
-```
+<p align="center">
+  <img src="docs/img/explorar.png" width="230" alt="Rutinas agrupadas en colecciones" />
+  <img src="docs/img/ejercicio.png" width="230" alt="Ficha de un ejercicio con sus instrucciones" />
+  <img src="docs/img/programas.png" width="230" alt="Programas de varias semanas" />
+</p>
 
-Empaquetado Android: `bun run android:run|debug|release` y `bun run android:clean`.
-Gradle exige **JDK 21** (Capacitor 8); los scripts `android:*` lo resuelven solos
-(`scripts/android.ts`), también en Windows. Ver [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
+### Calma
 
-## Internacionalización
+Cinco respiraciones, siete meditaciones guiadas y un temporizador. Floki marca el ritmo, con campanas y brisa generadas en el propio móvil. Elige cuánto rato tienes y empieza.
 
-Español (`es`, por defecto), catalán (`ca`) e inglés (`en`). La elección se guarda en
-`localStorage` (`lliure.lang`). Los locales están tipados contra la base inglesa en
-`src/app/i18n/locales/`, de modo que una clave que falte o sobre rompe el typecheck. El
-**contenido** (ejercicios, rutinas, evaluaciones y programas) también está en los tres
-idiomas y `content:validate` exige las tres.
+<p align="center">
+  <img src="docs/img/calma.png" width="230" alt="Calma, con respiraciones y meditaciones" />
+  <img src="docs/img/respirar.png" width="230" alt="Floki guiando una respiración" />
+  <img src="docs/img/calma-oscuro.png" width="230" alt="Calma en modo oscuro" />
+</p>
 
-## Documentación
+### Un lobo con carácter
 
-- [`docs/AUDIT.md`](docs/AUDIT.md) — auditoría, alcance y plan por fases.
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — capas, dependencias y flujos.
-- [`docs/SPORTS.md`](docs/SPORTS.md) — catálogo de deportes, demandas y planes.
-- [`docs/CATALOG.md`](docs/CATALOG.md) — catálogo autogenerado (ejercicios/rutinas/evaluaciones/programas).
-- [`docs/EXERCISES.md`](docs/EXERCISES.md) — índice legible de ejercicios.
-- [`docs/BRAND.md`](docs/BRAND.md) — identidad, tokens y reglas de aplicación.
-- [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) — cómo editar y validar el contenido.
-- [`docs/WELLNESS_RESEARCH.md`](docs/WELLNESS_RESEARCH.md) — base y límites de las prácticas de Calma.
-- [`docs/TESTING.md`](docs/TESTING.md) — cómo se ejecutan y organizan los tests.
-- [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md) — build y firma Android.
-- [`docs/BASELINE.md`](docs/BASELINE.md) — línea base reproducible y matriz de estado por módulo.
-- [`docs/PRODUCT_KPIS.md`](docs/PRODUCT_KPIS.md) — KPIs locales y éxito del recomendador.
-- [`docs/adr/`](docs/adr/) — decisiones de arquitectura (ADR).
-- [`CHANGELOG.md`](CHANGELOG.md) — historial de versiones.
+Gana experiencia, sube **20 niveles**, completa misiones y consigue **20 insignias**. Con los cristales vistes a Floki en la armería: pañuelo, cinta, gafas de ventisca… Todo se paga con cristales, **nunca con dinero**. Si un día no puedes, los escudos protegen tu racha.
 
-## Plan de fases
+<p align="center">
+  <img src="docs/img/guarida.png" width="230" alt="La Guarida, con el rango de Floki y la armería" />
+  <img src="docs/img/progreso.png" width="230" alt="Progreso semanal" />
+</p>
 
-**MVP**: 0. Auditoría · 1. Bootstrap · 2. Dominio y contenido · 3. Persistencia ·
-4. Onboarding · 5. Hoy/recomendador · 6. Player · 7. Biblioteca y rutinas · 8. Progreso ·
-9. Recordatorios · 10. Calidad nativa · 11. Endurecimiento · 12. Multideporte ·
-13. Contexto, progresión y privacidad.
+### Progreso que se entiende
 
-**Evolución posterior al MVP** (roadmap en [`docs/BASELINE.md`](docs/BASELINE.md)):
-integridad del registro · check-in y restricciones · tema y estados · higiene del catálogo ·
-motor v2 · programas · progreso útil · adherencia · respiración · datos y privacidad ·
-analítica local · accesibilidad/rendimiento · sensibilidad y filtro de dolor.
+Tu objetivo semanal, minutos, sensaciones y tendencias, con 11 evaluaciones de movilidad para comparar con el tiempo. Las observaciones son descriptivas: Lliure no diagnostica.
+
+### Cuidado y sin letra pequeña
+
+- **Prudente:** adapta la técnica a tu nivel, separa los días de impacto y te avisa de cuándo parar.
+- **Privada:** exporta, importa o borra tus datos cuando quieras.
+- **Accesible:** modo claro y oscuro, movimiento reducido, y sonido y vibración que se apagan en Ajustes.
+- **A gusto en Android:** icono temático, gesto atrás, recordatorios con horario de silencio y pantalla encendida mientras entrenas.
+
+## Descarga
+
+> **La versión 2.0, la que ves aquí, todavía no está publicada.** En Releases está la 1.2.5, con el aspecto y las funciones anteriores.
+
+1. Abre [Releases](https://github.com/jmartinez3421/lliure/releases) en tu móvil Android.
+2. Descarga el APK de la última versión.
+3. Ábrelo y permite instalar apps de esta fuente si te lo pide.
+
+Para actualizar, instala el APK nuevo encima: tus datos se mantienen.
+
+## Novedades de la 2.0
+
+- Floki, animado, en toda la app.
+- Aspecto nuevo, a todo color, e icono nuevo.
+- Sesiones que varían cada día y rutinas revisadas una a una.
+- Calma: respiraciones, meditaciones y temporizador.
+- Experiencia, rachas, misiones, insignias y armería.
+- Sonidos para ejercicios, descansos y recompensas.
+
+El detalle, en el [historial de cambios](CHANGELOG.md).
+
+---
+
+<sub>Aplicación educativa: no sustituye a un profesional sanitario ni diagnostica. Detente si notas dolor agudo. · ¿Quieres compilarla o tocar el código? Mira la [documentación técnica](docs/desarrollo.md) y la [guía de marca](docs/BRAND.md).</sub>
