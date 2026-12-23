@@ -2,6 +2,7 @@ import { Card } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { XPBar } from '@/components/gamification/XPBar'
 import { ListRow } from '@/components/ui/ListRow'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -14,6 +15,7 @@ import {
 } from '@/domain/profile/goals'
 import type { AppSettings } from '@/domain/profile/types'
 import type { SessionLog } from '@/domain/session/types'
+import { useGamification } from '@/hooks/useGamification'
 import { nowEpochMs } from '@/lib/time'
 
 type DenData = { sessions: SessionLog[]; settings?: AppSettings; nowMs: number }
@@ -22,6 +24,7 @@ type DenData = { sessions: SessionLog[]; settings?: AppSettings; nowMs: number }
 export function DenPage() {
   const { t } = useTranslation()
   const repositories = useRepositoriesOrNull()
+  const { summary: game } = useGamification()
   const [data, setData] = useState<DenData | undefined>(undefined)
 
   useEffect(() => {
@@ -37,7 +40,7 @@ export function DenPage() {
     }
   }, [repositories])
 
-  if (!data) return <PageSkeleton />
+  if (!data || !game) return <PageSkeleton />
 
   const now = new Date(data.nowMs)
   const goal = data.settings?.weeklyGoal ?? DEFAULT_WEEKLY_GOAL
@@ -51,6 +54,22 @@ export function DenPage() {
         title={t('pages.den.title')}
         description={t('pages.den.subtitle')}
       />
+
+      <Card>
+        <Card.Header>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+            {t('gamification.rank')}
+          </p>
+          <SectionTitle>{t(game.level.titleKey)}</SectionTitle>
+        </Card.Header>
+        <Card.Content>
+          <XPBar
+            level={game.level.level}
+            current={game.level.current}
+            target={game.level.target}
+          />
+        </Card.Content>
+      </Card>
 
       <Card>
         <Card.Header>

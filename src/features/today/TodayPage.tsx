@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { TopStatsBar } from '@/components/gamification/TopStatsBar'
 import { SafetyBanner } from '@/components/feedback/SafetyBanner'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { ListRow } from '@/components/ui/ListRow'
@@ -52,12 +53,14 @@ import { localize } from '@/domain/shared/localized'
 import type { Goal } from '@/domain/shared/taxonomy'
 import { useStartSession } from '@/features/player/startSession'
 import { weekStartOf } from '@/features/onboarding/model'
+import { useGamification } from '@/hooks/useGamification'
 import { useProfile } from '@/hooks/useProfile'
 import { nowEpochMs } from '@/lib/time'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import { RecommendationSheet } from './RecommendationSheet'
 import { RecommendationView } from './RecommendationView'
 import { AdjustDrawer } from './AdjustDrawer'
+import { DailyQuests } from './DailyQuests'
 import { QuickCheckIn } from './QuickCheckIn'
 import { YourRoutines } from './YourRoutines'
 
@@ -111,6 +114,7 @@ export function TodayPage() {
   const repositories = useRepositoriesOrNull()
   const { profile, loaded: profileLoaded } = useProfile()
   const startSource = useStartSession()
+  const { summary: game, claim } = useGamification()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
 
   const [sessions, setSessions] = useState<SessionLog[]>([])
@@ -380,7 +384,7 @@ export function TodayPage() {
     loadData()
   }
 
-  if (!profileLoaded || !dataLoaded) return <PageSkeleton />
+  if (!profileLoaded || !dataLoaded || !game) return <PageSkeleton />
 
   if (!profile) {
     return (
@@ -436,6 +440,12 @@ export function TodayPage() {
       ) : null}
 
       <header className="flex flex-col gap-3">
+        <TopStatsBar
+          streakDays={game.streak.days}
+          shields={game.streak.shields}
+          crystals={game.crystals}
+          level={game.level.level}
+        />
         <div>
           <p className="text-xs text-muted">{dateLabel}</p>
           <h1 className="mt-0.5 text-[26px] leading-tight font-semibold tracking-tight">
@@ -567,6 +577,8 @@ export function TodayPage() {
           includePrimary={programIsPrimary}
         />
       ) : null}
+
+      <DailyQuests quests={game.quests} onClaim={claim} />
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
