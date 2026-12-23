@@ -18,17 +18,16 @@ La dirección de dependencias es `domain ← application ← {infrastructure, fe
 
 ```text
 src/
-  app/{providers,router,layout,config}/
-  domain/{sports,exercise,routine,session,assessment,recommendation,safety,profile,breathing,shared}/
-  application/{use-cases,ports,services}/
-  infrastructure/{persistence,notifications,haptics,keep-awake,media,export-import,platform}/
-  features/{onboarding,today,routines,exercises,player,breathing,progress,profile}/
-  components/{ui,feedback,charts}/
-  content/{exercises,routines,assessments,sources}/
-  hooks/
-  lib/
-  styles/
-  tests/
+  app/{providers,router,layout,i18n}/      version.ts
+  domain/{sports,exercise,routine,session,assessment,recommendation,planning,program,
+          progress,safety,profile,breathing,wellness,gamification,mascot,analytics,shared}/
+  application/{ports,services}/
+  infrastructure/{persistence,notifications,haptics,keep-awake,media,audio,analytics}/
+  features/{onboarding,today,explore,routines,exercises,programs,player,wellness,
+            gamification,den,progress,profile,data,dev}/
+  components/{ui,feedback,charts,motion,gamification,mascot}/
+  content/{exercises,routines,assessments,programs,sources,animations,wellness}/
+  hooks/  lib/  styles/  tests/
 ```
 
 ## Flujo de datos
@@ -85,33 +84,6 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
   migrará al `SettingsRepository`.
 - `es` va en el bundle inicial (es el fallback); `ca` y `en` se cargan bajo demanda.
   `main.tsx` espera a `i18nReady` antes de pintar.
-
-## Estructura implementada (Fases 1–2)
-
-```text
-src/
-  app/
-    App.tsx                 composición providers + router
-    i18n/                   init de i18next y locales (es/ca/en)
-    layout/                 AppShell + BottomNav
-    providers/              AppProviders, ThemeProvider (HeroUI useTheme)
-    router/                 routes.tsx + router.tsx (React Router v8)
-  components/
-    feedback/               ErrorBoundary, ErrorState, EmptyState, NotFound, RouteError
-    ui/                     icons, ThemeToggle, LanguageSwitcher, PagePlaceholder
-  domain/
-    shared/                 LocalizedText, taxonomía, evidencia, locales
-    exercise/ routine/ assessment/ session/ safety/ profile/ recommendation/
-  content/
-    exercises/ routines/ assessments/ sources/   datos + validation.ts + manifest
-  features/                 today, routines, exercises, progress, profile, player, onboarding
-  application/ports/        repositorios + ExportImportService
-  infrastructure/persistence/  Dexie (db, repos, export/import, initialize)
-  hooks/ lib/               (carpetas reservadas)
-  styles/globals.css        Tailwind v4 + @heroui/styles
-  tests/                    setup + tests de i18n, dominio, contenido, persistencia y shell
-scripts/validate-content.ts  runner de content:validate
-```
 
 ## Motor de recomendación
 

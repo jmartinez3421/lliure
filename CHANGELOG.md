@@ -2,6 +2,24 @@
 
 Todas las versiones relevantes de Lliure.
 
+## 2.0.0 — sin publicar
+
+Proyecto «Floki» (ADR 0040–0047).
+
+- **Floki**: un lobo dibujado y animado que te recibe, hace los 118 ejercicios en el
+  reproductor y las fichas, y celebra contigo. Con movimiento reducido se queda quieto.
+- **Cuatro destinos**: Senda, Calma, Explorar y Guarida. Las rutas anteriores redirigen.
+- **Entrada simple**: onboarding de tres pasos y check-in de un toque.
+- **Juego sin castigos**: XP, 20 niveles, racha con escudos, misiones diarias, 20 insignias y
+  armería con cristales. Saltar por dolor no penaliza.
+- **Calma**: cinco respiraciones, siete meditaciones guiadas y temporizador, con sonido
+  generado en el dispositivo. Sustituye a la respiración guiada y conserva su historial.
+- **Recordatorios** con la voz de Floki.
+- **Datos**: Dexie v15 y exportación v4 (se siguen importando copias anteriores).
+- **Correcciones**: los ajustes de objetivo semanal, silencio y movimiento reducido se
+  perdían al leerlos; reanudar una sesión olvidaba lo ya hecho; el informe de diagnóstico
+  indicaba una versión fija.
+
 ## 1.2.5 — 2026-11-14
 
 - **Confirmación común**: todas las acciones destructivas se confirman en un único modal

@@ -1,7 +1,8 @@
 # Lliure
 
-Aplicación de movilidad, calentamiento y trabajo complementario que se adapta a
-decenas de deportes (fuerza, resistencia, equipo, raqueta, combate, montaña, etc.).
+Aplicación de movilidad, calentamiento y calma que se adapta a decenas de deportes
+(fuerza, resistencia, equipo, raqueta, combate, montaña, etc.), con Floki, un lobo que
+hace los ejercicios contigo.
 Mobile-first, offline-first y de uso personal, preparada para crecer. Empaquetable
 como app Android con Capacitor.
 
@@ -14,10 +15,23 @@ contenido y de las decisiones funcionales.
 
 Contenido validado en build (**v1.5.0**): **118 ejercicios**, **45 rutinas**, **11 evaluaciones**
 y **5 programas de varias semanas**, en español, catalán e inglés; y un catálogo dirigido
-por datos de **~36 deportes**. Persistencia Dexie **v12** con export/import y gestión en
-`/data`.
+por datos de **~36 deportes**. Además, **118 animaciones** y **13 prácticas de Calma**.
+Persistencia Dexie **v15** con export/import y gestión en `/data`.
 
-## Estado — 1.2.5 (multideporte, sistema visual v2)
+## Estado — 2.0 sin publicar
+
+`package.json` sigue en 1.2.5 hasta el lanzamiento.
+
+- **Navegación** (ADR 0040): Senda, Calma, Explorar y Guarida; onboarding de tres pasos y
+  check-in de un toque.
+- **Juego** (ADR 0041, 0042 y 0046): XP, niveles, racha con escudos, misiones, insignias y
+  armería. Todo se deriva del historial; solo se guardan las decisiones.
+- **Floki** (ADR 0043 y 0044): un dibujo articulado y una animación por ejercicio.
+- **Calma** (ADR 0045): respiraciones, meditaciones y temporizador sin conexión. Evidencia y
+  límites en [`docs/WELLNESS_RESEARCH.md`](docs/WELLNESS_RESEARCH.md).
+- **Cierre** (ADR 0047): recordatorios con la voz de Floki y limpieza.
+
+## Historia — hasta 1.2.5
 
 ### MVP (Fases 0–13)
 
@@ -157,6 +171,7 @@ idiomas y `content:validate` exige las tres.
 - [`docs/EXERCISES.md`](docs/EXERCISES.md) — índice legible de ejercicios.
 - [`docs/BRAND.md`](docs/BRAND.md) — identidad, tokens y reglas de aplicación.
 - [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) — cómo editar y validar el contenido.
+- [`docs/WELLNESS_RESEARCH.md`](docs/WELLNESS_RESEARCH.md) — base y límites de las prácticas de Calma.
 - [`docs/TESTING.md`](docs/TESTING.md) — cómo se ejecutan y organizan los tests.
 - [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md) — build y firma Android.
 - [`docs/BASELINE.md`](docs/BASELINE.md) — línea base reproducible y matriz de estado por módulo.

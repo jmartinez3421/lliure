@@ -77,18 +77,19 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 
 ## Cobertura
 
-`bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido en la Fase 0
-(2026-10-10, tras la Fase 12): **91,62 % sentencias / 81,12 % ramas / 94,5 % funciones /
-95,2 % líneas** (47 ficheros de test, 293 tests). Sin umbrales bloqueantes.
+`bun run test:coverage` (V8) sobre `src/domain` y `src/application`. Medido el
+2026-12-23 (Lliure 2.0): **94,57 % sentencias / 87,42 % ramas / 96,49 % funciones /
+97,05 % líneas** (703 tests). Sin umbrales bloqueantes.
 
 ## Nativo (Android)
 
 - Requisitos y comandos en `docs/RELEASE_ANDROID.md` (**Gradle requiere JDK 21**).
-- Verificado en este entorno: `assembleDebug` → `builds/Lliure_1.0.0.apk` (4.3 MB) y
-  `bundleRelease` → `builds/Lliure_1.0.0.aab` (3.2 MB), con `minSdk 24` y
-  `compileSdk/targetSdk 36`.
-- Pendiente: prueba en emulador (API 24 y actual) y dispositivo físico; icono/splash
-  personalizados; keystore de release.
+- Verificado el 2026-12-23 con Lliure 2.0: `assembleDebug` y emulador Pixel 10 (Android 17).
+  Actualizar encima de la 1.2.5 conserva sesiones, respiración y recordatorios (Dexie 13 → 15);
+  45–49 fps con Floki en marcha; el botón atrás y retomar una práctica tras cerrar la app
+  funcionan.
+- Pendiente: dispositivo físico (sonido, vibración, notificaciones), API 24 y firma de
+  release.
 
 ## Fixtures
 
