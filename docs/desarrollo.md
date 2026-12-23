@@ -20,9 +20,7 @@ y **8 programas de varias semanas**, en español, catalán e inglés; y un catá
 por datos de **~36 deportes**. Además, **118 animaciones** y **13 prácticas de Calma**.
 Persistencia Dexie **v15** con export/import y gestión en `/data`.
 
-## Estado — 2.0 sin publicar
-
-`package.json` sigue en 1.2.5 hasta el lanzamiento.
+## Versión 2.0
 
 - **Navegación** (ADR 0040): Senda, Calma, Explorar y Guarida; onboarding de tres pasos y
   check-in de un toque.

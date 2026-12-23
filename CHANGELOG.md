@@ -2,7 +2,7 @@
 
 Todas las versiones relevantes de Lliure.
 
-## 2.0.0 — sin publicar
+## 2.0.0 — 2026-12-23
 
 Proyecto «Floki» (ADR 0040–0050).
 
