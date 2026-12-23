@@ -1,6 +1,5 @@
 import type { Ref } from 'react'
 import { ART, COLOR, layersFor } from './art'
-import { Aura, HeadAccessory, NeckAccessory } from './accessories'
 import { SceneBack, Weight } from './scene'
 import { WolfFace } from './face'
 import type {
@@ -8,7 +7,6 @@ import type {
   JointAngles,
   SceneProp,
   WolfExpression,
-  WolfOutfit,
   WolfView,
 } from '@/domain/mascot/types'
 import { bandEnds, boneTransform, shadowOf } from './apply-pose'
@@ -25,7 +23,6 @@ type WolfRigProps = {
   expression?: WolfExpression
   /** Zonas que se trabajan: se marcan con un anillo del color de acento. */
   highlight?: readonly HighlightJoint[]
-  outfit?: WolfOutfit
   /** Paredes, bancos, bandas y pesos del ejercicio. */
   scene?: readonly SceneProp[]
   /** Encuadre: centro y lado del cuadrado visible. */
@@ -49,7 +46,6 @@ export function WolfRig({
   joints,
   expression = 'smirk-rebel',
   highlight = [],
-  outfit = {},
   scene = [],
   camera,
   armsOver = false,
@@ -69,7 +65,6 @@ export function WolfRig({
   const left = (mirror ? STAGE - cx : cx) - size / 2
   // En primer plano, el anillo no debe tapar la articulación.
   const ring = 17 * Math.min(1, size / 280)
-  const golden = outfit.mat === 'golden-mat'
 
   return (
     <svg
@@ -84,20 +79,13 @@ export function WolfRig({
         data-mirror={mirror || undefined}
         transform={mirror ? `translate(${STAGE} 0) scale(-1 1)` : undefined}
       >
-        {outfit.aura ? (
-          <g {...at('chest')}>
-            <Aura id={outfit.aura} />
-          </g>
-        ) : null}
-
         <rect
-          data-accessory={golden ? outfit.mat : undefined}
           x="22"
           y={GROUND_Y - 9}
           width={STAGE - 44}
           height="20"
           rx="10"
-          fill={golden ? COLOR.gold : 'var(--surface-tertiary)'}
+          fill="var(--surface-tertiary)"
         />
         {scene.length > 0 ? <SceneBack scene={scene} /> : null}
         <ellipse
@@ -136,20 +124,8 @@ export function WolfRig({
               </g>
             ))}
             {bones.includes('head') ? (
-              <>
-                <g {...at('face')}>
-                  <WolfFace view={view} expression={expression} />
-                </g>
-                {outfit.head ? (
-                  <g {...at('head')}>
-                    <HeadAccessory id={outfit.head} view={view} />
-                  </g>
-                ) : null}
-              </>
-            ) : null}
-            {bones.includes('neck') && outfit.neck ? (
-              <g {...at('neck')}>
-                <NeckAccessory id={outfit.neck} view={view} />
+              <g {...at('face')}>
+                <WolfFace view={view} expression={expression} />
               </g>
             ) : null}
           </g>

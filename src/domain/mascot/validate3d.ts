@@ -177,8 +177,9 @@ export function lowestPoint(pose: Pose3d): number {
  */
 export function depthIssues(clip: WolfAnimationClip): string[] {
   const { depth } = clip
+  if (!depth) return []
   // Sin fotogramas no hay nada que calcular: ya lo avisa `clipIssues`.
-  if (!depth || clip.keyframes.length === 0) return []
+  if (depth.kind !== 'own' && clip.keyframes.length === 0) return []
   if (depth.kind === 'own') {
     const times = depth.stances.map((stance) => stance.at)
     if (times.length === 0) return ['no tiene posturas']

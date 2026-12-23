@@ -1,22 +1,19 @@
 import { useState, type ReactNode } from 'react'
 import { exerciseClips } from '@/content/animations'
-import { WOLF_CLIPS } from '@/components/mascot/clips'
 import {
   HIGHLIGHT_JOINTS,
-  WOLF_EXPRESSIONS,
   type HighlightJoint,
   type JointAngles,
   type JointName,
   type WolfExpression,
-  type WolfOutfit,
   type WolfView,
 } from '@/domain/mascot/types'
 import { NEUTRAL } from '@/domain/mascot/poses'
 import { JOINT_LIMITS, grounded } from '@/domain/mascot/skeleton'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { FACES } from '@/components/mascot/faces'
 import { WolfRig } from '@/components/mascot/WolfRig'
 import { Select } from '@/components/ui/Select'
-import { ARMORY } from '@/domain/gamification'
 
 // Herramienta interna: solo existe en desarrollo y no se traduce.
 
@@ -56,30 +53,26 @@ const jointsOf = (view: WolfView) =>
   Object.entries(JOINT_LIMITS[view]) as [JointName, readonly [number, number]][]
 
 export function FlokiLabPage() {
-  const [clipId, setClipId] = useState<string | undefined>(WOLF_CLIPS[0]?.id)
+  const [clipId, setClipId] = useState<string | undefined>(exerciseClips[0]?.id)
   const [view, setView] = useState<WolfView>('side')
   const [pose, setPose] = useState<Partial<JointAngles>>({})
   const [expression, setExpression] = useState<WolfExpression>('smirk-rebel')
   const [highlight, setHighlight] = useState<HighlightJoint[]>([])
-  const [outfit, setOutfit] = useState<WolfOutfit>({})
   const [mirror, setMirror] = useState(false)
   const [scrub, setScrub] = useState<number | undefined>(undefined)
 
-  const clip = [...WOLF_CLIPS, ...exerciseClips].find(
-    (item) => item.id === clipId,
-  )
+  const clip = exerciseClips.find((item) => item.id === clipId)
   const joints = grounded(pose, view, NEUTRAL[view])
 
   return (
     <main className="mx-auto flex max-w-lg flex-col gap-4 p-4">
-      <h1 className="text-xl font-semibold">Laboratorio de Floki</h1>
+      <h1 className="text-xl font-semibold">Laboratorio del dibujo</h1>
       <div data-testid="stage" className="rounded-3xl bg-surface">
         {clip ? (
           <WolfAnimation
             key={clip.id}
             clip={clip}
             progress={scrub}
-            outfit={outfit}
             mirror={mirror}
             showHighlights
           />
@@ -89,7 +82,6 @@ export function FlokiLabPage() {
             joints={joints}
             expression={expression}
             highlight={highlight}
-            outfit={outfit}
             mirror={mirror}
           />
         )}
@@ -99,15 +91,6 @@ export function FlokiLabPage() {
         <Chip selected={!clip} onPress={() => setClipId(undefined)}>
           Pose libre
         </Chip>
-        {WOLF_CLIPS.map((item) => (
-          <Chip
-            key={item.id}
-            selected={item.id === clipId}
-            onPress={() => setClipId(item.id)}
-          >
-            {item.id}
-          </Chip>
-        ))}
       </Group>
 
       <label className="flex flex-col gap-1 text-xs">
@@ -125,26 +108,10 @@ export function FlokiLabPage() {
         </Select>
       </label>
 
-      <Group title="Accesorios y espejo">
+      <Group title="Espejo">
         <Chip selected={mirror} onPress={() => setMirror(!mirror)}>
           Espejo
         </Chip>
-        {ARMORY.map(({ id, slot }) =>
-          slot ? (
-            <Chip
-              key={id}
-              selected={outfit[slot] === id}
-              onPress={() =>
-                setOutfit({
-                  ...outfit,
-                  [slot]: outfit[slot] === id ? undefined : id,
-                })
-              }
-            >
-              {id}
-            </Chip>
-          ) : null,
-        )}
       </Group>
 
       {clip ? (
@@ -183,7 +150,7 @@ export function FlokiLabPage() {
             </Chip>
           </Group>
           <Group title="Expresión">
-            {WOLF_EXPRESSIONS.map((item) => (
+            {(Object.keys(FACES) as (keyof typeof FACES)[]).map((item) => (
               <Chip
                 key={item}
                 selected={item === expression}

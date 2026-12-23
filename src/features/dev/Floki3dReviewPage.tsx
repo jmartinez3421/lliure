@@ -3,8 +3,6 @@ import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { openStage } from '@/components/mascot3d/open-stage'
 import { photoFingerprint } from '@/components/mascot3d/photo-fingerprint'
-import { REVIEW_BATCHES } from './review-batches'
-import { ReviewVerdict } from './ReviewVerdict'
 import type { Seat, Shot, Stage } from '@/components/mascot3d/stage'
 import { Select } from '@/components/ui/Select'
 import { exercisesById } from '@/content'
@@ -19,23 +17,13 @@ import {
 
 // Herramienta interna: solo existe en desarrollo y no se traduce.
 
-const EXERCISES = exerciseClips.filter((clip) => clip.depth)
-const READY = [...EXERCISES, ...WOLF_CLIPS]
-const MISSING = exerciseClips.filter((clip) => !clip.depth)
+const CLIPS: readonly WolfAnimationClip[] = [...exerciseClips, ...WOLF_CLIPS]
 const MOMENTS = [0, 0.25, 0.5, 0.75] as const
 /** Giros respecto a la vista del ejercicio. */
 const ANGLES = [0, 60, 120] as const
 const PHOTO = 360
 /** Segundos por ejercicio y nivel que cuentan en la medida. */
 const SECONDS = 6
-
-/** Los que ya tienen 3D de una tanda; sin nombre, todos. */
-const readyIn = (batch: string): readonly WolfAnimationClip[] => {
-  const ids = REVIEW_BATCHES.find(({ name }) => name === batch)?.ids
-  return ids
-    ? ids.flatMap((id) => EXERCISES.find((clip) => clip.id === id) ?? [])
-    : READY
-}
 
 const nameOf = (id: string) => exercisesById.get(id)?.name.es ?? id
 
@@ -113,26 +101,19 @@ function Action({
 }
 
 export function Floki3dReviewPage() {
-  const [id, setId] = useState(READY[0]!.id)
-  const [batch, setBatch] = useState('')
-  const shown = readyIn(batch)
-  const next = () => {
-    const index = shown.findIndex((item) => item.id === id)
-    setId(shown[(index + 1) % shown.length]!.id)
-    setPhotos([])
-    setScrub(undefined)
-  }
+  const [id, setId] = useState(CLIPS[0]!.id)
   const [expression, setExpression] = useState<WolfExpression>()
   const [outfit, setOutfit] = useState<WolfOutfit>({})
   const clip = useMemo(
     () =>
       withFace(
-        READY.find((item) => item.id === id)!,
+        CLIPS.find((item) => item.id === id)!,
         expression,
       ),
     [id, expression],
   )
   const own = WOLF_CLIPS.some((item) => item.id === id)
+  const exercise = exercisesById.get(id)
   const [mirror, setMirror] = useState(false)
   const [scrub, setScrub] = useState<number>()
   const [stage, setStage] = useState<Stage>()
@@ -200,7 +181,7 @@ export function Floki3dReviewPage() {
       ),
     )
 
-  /** Fotos de fábrica: una por animación propia, sin accesorios. */
+  /** Fotos de fábrica: una por animación propia y una por accesorio. */
   const makePhotos = async () => {
     if (!stage) return
     // Con todo el detalle, vaya como vaya este navegador.
@@ -239,7 +220,7 @@ export function Floki3dReviewPage() {
     const found: Row[] = []
     for (const level of ['full', 'light'] as const) {
       const label = level === 'full' ? 'Completo' : 'Ligero'
-      for (const item of [EXERCISES[0]!, WOLF_CLIPS[0]!, WOLF_CLIPS[3]!]) {
+      for (const item of [exerciseClips[0]!, WOLF_CLIPS[0]!, WOLF_CLIPS[3]!]) {
         setMeasuring(`${label} · ${nameOf(item.id)}`)
         stage.force(level)
         setId(item.id)
@@ -260,43 +241,22 @@ export function Floki3dReviewPage() {
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-4 p-4">
       <h1 className="font-display text-2xl">Revisión de Floki en 3D</h1>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-sm">
-          Tanda
-          <Select
-            value={batch}
-            onChange={(event) => {
-              const next = event.target.value
-              setBatch(next)
-              setPhotos([])
-              setId(readyIn(next)[0]?.id ?? READY[0]!.id)
-            }}
-          >
-            <option value="">Todo</option>
-            {REVIEW_BATCHES.map(({ name, ids }) => (
-              <option key={name} value={name} disabled={!readyIn(name).length}>
-                {`${name}: ${readyIn(name).length} de ${ids.length}`}
-              </option>
-            ))}
-          </Select>
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          Ejercicio
-          <Select
-            value={id}
-            onChange={(event) => {
-              setId(event.target.value)
-              setPhotos([])
-            }}
-          >
-            {shown.map((item) => (
-              <option key={item.id} value={item.id}>
-                {nameOf(item.id)}
-              </option>
-            ))}
-          </Select>
-        </label>
-      </div>
+      <label className="flex flex-col gap-1 text-sm">
+        Ejercicio
+        <Select
+          value={id}
+          onChange={(event) => {
+            setId(event.target.value)
+            setPhotos([])
+          }}
+        >
+          {CLIPS.map((item) => (
+            <option key={item.id} value={item.id}>
+              {nameOf(item.id)}
+            </option>
+          ))}
+        </Select>
+      </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <figure className="flex flex-col gap-1">
           <div
@@ -307,26 +267,43 @@ export function Floki3dReviewPage() {
             {status}
           </figcaption>
         </figure>
-        <ReviewVerdict key={id} id={id} onNext={next} />
-        <figure className="flex flex-col gap-1">
-          <div className="aspect-square overflow-hidden rounded-3xl bg-surface">
-            {measuring ? null : (
+        {exercise ? (
+          <div className="grid content-start gap-3 text-sm">
+            <div>
+              <h2 className="font-semibold">Instrucciones</h2>
+              <ol className="list-decimal pl-5">
+                {exercise.instructions.es.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            </div>
+            <div>
+              <h2 className="font-semibold">Errores comunes</h2>
+              <ul className="list-disc pl-5">
+                {exercise.commonMistakes.es.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : null}
+        {own || measuring ? null : (
+          <figure className="flex flex-col gap-1">
+            <div className="aspect-square overflow-hidden rounded-3xl bg-surface">
               <WolfAnimation
                 key={clip.id}
                 clip={clip}
                 mirror={mirror}
-                outfit={outfit}
                 progress={scrub}
-                progressAt={() => seat.current?.progress() ?? 0}
                 showHighlights
                 className="h-full w-full"
               />
-            )}
-          </div>
-          <figcaption className="text-center text-sm text-muted">
-            Dibujo actual
-          </figcaption>
-        </figure>
+            </div>
+            <figcaption className="text-center text-sm text-muted">
+              Dibujo de respaldo
+            </figcaption>
+          </figure>
+        )}
       </div>
 
       <label className="flex flex-col gap-1 text-sm">
@@ -454,17 +431,6 @@ export function Floki3dReviewPage() {
             )}
           </div>
         </div>
-      </details>
-
-      <details className="text-sm">
-        <summary className="min-h-11 content-center font-semibold">
-          {`Sin parte 3D: ${MISSING.length} de ${exerciseClips.length}`}
-        </summary>
-        <ul className="columns-2 gap-4 text-muted">
-          {MISSING.map((item) => (
-            <li key={item.id}>{item.id}</li>
-          ))}
-        </ul>
       </details>
     </main>
   )

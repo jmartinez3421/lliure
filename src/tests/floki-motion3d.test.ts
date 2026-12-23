@@ -10,7 +10,7 @@ import {
   type Vec3,
 } from '@/domain/mascot/pose3d'
 import { lowestPoint } from '@/domain/mascot/validate3d'
-import { REVIEW_BATCHES } from '@/features/dev/review-batches'
+import { dynamicClips } from '@/content/animations/dynamic'
 
 const find = (id: string) => exerciseClips.find((clip) => clip.id === id)!
 const at = (id: string, progress: number) => {
@@ -47,11 +47,9 @@ const knee = (id: string, step: number, side: 'L' | 'R') => {
 }
 
 const SAMPLES = 200
-const done = REVIEW_BATCHES
-const slow = done
-  .filter(({ name }) => !name.startsWith('Dinámicos'))
-  .flatMap(({ ids }) => ids)
-const all = done.flatMap(({ ids }) => ids)
+const all = exerciseClips.map(({ id }) => id)
+/** Los saltos y golpes son rápidos a propósito. */
+const slow = all.filter((id) => !dynamicClips.some((clip) => clip.id === id))
 
 describe('el movimiento es continuo', () => {
   it.each(slow)('%s: ni codos ni manos dan tirones', (id) => {

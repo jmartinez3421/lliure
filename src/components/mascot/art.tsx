@@ -22,9 +22,6 @@ export const COLOR = {
   line: 'var(--floki-line)',
   eye: 'var(--floki-eye)',
   ear: 'var(--floki-ear)',
-  tongue: 'var(--floki-tongue)',
-  lens: 'var(--floki-lens)',
-  red: 'var(--floki-red)',
   gold: 'var(--floki-gold)',
 } as const
 

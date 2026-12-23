@@ -7,7 +7,6 @@ import { inFrame } from '@/domain/mascot/framing'
 import { add, around, rotate, solvePose3d } from '@/domain/mascot/pose3d'
 import type { WolfAnimationClip } from '@/domain/mascot/types'
 import { depthIssues, lowestPoint } from '@/domain/mascot/validate3d'
-import { REVIEW_BATCHES } from '@/features/dev/review-batches'
 
 const ninety = exerciseClips.find((clip) => clip.id === 'hip-90-90-switch')!
 const own = ninety.depth as Extract<Depth, { kind: 'own' }>
@@ -140,7 +139,7 @@ describe('validación del 3D', () => {
     expect(depthIssues(rock)).toEqual([])
   })
 
-  const converted = REVIEW_BATCHES.flatMap(({ ids }) => ids)
+  const converted = exerciseClips.map(({ id }) => id)
   it.each(converted)('%s: en 3D, posible y con su zona a la vista', (id) => {
     const clip = exerciseClips.find((item) => item.id === id)!
     expect(clip.depth).toBeDefined()

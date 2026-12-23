@@ -39,6 +39,10 @@ const REBEL: Partial<JointAngles> = {
   headRot: -4,
 }
 
+/**
+ * Animaciones propias, solo en 3D. Las de `front` y `profile` parten de ángulos;
+ * las escritas enteras (`own`) no necesitan fotogramas.
+ */
 const idleRebel: WolfAnimationClip = {
   id: 'floki-idle-rebel',
   depth: STANDING,
@@ -131,56 +135,6 @@ const tapWink: WolfAnimationClip = {
   ],
 }
 
-const HOWL: Partial<JointAngles> = {
-  spineRot: -8,
-  chestRot: -10,
-  neckRot: -22,
-  headRot: -26,
-  earLRot: -24,
-  earRRot: -24,
-  tailRot: 48,
-  shoulderL: 122,
-  elbowL: 14,
-  shoulderR: 104,
-  elbowR: 22,
-  hipL: 6,
-  kneeL: 6,
-  hipR: -4,
-  kneeR: 4,
-}
-
-const CROUCH: Partial<JointAngles> = {
-  spineRot: 22,
-  neckRot: -8,
-  tailRot: 14,
-  shoulderL: -32,
-  shoulderR: -38,
-  elbowL: 34,
-  elbowR: 34,
-  hipL: 62,
-  kneeL: 84,
-  ankleL: 22,
-  hipR: 58,
-  kneeR: 82,
-  ankleR: 24,
-}
-
-/** Los ángulos a mitad de camino entre dos posturas. */
-function halfway(
-  a: Partial<JointAngles>,
-  b: Partial<JointAngles>,
-): Partial<JointAngles> {
-  const names = Object.keys({ ...a, ...b }) as (keyof JointAngles)[]
-  return Object.fromEntries(
-    names.map((name) => [name, ((a[name] ?? 0) + (b[name] ?? 0)) / 2]),
-  )
-}
-
-function lifted(frame: WolfKeyframe, height: number): WolfKeyframe {
-  const joints = frame.joints as JointAngles
-  return { ...frame, joints: { ...joints, pelvisY: joints.pelvisY - height } }
-}
-
 /**
  * En 3D el aullido se ve de frente: brazos en V, para no taparle la cara, y la
  * cabeza hacia atrás lo justo para que se le vea la lengua.
@@ -251,49 +205,7 @@ const celebrateHowl: WolfAnimationClip = {
   cycleDurationMs: 2400,
   highlightJoints: [],
   stillAt: 0.4,
-  keyframes: [
-    pose('side', 0, CROUCH, 'focused'),
-    lifted(
-      pose(
-        'side',
-        0.18,
-        { ...HOWL, hipR: 24, kneeR: 60, hipL: -10, kneeL: 40 },
-        'howl-happy',
-      ),
-      34,
-    ),
-    pose('side', 0.36, { ...HOWL, kneeL: 16, kneeR: 16, hipL: 14, hipR: 8 }),
-    pose('side', 0.6, { ...HOWL, headRot: -34, tailRot: 66, breath: 0.6 }),
-    pose('side', 0.82, HOWL),
-    // A medio agacharse, apoyado: sin él, los pies se hundían al bajar.
-    pose('side', 0.91, halfway(HOWL, CROUCH)),
-  ],
-}
-
-/** Sentado de frente con las piernas cruzadas y las patas en las rodillas. */
-const LOTUS: Partial<JointAngles> = {
-  hipL: 76,
-  kneeL: 152,
-  ankleL: -20,
-  hipR: 76,
-  kneeR: 152,
-  ankleR: -20,
-  shoulderL: 34,
-  elbowL: 14,
-  shoulderR: 34,
-  elbowR: 14,
-  tailRot: 20,
-}
-
-const LOTUS_FULL: Partial<JointAngles> = {
-  ...LOTUS,
-  breath: 1,
-  headRot: 0,
-  neckRot: 0,
-  shoulderL: 38,
-  shoulderR: 38,
-  earLRot: -6,
-  earRRot: -6,
+  keyframes: [],
 }
 
 /** En 3D las piernas se cruzan de verdad y las manos descansan en las rodillas. */
@@ -337,10 +249,7 @@ const meditateLotus: WolfAnimationClip = {
   view: 'front',
   cycleDurationMs: 9000,
   highlightJoints: [],
-  keyframes: [
-    pose('front', 0, LOTUS, 'zen-closed'),
-    pose('front', 0.42, { ...LOTUS_FULL, tailRot: 12 }),
-  ],
+  keyframes: [],
 }
 
 /** Va con la respiración: 0 = sin aire, 1 = pecho lleno (`breathFullness`). */
@@ -359,16 +268,7 @@ const breatheCycle: WolfAnimationClip = {
   highlightJoints: ['thoracic'],
   loop: false,
   stillAt: 1,
-  keyframes: [
-    pose('front', 0, { ...LOTUS, earLRot: 14, earRRot: 14 }, 'zen-closed'),
-    pose('front', 1, {
-      ...LOTUS_FULL,
-      shoulderL: 62,
-      elbowL: 34,
-      shoulderR: 62,
-      elbowR: 34,
-    }),
-  ],
+  keyframes: [],
 }
 
 const SUPINE: Partial<JointAngles> = {

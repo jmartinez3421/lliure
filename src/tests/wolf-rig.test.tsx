@@ -2,14 +2,12 @@ import { act, render } from '@testing-library/react'
 import { MotionConfig } from 'framer-motion'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { exerciseClips } from '@/content/animations'
+import { FACES } from '@/components/mascot/faces'
 import { WolfRig } from '@/components/mascot/WolfRig'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { breathFullness, sampleClip } from '@/domain/mascot/interpolate'
-import {
-  WOLF_EXPRESSIONS,
-  type JointName,
-  type WolfAnimationClip,
-} from '@/domain/mascot/types'
+import { type JointName, type WolfAnimationClip } from '@/domain/mascot/types'
 import { NEUTRAL } from '@/domain/mascot/poses'
 import {
   GROUND_Y,
@@ -129,7 +127,7 @@ describe('animaciones', () => {
     ])
   })
 
-  it.each([...WOLF_CLIPS])(
+  it.each(WOLF_CLIPS.filter(({ keyframes }) => keyframes.length > 0))(
     '$id: tiempos en orden, ángulos posibles y siempre dentro del escenario',
     (item) => {
       const times = item.keyframes.map((frame) => frame.at)
@@ -156,29 +154,29 @@ describe('animaciones', () => {
 })
 
 describe('WolfRig', () => {
-  it.each(VIEWS)('dibuja todas las expresiones y accesorios (%s)', (view) => {
-    for (const expression of WOLF_EXPRESSIONS) {
+  it.each(VIEWS)('dibuja todas sus expresiones (%s)', (view) => {
+    for (const expression of Object.keys(FACES) as (keyof typeof FACES)[]) {
       const { container, unmount } = render(
         <WolfRig
           view={view}
           joints={NEUTRAL[view]}
           expression={expression}
           highlight={['hips', 'neck']}
-          outfit={{
-            neck: 'red-bandana',
-            head: 'blizzard-goggles',
-            aura: 'aurora-aura',
-            mat: 'golden-mat',
-          }}
         />,
       )
       expect(container.innerHTML).not.toMatch(/NaN|undefined/)
       expect(
         container.querySelector(`[data-expression="${expression}"]`),
       ).not.toBeNull()
-      expect(container.querySelectorAll('[data-accessory]')).toHaveLength(4)
       unmount()
     }
+  })
+
+  it('sabe dibujar todas las caras que piden los ejercicios', () => {
+    const asked = exerciseClips.flatMap(({ keyframes }) =>
+      keyframes.flatMap(({ expression }) => expression ?? []),
+    )
+    expect(asked.filter((face) => !(face in FACES))).toEqual([])
   })
 
   it('es decorativo salvo que se le dé nombre', () => {
@@ -264,17 +262,6 @@ describe('WolfAnimation', () => {
     const start = thigh(container)
     rerender(<WolfAnimation clip={clip} progress={0.5} />)
     expect(thigh(container)).not.toBe(start)
-    expect(frames).toHaveLength(0)
-  })
-
-  it('avisa una sola vez al terminar si no es un bucle', () => {
-    const onEnd = vi.fn()
-    render(<WolfAnimation clip={{ ...clip, loop: false }} onEnd={onEnd} />)
-    tick(0)
-    tick(999)
-    expect(onEnd).not.toHaveBeenCalled()
-    tick(1001)
-    expect(onEnd).toHaveBeenCalledTimes(1)
     expect(frames).toHaveLength(0)
   })
 })

@@ -591,68 +591,6 @@ export function PlasterIcon({ className }: IconProps) {
   )
 }
 
-export function BandanaIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M2 6c6 2.5 14 2.5 20 0l-1.5 4L12 21 3.5 10 2 6Z" />
-      <path
-        d="M5 9.5c4.5 1.5 9.5 1.5 14 0"
-        fill="none"
-        stroke="var(--tone-edge)"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
-
-export function HeadbandIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M2 8c6-2.5 11-2.5 16 0v6c-5-2.5-10-2.5-16 0V8Z" />
-      <path fillOpacity="0.7" d="m18 9 5-3-1.5 5L23 16l-5-3V9Z" />
-    </svg>
-  )
-}
-
-export function GogglesIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <rect x="1" y="7" width="22" height="10" rx="5" />
-      <rect
-        x="4"
-        y="9.5"
-        width="6.5"
-        height="5"
-        rx="2.5"
-        fill="var(--tone-edge)"
-      />
-      <rect
-        x="13.5"
-        y="9.5"
-        width="6.5"
-        height="5"
-        rx="2.5"
-        fill="var(--tone-edge)"
-      />
-    </svg>
-  )
-}
-
 export function MatIcon({ className }: IconProps) {
   return (
     <svg
