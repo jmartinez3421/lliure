@@ -184,7 +184,24 @@ function panel(
 const wall = ({ x, facing }: Kind<'wall'>): Prop3d =>
   panel('wall', { face: ahead(x), side: facing === 'left' ? 1 : -1 })
 
-function box(prop: Kind<'box'>, { view }: Setting): Prop3d {
+/** Un tablero con cuatro patas: ancho, alto y fondo, y su centro en el suelo. */
+function bench([w, h, d]: Vec3, [x, z]: readonly [number, number]) {
+  const top = 12
+  const leg = h - top
+  return [
+    block([w, top, d], [x, h - top / 2, z]),
+    ...([-1, 1] as const).flatMap((sx) =>
+      ([-1, 1] as const).map((sz) =>
+        block(
+          [7, leg, 7],
+          [x + sx * (w / 2 - 8), leg / 2, z + sz * (d / 2 - 7)],
+        ),
+      ),
+    ),
+  ]
+}
+
+function box(prop: Kind<'box'>, { view, mirror }: Setting): Prop3d {
   const { x, y, w, h } = prop
   if (view === 'front') {
     const across = ahead(x) + w / 2
@@ -199,24 +216,20 @@ function box(prop: Kind<'box'>, { view }: Setting): Prop3d {
         bottom: Math.max(0, top - h),
       })
     }
-    return finish('box', [block([w, h, 74], [across, height(y) - h / 2, 0])])
+    // El banco de las planchas: la pierna de abajo pasa entre sus patas.
+    return finish(
+      'box',
+      bench([w, height(y), 74], [across * (mirror ? -1 : 1), 0]),
+    )
   }
   const at = ahead(x) + w / 2
   // Un poste es estrecho, para agarrarlo sin tapar a Floki.
   if (h > w * 3) {
     return finish('box', [block([36, h, w], [0, h / 2, at])])
   }
-  // Escalón, cajón o banco: macizo si es bajo, con patas si es alto.
+  // Escalón o cajón, macizo; una mesa, con patas.
   if (h < 100) return finish('box', [block([92, h, w], [0, h / 2, at])])
-  const top = 12
-  return finish('box', [
-    block([92, top, w], [0, h - top / 2, at]),
-    ...([-1, 1] as const).flatMap((sx) =>
-      ([-1, 1] as const).map((sz) =>
-        block([7, h - top, 7], [sx * 38, (h - top) / 2, at + sz * (w / 2 - 7)]),
-      ),
-    ),
-  ])
+  return finish('box', bench([92, h, w], [0, at]))
 }
 
 function chair({ x, y }: Kind<'chair'>, { view }: Setting): Prop3d {

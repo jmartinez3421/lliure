@@ -174,6 +174,13 @@ frente. Si el dibujo no puede contar el gesto, escríbelo entero con `kind: 'own
   Con `aligned` la mano sigue la línea del brazo; con `straight`, el codo va estirado.
 - **`pivot`** gira la pelvis sobre la cadera de apoyo sin mover la rodilla; **`straight`** desliza los
   hombros para que los brazos queden rectos; **`elbows`** fija hacia dónde doblan los codos.
+- **Posturas base** (`stances.ts`), para lo que se escribe entero en 3D: `uprightStance`,
+  `chairStance`, `halfKneelingStance`, `sideLyingStance` y `ninetyStance`; `inChair`, `headShot` y
+  `onSide` les ponen el encuadre y `swapStance` da el otro lado. Una mano no puede cambiar de `on`
+  entre posturas: el validador avisa.
+- **La palma** es el lado -Z de la mano. `palms` dice hacia dónde mira (`palmsTo([1, 0, 0])`, hacia
+  dentro las dos), `roll` la gira en grados y `bent` dobla la muñeca. Si la mano toca algo, que lo
+  toque la palma.
 - **Objetos** (`scene`): pared, cajón o mesa, silla, barra, pelota o rulo, banda y pesas se dibujan
   solos. Una pared entre la cámara y Floki se vuelve cristal.
 - `content:validate` falla si un apoyo no llega, una mano de apoyo flota, algo cruza el suelo, la

@@ -215,6 +215,20 @@ const chinToArmpit = (at: number, amount: number) =>
     expression: 'zen-closed',
   })
 
+/** La mano izquierda bajo la pesa, y luego de vuelta a su sitio. */
+const HELPING: Extra = {
+  wrist: { R: -12 },
+  chest: [0, -12, 0],
+  palms: { L: { to: [-0.6, 1, 0] } },
+  hands: { L: { to: [-4, 164, 42], bend: [1, -1, 0] } },
+}
+const LETTING_GO: Extra = {
+  wrist: { R: -12 },
+  chest: [0, -12, 0],
+  palms: { L: { to: [-1, 0, 0] } },
+  hands: { L: { to: [36, 122, -14], bend: [1, 0, -0.6] } },
+}
+
 export const upperClips = [
   clip('wrist-car', {
     view: 'side',
@@ -382,6 +396,13 @@ export const upperClips = [
     depth: standing({
       camera: { azimuth: -62, polar: 70, focus: 160, size: 210, ahead: 48 },
       width: { wrist: 28, elbow: 32 },
+      // La otra mano ayuda a subir y suelta para bajar despacio.
+      extra: keys([
+        [0, HELPING],
+        [0.22, HELPING],
+        [0.36, LETTING_GO],
+        [0.88, LETTING_GO],
+      ]),
     }),
   }),
   clip('chin-tuck', {

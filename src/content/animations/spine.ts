@@ -502,7 +502,13 @@ export const spineClips = [
     depth: lying({
       camera: { azimuth: -62, focus: 55, size: 390 },
       neckLift: 14,
-      extra: () => NAPE_HANDS,
+      // Los glúteos en el suelo: el dibujo los dejaba en el aire.
+      extra: () => ({
+        ...NAPE_HANDS,
+        shift: [0, -20, -5],
+        pelvis: [20, 0, 0],
+        chest: [-16, 0, 0],
+      }),
     }),
   }),
   clip('half-kneeling-thoracic-rotation', {

@@ -140,7 +140,7 @@ describe('validación del 3D', () => {
     expect(depthIssues(rock)).toEqual([])
   })
 
-  const converted = REVIEW_BATCHES.slice(0, 9).flatMap(({ ids }) => ids)
+  const converted = REVIEW_BATCHES.flatMap(({ ids }) => ids)
   it.each(converted)('%s: en 3D, posible y con su zona a la vista', (id) => {
     const clip = exerciseClips.find((item) => item.id === id)!
     expect(clip.depth).toBeDefined()

@@ -47,7 +47,7 @@ const knee = (id: string, step: number, side: 'L' | 'R') => {
 }
 
 const SAMPLES = 200
-const done = REVIEW_BATCHES.slice(0, 9)
+const done = REVIEW_BATCHES
 const slow = done
   .filter(({ name }) => !name.startsWith('Dinámicos'))
   .flatMap(({ ids }) => ids)
@@ -414,6 +414,180 @@ describe('en el suelo', () => {
       expect(length(subtract(footR.position, shinL.position))).toBeLessThan(32)
       expect(shinR.position[0]).toBeLessThan(-38)
       expect(thighL.position[1]).toBeLessThan(40)
+    }
+  })
+})
+
+describe('cadera y piernas', () => {
+  const height = (id: string, name: 'shinL' | 'shinR') =>
+    track((step) => at(id, step).bones[name].position[1])
+  const range = (values: readonly number[]) =>
+    Math.max(...values) - Math.min(...values)
+
+  it('la elevación 90/90 sube la rodilla de atrás sin manos', () => {
+    const id = 'hip-90-90-lift-off'
+    expect(range(height(id, 'shinR'))).toBeGreaterThan(8)
+    expect(range(height(id, 'shinL'))).toBeLessThan(2)
+    for (const step of steps) {
+      expect(at(id, step).bones.pawL.position[1]).toBeGreaterThan(40)
+    }
+  })
+  it('su variante apoya las manos y sube la de delante', () => {
+    const id = 'ninety-ninety-hip-lift-off'
+    expect(range(height(id, 'shinL'))).toBeGreaterThan(8)
+    expect(range(height(id, 'shinR'))).toBeLessThan(2)
+    for (const step of steps) {
+      const { pawL, pawR } = at(id, step).bones
+      expect(Math.max(pawL.position[1], pawR.position[1])).toBeLessThan(12)
+    }
+  })
+  it('el balanceo de aductores deja la pierna de lado estirada', () => {
+    const id = 'adductor-rock-back'
+    for (const step of steps) {
+      expect(knee(id, step, 'R')).toBeLessThan(25)
+      expect(at(id, step).bones.footR.position[0]).toBeLessThan(-95)
+    }
+    expect(
+      range(track((step) => at(id, step).bones.pelvis.position[2])),
+    ).toBeGreaterThan(30)
+  })
+  it.each([
+    ['cossack-squat', 0.25],
+    ['lateral-lunge-shift', 0.5],
+  ])('%s: dobla una rodilla y la otra queda estirada', (id, peak) => {
+    expect(knee(id, peak, 'R')).toBeGreaterThan(70)
+    expect(knee(id, peak, 'L')).toBeLessThan(25)
+  })
+  it.each(['cossack-squat', 'lateral-lunge-shift', 'lateral-band-walk'])(
+    '%s: la rodilla sigue al pie',
+    (id) => {
+      for (const step of steps) {
+        const { shinR, footR, thighR } = at(id, step).bones
+        const share =
+          (shinR.position[1] - footR.position[1]) /
+          (thighR.position[1] - footR.position[1])
+        const line =
+          footR.position[0] + (thighR.position[0] - footR.position[0]) * share
+        expect(shinR.position[0]).toBeLessThan(line + 2)
+      }
+    },
+  )
+  it('el CAR de cadera sube, abre y va atrás con la pelvis quieta', () => {
+    const id = 'hip-cars'
+    const path = track((step) => {
+      const { shinR, thighR } = at(id, step).bones
+      return subtract(shinR.position, thighR.position)
+    })
+    expect(Math.max(...path.map(([, , z]) => z))).toBeGreaterThan(45)
+    expect(Math.min(...path.map(([x]) => x))).toBeLessThan(-45)
+    expect(Math.min(...path.map(([, , z]) => z))).toBeLessThan(-25)
+    expect(
+      spread(track((step) => at(id, step).bones.pelvis.position)),
+    ).toBeLessThan(6)
+  })
+  it.each(['copenhagen-plank-short-lever', 'copenhagen-adduction-long-lever'])(
+    '%s: sube la cadera hasta alinear el cuerpo',
+    (id) => {
+      expect(
+        range(track((step) => at(id, step).bones.pelvis.position[1])),
+      ).toBeGreaterThan(8)
+      const { chest, pelvis, shinL } = at(id, 0.5).bones
+      const share =
+        (pelvis.position[0] - chest.position[0]) /
+        (shinL.position[0] - chest.position[0])
+      const line =
+        chest.position[1] + (shinL.position[1] - chest.position[1]) * share
+      expect(Math.abs(pelvis.position[1] - line)).toBeLessThan(12)
+    },
+  )
+  it('el paseo con banda no junta ni arrastra los pies', () => {
+    const id = 'lateral-band-walk'
+    let highest = 0
+    for (const step of steps) {
+      const { footL, footR } = at(id, step).bones
+      expect(footL.position[0] - footR.position[0]).toBeGreaterThan(44)
+      highest = Math.max(highest, footR.position[1])
+    }
+    expect(highest).toBeGreaterThan(18)
+  })
+})
+
+describe('dinámicos de lado', () => {
+  it('el salto lateral fija sobre una sola pierna a cada lado', () => {
+    const id = 'lateral-bound-stick'
+    for (const [step, stand, free] of [
+      [0.13, 'footR', 'footL'],
+      [0.63, 'footL', 'footR'],
+    ] as const) {
+      const { bones } = at(id, step)
+      expect(bones[stand].position[1]).toBeLessThan(14)
+      expect(bones[free].position[1]).toBeGreaterThan(28)
+    }
+    const air = at(id, 0.38).bones
+    expect(air.footL.position[1]).toBeGreaterThan(20)
+    expect(air.footR.position[1]).toBeGreaterThan(20)
+  })
+  it('el desplazamiento lateral no cruza los pies y frena con el de fuera', () => {
+    const id = 'lateral-shuffle-brake'
+    for (const step of steps) {
+      const { footL, footR } = at(id, step).bones
+      expect(footL.position[0] - footR.position[0]).toBeGreaterThan(34)
+    }
+    const { pelvis, footR } = at(id, 0.55).bones
+    expect(footR.position[0]).toBeLessThan(pelvis.position[0] - 40)
+    expect(knee(id, 0.55, 'R')).toBeGreaterThan(30)
+  })
+  it.each(['shadow-swing-progression', 'practice-swing-progression'])(
+    '%s: el segundo golpe tiene más recorrido',
+    (id) => {
+      const arc = (from: number, to: number) => {
+        const values = Array.from({ length: 24 }, (_, i) =>
+          yaw(id, from + ((to - from) * i) / 24, 'chest'),
+        )
+        return Math.max(...values) - Math.min(...values)
+      }
+      expect(arc(0.5, 1)).toBeGreaterThan(arc(0, 0.5) + 25)
+    },
+  )
+  it('en el swing las dos manos van juntas', () => {
+    for (const step of steps) {
+      const { pawL, pawR } = at('practice-swing-progression', step).bones
+      expect(length(subtract(pawL.position, pawR.position))).toBeLessThan(18)
+    }
+  })
+})
+
+describe('flecos de la fase 4', () => {
+  it('en la excéntrica de muñeca la otra mano ayuda a subir y suelta', () => {
+    const gap = (step: number) => {
+      const { pawL, pawR } = at('eccentric-wrist-extension', step).bones
+      return length(subtract(pawL.position, pawR.position))
+    }
+    for (const step of [0.02, 0.1, 0.2]) expect(gap(step)).toBeLessThan(26)
+    for (const step of [0.4, 0.6, 0.85]) expect(gap(step)).toBeGreaterThan(60)
+  })
+  it('con el rulo, los glúteos se quedan en el suelo', () => {
+    for (const step of steps) {
+      const { pelvis, chest } = at('foam-roller-thoracic', step).bones
+      expect(pelvis.position[1]).toBeLessThan(33)
+      expect(chest.position[1]).toBeGreaterThan(44)
+    }
+  })
+  it('al volver a subir al cajón los pies no lo atraviesan', () => {
+    for (let step = 0; step < 200; step += 1) {
+      const { footL, footR } = at('drop-landing-stick', step / 200).bones
+      for (const { position, rotation } of [footL, footR]) {
+        for (const [y, z] of [
+          [-13, -8],
+          [-13, 18],
+        ]) {
+          const sole = rotate([0, y!, z!], rotation)
+          const [height, ahead] = [position[1] + sole[1], position[2] + sole[2]]
+          if (ahead < -24 && ahead > -124) {
+            expect(height, `en ${step / 200}`).toBeGreaterThan(36)
+          }
+        }
+      }
     }
   })
 })

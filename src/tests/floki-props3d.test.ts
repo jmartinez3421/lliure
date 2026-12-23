@@ -168,4 +168,18 @@ describe('objetos en 3D', () => {
       expect(center.distanceTo(new Vector3(...middle))).toBeLessThan(3)
     }
   })
+
+  it.each(['copenhagen-plank-short-lever', 'copenhagen-adduction-long-lever'])(
+    '%s: el banco está bajo la pierna de arriba a los dos lados',
+    (id) => {
+      const clip = find(id)
+      const right = setUp(clip, { at: 0.5 })
+      expect(right.box.min.x).toBeGreaterThan(0)
+      const left = setUp(clip, { at: 0.5, mirror: true })
+      expect(left.box.max.x).toBeLessThan(0)
+      // La pierna descansa encima, no dentro.
+      const foot = left.solved.bones.footR.position
+      expect(foot[1]).toBeGreaterThan(left.box.max.y + 4)
+    },
+  )
 })
