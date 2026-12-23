@@ -161,6 +161,99 @@ export const ca: Translations = {
     create: 'Crea',
     tabs: 'Què explorar',
   },
+  floki: {
+    greet: 'Saludar en Floki',
+    line: {
+      hurting:
+        'Avui manes tu, no la llista. Ens quedem en el que no molesti, i si va a més, es consulta.',
+      balance: 'Moviment i Calma el mateix dia. Presumeix, que avui pots.',
+      moved: 'Això ja està fet. Si et ve de gust, abaixa revolucions amb mi.',
+      calmed: 'El cap, atès. El cos també accepta visites.',
+      shield:
+        'Ahir vas desaparèixer del mapa. He gastat un Escut de Gebre per cobrir-te el rastre. Avui ens movem.',
+      great: 'Vens amb ganes. Gastem-les bé, sense fer el boig.',
+      rusty:
+        'Un altre cop doblegat com un clip? Vinga, uns minuts i et deixo en pau.',
+      drained: 'Avui, mode estalvi. Poc, suau i a una altra cosa.',
+      welcome: 'Soc en Floki. No faig discursos: fem uns minuts i llestos.',
+      streak: '{{count}} dies seguits. Començo a pensar que això t’agrada.',
+      back: 'Mira qui treu el cap. Sense explicacions: comencem per una cosa curta.',
+      'morning-1': 'Bones. El sofà continua al seu lloc; tu, no tant.',
+      'morning-2': 'Abans d’obrir el correu, obre una mica els malucs.',
+      'afternoon-1':
+        'Portes una estona en la mateixa postura. Ho sé perquè jo també.',
+      'afternoon-2': 'Mitja tarda: bon moment per desrovellar-te.',
+      'night-1': 'Ja és tard per a heroïcitats. Alguna cosa suau, si de cas.',
+      'night-2': 'La pantalla pot esperar. L’esquena, menys.',
+    },
+    tap: {
+      '1': 'Ei, el serrell no es toca.',
+      '2': 'D’acord, una carícia. Que no se n’assabenti la llopada.',
+      '3': 'Això compta com a escalfament? No.',
+      '4': 'Si tens temps per a això, tens temps per a una rutina.',
+    },
+    calmCard: 'La teva calma d’avui',
+    xp: '+{{value}} XP',
+    calm: {
+      downshift: {
+        title: 'Tornada al Cau',
+        reason: 'Per abaixar revolucions després de moure’t.',
+      },
+      'deep-rest': {
+        title: 'Descans Profund',
+        reason: 'Per a un dia amb poca bateria.',
+      },
+      coherence: {
+        title: 'Coherència',
+        reason: 'Per començar amb ritme tranquil.',
+      },
+      'trench-reset': {
+        title: 'Reset de Trinxera',
+        reason: 'Una pausa enmig de l’embolic.',
+      },
+      'tundra-clouds': {
+        title: 'Núvols a la Tundra',
+        reason: 'Per deixar de donar voltes al dia.',
+      },
+      'body-scan': {
+        title: 'Escaneig Rebel',
+        reason: 'Per tancar el dia amb el cos estirat.',
+      },
+    },
+    celebration: {
+      level: 'Nivell {{level}}!',
+      xp: '+{{value}} XP',
+      streak: 'Ratxa: {{count}} dies',
+      streak_one: 'Ratxa: {{count}} dia',
+      badges: 'Insígnies noves',
+      quests: 'Missions completades',
+      nothing: 'No hi ha hagut temps de sumar XP. No passa res.',
+      line: {
+        done: 'Ben fet. I sense discursos.',
+        level: 'Puges de rang. Que no et pugi al cap.',
+        badge: 'Una cosa nova per a la vitrina.',
+      },
+    },
+    armory: {
+      title: 'Armeria',
+      help: 'Tot es paga amb cristalls. Mai amb diners.',
+      buy: 'Aconseguir per {{count}}',
+      equip: 'Posar',
+      remove: 'Treure',
+      tryOn: 'Provar {{name}}',
+      balance: '{{count}} cristalls',
+      shieldHelp: 'Cobreix un dia sense pràctica. En portes {{count}} de 2.',
+      missing: 'Te’n falten {{count}}',
+    },
+    badges: {
+      title: 'Insígnies',
+      count: '{{done}} de {{total}}',
+      all: 'Veure-les totes',
+      less: 'Veure’n menys',
+      progress: '{{current}}/{{target}}',
+    },
+    calmWeek: 'Calma aquesta setmana: {{count}} min',
+  },
   mascot: { generic: 'Moviment orientatiu: segueix les teves instruccions.' },
   gamification: {
     floki: 'Floki',
@@ -1236,10 +1329,6 @@ export const ca: Translations = {
     logged: '{{count}} min de Calma',
     tooShort: 'Ha estat molt curt i no s’ha desat.',
     back: 'Tornar a Calma',
-    floki: {
-      done: 'Mira que bé s’està sense córrer. Guarda una mica d’això per a després.',
-      partial: 'Curt també compta. Torna quan vulguis.',
-    },
   },
   breathing: {
     phases: {

@@ -3,13 +3,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { TactileButton } from '@/components/gamification/TactileButton'
 import { TopStatsBar } from '@/components/gamification/TopStatsBar'
 import { SafetyBanner } from '@/components/feedback/SafetyBanner'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { ListRow } from '@/components/ui/ListRow'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Tag } from '@/components/ui/Tag'
-import { WaveIcon } from '@/components/ui/icons'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import { exercises, programs, routines } from '@/content'
 import {
@@ -18,6 +18,8 @@ import {
   programSessionsDone,
 } from '@/domain/program'
 import type { ProgramEnrollment } from '@/domain/program/types'
+import { estimatedXp, flokiLine, suggestCalm } from '@/domain/gamification'
+import { moodOf } from '@/domain/session/quick-checkin'
 import { weeklyAdherence } from '@/domain/progress/metrics'
 import { DEFAULT_WEEKLY_GOAL, weeklyGoalProgress } from '@/domain/profile/goals'
 import { hasTrainingSchedule } from '@/domain/profile/schedule'
@@ -60,6 +62,8 @@ import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import { RecommendationSheet } from './RecommendationSheet'
 import { RecommendationView } from './RecommendationView'
 import { AdjustDrawer } from './AdjustDrawer'
+import { CalmCard } from './CalmCard'
+import { FlokiStage } from './FlokiStage'
 import { DailyQuests } from './DailyQuests'
 import { QuickCheckIn } from './QuickCheckIn'
 import { YourRoutines } from './YourRoutines'
@@ -412,6 +416,22 @@ export function TodayPage() {
     )
   }
 
+  const mood = todayCheckIn && moodOf(todayCheckIn)
+  const line = flokiLine({
+    date: game.date,
+    hour,
+    hurting:
+      recommendation?.status === 'stop' ||
+      (todayCheckIn !== undefined &&
+        (todayCheckIn.pain > 0 || todayCheckIn.painRegions.length > 0)),
+    mood,
+    movedToday: game.today.movement,
+    calmToday: game.today.calm,
+    xp: game.xp,
+    streak: game.streak,
+  })
+  const calm = suggestCalm({ hour, movedToday: game.today.movement, mood })
+
   return (
     <section className="flex flex-col gap-5">
       {activeSession ? (
@@ -465,6 +485,8 @@ export function TodayPage() {
         ) : null}
       </header>
 
+      <FlokiStage line={line} outfit={game.equipped} />
+
       <QuickCheckIn
         checkIn={todayCheckIn}
         history={checkIns}
@@ -498,17 +520,23 @@ export function TodayPage() {
               {t('routines.minutes', {
                 count: estimateRoutineMinutes(programRoutine.items),
               })}
+              {' · '}
+              {t('floki.xp', {
+                value: estimatedXp(
+                  estimateRoutineMinutes(programRoutine.items),
+                ),
+              })}
             </Card.Description>
           </Card.Header>
           <Card.Content className="flex flex-col gap-4">
-            <Button
+            <TactileButton
               variant="primary"
-              className="min-h-12 rounded-2xl"
+              className="w-full"
               isDisabled={Boolean(enrollment?.pausedAt)}
               onPress={() => startProgramRoutine(programStep?.routineId)}
             >
               {t('programs.startNext')}
-            </Button>
+            </TactileButton>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <Link
                 to="/explore?tab=programs"
@@ -578,6 +606,8 @@ export function TodayPage() {
         />
       ) : null}
 
+      <CalmCard suggestion={calm} />
+
       <DailyQuests quests={game.quests} onClaim={claim} />
 
       <div className="flex flex-col gap-2">
@@ -619,18 +649,6 @@ export function TodayPage() {
           }`}
         />
       ) : null}
-
-      <ListRow
-        onPress={() => void navigate('/wellness')}
-        variant="card"
-        icon={
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-secondary text-accent">
-            <WaveIcon className="h-5 w-5" />
-          </span>
-        }
-        title={t('pages.calm.title')}
-        meta={t('pages.calm.subtitle')}
-      />
 
       <ConfirmActionDialog
         isOpen={confirmingDiscard}

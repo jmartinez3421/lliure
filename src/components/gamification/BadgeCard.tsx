@@ -5,6 +5,8 @@ type BadgeCardProps = {
   title: string
   description: string
   unlocked?: boolean
+  /** Avance de una insignia pendiente, p. ej. «3/10». */
+  progress?: string
 }
 
 /** Insignia de la vitrina; el estado se lee, no depende del color. */
@@ -12,6 +14,7 @@ export function BadgeCard({
   title,
   description,
   unlocked = false,
+  progress,
 }: BadgeCardProps) {
   const { t } = useTranslation()
   return (
@@ -30,6 +33,7 @@ export function BadgeCard({
         className={`text-[11px] font-medium ${unlocked ? 'text-xp-amber' : 'text-muted'}`}
       >
         {unlocked ? t('gamification.unlocked') : t('gamification.locked')}
+        {!unlocked && progress ? ` · ${progress}` : null}
       </p>
     </div>
   )

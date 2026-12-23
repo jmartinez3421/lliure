@@ -163,6 +163,99 @@ export const es: Translations = {
     create: 'Crear',
     tabs: 'Qué explorar',
   },
+  floki: {
+    greet: 'Saludar a Floki',
+    line: {
+      hurting:
+        'Hoy mandas tú, no la lista. Nos quedamos en lo que no moleste, y si va a más, se consulta.',
+      balance: 'Movimiento y Calma el mismo día. Presume, que hoy puedes.',
+      moved: 'Eso ya está hecho. Si te apetece, baja revoluciones conmigo.',
+      calmed: 'La cabeza, atendida. El cuerpo también acepta visitas.',
+      shield:
+        'Ayer desapareciste del mapa. He gastado un Escudo de Escarcha para cubrirte el rastro. Hoy nos movemos.',
+      great: 'Vienes con ganas. Vamos a gastarlas bien, sin hacer el cabra.',
+      rusty:
+        '¿Otra vez doblado como un clip? Venga, unos minutos y te dejo en paz.',
+      drained: 'Hoy, modo ahorro. Poco, suave y a otra cosa.',
+      welcome: 'Soy Floki. No doy discursos: hacemos unos minutos y ya está.',
+      streak: '{{count}} días seguidos. Empiezo a pensar que esto te gusta.',
+      back: 'Mira quién asoma. Sin explicaciones: empezamos por algo corto.',
+      'morning-1': 'Buenas. El sofá sigue en su sitio; tú, no tanto.',
+      'morning-2': 'Antes de abrir el correo, abre un poco las caderas.',
+      'afternoon-1':
+        'Llevas un rato en la misma postura. Lo sé porque yo también.',
+      'afternoon-2': 'Media tarde: buen momento para desoxidarte.',
+      'night-1': 'Ya es tarde para heroicidades. Algo suave, si acaso.',
+      'night-2': 'La pantalla puede esperar. La espalda, menos.',
+    },
+    tap: {
+      '1': 'Eh, el mechón no se toca.',
+      '2': 'Vale, una caricia. Que no se entere la manada.',
+      '3': '¿Eso cuenta como calentamiento? No.',
+      '4': 'Si tienes tiempo para esto, tienes tiempo para una rutina.',
+    },
+    calmCard: 'Tu calma de hoy',
+    xp: '+{{value}} XP',
+    calm: {
+      downshift: {
+        title: 'Vuelta a la Guarida',
+        reason: 'Para bajar revoluciones después de moverte.',
+      },
+      'deep-rest': {
+        title: 'Descanso Profundo',
+        reason: 'Para un día con poca batería.',
+      },
+      coherence: {
+        title: 'Coherencia',
+        reason: 'Para empezar con ritmo tranquilo.',
+      },
+      'trench-reset': {
+        title: 'Reset de Trinchera',
+        reason: 'Una pausa en mitad del lío.',
+      },
+      'tundra-clouds': {
+        title: 'Nubes en la Tundra',
+        reason: 'Para dejar de darle vueltas al día.',
+      },
+      'body-scan': {
+        title: 'Escaneo Rebelde',
+        reason: 'Para cerrar el día tumbado.',
+      },
+    },
+    celebration: {
+      level: '¡Nivel {{level}}!',
+      xp: '+{{value}} XP',
+      streak: 'Racha: {{count}} días',
+      streak_one: 'Racha: {{count}} día',
+      badges: 'Insignias nuevas',
+      quests: 'Misiones completadas',
+      nothing: 'No ha dado tiempo a sumar XP. No pasa nada.',
+      line: {
+        done: 'Bien hecho. Y sin discursos.',
+        level: 'Subes de rango. No se te suba a la cabeza.',
+        badge: 'Algo nuevo para la vitrina.',
+      },
+    },
+    armory: {
+      title: 'Armería',
+      help: 'Todo se paga con cristales. Nunca con dinero.',
+      buy: 'Conseguir por {{count}}',
+      equip: 'Poner',
+      remove: 'Quitar',
+      tryOn: 'Probar {{name}}',
+      balance: '{{count}} cristales',
+      shieldHelp: 'Cubre un día sin práctica. Llevas {{count}} de 2.',
+      missing: 'Te faltan {{count}}',
+    },
+    badges: {
+      title: 'Insignias',
+      count: '{{done}} de {{total}}',
+      all: 'Ver todas',
+      less: 'Ver menos',
+      progress: '{{current}}/{{target}}',
+    },
+    calmWeek: 'Calma esta semana: {{count}} min',
+  },
   mascot: { generic: 'Movimiento orientativo: sigue tus instrucciones.' },
   gamification: {
     floki: 'Floki',
@@ -1237,10 +1330,6 @@ export const es: Translations = {
     logged: '{{count}} min de Calma',
     tooShort: 'Ha sido muy corto y no se ha guardado.',
     back: 'Volver a Calma',
-    floki: {
-      done: 'Mira qué bien se está sin correr. Guarda un poco de esto para luego.',
-      partial: 'Corto también cuenta. Vuelve cuando quieras.',
-    },
   },
   breathing: {
     phases: {

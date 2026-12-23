@@ -158,6 +158,98 @@ export const en = {
     create: 'Create',
     tabs: 'What to explore',
   },
+  floki: {
+    greet: 'Say hi to Floki',
+    line: {
+      hurting:
+        'You are in charge today, not the list. We stick to what does not bother you, and if it gets worse, get it checked.',
+      balance:
+        'Movement and Calm on the same day. Show off, you have earned it.',
+      moved: 'That is done already. If you feel like it, wind down with me.',
+      calmed: 'Head taken care of. Your body takes visitors too.',
+      shield:
+        'You dropped off the map yesterday. I spent a Frost Shield covering your tracks. Today we move.',
+      great: 'You are up for it. Let us spend that well, no showing off.',
+      rusty:
+        'Folded like a paperclip again? Come on, a few minutes and I will leave you alone.',
+      drained: 'Power-saving mode today. A little, gentle, and on with it.',
+      welcome: 'I am Floki. No speeches: we do a few minutes and that is it.',
+      streak: '{{count}} days in a row. I am starting to think you like this.',
+      back: 'Look who is here. No explanations needed: we start with something short.',
+      'morning-1':
+        'Hey. The sofa is right where you left it. You, not so much.',
+      'morning-2': 'Before you open your email, open up those hips.',
+      'afternoon-1':
+        'You have been in that position for a while. I know because so have I.',
+      'afternoon-2': 'Mid-afternoon: a good time to shake off the rust.',
+      'night-1': 'Too late for heroics. Something gentle, if anything.',
+      'night-2': 'The screen can wait. Your back, not so much.',
+    },
+    tap: {
+      '1': 'Hey, hands off the hair.',
+      '2': 'Fine, one pat. Do not tell the pack.',
+      '3': 'Does that count as a warm-up? No.',
+      '4': 'If you have time for this, you have time for a routine.',
+    },
+    calmCard: 'Your calm for today',
+    xp: '+{{value}} XP',
+    calm: {
+      downshift: {
+        title: 'Back to the Den',
+        reason: 'For winding down after moving.',
+      },
+      'deep-rest': { title: 'Deep Rest', reason: 'For a low-battery day.' },
+      coherence: {
+        title: 'Coherence',
+        reason: 'For starting at an easy pace.',
+      },
+      'trench-reset': {
+        title: 'Trench Reset',
+        reason: 'A break in the middle of the mess.',
+      },
+      'tundra-clouds': {
+        title: 'Tundra Clouds',
+        reason: 'For letting the day stop circling.',
+      },
+      'body-scan': {
+        title: 'Rebel Body Scan',
+        reason: 'For ending the day lying down.',
+      },
+    },
+    celebration: {
+      level: 'Level {{level}}!',
+      xp: '+{{value}} XP',
+      streak: 'Streak: {{count}} days',
+      streak_one: 'Streak: {{count}} day',
+      badges: 'New badges',
+      quests: 'Quests completed',
+      nothing: 'Not enough time to earn XP. No problem.',
+      line: {
+        done: 'Well done. And no speeches.',
+        level: 'You ranked up. Do not let it go to your head.',
+        badge: 'Something new for the display case.',
+      },
+    },
+    armory: {
+      title: 'Armory',
+      help: 'Everything costs crystals. Never money.',
+      buy: 'Get for {{count}}',
+      equip: 'Wear',
+      remove: 'Take off',
+      tryOn: 'Try {{name}}',
+      balance: '{{count}} crystals',
+      shieldHelp: 'Covers one day without practice. You carry {{count}} of 2.',
+      missing: '{{count}} short',
+    },
+    badges: {
+      title: 'Badges',
+      count: '{{done}} of {{total}}',
+      all: 'See all',
+      less: 'See less',
+      progress: '{{current}}/{{target}}',
+    },
+    calmWeek: 'Calm this week: {{count}} min',
+  },
   mascot: { generic: 'Approximate movement: follow your own instructions.' },
   gamification: {
     floki: 'Floki',
@@ -1213,10 +1305,6 @@ export const en = {
     logged: '{{count}} min of Calm',
     tooShort: 'That was too short to save.',
     back: 'Back to Calm',
-    floki: {
-      done: 'See how good it is not to rush. Save a bit of this for later.',
-      partial: 'Short counts too. Come back whenever you like.',
-    },
   },
   breathing: {
     phases: {

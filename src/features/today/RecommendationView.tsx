@@ -6,6 +6,7 @@ import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructions
 import { CaretDownIcon } from '@/components/ui/icons'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { Tag } from '@/components/ui/Tag'
+import { estimatedXp } from '@/domain/gamification'
 import type {
   GeneratedRoutine,
   Recommendation,
@@ -86,6 +87,8 @@ export function RecommendationView({
             {t('recommendation.minutes', { count: primary.estimatedMinutes })}
             {' · '}
             {t('recommendation.exercises', { count: exerciseItems.length })}
+            {' · '}
+            {t('floki.xp', { value: estimatedXp(primary.estimatedMinutes) })}
           </Card.Description>
         </Card.Header>
         <Card.Content className="flex flex-col gap-4">

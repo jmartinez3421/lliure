@@ -2,7 +2,6 @@ import { Card } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import { XPBar } from '@/components/gamification/XPBar'
 import { ListRow } from '@/components/ui/ListRow'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -15,16 +14,30 @@ import {
 } from '@/domain/profile/goals'
 import type { AppSettings } from '@/domain/profile/types'
 import type { SessionLog } from '@/domain/session/types'
+import {
+  breathingSeries,
+  breathingWindow,
+  breathingWindowTotal,
+} from '@/domain/breathing'
+import { calmLogs } from '@/domain/wellness/logs'
+import type { WellnessSessionLog } from '@/domain/wellness/types'
 import { useGamification } from '@/hooks/useGamification'
 import { nowEpochMs } from '@/lib/time'
+import { Badges } from './Badges'
+import { FlokiDen } from './FlokiDen'
 
-type DenData = { sessions: SessionLog[]; settings?: AppSettings; nowMs: number }
+type DenData = {
+  calm: WellnessSessionLog[]
+  sessions: SessionLog[]
+  settings?: AppSettings
+  nowMs: number
+}
 
-/** Guarida: resumen de la semana y acceso a progreso, ajustes y datos. */
+/** Guarida: Floki, armería, insignias, semana y acceso a ajustes y datos. */
 export function DenPage() {
   const { t } = useTranslation()
   const repositories = useRepositoriesOrNull()
-  const { summary: game } = useGamification()
+  const { summary: game, buy, equip } = useGamification()
   const [data, setData] = useState<DenData | undefined>(undefined)
 
   useEffect(() => {
@@ -32,8 +45,16 @@ export function DenPage() {
     void Promise.all([
       repositories?.sessions.list().catch(() => []) ?? [],
       repositories?.settings.get().catch(() => undefined),
-    ]).then(([sessions, settings]) => {
-      if (active) setData({ sessions, settings, nowMs: nowEpochMs() })
+      repositories?.breathing.listSessions().catch(() => []) ?? [],
+      repositories?.wellness.listSessions().catch(() => []) ?? [],
+    ]).then(([sessions, settings, breathing, wellness]) => {
+      if (!active) return
+      setData({
+        sessions,
+        settings,
+        calm: calmLogs(breathing, wellness),
+        nowMs: nowEpochMs(),
+      })
     })
     return () => {
       active = false
@@ -46,6 +67,10 @@ export function DenPage() {
   const goal = data.settings?.weeklyGoal ?? DEFAULT_WEEKLY_GOAL
   const progress = weeklyGoalProgress(data.sessions, now, goal)
   const summary = weeklySummary(data.sessions, now, goal)
+  const { start, end } = breathingWindow(now, '7', 0)
+  const calmMinutes = breathingWindowTotal(
+    breathingSeries(data.calm, start, end),
+  )
   const streak = activityStreak(data.sessions, now)
 
   return (
@@ -55,21 +80,9 @@ export function DenPage() {
         description={t('pages.den.subtitle')}
       />
 
-      <Card>
-        <Card.Header>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
-            {t('gamification.rank')}
-          </p>
-          <SectionTitle>{t(game.level.titleKey)}</SectionTitle>
-        </Card.Header>
-        <Card.Content>
-          <XPBar
-            level={game.level.level}
-            current={game.level.current}
-            target={game.level.target}
-          />
-        </Card.Content>
-      </Card>
+      <FlokiDen game={game} onBuy={buy} onEquip={equip} />
+
+      <Badges badges={game.achievements} />
 
       <Card>
         <Card.Header>
@@ -95,6 +108,9 @@ export function DenPage() {
           <p className="text-xs text-muted">
             {t('progress.goal.streakDays', { count: streak.activeDays })} ·{' '}
             {t('progress.goal.streakWeeks', { count: streak.activeWeeks })}
+          </p>
+          <p className="text-xs text-muted">
+            {t('floki.calmWeek', { count: calmMinutes })}
           </p>
         </Card.Content>
       </Card>

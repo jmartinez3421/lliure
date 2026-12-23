@@ -16,6 +16,7 @@ import { localize, localizeList } from '@/domain/shared/localized'
 import { formatPrescription } from '@/lib/prescription'
 import { PlayerControls } from './PlayerControls'
 import { PlayerTimer } from './PlayerTimer'
+import { Celebration } from '@/features/gamification/Celebration'
 import { SessionSummary } from './SessionSummary'
 import { usePlayer } from './usePlayer'
 
@@ -365,6 +366,9 @@ export function PlayerPage() {
           className="flex flex-1 flex-col gap-4"
         >
           <h1 className="text-xl font-semibold">{t('player.completed')}</h1>
+          {player.lastLog ? (
+            <Celebration practice={{ kind: 'movement', log: player.lastLog }} />
+          ) : null}
           <SessionSummary onSave={player.savePostRatings} onDone={goToday} />
         </motion.div>
       ) : null}

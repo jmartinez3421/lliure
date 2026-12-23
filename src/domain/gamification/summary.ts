@@ -13,9 +13,19 @@ import { protectedStreak, type ProtectedStreak } from './streaks'
 import type { CosmeticSlot, GamificationEvent, RegionsOf } from './types'
 import { xpByDay } from './xp'
 
+export type GamificationInput = {
+  sessions: SessionLog[]
+  calm: WellnessSessionLog[]
+  events: GamificationEvent[]
+  now: Date
+  regionsOf: RegionsOf
+}
+
 export type GamificationSummary = {
   /** Día local al que pertenecen las misiones. */
   date: string
+  /** Qué se ha practicado hoy. */
+  today: { movement: boolean; calm: boolean }
   xp: number
   level: LevelProgress
   streak: ProtectedStreak
@@ -27,13 +37,9 @@ export type GamificationSummary = {
 }
 
 /** Estado completo del juego, calculado desde el historial y los eventos. */
-export function gamificationSummary(input: {
-  sessions: SessionLog[]
-  calm: WellnessSessionLog[]
-  events: GamificationEvent[]
-  now: Date
-  regionsOf: RegionsOf
-}): GamificationSummary {
+export function gamificationSummary(
+  input: GamificationInput,
+): GamificationSummary {
   const { sessions, calm, events, now, regionsOf } = input
   const date = dayKey(now)
   const days = xpByDay(sessions, calm)
@@ -47,8 +53,13 @@ export function gamificationSummary(input: {
     ),
     now,
   )
+  const today = days.get(date)
   return {
     date,
+    today: {
+      movement: (today?.movement ?? 0) > 0,
+      calm: (today?.calm ?? 0) > 0,
+    },
     xp,
     level: levelForXp(xp),
     streak,
