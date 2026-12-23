@@ -154,6 +154,15 @@ export const ca: Translations = {
     },
   },
   explore: {
+    collections: {
+      before: 'Abans d’entrenar',
+      focus: 'Zona a zona',
+      day: 'De sol a lluna',
+      recover: 'Deixar anar i recuperar',
+    },
+    seeAll: 'Veure’n {{count}}',
+    back: 'Totes les col·leccions',
+    zones: 'Per zones',
     create: 'Crea',
     tabs: 'Què explorar',
   },
@@ -410,6 +419,12 @@ export const ca: Translations = {
       evening: 'Bona nit',
     },
     week: {
+      title: 'La teva setmana al camí',
+      done: 'fet',
+      quiet: 'sense sessió',
+      today: 'avui',
+      ahead: 'per davant',
+      doneToday: 'fet avui',
       sessions: 'Sessions',
       minutes: 'Minuts',
       caption: 'Setmana',
@@ -452,6 +467,18 @@ export const ca: Translations = {
     minutesValue: '{{count}} min',
   },
   enums: {
+    routineKinds: {
+      morning: 'Per al matí',
+      night: 'Per a la nit',
+      'pre-workout': 'Abans d’entrenar',
+      'pre-crossfit': 'Abans de CrossFit',
+      'pre-combat': 'Abans de combat',
+      'post-workout': 'Després d’entrenar',
+      focus: 'Zona a zona',
+      recovery: 'Recuperar',
+      mobility: 'Mobilitat',
+      universal: 'Per a qualsevol dia',
+    },
     regions: {
       'ankle-foot': 'Turmell i peu',
       knee: 'Genoll',
@@ -1042,6 +1069,8 @@ export const ca: Translations = {
     errors: 'Cal un nom i almenys un exercici.',
   },
   programs: {
+    done: 'Sessions: {{done}} de {{total}}',
+    active: 'El teu programa',
     available: 'Disponibles',
     empty: 'No hi ha programes per al teu perfil.',
     start: 'Comença',

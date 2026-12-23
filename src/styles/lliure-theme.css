@@ -7,26 +7,26 @@
 :root.dark,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: #0c1315;
-  --surface: #131d1f;
-  --surface-secondary: #1a2426;
-  --surface-tertiary: #213032;
+  --background: #0d171a;
+  --surface: #17242a;
+  --surface-secondary: #1f2f35;
+  --surface-tertiary: #2a3d44;
   --foreground: #eef4f3;
-  --muted: #94a6a5;
-  --accent: #65dec8;
+  --muted: #a3b5b6;
+  --accent: #5fe0c8;
   --accent-foreground: #06211c;
   --brand-secondary: #b9adfa;
   --success: #8fd6a2;
   --warning: #f3c77b;
   --danger: #ff9a9d;
-  --border: #223133;
+  --border: #2a3d44;
   --surface-foreground: var(--foreground);
   --default: var(--surface-tertiary);
   --default-foreground: var(--foreground);
   --field-background: var(--surface);
   --field-foreground: var(--foreground);
   --field-placeholder: var(--muted);
-  --field-border: #5a6e71;
+  --field-border: #6d8388;
   --separator: var(--border);
   --focus: var(--accent);
   --link: var(--accent);
@@ -37,19 +37,19 @@
 
   /* Respiración guiada: un tono por fase (inhalar / mantener / exhalar).
    * Se usan para teñir el orbe, el progreso y el halo de la sesión. */
-  --breath-inhale: #65dec8;
+  --breath-inhale: #5fe0c8;
   --breath-hold: #b9adfa;
   --breath-exhale: #8fb8f0;
 
-  /* Navegación: el ítem activo es tinta, no color de marca. */
-  --nav-active: #050a0b;
-  --nav-active-foreground: #ffffff;
-
   /* Juego: XP y nivel, racha, cristales y Calma. Siempre con icono o texto. */
-  --xp-amber: #f2b84b;
-  --streak-ember: #ff9166;
+  --xp-amber: #ffc94d;
+  --streak-ember: #ff9a70;
   --frost-crystal: #8ccbf2;
-  --wellness-aurora: #d3a9f5;
+  --wellness-aurora: #d0b0ff;
+  --berry: #ff9cc0;
+
+  /* Canto de las superficies neutras con relieve. */
+  --edge: #0a1215;
 }
 
 /* Tema claro de Lliure. Mismos tokens semánticos, contraste AA verificado por
@@ -57,21 +57,21 @@
 :root.light,
 :root[data-theme='light'] {
   color-scheme: light;
-  --background: #f5f6f5;
+  --background: #f3f7f6;
   --surface: #ffffff;
-  --surface-secondary: #eef0ef;
-  --surface-tertiary: #e3e7e6;
+  --surface-secondary: #e9efed;
+  --surface-tertiary: #dfe7e4;
   --foreground: #10191a;
-  --muted: #5e6b6d;
-  --accent: #0d5f51;
+  --muted: #566466;
+  --accent: #08705d;
   --accent-foreground: #ffffff;
-  --accent-hover: #0a4f43;
+  --accent-hover: #075f4f;
   --brand-secondary: #5b4fb0;
   --success: #1b6b3a;
   --warning: #7a5200;
   --danger: #a3241d;
-  --border: #e3e7e6;
-  --field-border: #7e8b8a;
+  --border: #dbe4e1;
+  --field-border: #74817f;
   --surface-foreground: var(--foreground);
   --default: var(--surface-tertiary);
   --default-foreground: var(--foreground);
@@ -85,19 +85,50 @@
   --warning-foreground: #ffffff;
   --danger-foreground: #ffffff;
 
-  --breath-inhale: #0d5f51;
+  --breath-inhale: #08705d;
   --breath-hold: #5b4fb0;
   --breath-exhale: #2f6fd0;
-
-  /* Navegación: el ítem activo es tinta, no color de marca. */
-  --nav-active: #0d1416;
-  --nav-active-foreground: #ffffff;
 
   /* Juego: XP y nivel, racha, cristales y Calma. Siempre con icono o texto. */
   --xp-amber: #7d5000;
   --streak-ember: #a63c0f;
   --frost-crystal: #1d5f8c;
-  --wellness-aurora: #7a3f9e;
+  --wellness-aurora: #6d3fbf;
+  --berry: #a8275a;
+
+  /* Canto de las superficies neutras con relieve. */
+  --edge: #cbd7d3;
+}
+
+/* Bloques de color a sangre, iguales en claro y oscuro (ADR 0050). Cada tono
+ * trae relleno, texto encima (`ink`), canto (`edge`) y texto sobre papel
+ * (`deep`). Se usan a través de las clases `tone-*` de `globals.css`. */
+:root {
+  --tone-paper: #ffffff;
+  --tone-mint: #007f5f;
+  --tone-mint-ink: #ffffff;
+  --tone-mint-edge: #00533e;
+  --tone-mint-deep: #00533e;
+  --tone-aurora: #7b4fd6;
+  --tone-aurora-ink: #ffffff;
+  --tone-aurora-edge: #5230a0;
+  --tone-aurora-deep: #5230a0;
+  --tone-glacier: #1f6fd0;
+  --tone-glacier-ink: #ffffff;
+  --tone-glacier-edge: #144c91;
+  --tone-glacier-deep: #144c91;
+  --tone-ember: #c9480f;
+  --tone-ember-ink: #ffffff;
+  --tone-ember-edge: #8f2f06;
+  --tone-ember-deep: #8f2f06;
+  --tone-amber: #ffc233;
+  --tone-amber-ink: #3a2600;
+  --tone-amber-edge: #b87900;
+  --tone-amber-deep: #3a2600;
+  --tone-berry: #c8326f;
+  --tone-berry-ink: #ffffff;
+  --tone-berry-edge: #8d1f4c;
+  --tone-berry-deep: #8d1f4c;
 }
 
 @theme inline {
@@ -105,12 +136,22 @@
   --color-danger: var(--danger);
   --color-warning: var(--warning);
   --color-success: var(--success);
-  --color-nav-active: var(--nav-active);
-  --color-nav-active-foreground: var(--nav-active-foreground);
   --color-xp-amber: var(--xp-amber);
   --color-streak-ember: var(--streak-ember);
   --color-frost-crystal: var(--frost-crystal);
   --color-wellness-aurora: var(--wellness-aurora);
+  --color-berry: var(--berry);
+
+  /* Tono activo: lo fija la clase `tone-*` más cercana. */
+  --color-tone: var(--tone);
+  --color-tone-ink: var(--tone-ink);
+  --color-tone-edge: var(--tone-edge);
+  --color-tone-deep: var(--tone-deep);
+  --color-tone-text: var(--tone-text);
+  --color-tone-soft: var(--tone-soft);
+  --color-tone-paper: var(--tone-paper);
+
+  --font-display: 'Nunito Lliure', ui-rounded, system-ui, sans-serif;
 }
 
 body {

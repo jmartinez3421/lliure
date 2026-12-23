@@ -21,7 +21,41 @@ const GAME_TOKENS = [
   'streak-ember',
   'frost-crystal',
   'wellness-aurora',
+  'berry',
 ]
+
+/** Bloques de color: iguales en claro y oscuro, con su texto encima. */
+const TONES = ['mint', 'aurora', 'glacier', 'ember', 'amber', 'berry']
+const toneTokens = Object.fromEntries(
+  [...css.matchAll(/--(tone-[\w-]+):\s*(#[0-9a-f]{6});/g)].map((m) => [
+    m[1]!,
+    m[2]!,
+  ]),
+)
+
+describe.each(TONES)('bloque de color %s', (tone) => {
+  const fill = toneTokens[`tone-${tone}`]!
+  const ink = toneTokens[`tone-${tone}-ink`]!
+
+  it('su texto cumple AA', () => {
+    expect(contrastRatio(ink, fill)).toBeGreaterThanOrEqual(AA)
+  })
+
+  it('su texto sobre papel (botones y bocadillos) cumple AA', () => {
+    expect(
+      contrastRatio(
+        toneTokens[`tone-${tone}-deep`]!,
+        toneTokens['tone-paper']!,
+      ),
+    ).toBeGreaterThanOrEqual(AA)
+  })
+
+  it('el canto se distingue del relleno', () => {
+    expect(
+      contrastRatio(toneTokens[`tone-${tone}-edge`]!, fill),
+    ).toBeGreaterThan(1.5)
+  })
+})
 
 describe.each([DARK, LIGHT])('tokens del tema $name', (palette) => {
   const tokens = tokensOf(palette.name)

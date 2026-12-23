@@ -150,3 +150,41 @@ export function suggestDurationAdjustment(
     reasonKey: 'progress.adjust.shorter',
   }
 }
+
+export type WeekTrailDay = {
+  date: Date
+  isToday: boolean
+  /** `quiet` es un día pasado sin sesión: se muestra, no se reprocha. */
+  state: 'done' | 'quiet' | 'today' | 'ahead'
+}
+
+/** La semana en curso, de lunes a domingo, para dibujarla como un camino. */
+export function weekTrail(sessions: SessionLog[], now: Date): WeekTrailDay[] {
+  const done = new Set(
+    sessions
+      .filter((session) => session.completedAt)
+      .map((session) => dayKey(new Date(session.startedAt))),
+  )
+  const today = dayKey(now)
+  const sinceMonday = (now.getDay() + 6) % 7
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() - sinceMonday + index,
+    )
+    const key = dayKey(date)
+    const isToday = key === today
+    return {
+      date,
+      isToday,
+      state: done.has(key)
+        ? 'done'
+        : isToday
+          ? 'today'
+          : index < sinceMonday
+            ? 'quiet'
+            : 'ahead',
+    }
+  })
+}

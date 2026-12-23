@@ -58,13 +58,13 @@ describe('NativeShell status bar', () => {
   it('follows the light theme', () => {
     renderNativeShell('light')
     expect(setStyle).toHaveBeenCalledWith({ style: 'LIGHT' })
-    expect(setBackgroundColor).toHaveBeenCalledWith({ color: '#F5F6F5' })
+    expect(setBackgroundColor).toHaveBeenCalledWith({ color: '#F3F7F6' })
   })
 
   it('follows the dark theme', () => {
     renderNativeShell('dark')
     expect(setStyle).toHaveBeenCalledWith({ style: 'DARK' })
-    expect(setBackgroundColor).toHaveBeenCalledWith({ color: '#0C1315' })
+    expect(setBackgroundColor).toHaveBeenCalledWith({ color: '#0D171A' })
   })
 
   it('does nothing outside a native platform', () => {

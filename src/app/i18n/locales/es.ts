@@ -156,6 +156,15 @@ export const es: Translations = {
     },
   },
   explore: {
+    collections: {
+      before: 'Antes de entrenar',
+      focus: 'Zona a zona',
+      day: 'De sol a luna',
+      recover: 'Soltar y recuperar',
+    },
+    seeAll: 'Ver las {{count}}',
+    back: 'Todas las colecciones',
+    zones: 'Por zonas',
     create: 'Crear',
     tabs: 'Qué explorar',
   },
@@ -415,6 +424,12 @@ export const es: Translations = {
       evening: 'Buenas noches',
     },
     week: {
+      title: 'Tu semana en la senda',
+      done: 'hecho',
+      quiet: 'sin sesión',
+      today: 'hoy',
+      ahead: 'por delante',
+      doneToday: 'hecho hoy',
       sessions: 'Sesiones',
       minutes: 'Minutos',
       caption: 'Semana',
@@ -457,6 +472,18 @@ export const es: Translations = {
     minutesValue: '{{count}} min',
   },
   enums: {
+    routineKinds: {
+      morning: 'Para la mañana',
+      night: 'Para la noche',
+      'pre-workout': 'Antes de entrenar',
+      'pre-crossfit': 'Antes de CrossFit',
+      'pre-combat': 'Antes de combate',
+      'post-workout': 'Después de entrenar',
+      focus: 'Zona a zona',
+      recovery: 'Recuperar',
+      mobility: 'Movilidad',
+      universal: 'Para cualquier día',
+    },
     regions: {
       'ankle-foot': 'Tobillo y pie',
       knee: 'Rodilla',
@@ -1047,6 +1074,8 @@ export const es: Translations = {
     errors: 'Hacen falta un nombre y al menos un ejercicio.',
   },
   programs: {
+    done: 'Sesiones: {{done}} de {{total}}',
+    active: 'Tu programa',
     available: 'Disponibles',
     empty: 'No hay programas para tu perfil.',
     start: 'Empezar',
