@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
@@ -97,6 +97,7 @@ describe('routines page', () => {
       name: 'Añadir a favoritos',
     })[0]!
     await userEvent.click(star)
-    expect(star).toHaveAttribute('aria-pressed', 'true')
+    // El favorito se marca cuando termina de guardarse.
+    await waitFor(() => expect(star).toHaveAttribute('aria-pressed', 'true'))
   })
 })
