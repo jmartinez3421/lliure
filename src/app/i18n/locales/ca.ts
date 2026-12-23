@@ -164,6 +164,7 @@ export const ca: Translations = {
     create: 'Crea',
     tabs: 'Què explorar',
   },
+  mascot: { generic: 'Moviment orientatiu: segueix les teves instruccions.' },
   gamification: {
     floki: 'Floki',
     stats: 'El teu progrés',

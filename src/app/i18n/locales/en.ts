@@ -161,6 +161,7 @@ export const en = {
     create: 'Create',
     tabs: 'What to explore',
   },
+  mascot: { generic: 'Approximate movement: follow your own instructions.' },
   gamification: {
     floki: 'Floki',
     stats: 'Your progress',

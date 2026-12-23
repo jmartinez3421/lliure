@@ -8,8 +8,8 @@ import {
   type RefObject,
 } from 'react'
 import { applyPose } from './apply-pose'
-import { sampleClip, type WolfFrame } from './interpolate'
-import type { WolfAnimationClip } from './pose-types'
+import { sampleClip, type WolfFrame } from '@/domain/mascot/interpolate'
+import type { WolfAnimationClip } from '@/domain/mascot/types'
 
 type Options = {
   paused?: boolean
@@ -43,7 +43,7 @@ export function useWolfAnimation(
 
   // Un render del padre no debe devolver los huesos a la pose de partida.
   useLayoutEffect(() => {
-    if (ref.current) applyPose(ref.current, frame.joints, clip.view)
+    if (ref.current) applyPose(ref.current, frame.joints, clip.view, clip.scene)
   }, [clip, frame])
 
   const running = !reduced && !paused && progress === undefined
@@ -61,7 +61,8 @@ export function useWolfAnimation(
       previous = now
       const at = elapsed.current / clip.cycleDurationMs
       const next = sampleClip(clip, at)
-      if (ref.current) applyPose(ref.current, next.joints, clip.view)
+      if (ref.current)
+        applyPose(ref.current, next.joints, clip.view, clip.scene)
       setLive((current) =>
         current?.clip === clip && current.expression === next.expression
           ? current

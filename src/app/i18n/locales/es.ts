@@ -163,6 +163,7 @@ export const es: Translations = {
     create: 'Crear',
     tabs: 'Qué explorar',
   },
+  mascot: { generic: 'Movimiento orientativo: sigue tus instrucciones.' },
   gamification: {
     floki: 'Floki',
     stats: 'Tu progreso',

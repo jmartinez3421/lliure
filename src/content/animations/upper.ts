@@ -1,0 +1,405 @@
+import type { SceneProp, Side } from '../../domain/mascot/types'
+import { HAND, both, clip, hold, rep, type Frame, type Pose } from './build'
+
+const STANCE: Pose = both({ hip: 8, knee: 8 })
+const standing = { anchor: { bone: 'pelvis', x: 200 } } as const
+
+/** Sentado de frente en una silla, con las manos en los muslos. */
+const SEATED: Pose = both({ hip: 30, knee: 30, thighLen: 0.32, shinLen: 0.8 })
+const chair: SceneProp = { kind: 'chair', x: 159, y: 308 }
+const LAP = {
+  L: { bone: 'shinL', x: 6, y: -6 },
+  R: { bone: 'shinR', x: -6, y: -6 },
+} as const
+const seatedRig = {
+  anchor: { bone: 'pelvis', x: 200, y: 284 },
+  hands: LAP,
+} as const
+/** Encuadre de cabeza y hombros, sentado. */
+const HEAD_SHOT = [200, 176, 230] as const
+
+/** Antebrazo derecho apoyado en una mesa, de perfil. */
+const table: SceneProp = { kind: 'box', x: 196, y: 208, w: 74, h: 154 }
+const TABLE_ARM: Pose = {
+  ...STANCE,
+  shoulderR: 34,
+  elbowR: 56,
+  shoulderL: 0,
+  elbowL: 10,
+}
+const sideRig = { anchor: { bone: 'pelvis', x: 170 } } as const
+const HAND_SHOT = [262, 206, 170] as const
+
+/** Brazo derecho estirado al frente; la otra mano lleva la muñeca. */
+const wristPull = (bend: number, grip: number): Frame[] =>
+  hold(
+    { ...STANCE, shoulderR: 88, elbowR: 0, wristR: -bend + 14, gripR: grip },
+    {},
+    { wristR: -bend },
+  )
+const pullRig = {
+  ...sideRig,
+  hands: { L: { bone: 'pawR', x: 12, y: 2 } },
+} as const
+
+/** Paso de una caminata: `front` es el pie que va delante. */
+const stride = (front: Side, arms: Pose): Pose => {
+  const back: Side = front === 'L' ? 'R' : 'L'
+  return {
+    [`hip${front}`]: 22,
+    [`knee${front}`]: 4,
+    [`ankle${front}`]: 8,
+    [`hip${back}`]: -18,
+    [`knee${back}`]: 14,
+    [`ankle${back}`]: -4,
+    [`toe${back}`]: 24,
+    ...arms,
+  }
+}
+const passing = (lifted: Side, arms: Pose): Pose => ({
+  [`hip${lifted}`]: 28,
+  [`knee${lifted}`]: 52,
+  ...arms,
+})
+const walk = (arms: Pose, face: 'focused' | 'effort' = 'focused'): Frame[] => [
+  [0, stride('R', arms), { face }],
+  [0.25, passing('L', arms)],
+  [0.5, stride('L', arms)],
+  [0.75, passing('R', arms)],
+]
+const walkRig = { anchor: { bone: 'pelvis', x: 200 } } as const
+
+const QUAD = (tilt: number): Pose => ({
+  pelvisRot: tilt,
+  neckRot: -30,
+  ...both({ ankle: -62 }),
+})
+
+export const upperClips = [
+  clip('wrist-car', {
+    view: 'side',
+    ms: 5000,
+    on: ['wrists'],
+    rig: sideRig,
+    scene: [table],
+    camera: HAND_SHOT,
+    frames: [
+      [0, { ...TABLE_ARM, wristR: 52, gripR: 0.8 }],
+      [0.25, { ...TABLE_ARM, wristR: 0, gripR: 0.6, forearmLenR: 0.94 }],
+      [0.5, { ...TABLE_ARM, wristR: -56, gripR: 0.8 }],
+      [0.75, { ...TABLE_ARM, wristR: 0, gripR: 0.9 }],
+    ],
+    still: 0,
+  }),
+  clip('wrist-flexor-stretch', {
+    view: 'side',
+    ms: 5000,
+    on: ['wrists'],
+    rig: pullRig,
+    camera: [246, 152, 190],
+    frames: wristPull(72, -0.9),
+  }),
+  clip('wrist-extensor-stretch', {
+    view: 'side',
+    ms: 5000,
+    on: ['wrists'],
+    rig: pullRig,
+    camera: [246, 152, 190],
+    frames: wristPull(86, 0),
+  }),
+  clip('forearm-pronation-supination', {
+    view: 'front',
+    ms: 3600,
+    on: ['wrists'],
+    rig: standing,
+    camera: [170, 214, 180],
+    frames: rep(
+      {
+        ...STANCE,
+        shoulderR: 8,
+        elbowR: -20,
+        forearmLenR: 0.45,
+        wristR: 62,
+        shoulderL: 12,
+      },
+      {
+        ...STANCE,
+        shoulderR: 8,
+        elbowR: -20,
+        forearmLenR: 0.45,
+        wristR: -62,
+        shoulderL: 12,
+      },
+    ),
+  }),
+  clip('wrist-extension-rock', {
+    view: 'side',
+    ms: 3000,
+    on: ['wrists'],
+    rig: {
+      anchor: { bone: 'shinR', x: 132 },
+      hands: { L: [238, HAND], R: [232, HAND] },
+      palms: { L: 'floor', R: 'floor' },
+    },
+    frames: rep(
+      { ...QUAD(66), ...both({ hip: 78, knee: 102, ankle: -62 }) },
+      { ...QUAD(72), ...both({ hip: 56, knee: 74, ankle: -62 }) },
+      { hold: 0.08 },
+    ),
+  }),
+  clip('wrist-flexion-rock', {
+    view: 'side',
+    ms: 3400,
+    on: ['wrists'],
+    rig: {
+      anchor: { bone: 'shinR', x: 132 },
+      hands: { L: [216, HAND], R: [212, HAND] },
+      palms: { L: 'floor-back', R: 'floor-back' },
+    },
+    frames: rep(
+      { ...QUAD(68), ...both({ hip: 68, knee: 90, ankle: -62 }) },
+      { ...QUAD(66), ...both({ hip: 74, knee: 98, ankle: -62 }) },
+      { hold: 0.08 },
+    ),
+  }),
+  clip('finger-tendon-glides', {
+    view: 'side',
+    ms: 4600,
+    on: ['wrists'],
+    rig: sideRig,
+    camera: [232, 150, 150],
+    frames: [
+      [0, { ...STANCE, shoulderR: 40, elbowR: 112, gripR: -1 }],
+      [0.3, { ...STANCE, shoulderR: 40, elbowR: 112, gripR: 0.5 }],
+      [0.55, { ...STANCE, shoulderR: 40, elbowR: 112, gripR: 1 }],
+      [0.7, { ...STANCE, shoulderR: 40, elbowR: 112, gripR: 1 }],
+    ],
+  }),
+  clip('finger-extension-band', {
+    view: 'side',
+    ms: 2600,
+    on: ['wrists'],
+    rig: sideRig,
+    scene: [
+      {
+        kind: 'band',
+        from: { bone: 'fingersR', x: -13, y: 1 },
+        to: { bone: 'fingersR', x: 13, y: 1 },
+      },
+    ],
+    camera: [232, 150, 150],
+    frames: rep(
+      { ...STANCE, shoulderR: 40, elbowR: 112, gripR: 0.6 },
+      { ...STANCE, shoulderR: 40, elbowR: 112, gripR: -1 },
+    ),
+  }),
+  clip('eccentric-wrist-extension', {
+    view: 'side',
+    ms: 5000,
+    on: ['wrists'],
+    rig: sideRig,
+    scene: [table, { kind: 'dumbbell', side: 'R' }],
+    camera: HAND_SHOT,
+    frames: [
+      [0, { ...TABLE_ARM, wristR: -44, gripR: 1 }, { face: 'focused' }],
+      [0.2, { ...TABLE_ARM, wristR: 40, gripR: 1 }],
+      [0.3, { ...TABLE_ARM, wristR: 40, gripR: 1 }],
+    ],
+    still: 0.2,
+  }),
+  clip('chin-tuck', {
+    view: 'side',
+    ms: 4200,
+    on: ['neck'],
+    rig: { anchor: { bone: 'pelvis', x: 170, y: 284 } },
+    scene: [{ kind: 'chair', x: 120, y: 308 }],
+    camera: [196, 176, 230],
+    frames: rep(
+      {
+        ...both({ hip: 88, knee: 88, shoulder: 26, elbow: 40 }),
+        neckRot: 26,
+        headRot: -24,
+      },
+      {
+        ...both({ hip: 88, knee: 88, shoulder: 26, elbow: 40 }),
+        neckRot: -12,
+        headRot: 20,
+      },
+      { hold: 0.35 },
+    ),
+  }),
+  clip('deep-neck-flexor-hold', {
+    view: 'side',
+    ms: 5000,
+    on: ['neck'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 214 },
+      hands: {
+        L: { bone: 'spine', x: 27, y: -14 },
+        R: { bone: 'spine', x: 28, y: -4 },
+      },
+    },
+    camera: [126, 290, 230],
+    frames: rep(
+      {
+        pelvisRot: -90,
+        neckRot: 0,
+        headRot: -6,
+        tailRot: -78,
+        ...both({ hip: 46, knee: 88 }),
+      },
+      {
+        pelvisRot: -90,
+        neckRot: 0,
+        headRot: 16,
+        tailRot: -78,
+        ...both({ hip: 46, knee: 88 }),
+      },
+      { hold: 0.45 },
+    ),
+  }),
+  clip('cervical-rotation', {
+    view: 'front',
+    ms: 5200,
+    on: ['neck'],
+    rig: seatedRig,
+    scene: [chair],
+    camera: HEAD_SHOT,
+    frames: [
+      [0, { ...SEATED, headTurn: -1 }, { face: 'focused' }],
+      [0.15, { ...SEATED, headTurn: -1 }],
+      [0.5, { ...SEATED, headTurn: 1 }],
+      [0.65, { ...SEATED, headTurn: 1 }],
+    ],
+    still: 0.5,
+  }),
+  clip('neck-controlled-rotation', {
+    view: 'front',
+    ms: 6400,
+    on: ['neck'],
+    rig: standing,
+    camera: [200, 130, 230],
+    frames: [
+      [0, { ...STANCE, headTurn: -1 }, { face: 'focused' }],
+      [0.15, { ...STANCE, headTurn: -1 }],
+      [0.5, { ...STANCE, headTurn: 1 }],
+      [0.65, { ...STANCE, headTurn: 1 }],
+    ],
+    still: 0.5,
+  }),
+  clip('upper-trap-stretch', {
+    view: 'front',
+    ms: 5200,
+    on: ['neck', 'shoulders'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 200, y: 284 },
+      hands: { L: { bone: 'head', x: 28, y: -76 } },
+      flipElbow: ['L'],
+      armsOver: true,
+    },
+    scene: [chair],
+    camera: HEAD_SHOT,
+    frames: hold(
+      { ...SEATED, neckRot: 14, headRot: 16, shoulderR: 12, elbowR: 10 },
+      {},
+      { neckRot: 18, headRot: 20 },
+    ),
+  }),
+  clip('levator-scapulae-stretch', {
+    view: 'front',
+    ms: 5400,
+    on: ['neck'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 200, y: 284 },
+      hands: { L: { bone: 'head', x: 30, y: -74 } },
+      flipElbow: ['L'],
+      armsOver: true,
+    },
+    scene: [chair],
+    camera: HEAD_SHOT,
+    frames: hold(
+      {
+        ...SEATED,
+        neckRot: 12,
+        headRot: 12,
+        headTurn: 0.9,
+        shoulderR: 12,
+        elbowR: 10,
+      },
+      { face: 'zen-closed' },
+      { neckRot: 16, headRot: 18 },
+    ),
+  }),
+  clip('neck-isometric-four-way', {
+    view: 'front',
+    ms: 9000,
+    on: ['neck'],
+    rig: { ...standing, flipElbow: ['L', 'R'], armsOver: true },
+    camera: [200, 130, 240],
+    frames: [
+      [
+        0,
+        STANCE,
+        { hands: { R: { bone: 'head', x: -14, y: -72 } }, face: 'effort' },
+      ],
+      [0.18, STANCE, { hands: { R: { bone: 'head', x: -14, y: -72 } } }],
+      [0.27, STANCE, { hands: { R: { bone: 'head', x: -48, y: -46 } } }],
+      [0.45, STANCE, { hands: { R: { bone: 'head', x: -48, y: -46 } } }],
+      [0.55, STANCE, { hands: { L: { bone: 'head', x: 48, y: -46 } } }],
+      [0.72, STANCE, { hands: { L: { bone: 'head', x: 48, y: -46 } } }],
+      [0.8, STANCE, { hands: { L: { bone: 'head', x: 30, y: -72 } } }],
+      [0.92, STANCE, { hands: { L: { bone: 'head', x: 30, y: -72 } } }],
+    ],
+    still: 0.27,
+  }),
+  clip('bottoms-up-carry', {
+    view: 'side',
+    ms: 1700,
+    on: ['shoulders', 'wrists'],
+    rig: walkRig,
+    scene: [{ kind: 'kettlebell', side: 'R' }],
+    frames: walk({
+      shoulderR: 62,
+      elbowR: 112,
+      gripR: 1,
+      shoulderL: 0,
+      elbowL: 16,
+    }),
+  }),
+  clip('overhead-carry', {
+    view: 'side',
+    ms: 1700,
+    on: ['shoulders'],
+    rig: walkRig,
+    scene: [{ kind: 'dumbbell', side: 'R' }],
+    frames: walk({
+      shoulderR: 174,
+      elbowR: 4,
+      gripR: 1,
+      shoulderL: 0,
+      elbowL: 16,
+    }),
+  }),
+  clip('grip-carry', {
+    view: 'side',
+    ms: 1600,
+    on: ['wrists', 'shoulders'],
+    rig: walkRig,
+    scene: [
+      { kind: 'dumbbell', side: 'L' },
+      { kind: 'dumbbell', side: 'R' },
+    ],
+    frames: walk({ ...both({ shoulder: 4, elbow: 6, grip: 1 }) }, 'effort'),
+  }),
+  clip('farmer-carry', {
+    view: 'side',
+    ms: 1800,
+    on: ['wrists', 'lumbar'],
+    rig: walkRig,
+    scene: [
+      { kind: 'kettlebell', side: 'L' },
+      { kind: 'kettlebell', side: 'R' },
+    ],
+    frames: walk({ ...both({ shoulder: 2, elbow: 4, grip: 1 }), chestRot: -2 }),
+  }),
+]

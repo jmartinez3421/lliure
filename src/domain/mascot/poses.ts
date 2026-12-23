@@ -1,4 +1,4 @@
-import type { JointAngles, WolfView } from './pose-types'
+import type { JointAngles, WolfView } from './types'
 import { grounded } from './skeleton'
 
 /** Poses de partida: de pie, relajado. Los clips completan con ellas. */

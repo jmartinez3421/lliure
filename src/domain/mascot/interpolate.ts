@@ -1,11 +1,12 @@
-import type { BreathPhase } from '@/domain/breathing/types'
+import type { BreathPhase } from '../breathing/types'
 import type {
   JointAngles,
   JointName,
   WolfAnimationClip,
   WolfExpression,
-} from './pose-types'
+} from './types'
 import { NEUTRAL } from './poses'
+import { ZERO_POSE, resolveRig } from './skeleton'
 
 export type WolfFrame = { joints: JointAngles; expression: WolfExpression }
 
@@ -36,7 +37,8 @@ export function sampleClip(
   const end = last ? 1 : to.at
   const t = end > from.at ? ease((time - from.at) / (end - from.at)) : 0
 
-  const neutral = NEUTRAL[clip.view]
+  // Con apoyos, la pose parte de cero: la postura la describe el propio clip.
+  const neutral = clip.rig ? ZERO_POSE : NEUTRAL[clip.view]
   const joints = { ...neutral } as Record<JointName, number>
   for (const name of Object.keys(neutral) as JointName[]) {
     const a = from.joints[name] ?? neutral[name]
@@ -47,7 +49,10 @@ export function sampleClip(
   const expression =
     keyframes.slice(0, index + 1).findLast((frame) => frame.expression)
       ?.expression ?? DEFAULT_EXPRESSION
-  return { joints, expression }
+  return {
+    joints: clip.rig ? resolveRig(joints, clip.view, clip.rig) : joints,
+    expression,
+  }
 }
 
 /**

@@ -1,0 +1,487 @@
+import type { SceneProp } from '../../domain/mascot/types'
+import { HAND, both, clip, hold, rep, type Frame, type Pose } from './build'
+
+const WALL: SceneProp = { kind: 'wall', x: 276, facing: 'left' }
+/** Pared detrás de Floki, visto de frente. */
+const BACK_WALL: SceneProp = { kind: 'box', x: 50, y: 8, w: 300, h: 346 }
+
+const STANCE: Pose = both({ hip: 8, knee: 8 })
+const frontRig = { anchor: { bone: 'pelvis', x: 200 } } as const
+
+/** Boca abajo con los brazos hacia delante. */
+const PRONE: Pose = {
+  pelvisRot: 90,
+  neckRot: -36,
+  headRot: -42,
+  tailRot: -20,
+  ...both({ hip: 0, knee: 2, ankle: -62 }),
+}
+
+/** Círculo completo del brazo, de frente: sube por delante y baja por fuera. */
+const armCircle = (reach: number): Frame[] => [
+  [
+    0,
+    { ...STANCE, shoulderR: 6, shoulderL: 10, elbowL: 10 },
+    { face: 'focused' },
+  ],
+  [
+    0.22,
+    {
+      ...STANCE,
+      shoulderR: 60,
+      upperArmLenR: 0.35,
+      forearmLenR: 0.35,
+      shoulderL: 10,
+      elbowL: 10,
+    },
+  ],
+  [
+    0.48,
+    { ...STANCE, shoulderR: reach, chestRot: 3, shoulderL: 10, elbowL: 10 },
+  ],
+  [0.74, { ...STANCE, shoulderR: 92, shoulderL: 10, elbowL: 10, gripR: 0.6 }],
+]
+
+const wallArms = (height: number, x = 266) => ({
+  L: [x, height] as const,
+  R: [x, height + 6] as const,
+})
+const slideRig = {
+  anchor: { bone: 'footR', x: 196 },
+  flat: ['L', 'R'],
+} as const
+
+const plankRig = {
+  anchor: { bone: 'footR', x: 84 },
+  tiptoe: ['L', 'R'],
+  hands: { L: [276, HAND], R: [270, HAND] },
+  palms: { L: 'floor', R: 'floor' },
+} as const
+
+export const shoulderClips = [
+  clip('shoulder-car', {
+    view: 'front',
+    ms: 7000,
+    on: ['shoulders'],
+    rig: frontRig,
+    frames: armCircle(156),
+    still: 0.48,
+  }),
+  clip('shoulder-cars', {
+    view: 'front',
+    ms: 8000,
+    on: ['shoulders'],
+    rig: frontRig,
+    frames: armCircle(150),
+    still: 0.48,
+  }),
+  clip('wall-slide-liftoff', {
+    view: 'side',
+    ms: 5000,
+    on: ['shoulders'],
+    rig: { ...slideRig, palms: { L: 'wall', R: 'wall' } },
+    scene: [WALL],
+    frames: [
+      [0, STANCE, { hands: wallArms(148), face: 'focused' }],
+      [0.4, { ...STANCE, pelvisRot: 4 }, { hands: wallArms(78) }],
+      [0.55, { ...STANCE, pelvisRot: 4 }, { hands: wallArms(76, 248) }],
+      [0.68, { ...STANCE, pelvisRot: 4 }, { hands: wallArms(78) }],
+    ],
+  }),
+  clip('serratus-wall-slide', {
+    view: 'side',
+    ms: 4200,
+    on: ['shoulders'],
+    rig: {
+      ...slideRig,
+      anchor: { bone: 'footR', x: 172 },
+      palms: { L: 'wall', R: 'wall' },
+    },
+    scene: [WALL],
+    frames: rep(
+      { ...STANCE, pelvisRot: 8, ...both({ hip: 0, knee: 0 }) },
+      { ...STANCE, pelvisRot: 10, chestRot: 6, ...both({ hip: 0, knee: 0 }) },
+      {
+        from: { hands: wallArms(156), face: 'focused' },
+        to: { hands: wallArms(94) },
+      },
+    ),
+  }),
+  clip('wall-shoulder-flexion-lift-off', {
+    view: 'side',
+    ms: 4000,
+    on: ['shoulders'],
+    rig: {
+      anchor: { bone: 'shinR', x: 132 },
+      hands: { L: [294, 236] },
+      palms: { L: 'wall' },
+    },
+    scene: [{ kind: 'wall', x: 304, facing: 'left' }],
+    frames: rep(
+      {
+        pelvisRot: 48,
+        neckRot: -14,
+        ...both({ hip: 48, knee: 90, ankle: -62 }),
+      },
+      {
+        pelvisRot: 48,
+        neckRot: -14,
+        ...both({ hip: 48, knee: 90, ankle: -62 }),
+        shoulderR: 176,
+        elbowR: 0,
+      },
+      { from: { hands: { R: [294, 242] }, face: 'focused' } },
+    ),
+  }),
+  clip('wall-slide', {
+    view: 'front',
+    ms: 4600,
+    on: ['shoulders', 'thoracic'],
+    rig: frontRig,
+    scene: [BACK_WALL],
+    frames: rep(
+      { ...STANCE, ...both({ shoulder: 82, elbow: -88 }) },
+      { ...STANCE, ...both({ shoulder: 142, elbow: -36 }) },
+    ),
+  }),
+  clip('wall-angel', {
+    view: 'front',
+    ms: 5200,
+    on: ['shoulders', 'thoracic'],
+    rig: frontRig,
+    scene: [BACK_WALL],
+    frames: rep(
+      { ...STANCE, ...both({ shoulder: 66, elbow: -106 }) },
+      { ...STANCE, ...both({ shoulder: 158, elbow: -18 }), breath: 0.6 },
+      { hold: 0.05 },
+    ),
+  }),
+  clip('band-external-rotation', {
+    view: 'front',
+    ms: 3400,
+    on: ['shoulders'],
+    rig: frontRig,
+    scene: [
+      { kind: 'band', from: { bone: 'pawR', x: 0, y: 4 }, to: [386, 196] },
+    ],
+    frames: [
+      [
+        0,
+        {
+          ...STANCE,
+          shoulderR: 6,
+          elbowR: 96,
+          forearmLenR: 0.8,
+          shoulderL: 40,
+          elbowL: 100,
+          gripR: 0.8,
+        },
+        { face: 'focused' },
+      ],
+      [
+        0.25,
+        {
+          ...STANCE,
+          shoulderR: 6,
+          elbowR: 10,
+          forearmLenR: 0.3,
+          shoulderL: 40,
+          elbowL: 100,
+          gripR: 0.8,
+        },
+      ],
+      [
+        0.5,
+        {
+          ...STANCE,
+          shoulderR: 6,
+          elbowR: -84,
+          forearmLenR: 0.8,
+          shoulderL: 40,
+          elbowL: 100,
+          gripR: 0.8,
+        },
+      ],
+      [
+        0.6,
+        {
+          ...STANCE,
+          shoulderR: 6,
+          elbowR: -84,
+          forearmLenR: 0.8,
+          shoulderL: 40,
+          elbowL: 100,
+          gripR: 0.8,
+        },
+      ],
+      [
+        0.82,
+        {
+          ...STANCE,
+          shoulderR: 6,
+          elbowR: 10,
+          forearmLenR: 0.3,
+          shoulderL: 40,
+          elbowL: 100,
+          gripR: 0.8,
+        },
+      ],
+    ],
+    still: 0.5,
+  }),
+  clip('band-pull-apart', {
+    view: 'front',
+    ms: 3200,
+    on: ['shoulders'],
+    rig: frontRig,
+    scene: [
+      {
+        kind: 'band',
+        from: { bone: 'pawL', x: 0, y: 4 },
+        to: { bone: 'pawR', x: 0, y: 4 },
+      },
+    ],
+    frames: rep(
+      {
+        ...STANCE,
+        ...both({
+          shoulder: 40,
+          elbow: 0,
+          upperArmLen: 0.3,
+          forearmLen: 0.3,
+          grip: 0.8,
+        }),
+      },
+      {
+        ...STANCE,
+        ...both({ shoulder: 88, elbow: 0, grip: 0.8 }),
+        breath: 0.5,
+      },
+    ),
+  }),
+  clip('band-face-pull', {
+    view: 'side',
+    ms: 3200,
+    on: ['shoulders', 'thoracic'],
+    rig: { anchor: { bone: 'footR', x: 150 }, flat: ['L', 'R'] },
+    scene: [
+      { kind: 'wall', x: 346, facing: 'left' },
+      { kind: 'band', from: { bone: 'pawR', x: 0, y: 4 }, to: [346, 116] },
+    ],
+    frames: rep(
+      { ...STANCE, ...both({ shoulder: 104, elbow: 4, grip: 0.8 }) },
+      {
+        ...STANCE,
+        chestRot: -4,
+        ...both({ shoulder: 66, elbow: 116, grip: 0.8 }),
+      },
+    ),
+  }),
+  clip('scapular-pull-up', {
+    view: 'front',
+    ms: 3200,
+    on: ['shoulders'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 200, y: 222 },
+      hands: { L: [240, 42], R: [160, 42] },
+      palms: { L: 'wall', R: 'wall' },
+    },
+    scene: [{ kind: 'bar', y: 30 }],
+    frames: rep(
+      both({ hip: 3, knee: 6, ankle: -30, grip: 0.9 }),
+      {
+        ...both({ hip: 5, knee: 10, ankle: -30, grip: 0.9 }),
+        lift: 16,
+        breath: 0.7,
+      },
+      { to: { face: 'effort' } },
+    ),
+  }),
+  clip('scapular-push-up', {
+    view: 'side',
+    ms: 3000,
+    on: ['shoulders'],
+    rig: plankRig,
+    frames: rep(
+      {
+        pelvisRot: 73,
+        neckRot: -14,
+        chestRot: -5,
+        ...both({ hip: 2, knee: 0 }),
+      },
+      {
+        pelvisRot: 67,
+        neckRot: -14,
+        chestRot: 4,
+        ...both({ hip: -2, knee: 0 }),
+      },
+      { to: { face: 'effort' } },
+    ),
+  }),
+  clip('serratus-press-up', {
+    view: 'side',
+    ms: 3200,
+    on: ['shoulders', 'thoracic'],
+    rig: {
+      anchor: { bone: 'shinR', x: 138 },
+      hands: { L: [250, HAND], R: [244, HAND] },
+      palms: { L: 'floor', R: 'floor' },
+    },
+    frames: rep(
+      {
+        pelvisRot: 76,
+        chestRot: -10,
+        neckRot: -26,
+        ...both({ hip: 76, knee: 90, ankle: -62 }),
+      },
+      {
+        pelvisRot: 60,
+        chestRot: 16,
+        neckRot: -20,
+        ...both({ hip: 60, knee: 90, ankle: -62 }),
+      },
+    ),
+  }),
+  clip('prone-y-raise', {
+    view: 'side',
+    ms: 3600,
+    on: ['shoulders', 'thoracic'],
+    rig: { anchor: { bone: 'pelvis', x: 162 } },
+    frames: rep(
+      { ...PRONE, ...both({ shoulder: 172, elbow: 0 }) },
+      {
+        ...PRONE,
+        chestRot: -12,
+        neckRot: -26,
+        ...both({ shoulder: 184, elbow: 0 }),
+      },
+      { hold: 0.25 },
+    ),
+  }),
+  clip('prone-y-t-w', {
+    view: 'side',
+    ms: 7200,
+    on: ['shoulders', 'thoracic'],
+    rig: { anchor: { bone: 'pelvis', x: 162 } },
+    frames: [
+      [
+        0,
+        { ...PRONE, ...both({ shoulder: 172, elbow: 0 }) },
+        { face: 'focused' },
+      ],
+      [0.2, { ...PRONE, chestRot: -12, ...both({ shoulder: 184, elbow: 0 }) }],
+      [
+        0.5,
+        {
+          ...PRONE,
+          chestRot: -12,
+          ...both({
+            shoulder: 150,
+            elbow: 0,
+            upperArmLen: 0.4,
+            forearmLen: 0.4,
+          }),
+        },
+      ],
+      [
+        0.75,
+        {
+          ...PRONE,
+          chestRot: -14,
+          ...both({ shoulder: 60, elbow: 130, upperArmLen: 0.6 }),
+        },
+      ],
+      [
+        0.88,
+        {
+          ...PRONE,
+          chestRot: -14,
+          ...both({ shoulder: 60, elbow: 130, upperArmLen: 0.6 }),
+        },
+      ],
+    ],
+  }),
+  clip('prone-external-rotation', {
+    view: 'side',
+    ms: 3600,
+    on: ['shoulders'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 156, y: 262 },
+      hands: { L: [292, 276] },
+    },
+    scene: [{ kind: 'box', x: 30, y: 288, w: 210, h: 74 }],
+    frames: rep(
+      { ...PRONE, shoulderR: 78, upperArmLenR: 0.45, elbowR: 0 },
+      { ...PRONE, shoulderR: 78, upperArmLenR: 0.45, elbowR: 92 },
+    ),
+  }),
+  clip('sleeper-stretch', {
+    view: 'front',
+    ms: 5200,
+    on: ['shoulders'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 222 },
+      hands: { L: { bone: 'pawR', x: 0, y: -4 } },
+    },
+    frames: [
+      [
+        0,
+        {
+          pelvisRot: -90,
+          neckRot: 8,
+          thighLenL: 0.5,
+          thighLenR: 0.5,
+          shoulderR: 50,
+          upperArmLenR: 0.35,
+          elbowR: 132,
+        },
+        { face: 'focused' },
+      ],
+      [
+        0.4,
+        {
+          pelvisRot: -90,
+          neckRot: 8,
+          thighLenL: 0.5,
+          thighLenR: 0.5,
+          shoulderR: 50,
+          upperArmLenR: 0.35,
+          elbowR: 78,
+          breath: 1,
+        },
+      ],
+      [
+        0.75,
+        {
+          pelvisRot: -90,
+          neckRot: 8,
+          thighLenL: 0.5,
+          thighLenR: 0.5,
+          shoulderR: 50,
+          upperArmLenR: 0.35,
+          elbowR: 74,
+        },
+      ],
+    ],
+  }),
+  clip('cross-body-posterior-shoulder-stretch', {
+    view: 'front',
+    ms: 5000,
+    on: ['shoulders'],
+    rig: frontRig,
+    frames: hold(
+      {
+        ...STANCE,
+        shoulderR: -78,
+        upperArmLenR: 0.8,
+        elbowR: 0,
+        shoulderL: 12,
+        upperArmLenL: 0.7,
+        elbowL: 142,
+        forearmLenL: 0.85,
+      },
+      {},
+      { shoulderR: -86 },
+    ),
+  }),
+]

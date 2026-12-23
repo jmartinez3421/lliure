@@ -1,5 +1,5 @@
 import { COLOR } from './art'
-import type { WolfExpression, WolfView } from './pose-types'
+import type { WolfExpression, WolfView } from '@/domain/mascot/types'
 
 type EyeShape =
   'open' | 'half' | 'heavy' | 'closed' | 'happy' | 'squint-in' | 'squint-out'

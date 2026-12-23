@@ -1,0 +1,585 @@
+import type { SceneProp } from '../../domain/mascot/types'
+import {
+  FOOT,
+  HAND,
+  TIPTOE,
+  both,
+  clip,
+  hold,
+  rep,
+  swap,
+  type Frame,
+  type Pose,
+} from './build'
+
+/** Boca arriba, con la cabeza a la izquierda. */
+const SUPINE: Pose = {
+  pelvisRot: -90,
+  neckRot: 4,
+  headRot: 6,
+  tailRot: -78,
+  ...both({ shoulder: -8, elbow: 6 }),
+}
+const FLOOR = { anchor: { bone: 'pelvis', x: 214 } } as const
+
+/** Puente: hombros en el suelo y cadera arriba. */
+const bridge = (tilt: number, more: Pose = {}): Pose => ({
+  ...SUPINE,
+  pelvisRot: -90 - tilt,
+  neckRot: tilt * 0.7,
+  headRot: 8,
+  ...both({ shoulder: -8 - tilt, elbow: 4 }),
+  ...more,
+})
+const BRIDGE = { bone: 'chest', x: 164 } as const
+
+/** Sentado de frente con una pierna delante (L) y la otra al lado (R). */
+const NINETY: Pose = {
+  hipL: 80,
+  kneeL: 164,
+  thighLenL: 0.5,
+  hipR: 86,
+  kneeR: 6,
+  shinLenR: 0.35,
+  ankleR: -20,
+  torsoTurn: 0.4,
+  headTurn: 0.5,
+}
+const KNEES_UP: Pose = both({
+  hip: 128,
+  knee: 128,
+  thighLen: 0.7,
+  shinLen: 0.75,
+})
+const seatHands = {
+  L: [256, 338],
+  R: [144, 338],
+} as const
+const ninetyRig = {
+  anchor: { bone: 'pelvis', x: 200 },
+  hands: seatHands,
+} as const
+
+const NINETY_SWITCH: Frame[] = [
+  [0, NINETY, { face: 'focused' }],
+  [0.12, NINETY],
+  [0.3, KNEES_UP],
+  [0.5, swap(NINETY)],
+  [0.62, swap(NINETY)],
+  [0.8, KNEES_UP],
+]
+const NINETY_LIFT = rep(
+  NINETY,
+  { ...NINETY, hipR: 106, kneeR: -4 },
+  { to: { face: 'effort' }, hold: 0.3 },
+)
+
+/** De frente con los pies fijos: la pelvis baja (`lift`) y se desplaza. */
+const wideRig = (left: number, right: number) =>
+  ({
+    anchor: { bone: 'pelvis', x: 200, y: 330 },
+    feet: { L: [right, FOOT], R: [left, FOOT] },
+    flat: ['L', 'R'],
+    hands: {
+      L: { bone: 'chest', x: 7, y: -6 },
+      R: { bone: 'chest', x: -7, y: -6 },
+    },
+  }) as const
+
+const halfKneel = {
+  anchor: { bone: 'shinR', x: 142 },
+  feet: { L: [212, FOOT] },
+  flat: ['L'],
+} as const
+
+const bench = (x: number, w: number, y = 284): SceneProp => ({
+  kind: 'box',
+  x,
+  y,
+  w,
+  h: 362 - y,
+})
+/** Plancha lateral sobre el codo, visto de frente. */
+const SIDE_PLANK: Pose = {
+  pelvisRot: -88,
+  shoulderR: 88,
+  elbowR: 88,
+  forearmLenR: 0.4,
+  shoulderL: 14,
+  elbowL: 30,
+  tailRot: 60,
+  neckRot: 4,
+}
+const sidePlankRig = { anchor: { bone: 'forearmR', x: 122, y: 352 } } as const
+
+export const hipClips = [
+  clip('hip-90-90-switch', {
+    view: 'front',
+    ms: 6400,
+    on: ['hips'],
+    rig: ninetyRig,
+    frames: NINETY_SWITCH,
+  }),
+  clip('ninety-ninety-hip-switch', {
+    view: 'front',
+    ms: 7000,
+    on: ['hips'],
+    rig: ninetyRig,
+    frames: NINETY_SWITCH,
+  }),
+  clip('hip-90-90-lift-off', {
+    view: 'front',
+    ms: 4200,
+    on: ['hips'],
+    rig: { anchor: { bone: 'pelvis', x: 214 } },
+    frames: NINETY_LIFT.map(([at, pose, options]) => [
+      at,
+      { ...pose, ...both({ shoulder: 34, elbow: 60 }) },
+      options,
+    ]),
+  }),
+  clip('ninety-ninety-hip-lift-off', {
+    view: 'front',
+    ms: 4600,
+    on: ['hips'],
+    rig: { anchor: { bone: 'pelvis', x: 214 } },
+    frames: NINETY_LIFT.map(([at, pose, options]) => [
+      at,
+      { ...pose, ...both({ shoulder: 26, elbow: 0 }) },
+      options,
+    ]),
+  }),
+  clip('adductor-rock-back', {
+    view: 'side',
+    ms: 3600,
+    on: ['hips'],
+    rig: {
+      anchor: { bone: 'shinL', x: 138 },
+      hands: { L: [262, HAND], R: [256, HAND] },
+      palms: { L: 'floor', R: 'floor' },
+      feet: { R: [176, FOOT] },
+      flat: ['R'],
+    },
+    frames: rep(
+      {
+        pelvisRot: 68,
+        neckRot: -34,
+        hipL: 68,
+        kneeL: 90,
+        ankleL: -62,
+        thighLenR: 0.62,
+        shinLenR: 0.62,
+      },
+      {
+        pelvisRot: 62,
+        neckRot: -30,
+        hipL: 98,
+        kneeL: 126,
+        ankleL: -62,
+        thighLenR: 0.55,
+        shinLenR: 0.62,
+      },
+    ),
+  }),
+  clip('cossack-squat', {
+    view: 'front',
+    ms: 6000,
+    on: ['hips', 'ankles'],
+    rig: wideRig(118, 282),
+    frames: [
+      [0, { lift: 64 }, { face: 'focused' }],
+      [0.25, { lift: 28, shift: -34, headTurn: -0.3 }],
+      [0.5, { lift: 64 }],
+      [0.75, { lift: 28, shift: 34, headTurn: 0.3 }],
+    ],
+  }),
+  clip('lateral-lunge-shift', {
+    view: 'front',
+    ms: 3800,
+    on: ['hips', 'knees'],
+    rig: wideRig(124, 276),
+    frames: rep(
+      { lift: 72 },
+      { lift: 46, shift: -36, headTurn: -0.3 },
+      { hold: 0.1 },
+    ),
+  }),
+  clip('adductor-sumo-stretch', {
+    view: 'front',
+    ms: 5200,
+    on: ['hips'],
+    rig: {
+      ...wideRig(122, 278),
+      hands: {
+        L: { bone: 'shinL', x: -4, y: -20 },
+        R: { bone: 'shinR', x: 4, y: -20 },
+      },
+    },
+    frames: hold({ lift: 42 }, {}, { lift: 34 }),
+  }),
+  clip('deep-squat-pry', {
+    view: 'front',
+    ms: 5000,
+    on: ['hips', 'ankles'],
+    rig: wideRig(152, 248),
+    frames: [
+      [0, { lift: 14, shift: -12 }, { face: 'focused' }],
+      [0.5, { lift: 14, shift: 12 }],
+    ],
+  }),
+  clip('assisted-deep-squat-hold', {
+    view: 'side',
+    ms: 5600,
+    on: ['hips', 'ankles'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 158, y: 318 },
+      feet: { L: [196, FOOT], R: [190, FOOT] },
+      flat: ['L', 'R'],
+      hands: { L: [280, 230], R: [280, 236] },
+    },
+    scene: [{ kind: 'box', x: 278, y: 130, w: 18, h: 232 }],
+    frames: hold({ pelvisRot: 14, spineRot: 6 }),
+  }),
+  clip('couch-stretch', {
+    view: 'side',
+    ms: 5600,
+    on: ['hips', 'knees'],
+    rig: {
+      anchor: { bone: 'shinR', x: 142 },
+      feet: { L: [226, FOOT] },
+      flat: ['L'],
+      hands: {
+        L: { bone: 'shinL', x: 0, y: -14 },
+        R: { bone: 'shinL', x: 2, y: -10 },
+      },
+    },
+    scene: [{ kind: 'wall', x: 112, facing: 'right' }],
+    frames: [
+      [0, { pelvisRot: 16, hipR: 12, kneeR: 158 }, { face: 'focused' }],
+      [0.4, { pelvisRot: 0, hipR: -14, kneeR: 148, breath: 1 }],
+      [0.7, { pelvisRot: 0, hipR: -16, kneeR: 146 }],
+    ],
+  }),
+  clip('half-kneeling-hip-flexor-glute-squeeze', {
+    view: 'side',
+    ms: 5000,
+    on: ['hips'],
+    rig: {
+      ...halfKneel,
+      hands: {
+        L: { bone: 'pelvis', x: 16, y: -16 },
+        R: { bone: 'pelvis', x: 12, y: -14 },
+      },
+    },
+    frames: rep(
+      { pelvisRot: 2, hipR: 0, kneeR: 88, ankleR: -62 },
+      { pelvisRot: -6, hipR: -22, kneeR: 74, ankleR: -62 },
+      { hold: 0.4 },
+    ),
+  }),
+  clip('hip-airplane', {
+    view: 'side',
+    ms: 5400,
+    on: ['hips', 'knees'],
+    rig: { anchor: { bone: 'footR', x: 196 }, flat: ['R'] },
+    frames: rep(
+      {
+        pelvisRot: 60,
+        hipR: 74,
+        kneeR: 18,
+        hipL: -24,
+        kneeL: 4,
+        ankleL: -10,
+        neckRot: -26,
+        shoulderL: 60,
+        shoulderR: 40,
+      },
+      {
+        pelvisRot: 52,
+        hipR: 66,
+        kneeR: 18,
+        hipL: -38,
+        kneeL: 8,
+        ankleL: -10,
+        neckRot: -22,
+        shoulderL: 90,
+        shoulderR: -58,
+      },
+      { hold: 0.2 },
+    ),
+  }),
+  clip('hip-cars', {
+    view: 'side',
+    ms: 7000,
+    on: ['hips'],
+    rig: {
+      anchor: { bone: 'footL', x: 196 },
+      flat: ['L'],
+      hands: { L: [271, 160], R: [271, 166] },
+      palms: { L: 'wall', R: 'wall' },
+    },
+    scene: [{ kind: 'wall', x: 280, facing: 'left' }],
+    frames: [
+      [0, { hipR: 6, kneeR: 40 }, { face: 'focused' }],
+      [0.28, { hipR: 100, kneeR: 104, thighLenR: 0.9 }],
+      [0.52, { hipR: 60, kneeR: 96, thighLenR: 0.55 }],
+      [0.76, { pelvisRot: 6, hipR: -24, kneeR: 76 }],
+    ],
+  }),
+  clip('piriformis-stretch', {
+    view: 'side',
+    ms: 5200,
+    on: ['hips'],
+    rig: {
+      ...FLOOR,
+      feet: { R: { bone: 'shinL', x: 2, y: -10 } },
+      hands: {
+        L: { bone: 'thighL', x: -14, y: 40 },
+        R: { bone: 'thighL', x: -14, y: 36 },
+      },
+    },
+    frames: hold(
+      {
+        ...SUPINE,
+        headRot: 14,
+        hipL: 96,
+        kneeL: 88,
+        thighLenR: 0.42,
+        shinLenR: 0.7,
+      },
+      {},
+      { hipL: 108 },
+    ),
+  }),
+  clip('hamstring-hinge-stretch', {
+    view: 'side',
+    ms: 5400,
+    on: ['hips'],
+    rig: {
+      anchor: { bone: 'footR', x: 222 },
+      flat: ['L', 'R'],
+      feet: { L: [184, FOOT] },
+      hands: {
+        L: { bone: 'shinR', x: 8, y: -20 },
+        R: { bone: 'shinR', x: 8, y: -14 },
+      },
+    },
+    frames: [
+      [
+        0,
+        { pelvisRot: 38, hipR: 56, kneeR: 4, neckRot: -14 },
+        { face: 'focused' },
+      ],
+      [0.4, { pelvisRot: 58, hipR: 78, kneeR: 4, neckRot: -20, breath: 1 }],
+      [0.75, { pelvisRot: 60, hipR: 80, kneeR: 4, neckRot: -20 }],
+    ],
+  }),
+  clip('dynamic-hamstring-sweep', {
+    view: 'side',
+    ms: 2600,
+    on: ['hips'],
+    rig: FLOOR,
+    frames: rep(
+      { ...SUPINE, hipL: 2, kneeL: 2, hipR: 8, kneeR: 2 },
+      { ...SUPINE, hipL: 2, kneeL: 2, hipR: 84, kneeR: 4, ankleR: 10 },
+      { hold: 0.05 },
+    ),
+  }),
+  clip('single-leg-rdl-reach', {
+    view: 'side',
+    ms: 4200,
+    on: ['hips', 'knees'],
+    rig: { anchor: { bone: 'footR', x: 200 }, flat: ['R'] },
+    frames: rep(
+      {
+        pelvisRot: 4,
+        hipR: 8,
+        kneeR: 8,
+        hipL: -4,
+        kneeL: 14,
+        ...both({ shoulder: 10, elbow: 8 }),
+      },
+      {
+        pelvisRot: 70,
+        hipR: 84,
+        kneeR: 18,
+        hipL: -16,
+        kneeL: 4,
+        neckRot: -28,
+        ...both({ shoulder: 92, elbow: 0 }),
+      },
+    ),
+  }),
+  clip('split-squat-isometric', {
+    view: 'side',
+    ms: 5000,
+    on: ['knees', 'hips'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 184, y: 260 },
+      feet: { L: [116, TIPTOE], R: [238, FOOT] },
+      flat: ['R'],
+      tiptoe: ['L'],
+      hands: {
+        L: { bone: 'pelvis', x: 18, y: -16 },
+        R: { bone: 'pelvis', x: 14, y: -14 },
+      },
+    },
+    frames: hold({ pelvisRot: 4 }, { face: 'effort' }),
+  }),
+  clip('glute-bridge-march', {
+    view: 'side',
+    ms: 4600,
+    on: ['hips', 'knees'],
+    rig: { anchor: BRIDGE, feet: { L: [280, FOOT] }, flat: ['L'] },
+    frames: [
+      [
+        0,
+        bridge(18, { hipR: 28, kneeR: 92 }),
+        { feet: { R: [274, FOOT] }, face: 'focused' },
+      ],
+      [0.35, bridge(18, { hipR: 82, kneeR: 92 })],
+      [0.55, bridge(18, { hipR: 82, kneeR: 92 })],
+    ],
+  }),
+  clip('single-leg-hamstring-bridge', {
+    view: 'side',
+    ms: 3800,
+    on: ['knees', 'hips'],
+    rig: { anchor: BRIDGE, feet: { R: [280, FOOT] }, flat: ['R'] },
+    frames: rep(
+      bridge(4, { hipL: 50, kneeL: 10 }),
+      bridge(19, { hipL: 30, kneeL: 6 }),
+      { to: { face: 'effort' } },
+    ),
+  }),
+  clip('hamstring-walkout', {
+    view: 'side',
+    ms: 6000,
+    on: ['knees', 'hips'],
+    rig: { anchor: BRIDGE },
+    frames: [
+      [
+        0,
+        bridge(18),
+        { feet: { L: [280, FOOT], R: [274, FOOT] }, face: 'focused' },
+      ],
+      [0.2, bridge(16), { feet: { L: [306, FOOT], R: [274, FOOT] } }],
+      [
+        0.4,
+        bridge(13),
+        { feet: { L: [306, FOOT], R: [328, FOOT] }, face: 'effort' },
+      ],
+      [0.55, bridge(9), { feet: { L: [348, FOOT], R: [344, FOOT] } }],
+      [0.8, bridge(15), { feet: { L: [302, FOOT], R: [280, FOOT] } }],
+    ],
+    still: 0.4,
+  }),
+  clip('copenhagen-plank-short-lever', {
+    view: 'front',
+    ms: 4600,
+    on: ['hips'],
+    rig: sidePlankRig,
+    scene: [bench(252, 112, 268)],
+    frames: rep(
+      { ...SIDE_PLANK, hipL: 0, kneeL: 20, hipR: 20, kneeR: 0 },
+      { ...SIDE_PLANK, hipL: 0, kneeL: 20, hipR: 2, kneeR: 0 },
+      { to: { face: 'effort' }, hold: 0.45 },
+    ),
+  }),
+  clip('copenhagen-adduction-long-lever', {
+    view: 'front',
+    ms: 5200,
+    on: ['hips'],
+    rig: sidePlankRig,
+    scene: [bench(312, 72, 268)],
+    frames: rep(
+      { ...SIDE_PLANK, hipL: 0, hipR: 20 },
+      { ...SIDE_PLANK, hipL: 0, hipR: 0 },
+      { to: { face: 'effort' }, hold: 0.45 },
+    ),
+  }),
+  clip('side-lying-hip-abduction', {
+    view: 'front',
+    ms: 3200,
+    on: ['hips'],
+    rig: { anchor: { bone: 'pelvis', x: 208 } },
+    frames: rep(
+      {
+        pelvisRot: -90,
+        neckRot: 6,
+        shoulderR: 168,
+        shoulderL: 24,
+        elbowL: 60,
+        hipL: 2,
+        hipR: -6,
+        kneeR: -20,
+      },
+      {
+        pelvisRot: -90,
+        neckRot: 6,
+        shoulderR: 168,
+        shoulderL: 24,
+        elbowL: 60,
+        hipL: 38,
+        hipR: -6,
+        kneeR: -20,
+      },
+    ),
+  }),
+  clip('adductor-squeeze-isometric', {
+    view: 'front',
+    ms: 4600,
+    on: ['hips'],
+    rig: {
+      anchor: { bone: 'pelvis', x: 200, y: 284 },
+      hands: {
+        L: { bone: 'shinL', x: 6, y: -6 },
+        R: { bone: 'shinR', x: -6, y: -6 },
+      },
+    },
+    scene: [
+      { kind: 'chair', x: 159, y: 308 },
+      { kind: 'ball', x: 200, y: 316, r: 17 },
+    ],
+    frames: rep(
+      both({ hip: 40, knee: 40, thighLen: 0.32, shinLen: 0.8 }),
+      both({ hip: 26, knee: 26, thighLen: 0.32, shinLen: 0.8 }),
+      { to: { face: 'effort' }, hold: 0.4 },
+    ),
+  }),
+  clip('lateral-band-walk', {
+    view: 'front',
+    ms: 2200,
+    on: ['hips', 'knees'],
+    rig: { anchor: { bone: 'pelvis', x: 200 } },
+    scene: [
+      {
+        kind: 'band',
+        from: { bone: 'shinL', x: 0, y: 6 },
+        to: { bone: 'shinR', x: 0, y: 6 },
+      },
+    ],
+    frames: [
+      [
+        0,
+        both({ hip: 22, knee: 26, thighLen: 0.86, shoulder: 26, elbow: 60 }),
+        { face: 'focused' },
+      ],
+      [
+        0.5,
+        {
+          ...both({
+            hip: 22,
+            knee: 22,
+            thighLen: 0.86,
+            shoulder: 26,
+            elbow: 60,
+          }),
+          hipR: 40,
+          kneeR: 22,
+          shift: -14,
+        },
+      ],
+    ],
+  }),
+]

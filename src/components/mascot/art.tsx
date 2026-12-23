@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import type { WolfView } from './pose-types'
-import { BONE, type BoneId } from './skeleton'
+import type { WolfView } from '@/domain/mascot/types'
+import { BONE, type BoneId } from '@/domain/mascot/skeleton'
 
 /**
  * Dibujo de cada hueso en coordenadas locales (origen en la articulación, hueso
@@ -55,11 +55,15 @@ const arms = (key: 'L' | 'R', far: boolean) =>
       ),
     },
     [`paw${key}`]: {
-      shape: <ellipse cy="7" rx="10" ry="11.5" />,
+      shape: <ellipse cy="5" rx="10" ry="9" />,
+      detail: <ellipse cy="5" rx="10" ry="9" fill={snow(far)} />,
+    },
+    [`fingers${key}`]: {
+      shape: <path d={FINGERS} />,
       detail: (
         <>
-          <ellipse cy="7" rx="10" ry="11.5" fill={snow(far)} />
-          <path {...thin} d="M-3.5 12.5V17M3.5 12.5V17" />
+          <path d={FINGERS} fill={snow(far)} />
+          <path {...thin} d="M-3.3 3V7M3.3 3V7" />
         </>
       ),
     },
@@ -84,10 +88,6 @@ const legs = (key: 'L' | 'R', far: boolean, view: WolfView) =>
             detail: (
               <>
                 <path d={FOOT_SIDE} fill={snow(far)} />
-                <path
-                  {...thin}
-                  d="M19 5.5Q17.5 9 19 12M25 6.500Q23.5 9 25 12"
-                />
               </>
             ),
           }
@@ -100,10 +100,26 @@ const legs = (key: 'L' | 'R', far: boolean, view: WolfView) =>
               </>
             ),
           },
+    ...(view === 'side' && {
+      [`toe${key}`]: {
+        shape: <path d={TOE} />,
+        detail: (
+          <>
+            <path d={TOE} fill={snow(far)} />
+            <path {...thin} d="M4 1.5Q2.5 4 4 6" />
+          </>
+        ),
+      },
+    }),
   }) as Partial<Record<BoneId, BoneArt>>
 
-const FOOT_SIDE =
-  'M-9 -5L9 -5C12 -1 25 -2 29 5C31 10 29 13 25 13L-9 13C-14 12 -13 1 -9 -5Z'
+/** Tres dedos en una pieza: se encogen al cerrar la mano. */
+const FINGERS =
+  'M-10 -3V4A3.4 4.5 0 0 0 -3.3 5A3.4 4.5 0 0 0 3.3 5A3.4 4.5 0 0 0 10 4V-3Z'
+
+const TOE = 'M-2 -5C4 -5 11 -3 12 3C12 6 10 7 7 7L-2 7Z'
+
+const FOOT_SIDE = 'M-9 -5L9 -5C11 -2 17 -1 20 2L20 13L-9 13C-14 12 -13 1 -9 -5Z'
 
 const HEAD_SIDE =
   'M-10 4L-14 -5L-26 -1L-25 -13L-36 -17L-30 -30C-34 -54 -16 -74 8 -73C24 -72 33 -62 37 -50C44 -48 54 -44 60 -38C66 -32 65 -24 59 -21C50 -13 36 -6 22 -4L14 3L6 -2Z'
@@ -250,6 +266,9 @@ const FRONT: Partial<Record<BoneId, BoneArt>> = {
         <path d="M-14 -70C-14 -86 -2 -96 13 -96C8 -91 8 -88 10 -85C16 -89 24 -88 28 -83C20 -81 17 -76 17 -68Z" />
       </>
     ),
+  },
+  mask: {
+    shape: null,
     detail: (
       <>
         <path
@@ -280,29 +299,28 @@ export const ART: Record<WolfView, Partial<Record<BoneId, BoneArt>>> = {
 /** Tramo final del muslo, sin salirse de su ancho. */
 const KNEE = <path d="M-14.2 40H14.2L12.5 60H-12.5Z" />
 
+type Layer = {
+  bones: readonly BoneId[]
+  far?: boolean
+  /** Relleno que borra el contorno donde el miembro se une al cuerpo. */
+  blend?: { bone: BoneId; shape: ReactNode }
+}
+
 /** Capas de atrás hacia delante. */
-export const LAYERS: Record<
-  WolfView,
-  readonly {
-    bones: readonly BoneId[]
-    far?: boolean
-    /** Relleno que borra el contorno donde el miembro se une al cuerpo. */
-    blend?: { bone: BoneId; shape: ReactNode }
-  }[]
-> = {
+const LAYERS: Record<WolfView, readonly Layer[]> = {
   side: [
     { bones: ['tail'] },
-    { bones: ['upperArmL', 'forearmL', 'pawL'], far: true },
-    { bones: ['thighL', 'shinL', 'footL'], far: true },
+    { bones: ['upperArmL', 'forearmL', 'pawL', 'fingersL'], far: true },
+    { bones: ['thighL', 'shinL', 'toeL', 'footL'], far: true },
     { bones: ['earL'], far: true },
     { bones: ['neck', 'pelvis', 'spine', 'chest'] },
     { bones: ['earR', 'head'] },
     {
-      bones: ['thighR', 'shinR', 'footR'],
+      bones: ['thighR', 'shinR', 'toeR', 'footR'],
       blend: { bone: 'thighR', shape: <circle r="21.2" /> },
     },
     {
-      bones: ['upperArmR', 'forearmR', 'pawR'],
+      bones: ['upperArmR', 'forearmR', 'pawR', 'fingersR'],
       blend: { bone: 'upperArmR', shape: <circle r="16.2" /> },
     },
   ],
@@ -312,8 +330,21 @@ export const LAYERS: Record<
     { bones: ['neck', 'pelvis', 'spine', 'chest'] },
     { bones: ['shinL', 'footL'], blend: { bone: 'thighL', shape: KNEE } },
     { bones: ['shinR', 'footR'], blend: { bone: 'thighR', shape: KNEE } },
-    { bones: ['upperArmL', 'forearmL', 'pawL'] },
-    { bones: ['upperArmR', 'forearmR', 'pawR'] },
-    { bones: ['earL', 'earR', 'head'] },
+    { bones: ['upperArmL', 'forearmL', 'pawL', 'fingersL'] },
+    { bones: ['upperArmR', 'forearmR', 'pawR', 'fingersR'] },
+    { bones: ['earL', 'earR', 'head', 'mask'] },
   ],
+}
+
+const isArm = ({ bones }: Layer) => bones[0]!.startsWith('upperArm')
+
+/** Capas de una vista; `armsOver` pinta los brazos por encima de la cabeza. */
+export function layersFor(view: WolfView, armsOver = false): readonly Layer[] {
+  const layers = LAYERS[view]
+  return armsOver
+    ? [
+        ...layers.filter((layer) => !isArm(layer)),
+        ...layers.filter((layer) => isArm(layer)),
+      ]
+    : layers
 }

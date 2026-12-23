@@ -4,19 +4,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { WolfRig } from '@/components/mascot/WolfRig'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
-import { breathFullness, sampleClip } from '@/components/mascot/interpolate'
+import { breathFullness, sampleClip } from '@/domain/mascot/interpolate'
 import {
   WOLF_EXPRESSIONS,
   type JointName,
   type WolfAnimationClip,
-} from '@/components/mascot/pose-types'
-import { NEUTRAL } from '@/components/mascot/poses'
+} from '@/domain/mascot/types'
+import { NEUTRAL } from '@/domain/mascot/poses'
 import {
   GROUND_Y,
   JOINT_LIMITS,
   grounded,
   solveSkeleton,
-} from '@/components/mascot/skeleton'
+} from '@/domain/mascot/skeleton'
 
 const VIEWS = ['side', 'front'] as const
 

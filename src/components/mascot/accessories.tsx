@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { COLOR } from './art'
-import type { WolfView } from './pose-types'
+import type { WolfView } from '@/domain/mascot/types'
 
 const outline = {
   stroke: COLOR.line,

@@ -1,4 +1,4 @@
-import type { WolfAnimationClip, WolfOutfit } from './pose-types'
+import type { WolfAnimationClip, WolfOutfit } from '@/domain/mascot/types'
 import { useWolfAnimation } from './useWolfAnimation'
 import { WolfRig } from './WolfRig'
 
@@ -30,6 +30,9 @@ export function WolfAnimation({
     <WolfRig
       ref={ref}
       view={clip.view}
+      scene={clip.scene}
+      camera={clip.camera}
+      armsOver={clip.rig?.armsOver}
       joints={frame.joints}
       expression={frame.expression}
       highlight={showHighlights ? clip.highlightJoints : undefined}

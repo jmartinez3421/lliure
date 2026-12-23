@@ -3,8 +3,8 @@ import type {
   WolfAnimationClip,
   WolfKeyframe,
   WolfView,
-} from './pose-types'
-import { grounded } from './skeleton'
+} from '@/domain/mascot/types'
+import { grounded } from '@/domain/mascot/skeleton'
 
 /** Fotograma apoyado en el suelo: basta con describir los ángulos. */
 function pose(

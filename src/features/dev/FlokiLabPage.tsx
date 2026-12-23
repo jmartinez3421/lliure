@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { exerciseClips } from '@/content/animations'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import {
   HIGHLIGHT_JOINTS,
@@ -9,11 +10,12 @@ import {
   type WolfExpression,
   type WolfOutfit,
   type WolfView,
-} from '@/components/mascot/pose-types'
-import { NEUTRAL } from '@/components/mascot/poses'
-import { JOINT_LIMITS, grounded } from '@/components/mascot/skeleton'
+} from '@/domain/mascot/types'
+import { NEUTRAL } from '@/domain/mascot/poses'
+import { JOINT_LIMITS, grounded } from '@/domain/mascot/skeleton'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { WolfRig } from '@/components/mascot/WolfRig'
+import { Select } from '@/components/ui/Select'
 import { ARMORY } from '@/domain/gamification'
 
 // Herramienta interna: solo existe en desarrollo y no se traduce.
@@ -63,7 +65,9 @@ export function FlokiLabPage() {
   const [mirror, setMirror] = useState(false)
   const [scrub, setScrub] = useState<number | undefined>(undefined)
 
-  const clip = WOLF_CLIPS.find((item) => item.id === clipId)
+  const clip = [...WOLF_CLIPS, ...exerciseClips].find(
+    (item) => item.id === clipId,
+  )
   const joints = grounded(pose, view, NEUTRAL[view])
 
   return (
@@ -105,6 +109,21 @@ export function FlokiLabPage() {
           </Chip>
         ))}
       </Group>
+
+      <label className="flex flex-col gap-1 text-xs">
+        Ejercicio
+        <Select
+          value={exerciseClips.some((item) => item.id === clipId) ? clipId : ''}
+          onChange={(event) => setClipId(event.target.value || undefined)}
+        >
+          <option value="">—</option>
+          {exerciseClips.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.id}
+            </option>
+          ))}
+        </Select>
+      </label>
 
       <Group title="Accesorios y espejo">
         <Chip selected={mirror} onPress={() => setMirror(!mirror)}>

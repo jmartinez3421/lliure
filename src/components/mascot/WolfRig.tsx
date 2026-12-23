@@ -1,16 +1,23 @@
 import type { Ref } from 'react'
-import { ART, COLOR, LAYERS } from './art'
+import { ART, COLOR, layersFor } from './art'
 import { Aura, HeadAccessory, NeckAccessory } from './accessories'
+import { SceneBack, Weight } from './scene'
 import { WolfFace } from './face'
 import type {
   HighlightJoint,
   JointAngles,
+  SceneProp,
   WolfExpression,
   WolfOutfit,
   WolfView,
-} from './pose-types'
-import { boneTransform, shadowOf } from './apply-pose'
-import { GROUND_Y, STAGE, solveSkeleton, type BoneId } from './skeleton'
+} from '@/domain/mascot/types'
+import { bandEnds, boneTransform, shadowOf } from './apply-pose'
+import {
+  GROUND_Y,
+  STAGE,
+  solveSkeleton,
+  type BoneId,
+} from '@/domain/mascot/skeleton'
 
 type WolfRigProps = {
   view: WolfView
@@ -19,6 +26,12 @@ type WolfRigProps = {
   /** Zonas que se trabajan: se marcan con un anillo del color de acento. */
   highlight?: readonly HighlightJoint[]
   outfit?: WolfOutfit
+  /** Paredes, bancos, bandas y pesos del ejercicio. */
+  scene?: readonly SceneProp[]
+  /** Encuadre: centro y lado del cuadrado visible. */
+  camera?: readonly [x: number, y: number, size: number]
+  /** Brazos por delante de la cabeza. */
+  armsOver?: boolean
   /** Cambia de lado con el mismo dibujo. */
   mirror?: boolean
   /** Nombre accesible; sin él, el dibujo es decorativo. */
@@ -37,6 +50,9 @@ export function WolfRig({
   expression = 'smirk-rebel',
   highlight = [],
   outfit = {},
+  scene = [],
+  camera,
+  armsOver = false,
   mirror = false,
   label,
   className,
@@ -48,12 +64,17 @@ export function WolfRig({
     transform: boneTransform(bone, skeleton, joints),
   })
   const shadow = shadowOf(skeleton)
+  const [cx, cy, size] = camera ?? [STAGE / 2, STAGE / 2, STAGE]
+  // En espejo, el encuadre también cambia de lado.
+  const left = (mirror ? STAGE - cx : cx) - size / 2
+  // En primer plano, el anillo no debe tapar la articulación.
+  const ring = 17 * Math.min(1, size / 280)
   const golden = outfit.mat === 'golden-mat'
 
   return (
     <svg
       ref={ref}
-      viewBox={`0 0 ${STAGE} ${STAGE}`}
+      viewBox={`${left} ${cy - size / 2} ${size} ${size}`}
       className={className}
       {...(label
         ? { role: 'img', 'aria-label': label }
@@ -78,6 +99,7 @@ export function WolfRig({
           rx="10"
           fill={golden ? COLOR.gold : 'var(--surface-tertiary)'}
         />
+        {scene.length > 0 ? <SceneBack scene={scene} /> : null}
         <ellipse
           data-shadow
           cx={shadow.cx}
@@ -88,7 +110,7 @@ export function WolfRig({
           opacity="0.22"
         />
 
-        {LAYERS[view].map(({ bones, far, blend }) => (
+        {layersFor(view, armsOver).map(({ bones, far, blend }) => (
           <g key={bones.join()} fill={far ? COLOR.furFar : COLOR.fur}>
             <g
               fill={COLOR.line}
@@ -111,16 +133,20 @@ export function WolfRig({
             {bones.map((bone) => (
               <g key={bone} {...at(bone)}>
                 {ART[view][bone]?.detail}
-                {bone === 'head' ? (
-                  <>
-                    <WolfFace view={view} expression={expression} />
-                    {outfit.head ? (
-                      <HeadAccessory id={outfit.head} view={view} />
-                    ) : null}
-                  </>
-                ) : null}
               </g>
             ))}
+            {bones.includes('head') ? (
+              <>
+                <g {...at('face')}>
+                  <WolfFace view={view} expression={expression} />
+                </g>
+                {outfit.head ? (
+                  <g {...at('head')}>
+                    <HeadAccessory id={outfit.head} view={view} />
+                  </g>
+                ) : null}
+              </>
+            ) : null}
             {bones.includes('neck') && outfit.neck ? (
               <g {...at('neck')}>
                 <NeckAccessory id={outfit.neck} view={view} />
@@ -128,6 +154,23 @@ export function WolfRig({
             ) : null}
           </g>
         ))}
+
+        {scene.map((prop, index) =>
+          prop.kind === 'dumbbell' || prop.kind === 'kettlebell' ? (
+            <g key={index} {...at(`paw${prop.side}`)}>
+              <Weight kind={prop.kind} />
+            </g>
+          ) : prop.kind === 'band' ? (
+            <line
+              key={index}
+              data-band={index}
+              {...bandEnds(prop, skeleton)}
+              stroke="var(--brand-secondary)"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+          ) : null,
+        )}
 
         <g fill="var(--accent)" stroke="var(--accent)" strokeWidth="3">
           {highlight.flatMap((joint) =>
@@ -137,7 +180,7 @@ export function WolfRig({
                 data-highlight={`${joint}:${index}`}
                 cx={point.x}
                 cy={point.y}
-                r="17"
+                r={ring}
                 fillOpacity="0.2"
               />
             )),
