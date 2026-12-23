@@ -50,9 +50,22 @@ export const ca: Translations = {
     optional: 'Opcional',
     decrease: 'Menys',
     increase: 'Més',
+    quick: {
+      start: 'Comença',
+      goal: {
+        title: 'Què vols deixar anar primer?',
+        help: 'Tria’n un. El pots canviar quan vulguis.',
+      },
+      minutes: {
+        title: 'Quant de temps tens de debò?',
+        help: 'Al dia. Millor cinc minuts reals que trenta d’imaginaris.',
+      },
+      sports: {
+        title: 'Practiques alguna cosa?',
+        help: 'Opcional. Si m’ho expliques, ho afino més.',
+      },
+    },
     welcome: {
-      title: 'Abans de començar',
-      body: "Aquesta app t'ajuda a organitzar mobilitat i estiraments. No substitueix la valoració professional.",
       accept: "Entenc que l'app és educativa i no diagnòstica.",
     },
     sports: {
@@ -250,6 +263,7 @@ export const ca: Translations = {
     },
   },
   profileDetails: {
+    editTitle: 'Edita el perfil',
     overview: 'El teu perfil',
     edit: 'Edita la configuració',
     empty: 'Encara no hi ha perfil.',

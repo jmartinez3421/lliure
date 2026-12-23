@@ -8,6 +8,7 @@ import { axe } from 'vitest-axe'
 import i18n from '@/app/i18n'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
+import { buildProfile, createQuickDraft } from '@/features/onboarding/model'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
 
@@ -47,6 +48,7 @@ const PATHS = [
   '/den',
   '/progress',
   '/settings',
+  '/onboarding',
 ]
 
 describe('accessibility', () => {
@@ -60,6 +62,27 @@ describe('accessibility', () => {
       expect(results.violations).toEqual([])
     })
   }
+
+  it('has no axe violations in the profile editor', async () => {
+    await i18n.changeLanguage('es')
+    const repositories = makeRepositories()
+    await repositories.profile.save(
+      buildProfile(createQuickDraft('es'), 'p1', '2026-10-01T00:00:00.000Z'),
+    )
+    const router = createMemoryRouter(routes, {
+      initialEntries: ['/settings/profile'],
+    })
+    const { container } = render(
+      <AppProviders repositories={repositories}>
+        <RouterProvider router={router} />
+      </AppProviders>,
+    )
+    await screen.findByRole('heading', { level: 1, name: 'Editar perfil' })
+    const results = await axe(container, {
+      rules: { 'color-contrast': { enabled: false } },
+    })
+    expect(results.violations).toEqual([])
+  })
 
   it('has no axe violations with the filter drawer open', async () => {
     const container = await renderAt('/exercises')

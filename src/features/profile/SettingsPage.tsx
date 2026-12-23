@@ -405,7 +405,7 @@ export function SettingsPage() {
         <ProfileSummary
           profile={profile}
           onEdit={() => {
-            void navigate('/onboarding')
+            void navigate('/settings/profile')
           }}
         />
       ) : (

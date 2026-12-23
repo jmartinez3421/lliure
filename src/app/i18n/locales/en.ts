@@ -48,9 +48,22 @@ export const en = {
     optional: 'Optional',
     decrease: 'Less',
     increase: 'More',
+    quick: {
+      start: 'Start',
+      goal: {
+        title: 'What do you want to loosen up first?',
+        help: 'Pick one. You can change it any time.',
+      },
+      minutes: {
+        title: 'How much time do you really have?',
+        help: 'Per day. Five real minutes beat thirty imaginary ones.',
+      },
+      sports: {
+        title: 'Do you do any sport?',
+        help: 'Optional. Tell me and I can fine-tune things.',
+      },
+    },
     welcome: {
-      title: 'Before you start',
-      body: 'This app helps you organise mobility and stretching. It does not replace professional assessment.',
       accept: 'I understand this app is educational and not a diagnostic tool.',
     },
     sports: {
@@ -247,6 +260,7 @@ export const en = {
     },
   },
   profileDetails: {
+    editTitle: 'Edit profile',
     overview: 'Your profile',
     edit: 'Edit setup',
     empty: 'No profile yet.',

@@ -50,9 +50,22 @@ export const es: Translations = {
     optional: 'Opcional',
     decrease: 'Menos',
     increase: 'Más',
+    quick: {
+      start: 'Empezar',
+      goal: {
+        title: '¿Qué quieres soltar primero?',
+        help: 'Elige uno. Lo cambias cuando quieras.',
+      },
+      minutes: {
+        title: '¿Cuánto tiempo tienes de verdad?',
+        help: 'Al día. Mejor cinco minutos reales que treinta imaginarios.',
+      },
+      sports: {
+        title: '¿Practicas algo?',
+        help: 'Opcional. Si me lo cuentas, afino más.',
+      },
+    },
     welcome: {
-      title: 'Antes de empezar',
-      body: 'Esta app te ayuda a organizar movilidad y estiramientos. No sustituye la valoración profesional.',
       accept: 'Entiendo que la app es educativa y no diagnóstica.',
     },
     sports: {
@@ -249,6 +262,7 @@ export const es: Translations = {
     },
   },
   profileDetails: {
+    editTitle: 'Editar perfil',
     overview: 'Tu perfil',
     edit: 'Editar configuración',
     empty: 'Todavía no hay perfil.',

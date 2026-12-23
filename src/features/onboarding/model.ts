@@ -1,7 +1,7 @@
 import type { RecommendationReason } from '@/domain/recommendation/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import type { ActivityKind } from '@/domain/session/types'
-import type { Sport } from '@/domain/shared/taxonomy'
+import type { Goal, Sport } from '@/domain/shared/taxonomy'
 import type { UserSportProfile } from '@/domain/sports'
 import {
   getSport,
@@ -20,8 +20,8 @@ import type {
   WeeklyPlanDay,
 } from '@/domain/profile/types'
 
-export const ONBOARDING_STEPS = [
-  'welcome',
+/** Pasos del editor completo del perfil (Ajustes). */
+export const EDITOR_STEPS = [
   'sports',
   'schedule',
   'goals',
@@ -32,7 +32,24 @@ export const ONBOARDING_STEPS = [
   'plan',
 ] as const
 
-export type OnboardingStep = (typeof ONBOARDING_STEPS)[number]
+export type EditorStep = (typeof EDITOR_STEPS)[number]
+
+/** Pasos del onboarding inicial. */
+export const QUICK_STEPS = ['goal', 'minutes', 'sports'] as const
+
+export type QuickStep = (typeof QUICK_STEPS)[number]
+
+/** Objetivos que se ofrecen al empezar; el resto se elige en el editor. */
+export const QUICK_GOALS: Goal[] = [
+  'general-mobility',
+  'hip-rotation',
+  'thoracic-extension',
+  'shoulder-flexion',
+  'ankle-dorsiflexion',
+  'recovery',
+]
+
+export const QUICK_MINUTES = [5, 10, 15] as const
 
 /** Detalle editable de un deporte seleccionado. */
 export type SportDetail = {
@@ -93,6 +110,22 @@ export function createDraft(locale: SupportedLocale): OnboardingDraft {
   }
 }
 
+/** Borrador del onboarding: con aceptar el aviso ya se puede entrenar. */
+export function createQuickDraft(locale: SupportedLocale): OnboardingDraft {
+  return {
+    ...createDraft(locale),
+    goals: ['general-mobility'],
+    preferredSessionMinutes: 10,
+  }
+}
+
+export function isQuickStepValid(
+  draft: OnboardingDraft,
+  step: QuickStep,
+): boolean {
+  return step !== 'goal' || (draft.purposeAccepted && draft.goals.length > 0)
+}
+
 export function draftFromProfile(profile: UserProfile): OnboardingDraft {
   const details: Partial<Record<Sport, SportDetail>> = {}
   for (const sport of profile.sports) {
@@ -122,21 +155,11 @@ export function draftFromProfile(profile: UserProfile): OnboardingDraft {
   }
 }
 
-export function isStepValid(
-  draft: OnboardingDraft,
-  step: OnboardingStep,
-): boolean {
+export function isStepValid(draft: OnboardingDraft, step: EditorStep): boolean {
   switch (step) {
-    case 'welcome':
-      return draft.purposeAccepted
     case 'sports':
-      return (
-        draft.sports.length > 0 &&
-        draft.sports.every((sport) => (draft.weeklySessions[sport] ?? 0) >= 1)
-      )
-    case 'schedule':
-      return WEEKDAYS.some(
-        (day) => activeActivities(draft.weeklySchedule[day] ?? []).length > 0,
+      return draft.sports.every(
+        (sport) => (draft.weeklySessions[sport] ?? 0) >= 1,
       )
     case 'goals':
       return draft.goals.length > 0
@@ -145,6 +168,7 @@ export function isStepValid(
         draft.preferredSessionMinutes >= MIN_SESSION_MINUTES &&
         draft.preferredSessionMinutes <= MAX_SESSION_MINUTES
       )
+    case 'schedule':
     case 'equipment':
     case 'sensitive':
     case 'assessment':
@@ -183,11 +207,18 @@ export function setSportEnabled(
   }
   const nextDetails = { ...draft.sportDetails }
   delete nextDetails[sport]
+  const nextSchedule = { ...draft.weeklySchedule }
+  for (const day of WEEKDAYS) {
+    nextSchedule[day] = (nextSchedule[day] ?? []).filter(
+      (activity) => activity !== sport,
+    )
+  }
   return {
     ...draft,
     sports: draft.sports.filter((item) => item !== sport),
     weeklySessions: { ...draft.weeklySessions, [sport]: 0 },
     sportDetails: nextDetails,
+    weeklySchedule: nextSchedule,
   }
 }
 
@@ -280,6 +311,18 @@ export function buildProfile(
     setRestSeconds: draft.setRestSeconds,
     locale: draft.locale,
     onboardingCompletedAt: completedAt,
+  }
+}
+
+/** Aplica una edición conservando la identidad y la fecha de alta del perfil. */
+export function mergeProfileEdit(
+  existing: UserProfile,
+  draft: OnboardingDraft,
+): UserProfile {
+  return {
+    ...existing,
+    ...buildProfile(draft, existing.id, ''),
+    onboardingCompletedAt: existing.onboardingCompletedAt,
   }
 }
 

@@ -71,6 +71,10 @@ const loadOnboarding = () =>
   import('@/features/onboarding/OnboardingPage').then((m) => ({
     default: m.OnboardingPage,
   }))
+const loadProfileEditor = () =>
+  import('@/features/profile/ProfileEditorPage').then((m) => ({
+    default: m.ProfileEditorPage,
+  }))
 const loadPlayer = () =>
   import('@/features/player/PlayerPage').then((m) => ({
     default: m.PlayerPage,
@@ -114,6 +118,11 @@ export const routes: RouteObject[] = [
   {
     path: '/onboarding',
     element: page(loadOnboarding),
+    errorElement: <RouteErrorPage />,
+  },
+  {
+    path: '/settings/profile',
+    element: page(loadProfileEditor),
     errorElement: <RouteErrorPage />,
   },
   {

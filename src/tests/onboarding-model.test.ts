@@ -5,7 +5,10 @@ import {
   buildProfile,
   buildSettings,
   createDraft,
+  createQuickDraft,
+  isQuickStepValid,
   isStepValid,
+  mergeProfileEdit,
   setSportEnabled,
   weekStartOf,
 } from '@/features/onboarding/model'
@@ -16,11 +19,47 @@ describe('onboarding model', () => {
   })
 
   it('requires accepting the purpose before continuing', () => {
-    const draft = createDraft('es')
-    expect(isStepValid(draft, 'welcome')).toBe(false)
-    expect(isStepValid({ ...draft, purposeAccepted: true }, 'welcome')).toBe(
+    const draft = createQuickDraft('es')
+    expect(isQuickStepValid(draft, 'goal')).toBe(false)
+    expect(isQuickStepValid({ ...draft, purposeAccepted: true }, 'goal')).toBe(
       true,
     )
+  })
+
+  it('starts the quick draft with a goal, ten minutes and optional sports', () => {
+    const draft = createQuickDraft('es')
+    expect(draft.goals).toEqual(['general-mobility'])
+    expect(draft.preferredSessionMinutes).toBe(10)
+    expect(draft.sports).toEqual([])
+    expect(isQuickStepValid(draft, 'sports')).toBe(true)
+  })
+
+  it('keeps identity and completion date when editing a profile', () => {
+    const existing = buildProfile(
+      createQuickDraft('es'),
+      'p1',
+      '2026-10-09T00:00:00.000Z',
+    )
+    const edited = mergeProfileEdit(existing, {
+      ...createDraft('es'),
+      goals: ['recovery'],
+    })
+    expect(edited.id).toBe('p1')
+    expect(edited.onboardingCompletedAt).toBe('2026-10-09T00:00:00.000Z')
+    expect(edited.goals).toEqual(['recovery'])
+  })
+
+  it('removes a disabled sport from the weekly schedule', () => {
+    const base = setSportEnabled(createDraft('es'), 'crossfit', true)
+    const draft = setSportEnabled(
+      {
+        ...base,
+        weeklySchedule: { ...base.weeklySchedule, mon: ['crossfit'] },
+      },
+      'crossfit',
+      false,
+    )
+    expect(draft.weeklySchedule.mon).toEqual([])
   })
 
   it('sets a default frequency when enabling a sport', () => {
@@ -30,14 +69,10 @@ describe('onboarding model', () => {
     expect(isStepValid(draft, 'sports')).toBe(true)
   })
 
-  it('requires at least one scheduled activity', () => {
+  it('allows editing a profile without sports or schedule', () => {
     const draft = createDraft('es')
-    expect(isStepValid(draft, 'schedule')).toBe(false)
-    const weeklySchedule = {
-      ...draft.weeklySchedule,
-      mon: ['crossfit' as const],
-    }
-    expect(isStepValid({ ...draft, weeklySchedule }, 'schedule')).toBe(true)
+    expect(isStepValid(draft, 'sports')).toBe(true)
+    expect(isStepValid(draft, 'schedule')).toBe(true)
   })
 
   it('builds a deterministic initial plan from the weekly schedule', () => {
