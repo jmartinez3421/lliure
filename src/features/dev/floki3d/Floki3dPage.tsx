@@ -9,7 +9,7 @@ import { createStage, type Stats } from './stage'
 type Stage = ReturnType<typeof createStage>
 
 /** Segundos que cuentan por ejercicio y nivel. */
-const SECONDS = 8
+const SECONDS = 6
 
 type Row = {
   level: string

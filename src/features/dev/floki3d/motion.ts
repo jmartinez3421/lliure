@@ -2,8 +2,9 @@
 import { Euler, MathUtils, Matrix4, Quaternion, Vector3 } from 'three'
 import { FOOT, both, clip } from '@/content/animations/build'
 import { hipClips } from '@/content/animations/hips'
-import { sampleClip } from '@/domain/mascot/interpolate'
-import { BONE, GROUND_Y, solveSkeleton } from '@/domain/mascot/skeleton'
+import { sampleDepth } from '@/domain/mascot/depth'
+import type { LimbPose } from '@/domain/mascot/pose3d'
+import { BONE } from '@/domain/mascot/skeleton'
 import type {
   HighlightJoint,
   WolfAnimationClip,
@@ -45,54 +46,30 @@ export type Exercise3d = {
   pose(at: number): Pose3d
 }
 
-/** Un clip de perfil tal cual: solo hay que decir cuánto se abren los lados. */
-function fromSide(
-  source: WolfAnimationClip,
-  width: { knee: number; ankle: number; elbow: number; wrist: number },
-  toeOut: number,
-): (at: number) => Pose3d {
-  return (at) => {
-    const { joints, expression } = sampleClip(source, at)
-    const { bones } = solveSkeleton(joints, 'side')
-    const point = (name: keyof typeof bones, x: number) =>
-      new Vector3(x, GROUND_Y - bones[name].y, bones[name].x - 200)
-    const tilt = (name: keyof typeof bones) =>
-      new Quaternion().setFromAxisAngle(X, rad(bones[name].rot))
-    const limb = (
-      middle: keyof typeof bones,
-      end: keyof typeof bones,
-      side: Side,
-      out: number,
-      endOut: number,
-      yaw: number,
-    ): Limb => ({
-      target: point(end, OUT[side] * endOut),
-      pole: point(middle, OUT[side] * out),
-      end: new Quaternion()
-        .setFromAxisAngle(Y, OUT[side] * rad(yaw))
-        .multiply(tilt(end)),
+/** La postura del dominio, con los tipos de `three` que usa esta prueba. */
+const fromDepth =
+  (source: WolfAnimationClip) =>
+  (at: number): Pose3d => {
+    const { pose, expression } = sampleDepth(source, at)!
+    const limb = ({ target, bend, end }: LimbPose): Limb => ({
+      target: new Vector3(...target),
+      pole: new Vector3(...target).addScaledVector(new Vector3(...bend), 1000),
+      ...(end && { end: new Quaternion(...end) }),
     })
     return {
-      pelvis: point('pelvis', 0),
-      turn: tilt('pelvis'),
-      spine: [joints.spineRot, 0],
-      chest: [joints.chestRot, 0],
-      neck: [joints.neckRot, 0],
-      head: [joints.headRot, 0],
-      tail: joints.tailRot,
-      breath: joints.breath,
+      pelvis: new Vector3(...pose.pelvis),
+      turn: new Quaternion(...pose.turn),
+      spine: [pose.spine[0], pose.spine[1]],
+      chest: [pose.chest[0], pose.chest[1]],
+      neck: [pose.neck[0], pose.neck[1]],
+      head: [pose.head[0], pose.head[1]],
+      tail: pose.tail,
+      breath: pose.breath,
       expression,
-      arms: {
-        L: limb('forearmL', 'pawL', 'L', width.elbow, width.wrist, 0),
-        R: limb('forearmR', 'pawR', 'R', width.elbow, width.wrist, 0),
-      },
-      legs: {
-        L: limb('shinL', 'footL', 'L', width.knee, width.ankle, toeOut),
-        R: limb('shinR', 'footR', 'R', width.knee, width.ankle, toeOut),
-      },
+      arms: { L: limb(pose.arms.L), R: limb(pose.arms.R) },
+      legs: { L: limb(pose.legs.L), R: limb(pose.legs.R) },
     }
   }
-}
 
 /** Sentadilla de prueba, escrita con el mismo formato que las demás. */
 const squat = clip('spike-squat', {
@@ -140,107 +117,55 @@ const squat = clip('spike-squat', {
     ],
   ],
   still: 0.48,
+  depth: {
+    kind: 'profile',
+    camera: { azimuth: -52, polar: 78, focus: 163, size: 385 },
+    toeOut: 16,
+    width: { knee: 34, ankle: 25, elbow: 36, wrist: 24 },
+  },
 })
-
-const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2
-
-/**
- * 90/90 rehecho en 3D: los pies quedan plantados y las rodillas caen a un lado
- * y a otro mientras la pelvis gira.
- */
-function ninety(at: number): Pose3d {
-  const t = at - Math.floor(at)
-  const s =
-    t < 0.12
-      ? 1
-      : t < 0.5
-        ? 1 - 2 * ease((t - 0.12) / 0.38)
-        : t < 0.62
-          ? -1
-          : -1 + 2 * ease((t - 0.62) / 0.38)
-  const down = Math.abs(s)
-  const up = 1 - down * down
-  const yaw = s * 62
-  const turn = new Quaternion()
-    .setFromAxisAngle(Y, rad(yaw))
-    .multiply(new Quaternion().setFromAxisAngle(X, rad(-26 * up + 4 * down)))
-  const pelvis = new Vector3(0, 25, -14)
-  const fall = s * (Math.PI / 2) * 1.02
-  const leg = (side: Side): Limb => {
-    const target = new Vector3(OUT[side] * 55, 13 - 2 * down, 40)
-    const pole = new Vector3(Math.sin(fall), Math.cos(fall), 0)
-      .multiplyScalar(200)
-      .add(target)
-    return { target, pole }
-  }
-  const arm = (side: Side): Limb => {
-    const around = new Quaternion().setFromAxisAngle(Y, rad(yaw * 0.75))
-    const target = new Vector3(OUT[side] * 46, 9, -46)
-      .applyQuaternion(around)
-      .add(new Vector3(0, 0, -14))
-    const back = new Vector3(OUT[side] * 0.35, 0, -1).applyQuaternion(around)
-    const basis = new Matrix4().makeBasis(
-      new Vector3().crossVectors(back.clone().negate().normalize(), Y),
-      back.clone().negate().normalize(),
-      Y,
-    )
-    return {
-      target,
-      pole: target
-        .clone()
-        .add(new Vector3(0, 60, -120).applyQuaternion(around)),
-      end: new Quaternion().setFromRotationMatrix(basis),
-    }
-  }
-  return {
-    pelvis,
-    turn,
-    spine: [6 * up + 2, -s * 9],
-    chest: [6 * up + 2, -s * 12],
-    neck: [8 * up, -s * 10],
-    head: [4, -s * 14],
-    tail: -28,
-    breath: up,
-    expression: down > 0.9 ? 'focused' : 'smirk-rebel',
-    arms: { L: arm('L'), R: arm('R') },
-    legs: { L: leg('L'), R: leg('R') },
-  }
-}
 
 const find = (id: string) => hipClips.find((item) => item.id === id)!
 
+const show = (
+  id: string,
+  name: string,
+  origin: string,
+  clip: WolfAnimationClip,
+): Exercise3d => ({
+  id,
+  name,
+  origin,
+  clip,
+  camera: clip.depth!.camera,
+  pose: fromDepth(clip),
+})
+
 export const EXERCISES: readonly Exercise3d[] = [
-  {
-    id: 'squat',
-    name: 'Sentadilla',
-    origin:
-      'Mismos datos en los dos: un movimiento de perfil escrito para la prueba.',
-    clip: squat,
-    camera: { azimuth: -52, polar: 78, focus: 163, size: 385 },
-    pose: fromSide(squat, { knee: 34, ankle: 25, elbow: 36, wrist: 24 }, 16),
-  },
-  {
-    id: 'bridge',
-    name: 'Puente con marcha',
-    origin:
-      'Datos de la app sin tocar; solo se añade la separación de los lados.',
-    clip: find('glute-bridge-march'),
-    camera: { azimuth: -58, polar: 70, focus: 50, size: 330 },
-    pose: fromSide(
-      find('glute-bridge-march'),
-      { knee: 17, ankle: 17, elbow: 46, wrist: 48 },
-      4,
-    ),
-  },
-  {
-    id: 'ninety',
-    name: '90/90',
-    origin:
-      'Movimiento rehecho en 3D: el dibujo lo simula encogiendo las piernas.',
-    clip: find('hip-90-90-switch'),
-    camera: { azimuth: 0, polar: 58, focus: 88, size: 330 },
-    pose: ninety,
-  },
+  show(
+    'squat',
+    'Sentadilla',
+    'Movimiento de perfil escrito para la prueba; no está en el catálogo.',
+    squat,
+  ),
+  show(
+    'bridge',
+    'Puente con marcha',
+    'Datos de la app; solo se añade la separación de los lados.',
+    find('glute-bridge-march'),
+  ),
+  show(
+    'ninety',
+    '90/90',
+    'Rehecho en 3D: tronco alto y sin manos, como piden las instrucciones.',
+    find('hip-90-90-switch'),
+  ),
+  show(
+    'assisted',
+    'Sentadilla asistida',
+    'Datos de la app; falta dibujar el apoyo de las manos.',
+    find('assisted-deep-squat-hold'),
+  ),
 ]
 
 const tailTurn = new Quaternion()
