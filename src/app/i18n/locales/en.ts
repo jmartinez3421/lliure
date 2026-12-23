@@ -748,6 +748,7 @@ export const en = {
         'Painful areas: jumps, impacts and changes of direction are avoided there.',
     },
     excludedReason: {
+      recovery: 'Recovery day: no eccentric work.',
       combatSoon: 'Intense work avoided because combat is imminent.',
       hiking: 'Eccentrics avoided before hiking.',
       calfDomsHiking: 'Eccentrics avoided: sore calf before hiking.',
@@ -801,6 +802,7 @@ export const en = {
       painImpact: 'Jump or impact on a painful area.',
       level: 'It still needs too much skill for your level.',
       impact: 'No impact work today.',
+      sport: 'Movement from a sport you do not practise.',
     },
     routine: {
       primary: 'Main routine',

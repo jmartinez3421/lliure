@@ -309,16 +309,19 @@ describe('recommendation golden cases', () => {
   > = {
     'crossfit-neutral': {
       status: 'ready',
-      // El backfill de `phases` (Iteración 1) coloca raise/mobilise al inicio.
+      // Política v4 (ADR 0049): preparar, trabajar y soltar, sin gestos de
+      // deportes que no se practican.
       primary: [
+        'ankle-circle',
         'cat-camel',
         'seated-thoracic-rotation',
-        'segmental-roll-down',
+        'deep-squat-pry',
         'bird-dog-reach',
         'dead-bug-breathing',
-        'shadow-swing-progression',
-        'cross-body-posterior-shoulder-stretch',
-        'side-lying-breathing',
+        'serratus-press-up',
+        'band-face-pull',
+        'nordic-hamstring-curl-assisted',
+        'assisted-deep-squat-hold',
       ],
       reasons: [
         'recommendation.reason.green',
@@ -327,11 +330,15 @@ describe('recommendation golden cases', () => {
     },
     'kickboxing-imminent': {
       status: 'ready',
+      // Rutina de la biblioteca «Pre-striking», la más específica del deporte.
       primary: [
         'hip-cars',
-        'deep-squat-pry',
-        'dynamic-hamstring-sweep',
-        'hip-90-90-switch',
+        'adductor-rock-back',
+        'half-kneeling-thoracic-rotation',
+        'cervical-rotation',
+        'scapular-push-up',
+        'shadow-swing-progression',
+        'shadow-kick-progression',
       ],
       reasons: [
         'recommendation.reason.imminentActivity',
@@ -341,15 +348,18 @@ describe('recommendation golden cases', () => {
     },
     'hiking-doms-calf': {
       status: 'ready',
-      // `ankle-circle` declara `raise`/`mobilise`; el resto mantiene su orden.
+      // Sin excéntricos (agujetas) ni frenadas; el estiramiento cierra.
       primary: [
         'ankle-circle',
         'deep-squat-pry',
-        'bent-knee-soleus-mobilization',
+        'straight-knee-calf-mobilization',
+        'cat-camel',
         'toe-yoga',
-        'change-of-direction-brake-step',
-        'assisted-deep-squat-hold',
+        'dead-bug-breathing',
+        'single-leg-balance-y-reach',
         'cossack-squat',
+        'short-foot-hold',
+        'assisted-deep-squat-hold',
       ],
       reasons: [
         'recommendation.reason.green',

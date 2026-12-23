@@ -1,6 +1,14 @@
-import { estimatePrescriptionSeconds } from '../exercise/prescription'
+import {
+  estimatePrescriptionSeconds,
+  scalePrescription,
+} from '../exercise/prescription'
 import type { Exercise, Prescription } from '../exercise/types'
-import type { UserProfile, Weekday } from '../profile/types'
+import {
+  DEFAULT_SET_REST_SECONDS,
+  type UserProfile,
+  type Weekday,
+} from '../profile/types'
+import { estimateRoutineMinutes } from '../routine/duration'
 import type { RoutineItem } from '../routine/types'
 import { DEFAULT_SAFETY_POLICY, type SafetyPolicy } from '../safety/types'
 import { computeReadiness } from '../safety/readiness'
@@ -38,7 +46,22 @@ import {
   DEFAULT_RECOMMENDATION_POLICY,
   type RecommendationPolicy,
 } from './policy'
+import {
+  blockOf,
+  composeSession,
+  coreBlock,
+  isImpact,
+  selectCore,
+  type Candidate,
+  type SessionShape,
+} from './compose'
 import { GOAL_REGIONS } from './goal-regions'
+import {
+  dailyTurn,
+  recentExposures,
+  recentTemplateIds,
+  repetitionPenalty,
+} from './rotation'
 import { matchRoutineTemplate } from './template'
 import { DEFAULT_SCORING_WEIGHTS, type ScoringWeights } from './weights'
 import type {
@@ -136,12 +159,14 @@ function phaseOrderFor(moment: MobilityMoment): SessionPhase[] {
 
 /** Posición de un ejercicio en la secuencia contextual (menor = antes). */
 function phaseRankOf(exercise: Exercise, order: SessionPhase[]): number {
-  let rank = order.indexOf('main')
-  for (const phase of exercise.phases ?? []) {
-    const candidate = order.indexOf(phase)
-    if (candidate >= 0 && candidate < rank) rank = candidate
-  }
-  return rank
+  const declared = exercise.phases ?? []
+  if (declared.length === 0) return order.indexOf('main')
+  // Un estiramiento sostenido va al final aunque también sirva para movilizar.
+  const phases =
+    blockOf(exercise) === 'settle'
+      ? declared.filter((phase) => phase === 'cooldown' || phase === 'recovery')
+      : declared
+  return Math.min(...phases.map((phase) => order.indexOf(phase)))
 }
 
 function weekdayOf(now: Date): Weekday {
@@ -150,16 +175,6 @@ function weekdayOf(now: Date): Weekday {
 
 function intersects<T>(set: Set<T>, values: T[]): boolean {
   return values.some((value) => set.has(value))
-}
-
-function scalePrescription(
-  prescription: Prescription,
-  multiplier: number,
-): Prescription {
-  return {
-    ...prescription,
-    sets: Math.max(1, Math.round(prescription.sets * multiplier)),
-  }
 }
 
 function topRegionsOfProfile(
@@ -267,76 +282,18 @@ function scaleToBudget(
   return { ...prescription, sets: 1 }
 }
 
-/**
- * Construye una rutina completa repartiendo el tiempo objetivo entre varios
- * ejercicios (nunca uno solo): limita cada ejercicio a una fracción del total,
- * garantiza un mínimo de ejercicios y para al cubrir el tiempo objetivo. Si se
- * indica `phaseOrder`, reordena los items por fase de sesión (secuencia
- * contextual).
- */
-function buildGeneratedRoutine(
-  pool: Exercise[],
-  targetMinutes: number,
-  volumeMultiplier: number,
-  titleKey: string,
-  id: string,
-  policy: RecommendationPolicy,
-  phaseOrder?: SessionPhase[],
-): GeneratedRoutine {
-  const targetSeconds = Math.max(60, Math.round(targetMinutes * 60))
-  const maxPerExercise = Math.max(
-    policy.minExerciseSeconds,
-    Math.round(targetSeconds * policy.maxExerciseShare),
+/** Ordena por fase de sesión según el momento (secuencia contextual). */
+function sortByPhase(
+  items: RoutineItem[],
+  exercises: Exercise[],
+  order: SessionPhase[],
+): RoutineItem[] {
+  const rankById = new Map(
+    exercises.map((exercise) => [exercise.id, phaseRankOf(exercise, order)]),
   )
-  const items: RoutineItem[] = []
-  let seconds = 0
-
-  for (const exercise of pool) {
-    if (items.length >= policy.maxExercises) break
-    const scaled = scalePrescription(
-      exercise.defaultPrescription,
-      volumeMultiplier,
-    )
-    const prescription = scaleToBudget(scaled, maxPerExercise)
-    const itemSeconds = estimatePrescriptionSeconds(prescription)
-    // No añadir un ejercicio que dispare el tiempo (salvo el mínimo).
-    if (
-      items.length >= policy.minExercises &&
-      seconds + itemSeconds > targetSeconds * policy.routineOverflowFactor
-    ) {
-      break
-    }
-    items.push({ kind: 'exercise', exerciseId: exercise.id, prescription })
-    seconds += itemSeconds
-    // Suficientes ejercicios y tiempo cubierto: rutina completa.
-    if (
-      items.length >= policy.minExercises &&
-      seconds >= targetSeconds * policy.routineFillFactor
-    ) {
-      break
-    }
-  }
-
-  if (phaseOrder) {
-    const byId = new Map(pool.map((exercise) => [exercise.id, exercise]))
-    items.sort((a, b) => {
-      const exerciseA =
-        a.kind === 'exercise' ? byId.get(a.exerciseId) : undefined
-      const exerciseB =
-        b.kind === 'exercise' ? byId.get(b.exerciseId) : undefined
-      const rankA = exerciseA ? phaseRankOf(exerciseA, phaseOrder) : 0
-      const rankB = exerciseB ? phaseRankOf(exerciseB, phaseOrder) : 0
-      return rankA - rankB
-    })
-  }
-
-  return {
-    id,
-    titleKey,
-    items,
-    estimatedMinutes: Math.max(1, Math.round(seconds / 60)),
-    origin: 'generated',
-  }
+  const rank = (item: RoutineItem) =>
+    item.kind === 'exercise' ? (rankById.get(item.exerciseId) ?? 0) : 0
+  return [...items].sort((a, b) => rank(a) - rank(b))
 }
 
 type CheckInTrend = {
@@ -464,7 +421,8 @@ type ScoreContext = {
   userNeedRegions: Set<BodyRegion>
   regionalStiffness: Partial<Record<BodyRegion, number>>
   regionalSoreness: Partial<Record<BodyRegion, number>>
-  recentLoad: { regions: Set<BodyRegion>; methods: Set<Method> }
+  /** Frescura (0–1): 1 si no se ha hecho en la ventana de rotación. */
+  freshnessOf: (exercise: Exercise) => number
   disliked: Set<string>
   /** Regiones ya cubiertas por el plan a largo plazo (a complementar). */
   focusRegions: Set<BodyRegion>
@@ -500,6 +458,18 @@ function isBallistic(exercise: Exercise): boolean {
   }
   return (exercise.actions ?? []).some((action) =>
     BALLISTIC_ACTIONS.includes(action),
+  )
+}
+
+/** Gestos propios de un deporte: solo tienen sentido para quien lo practica. */
+const SPORT_ACTIONS: MovementAction[] = ['kick', 'strike', 'swing', 'throw']
+
+/** Saltos, frenadas y gestos deportivos: requieren un deporte que los pida. */
+function isSportSpecific(exercise: Exercise): boolean {
+  return (
+    isImpact(exercise) ||
+    exercise.movements.includes('jump') ||
+    (exercise.actions ?? []).some((action) => SPORT_ACTIONS.includes(action))
   )
 }
 
@@ -557,7 +527,7 @@ function scoreExercise(exercise: Exercise, context: ScoreContext): Evaluation {
     userNeedRegions,
     regionalStiffness,
     regionalSoreness,
-    recentLoad,
+    freshnessOf,
     disliked,
     focusRegions,
     globalStiffness,
@@ -599,11 +569,6 @@ function scoreExercise(exercise: Exercise, context: ScoreContext): Evaluation {
 
   const userNeedMatch = intersects(userNeedRegions, exercise.regions) ? 1 : 0
 
-  const isRecent =
-    intersects(recentLoad.regions, exercise.regions) ||
-    exercise.methods.some((method) => recentLoad.methods.has(method))
-  const noveltyWithoutRandomness = isRecent ? 0.3 : 1
-
   const preferenceAndAdherence = 1
   const requiredEquipment = exercise.equipment.filter((item) => item !== 'none')
   const equipmentAndEnvironmentFit = requiredEquipment.length === 0 ? 1 : 0.8
@@ -628,7 +593,7 @@ function scoreExercise(exercise: Exercise, context: ScoreContext): Evaluation {
   )
   add(
     'novelty',
-    weights.noveltyWithoutRandomness * noveltyWithoutRandomness,
+    weights.noveltyWithoutRandomness * freshnessOf(exercise),
     'limited',
   )
   add(
@@ -695,6 +660,7 @@ export function generateRecommendation(
     recentCheckIns = [],
     restrictions = [],
     focusRegions: inputFocusRegions = [],
+    focusGoal,
     now,
   } = input
 
@@ -814,7 +780,8 @@ export function generateRecommendation(
   if (isDoubleDay) reasons.push({ key: 'recommendation.reason.doubleDay' })
 
   // 3. Un objetivo primario y, como mucho, uno secundario.
-  const primaryGoal = pickPrimaryGoal(profile, activityRegions, isNight)
+  const primaryGoal =
+    focusGoal ?? pickPrimaryGoal(profile, activityRegions, isNight)
   const secondaryGoal = profile.goals.find((goal) => goal !== primaryGoal)
 
   // 4. Demanda combinada de los deportes seleccionados (no-secuencia).
@@ -846,6 +813,44 @@ export function generateRecommendation(
     : imminent && isCombat
       ? DYNAMIC_METHODS
       : GENERAL_METHODS
+
+  const nightRest = context.moment === 'evening'
+  const shape: SessionShape =
+    !nightRest && primaryGoal === 'recovery' && !imminent
+      ? 'recovery'
+      : context.moment
+
+  if (shape === 'recovery' && !excluded.has('eccentric')) {
+    excluded.set('eccentric', 'recommendation.excludedReason.recovery')
+  }
+
+  // Nivel del deporte principal. Sin nivel declarado, prudencia.
+  const primaryUserSport =
+    userSports.find((userSport) => userSport.priority === 'primary') ??
+    userSports[0]
+  const maxComplexity =
+    policy.maxComplexityByLevel[primaryUserSport?.level ?? 'beginner']
+
+  const practisedSports = new Set([
+    ...userSports.map((userSport) => userSport.sportId),
+    ...(activitySport ? [activitySport.id] : []),
+  ])
+
+  // Historial reciente: qué se ha hecho de verdad y cuándo.
+  const exposures = recentExposures(
+    recentSessions,
+    catalog.exercises,
+    now,
+    policy.rotationWindowDays,
+  )
+  const impactIds = catalog.exercises.filter(isImpact).map((item) => item.id)
+  const recentImpact = impactIds.some(
+    (id) =>
+      (exposures.get(id)?.daysSince ?? policy.rotationWindowDays) <
+      policy.impactRestDays,
+  )
+  // Con precaución, de noche o para recuperar no hay saltos ni gestos rápidos.
+  const gentle = cautious || nightRest || shape === 'recovery'
 
   // Carga reciente.
   const recentLoad = collectRecentLoad(
@@ -939,6 +944,21 @@ export function generateRecommendation(
     ) {
       reasonsOut.push('recommendation.exclusion.painImpact')
     }
+    if ((exercise.complexity ?? 1) > maxComplexity) {
+      reasonsOut.push('recommendation.exclusion.level')
+    }
+    if (
+      isSportSpecific(exercise) &&
+      !intersects(practisedSports, exercise.sports)
+    ) {
+      reasonsOut.push('recommendation.exclusion.sport')
+    }
+    if (
+      (gentle && isBallistic(exercise)) ||
+      (recentImpact && isImpact(exercise))
+    ) {
+      reasonsOut.push('recommendation.exclusion.impact')
+    }
     const required = exercise.equipment.filter((item) => item !== 'none')
     if (!required.every((item) => availableEquipment.has(item))) {
       reasonsOut.push('recommendation.exclusion.equipment')
@@ -965,36 +985,106 @@ export function generateRecommendation(
     userNeedRegions,
     regionalStiffness: normalizeRegional(context.readiness.regional.stiffness),
     regionalSoreness: normalizeRegional(context.readiness.regional.soreness),
-    recentLoad,
+    freshnessOf: (exercise) =>
+      Math.min(
+        1,
+        (exposures.get(exercise.id)?.daysSince ?? policy.rotationWindowDays) /
+          policy.rotationWindowDays,
+      ),
     disliked,
     focusRegions,
     globalStiffness,
   }
 
-  // 6. Scoring + elegibilidad con traza.
-  const trace: CandidateTrace[] = catalog.exercises.map((exercise) => {
+  // 6. Scoring + elegibilidad: qué conviene hoy, sin mirar todavía la rotación.
+  const evaluated = catalog.exercises.map((exercise, index) => {
     const exclusionReasons = exclusionReasonsFor(exercise)
-    const eligible = exclusionReasons.length === 0
-    const evaluation = eligible
-      ? scoreExercise(exercise, scoreContext)
-      : { score: 0, contributions: [] }
+    const evaluation =
+      exclusionReasons.length === 0
+        ? scoreExercise(exercise, scoreContext)
+        : { score: 0, contributions: [] }
+    return { exercise, index, exclusionReasons, ...evaluation }
+  })
+  const suitable = evaluated.filter(
+    (entry) => entry.exclusionReasons.length === 0 && entry.score > 0,
+  )
+
+  // 6b. Núcleo estable del objetivo y rotación del resto según el historial.
+  const byScore = (a: Candidate, b: Candidate) =>
+    b.score - a.score || a.exercise.id.localeCompare(b.exercise.id)
+  // Un objetivo sin zona propia (rango final) se apoya en las del deporte.
+  const goalRegions = GOAL_REGIONS[primaryGoal]
+  const coreRegions =
+    goalRegions.length > 0 ? new Set(goalRegions) : targetRegions
+  const coreIds = selectCore(
+    suitable
+      .filter(
+        ({ exercise }) =>
+          blockOf(exercise) === coreBlock(shape) &&
+          exercise.goals.includes(primaryGoal) &&
+          intersects(coreRegions, exercise.regions) &&
+          !isBallistic(exercise) &&
+          !disliked.has(exercise.id),
+      )
+      // La frescura cambia cada día: el núcleo no puede depender de ella.
+      .map(({ exercise, score }) => ({
+        exercise,
+        score:
+          score -
+          weights.noveltyWithoutRandomness * scoreContext.freshnessOf(exercise),
+      }))
+      .sort(byScore),
+    policy,
+  )
+  const suitableIds = new Set(suitable.map(({ exercise }) => exercise.id))
+  const trace: CandidateTrace[] = evaluated.map((entry) => {
+    const { exercise, exclusionReasons } = entry
+    const contributions = [...entry.contributions]
+    if (suitableIds.has(exercise.id)) {
+      const isCore = coreIds.has(exercise.id)
+      contributions.push({
+        signal: isCore ? 'core' : 'novelty',
+        delta: isCore
+          ? policy.coreBonus
+          : policy.dailyTurnWeight *
+            dailyTurn(entry.index, now, policy.rotationWindowDays),
+        reasonKey: isCore
+          ? 'recommendation.trace.core'
+          : 'recommendation.trace.novelty',
+        evidenceLevel: 'expert-consensus',
+      })
+      const penalty = repetitionPenalty(
+        exposures.get(exercise.id),
+        isCore,
+        policy,
+      )
+      if (penalty > 0) {
+        contributions.push({
+          signal: 'rotation',
+          delta: -penalty,
+          reasonKey: 'recommendation.trace.rotation',
+          evidenceLevel: 'expert-consensus',
+        })
+      }
+    }
     return {
       exerciseId: exercise.id,
-      eligible,
+      eligible: exclusionReasons.length === 0,
       exclusionReasons,
-      contributions: evaluation.contributions,
-      finalScore: evaluation.score,
+      contributions,
+      finalScore: contributions.reduce((total, item) => total + item.delta, 0),
     }
   })
-
-  const pool = trace
-    .filter((entry) => entry.eligible && entry.finalScore > 0)
-    .sort(
-      (a, b) =>
-        b.finalScore - a.finalScore || a.exerciseId.localeCompare(b.exerciseId),
-    )
-    .map((entry) => catalog.exercises.find((e) => e.id === entry.exerciseId))
-    .filter((exercise): exercise is Exercise => exercise !== undefined)
+  const candidates: Candidate[] = evaluated
+    .map(({ exercise }, index) => ({
+      exercise,
+      score: trace[index]?.finalScore ?? 0,
+    }))
+    .filter(({ exercise }) => suitableIds.has(exercise.id))
+    .sort(byScore)
+  if (exposures.size > 0) {
+    reasons.push({ key: 'recommendation.reason.variety' })
+  }
 
   // 9. Validar tiempo disponible.
   if (checkIn.availableMinutes < policy.minRoutineMinutes) {
@@ -1008,9 +1098,6 @@ export function generateRecommendation(
   }
 
   // 7. Ajustar volumen por dolor/fatiga, nivel y temporada.
-  const primaryUserSport =
-    userSports.find((userSport) => userSport.priority === 'primary') ??
-    userSports[0]
   const levelFactor = primaryUserSport
     ? policy.levelVolumeFactors[primaryUserSport.level]
     : 1
@@ -1038,10 +1125,63 @@ export function generateRecommendation(
   )
 
   const phaseOrder = phaseOrderFor(context.moment)
+  // El reproductor usa el descanso del perfil: la dosis lo lleva puesto para
+  // que la duración prometida sea la que se va a vivir.
+  const restSeconds = profile.setRestSeconds ?? DEFAULT_SET_REST_SECONDS
+  const buildGenerated = (
+    pool: Candidate[],
+    minutes: number,
+    titleKey: string,
+    id: string,
+  ): GeneratedRoutine => {
+    const targetSeconds = Math.max(60, Math.round(minutes * 60))
+    const maxPerExercise = Math.max(
+      policy.minExerciseSeconds,
+      Math.round(targetSeconds * policy.maxExerciseShare),
+    )
+    const items = sortByPhase(
+      composeSession({
+        candidates: pool,
+        coreIds,
+        shape,
+        targetSeconds,
+        doseFor: (exercise) =>
+          scaleToBudget(
+            {
+              ...scalePrescription(
+                exercise.defaultPrescription,
+                volumeMultiplier,
+              ),
+              restSeconds,
+            },
+            maxPerExercise,
+          ),
+        canAddSets: !cautious,
+        policy,
+      }),
+      catalog.exercises,
+      phaseOrder,
+    )
+    return {
+      id,
+      titleKey,
+      items,
+      estimatedMinutes: estimateRoutineMinutes(items),
+      origin: 'generated',
+    }
+  }
+
+  // Los bloques genéricos no tienen región ni impacto declarados: con dolor o
+  // precaución no se puede comprobar que encajen, así que no se proponen.
+  const needsCheckedItems = cautious || painRegions.size > 0
   const matchedTemplate = policy.preferTemplates
     ? matchRoutineTemplate({
-        templates: catalog.routines,
-        eligibleExerciseIds: new Set(pool.map((exercise) => exercise.id)),
+        templates: needsCheckedItems
+          ? catalog.routines.filter((routine) =>
+              routine.items.every((item) => item.kind === 'exercise'),
+            )
+          : catalog.routines,
+        eligibleExerciseIds: suitableIds,
         primaryGoal,
         targetRegions,
         targetMinutes,
@@ -1050,27 +1190,41 @@ export function generateRecommendation(
         policy,
         hasActivity: Boolean(activitySport),
         preferredTemplateIds: new Set(activitySport?.defaultPlanIds ?? []),
+        recentTemplateIds: recentTemplateIds(
+          recentSessions,
+          now,
+          policy.templateRestDays,
+        ),
       })
     : undefined
-  const primary: GeneratedRoutine = matchedTemplate
-    ? {
-        id: `template-${matchedTemplate.id}`,
-        titleKey: 'recommendation.routine.curated',
-        title: matchedTemplate.name,
-        items: matchedTemplate.items,
-        estimatedMinutes: matchedTemplate.estimatedMinutes,
-        origin: 'template',
-        templateId: matchedTemplate.id,
-      }
-    : buildGeneratedRoutine(
-        pool,
-        targetMinutes,
-        volumeMultiplier,
-        'recommendation.routine.primary',
-        'generated-primary',
-        policy,
-        phaseOrder,
-      )
+  const templateItems = matchedTemplate?.items.map((item): RoutineItem => {
+    if (!item.prescription) return item
+    const prescription = {
+      ...scalePrescription(
+        item.prescription,
+        cautious ? policy.amberVolumeMultiplier : 1,
+      ),
+      restSeconds,
+    }
+    return { ...item, prescription }
+  })
+  const primary: GeneratedRoutine =
+    matchedTemplate && templateItems
+      ? {
+          id: `template-${matchedTemplate.id}`,
+          titleKey: 'recommendation.routine.curated',
+          title: matchedTemplate.name,
+          items: templateItems,
+          estimatedMinutes: estimateRoutineMinutes(templateItems),
+          origin: 'template',
+          templateId: matchedTemplate.id,
+        }
+      : buildGenerated(
+          candidates,
+          targetMinutes,
+          'recommendation.routine.primary',
+          'generated-primary',
+        )
 
   const primaryIds = new Set(
     primary.items
@@ -1081,16 +1235,15 @@ export function generateRecommendation(
   const usedIds = new Set(primaryIds)
 
   const addAlternative = (id: string, candidateMinutes: number): void => {
-    const candidatePool = pool.filter((exercise) => !usedIds.has(exercise.id))
+    const candidatePool = candidates.filter(
+      ({ exercise }) => !usedIds.has(exercise.id),
+    )
     if (candidatePool.length < policy.minExercises) return
-    const routine = buildGeneratedRoutine(
+    const routine = buildGenerated(
       candidatePool,
       Math.max(policy.minRoutineMinutes, candidateMinutes),
-      volumeMultiplier,
       'recommendation.routine.alternative',
       id,
-      policy,
-      phaseOrder,
     )
     const count = routine.items.filter(
       (item) => item.kind === 'exercise',
@@ -1118,7 +1271,7 @@ export function generateRecommendation(
 
   reasons.push({
     key: 'recommendation.reason.duration',
-    params: { minutes: Math.round(targetMinutes) },
+    params: { minutes: primary.estimatedMinutes },
   })
 
   // 8/10. Composición y explicación.

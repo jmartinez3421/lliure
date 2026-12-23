@@ -38,4 +38,26 @@ describe('template matching', () => {
     })
     expect(template?.id).toBe('pre-striking')
   })
+
+  it('prefers the specific plan over the generic warm-up and rests it after', () => {
+    const input = {
+      templates: routines,
+      eligibleExerciseIds,
+      primaryGoal: 'general-mobility' as const,
+      targetRegions: new Set(['hip-adductors' as const, 'ankle-foot' as const]),
+      targetMinutes: 10,
+      moment: 'pre-workout' as const,
+      level: 'beginner' as const,
+      policy: DEFAULT_RECOMMENDATION_POLICY,
+      hasActivity: true,
+      preferredTemplateIds: new Set(['pre-striking', 'ramp-universal']),
+    }
+    expect(matchRoutineTemplate(input)?.id).toBe('pre-striking')
+    expect(
+      matchRoutineTemplate({
+        ...input,
+        recentTemplateIds: new Set(['pre-striking']),
+      })?.id,
+    ).toBe('ramp-universal')
+  })
 })

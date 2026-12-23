@@ -764,6 +764,7 @@ export const ca: Translations = {
         'Zones amb dolor: s’eviten salts, impactes i canvis de direcció aquí.',
     },
     excludedReason: {
+      recovery: 'Avui toca recuperar: sense treball excèntric.',
       combatSoon: "S'evita treball intens perquè el combat és imminent.",
       hiking: "S'eviten excèntrics abans de la muntanya.",
       calfDomsHiking:
@@ -818,6 +819,7 @@ export const ca: Translations = {
       painImpact: 'Salt o impacte sobre una zona amb dolor.',
       level: 'Encara exigeix massa tècnica per al teu nivell.',
       impact: 'Avui no toca impacte.',
+      sport: 'Gest d’un esport que no practiques.',
     },
     routine: {
       primary: 'Rutina principal',

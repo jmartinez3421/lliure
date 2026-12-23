@@ -25,6 +25,8 @@ export type TemplateMatchInput = {
   /** Si hay una próxima actividad, se prefieren sus planes por defecto. */
   hasActivity: boolean
   preferredTemplateIds: Set<string>
+  /** Rutinas hechas hace poco: se dejan descansar para no repetir. */
+  recentTemplateIds?: Set<string>
 }
 
 /**
@@ -46,13 +48,16 @@ export function matchRoutineTemplate(
     policy,
     hasActivity,
     preferredTemplateIds,
+    recentTemplateIds,
   } = input
   if (!hasActivity) return undefined
   const allowedTiming = MOMENT_TIMING[moment]
+  const preferredOrder = [...preferredTemplateIds]
   let best: { template: RoutineTemplate; score: number } | undefined
 
   for (const template of templates) {
     if (template.deprecated) continue
+    if (recentTemplateIds?.has(template.id)) continue
     if (
       preferredTemplateIds.size > 0 &&
       !preferredTemplateIds.has(template.id)
@@ -90,10 +95,17 @@ export function matchRoutineTemplate(
     }
     const distance = Math.abs(template.estimatedMinutes - targetMinutes)
     score += Math.max(0, 2 - distance / Math.max(1, targetMinutes * 2))
+    if (score < policy.templateMatchMinScore) continue
+    // Los planes del deporte van de más a menos específico: un RAMP genérico no
+    // debe ganar a la preparación propia solo por compartir objetivo.
+    const position = preferredOrder.indexOf(template.id)
+    if (position >= 0) {
+      score +=
+        policy.templateSpecificityWeight *
+        (1 - position / preferredOrder.length)
+    }
     if (!best || score > best.score) best = { template, score }
   }
 
-  return best && best.score >= policy.templateMatchMinScore
-    ? best.template
-    : undefined
+  return best?.template
 }

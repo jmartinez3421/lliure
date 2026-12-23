@@ -283,15 +283,11 @@ export function TodayPage() {
     ? regionsForGoal(enrolledProgram.goal)
     : []
 
+  // Lo elegido en «Ajustar» manda: sin esto, pedir 20 min con una preferencia
+  // de 10 seguía dando 10.
   const recommendationProfile =
-    effectiveProfile && focusGoal
-      ? {
-          ...effectiveProfile,
-          goals: [
-            focusGoal,
-            ...effectiveProfile.goals.filter((goal) => goal !== focusGoal),
-          ],
-        }
+    effectiveProfile && minutesOverride
+      ? { ...effectiveProfile, preferredSessionMinutes: minutesOverride }
       : effectiveProfile
   const recommendationCheckIn =
     effectiveCheckIn && minutesOverride
@@ -308,6 +304,7 @@ export function TodayPage() {
             recentCheckIns: checkIns,
             restrictions,
             focusRegions: programFocus,
+            focusGoal,
             now: new Date(nowMs),
           },
           { exercises, routines },

@@ -53,3 +53,41 @@ export function prescriptionWithMode(
     unit: PRESCRIPTION_UNIT_BY_MODE[mode],
   }
 }
+
+/** Dosis mínima con sentido al reducir (menos no es entrenar, es un gesto). */
+const MIN_SCALED_VALUE: Record<PrescriptionUnit, number> = {
+  reps: 4,
+  seconds: 10,
+  breaths: 1,
+  meters: 5,
+}
+
+/**
+ * Ajusta el volumen (series × dosis) buscando la combinación más cercana a lo
+ * pedido. Redondear solo las series dejaba el nivel y la temporada sin efecto.
+ * Al reducir nunca se supera la dosis original, ni al subir se baja de ella.
+ * La respiración no se recorta: no es carga.
+ */
+export function scalePrescription(
+  prescription: Prescription,
+  multiplier: number,
+): Prescription {
+  if (multiplier === 1 || prescription.mode === 'breaths') return prescription
+  const { sets, value, unit } = prescription
+  const wanted = sets * value * multiplier
+  const step = unit === 'seconds' ? 5 : 1
+  const valueFor = (candidateSets: number): number => {
+    const rounded = Math.round(wanted / candidateSets / step) * step
+    return multiplier < 1
+      ? Math.min(value, Math.max(MIN_SCALED_VALUE[unit], rounded))
+      : Math.max(value, rounded)
+  }
+  let best = { sets, value: valueFor(sets) }
+  for (let candidate = sets - 1; candidate >= 1; candidate -= 1) {
+    if (multiplier > 1) break
+    const option = { sets: candidate, value: valueFor(candidate) }
+    const error = Math.abs(option.sets * option.value - wanted)
+    if (error < Math.abs(best.sets * best.value - wanted)) best = option
+  }
+  return { ...prescription, ...best }
+}

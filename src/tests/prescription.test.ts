@@ -4,6 +4,7 @@ import { formatPrescription } from '@/lib/prescription'
 import {
   estimatePrescriptionSeconds,
   prescriptionMatchesMode,
+  scalePrescription,
 } from '@/domain/exercise/prescription'
 import type { Prescription } from '@/domain/exercise/types'
 import { estimateRoutineSeconds } from '@/domain/routine/duration'
@@ -68,5 +69,35 @@ describe('prescription', () => {
     )
     expect(text).toContain('prescription.tempo: 3-1-1')
     expect(text).toContain('prescription.rpe:3-5')
+  })
+
+  it('scales the volume even when whole sets cannot be removed', () => {
+    // Con solo series enteras, 2 × 0,85 y 2 × 1,15 seguían siendo 2.
+    expect(scalePrescription(base, 0.85)).toMatchObject({ sets: 2, value: 9 })
+    expect(scalePrescription(base, 1.15)).toMatchObject({ sets: 2, value: 12 })
+    expect(scalePrescription(base, 0.6)).toMatchObject({ sets: 2, value: 6 })
+    expect(scalePrescription(base, 1)).toBe(base)
+  })
+
+  it('never goes beyond the original dose when reducing', () => {
+    for (const sets of [1, 2, 3, 4]) {
+      for (const value of [4, 5, 8, 12]) {
+        const scaled = scalePrescription({ ...base, sets, value }, 0.6)
+        expect(scaled.sets).toBeLessThanOrEqual(sets)
+        expect(scaled.value).toBeLessThanOrEqual(value)
+        expect(scaled.value).toBeGreaterThanOrEqual(Math.min(4, value))
+      }
+    }
+  })
+
+  it('keeps breathing whole: it is not training load', () => {
+    const breathing: Prescription = {
+      mode: 'breaths',
+      sets: 1,
+      value: 15,
+      unit: 'breaths',
+      perSide: false,
+    }
+    expect(scalePrescription(breathing, 0.6)).toBe(breathing)
   })
 })

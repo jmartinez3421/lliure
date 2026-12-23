@@ -14,7 +14,8 @@ leer el motor de recomendación.
   - `loadSignals`: señales de carga a dosificar (`LoadSignal`).
   - `preSessionRules`: exclusiones antes de una sesión (`when: 'always' | 'imminent'`).
   - `preferredTiming`: momento por defecto de la preparación.
-  - `defaultPlanIds`: planes sugeridos (deben existir en `content/routines`).
+  - `defaultPlanIds`: planes sugeridos, **del más específico al más genérico** (deben
+    existir en `content/routines`; el motor prefiere los primeros).
   - `evidenceLevel`: `high | moderate | limited | low | expert-practice | expert-consensus`.
 
 > **Importante:** los pesos son **prioridades editoriales** propuestas a partir

@@ -75,6 +75,42 @@ export type RecommendationPolicy = {
   levelVolumeFactors: Record<SportLevel, number>
   /** Factor de volumen por fase de temporada del deporte principal. */
   seasonVolumeFactors: Record<SeasonPhase, number>
+  /** Complejidad máxima (1–5) que se propone según el nivel declarado. */
+  maxComplexityByLevel: Record<SportLevel, number>
+  /** Días (contando hoy) sin repetir impacto tras una sesión que lo incluía. */
+  impactRestDays: number
+  /** Excéntricos por sesión: son los que más agujetas dejan. */
+  maxEccentricPerSession: number
+  /** Ventana (días) en la que un accesorio espera su turno. */
+  rotationWindowDays: number
+  /** Penalización a lo hecho hace nada; se desvanece con los días. */
+  rotationPenalty: number
+  /** Días de semana en que puede repetirse un accesorio antes de saturar. */
+  maxAccessoryDays: number
+  /** Ejercicios estables del objetivo principal. */
+  coreSize: number
+  /** Cuántos del núcleo entran en una sesión. */
+  maxCorePerSession: number
+  /** Días mínimos entre dos usos de un ejercicio del núcleo. */
+  coreRestDays: number
+  /** Días por semana en que puede repetirse un ejercicio del núcleo. */
+  maxCoreDays: number
+  /** Impulso al núcleo cuando le toca volver. */
+  coreBonus: number
+  /** Penalización por parecerse a lo ya elegido en la misma sesión. */
+  redundancyPenalty: number
+  /** Peso del turno diario de los accesorios. */
+  dailyTurnWeight: number
+  /** Ejercicios por minuto pedido: pocos y con series, no un desfile. */
+  exercisesPerMinute: number
+  /** Series máximas por ejercicio al completar el tiempo. */
+  maxSets: number
+  /** Series que se pueden añadir a cada ejercicio para completar el tiempo. */
+  maxExtraSets: number
+  /** Preferencia por el plan más específico del deporte (el primero de la lista). */
+  templateSpecificityWeight: number
+  /** Días antes de volver a proponer la misma rutina de la biblioteca. */
+  templateRestDays: number
   /** Si se adjunta la traza de scoring (explicabilidad). */
   includeTrace: boolean
   /** Si se prefieren rutinas curadas cuando encajan con el contexto. */
@@ -90,7 +126,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '3.3.0',
+  version: '4.0.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -98,9 +134,9 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   nightHourEnd: 6,
   minRoutineMinutes: 4,
   maxAlternatives: 2,
-  maxExerciseShare: 0.4,
+  maxExerciseShare: 0.25,
   minExercises: 3,
-  maxExercises: 8,
+  maxExercises: 12,
   trendDays: 7,
   trendMinSamples: 3,
   trendPainThreshold: 3,
@@ -134,6 +170,24 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
     'in-season': 0.9,
     recovery: 0.7,
   },
+  maxComplexityByLevel: { beginner: 2, intermediate: 3, advanced: 5 },
+  impactRestDays: 2,
+  maxEccentricPerSession: 2,
+  rotationWindowDays: 5,
+  rotationPenalty: 0.35,
+  maxAccessoryDays: 3,
+  coreSize: 5,
+  maxCorePerSession: 3,
+  coreRestDays: 2,
+  maxCoreDays: 4,
+  coreBonus: 0.1,
+  redundancyPenalty: 0.06,
+  dailyTurnWeight: 0.08,
+  exercisesPerMinute: 0.5,
+  maxSets: 4,
+  maxExtraSets: 2,
+  templateSpecificityWeight: 12,
+  templateRestDays: 6,
   includeTrace: true,
   preferTemplates: true,
   templateMatchMinScore: 5,

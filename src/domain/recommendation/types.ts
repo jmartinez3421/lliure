@@ -2,7 +2,7 @@ import type { Exercise } from '../exercise/types'
 import type { RoutineItem, RoutineTemplate } from '../routine/types'
 import type { Restriction, UserProfile } from '../profile/types'
 import type { DailyCheckIn, SessionLog } from '../session/types'
-import type { BodyRegion, Method } from '../shared/taxonomy'
+import type { BodyRegion, Goal, Method } from '../shared/taxonomy'
 import type { LocalizedText } from '../shared/localized'
 
 export type RecommendationStatus = 'ready' | 'modify' | 'stop'
@@ -44,6 +44,8 @@ export type RecommendationSignal =
   | 'soreness'
   | 'tolerance'
   | 'complement'
+  | 'core'
+  | 'rotation'
 
 export type ScoreContribution = {
   signal: RecommendationSignal
@@ -90,5 +92,7 @@ export type RecommendationInput = {
    * del cuerpo en lugar de repetir el mismo foco.
    */
   focusRegions?: BodyRegion[]
+  /** Objetivo elegido a mano para hoy («Ajustar»): manda sobre el resto. */
+  focusGoal?: Goal
   now: Date
 }

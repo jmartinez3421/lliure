@@ -38,10 +38,10 @@ afterEach(async () => {
   await Promise.all(databases.splice(0).map((db) => db.delete()))
 })
 
-async function renderToday() {
+async function renderToday(saved: UserProfile = profile) {
   await i18n.changeLanguage('es')
   const repositories = makeRepositories()
-  await repositories.profile.save(profile)
+  await repositories.profile.save(saved)
   const router = createMemoryRouter(routes, { initialEntries: ['/today'] })
   render(
     <AppProviders repositories={repositories}>
@@ -106,5 +106,15 @@ describe('today recommendation card', () => {
       ).not.toBeInTheDocument()
     }
     expect(screen.getByText('Detente y busca valoración')).toBeInTheDocument()
+  })
+
+  it('gives the minutes chosen in the adjust sheet, not the usual ones', async () => {
+    await renderToday({ ...profile, preferredSessionMinutes: 5 })
+    await userEvent.click(screen.getByRole('button', { name: 'Ajustar' }))
+    const sheet = await screen.findByRole('dialog')
+    await userEvent.click(within(sheet).getByRole('button', { name: '10 min' }))
+    const hint = within(sheet).getByText(/ejercicios$/)
+    const minutes = Number(/(\d+) min/.exec(hint.textContent ?? '')?.[1])
+    expect(minutes).toBeGreaterThanOrEqual(8)
   })
 })
