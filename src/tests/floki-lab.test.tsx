@@ -84,10 +84,10 @@ describe('revisión del 3D', () => {
     ).toHaveAttribute('aria-pressed', 'false')
   })
 
-  it('las tandas suman 75 ejercicios del catálogo, sin repetir', () => {
+  it('las tandas suman 115 ejercicios del catálogo, sin repetir', () => {
     const ids = REVIEW_BATCHES.flatMap((batch) => batch.ids)
-    expect(ids).toHaveLength(75)
-    expect(new Set(ids).size).toBe(75)
+    expect(ids).toHaveLength(115)
+    expect(new Set(ids).size).toBe(115)
     for (const id of ids)
       expect(exerciseClips.some((clip) => clip.id === id)).toBe(true)
   })

@@ -52,6 +52,8 @@ const RUBBER = '#e3b04a'
 const ELASTIC = '#a48cf0'
 const LINE = 1.5
 const GLASS = 0.14
+/** De frente, una banda se ancla algo por delante para no cruzar el cuerpo. */
+const ANCHOR = 60
 
 const height = (y: number) => GROUND_Y - y
 const ahead = (x: number) => x - STAGE / 2
@@ -332,7 +334,7 @@ function band({ from, to }: Kind<'band'>, { view, mirror }: Setting): Prop3d {
     const [x, y] = target
     return view === 'side'
       ? [side * 16, height(y), ahead(x)]
-      : [ahead(x) * (mirror ? -1 : 1), height(y), 0]
+      : [ahead(x) * (mirror ? -1 : 1), height(y), ANCHOR]
   }
   const strap = inked(
     new BoxGeometry(2.4, 1, 6),

@@ -1,4 +1,5 @@
 import type { Depth, Extra, LimbKey, Stance } from '../../domain/mascot/depth'
+import type { Vec3 } from '../../domain/mascot/pose3d'
 import { framesAt } from '../../domain/mascot/interpolate'
 import { ZERO_POSE, resolveRig } from '../../domain/mascot/skeleton'
 import type {
@@ -137,10 +138,12 @@ export const HAND = 353
 /** Tobillo del pie de puntillas. */
 export const TIPTOE = 337
 
+const other = { pawL: 'pawR', pawR: 'pawL' } as const
 /** Una postura 3D con los lados cambiados. Restar de 0 evita el -0. */
 export function swapStance(stance: Stance, at: number): Stance {
-  const limb = ({ to, bend, yaw, ...rest }: LimbKey): LimbKey => ({
+  const limb = ({ to, bend, yaw, on, ...rest }: LimbKey): LimbKey => ({
     ...rest,
+    ...(on && { on: on === 'pawL' || on === 'pawR' ? other[on] : on }),
     to: [0 - to[0], to[1], to[2]],
     bend: [0 - bend[0], bend[1], bend[2]],
     ...(yaw !== undefined && { yaw: 0 - yaw }),
@@ -150,9 +153,25 @@ export function swapStance(stance: Stance, at: number): Stance {
     0 - value[1],
     0 - value[2],
   ]
+  const across = <T>(pair: { readonly L?: T; readonly R?: T }) => ({
+    ...(pair.R !== undefined && { L: pair.R }),
+    ...(pair.L !== undefined && { R: pair.L }),
+  })
+  const palm = <T extends { readonly to: Vec3 }>(value: T | undefined) =>
+    value && { ...value, to: [0 - value.to[0], value.to[1], value.to[2]] }
   return {
     ...stance,
     at,
+    ...(stance.toes && { toes: { L: stance.toes.R, R: stance.toes.L } }),
+    ...(stance.grip && { grip: { L: stance.grip.R, R: stance.grip.L } }),
+    ...(stance.ears && { ears: [stance.ears[1], stance.ears[0]] as const }),
+    ...(stance.roll && { roll: across(stance.roll) }),
+    ...(stance.palms && {
+      palms: across({
+        L: palm(stance.palms.L),
+        R: palm(stance.palms.R),
+      }) as Stance['palms'],
+    }),
     pelvis: [0 - stance.pelvis[0], stance.pelvis[1], stance.pelvis[2]],
     turn: turn(stance.turn),
     spine: stance.spine && turn(stance.spine),

@@ -1,6 +1,14 @@
 import type { Extra } from '../../domain/mascot/depth'
 import type { SceneProp } from '../../domain/mascot/types'
-import { facing, lowered, onAllFours, palmsTo, standing } from './depth-presets'
+import {
+  facing,
+  lowered,
+  onAllFours,
+  palmsTo,
+  standing,
+  plateau,
+  swell,
+} from './depth-presets'
 import {
   HAND,
   both,
@@ -62,9 +70,6 @@ const slideRig = {
   flat: ['L', 'R'],
 } as const
 
-/** De 0 a 1 y vuelta, para lo que acompaña a una repetición. */
-const swell = (at: number) => Math.sin(Math.PI * at) ** 2
-
 /** Una mano en la pared; la otra se despega con el codo estirado. */
 const PRESSED: Extra = {
   shift: [0, 0, 8],
@@ -74,6 +79,56 @@ const LIFTED: Extra = {
   shift: [0, 0, 8],
   hands: { R: { on: 'chest', to: [-58, 112, 8], straight: true } },
 }
+
+/** Hombro derecho y codo pegado al costado, en coordenadas del pecho. */
+const SHOULDER_R = [-30, 31, 0] as const
+const ELBOW_R = [-34, -15, 0] as const
+/** La otra mano, en la cadera. */
+const OTHER_ON_HIP = {
+  on: 'pelvis',
+  to: [27, 6, 4],
+  bend: [1, 0.2, -0.4],
+} as const
+
+/**
+ * El brazo dibuja el círculo más grande que puede: sube por delante, pasa junto
+ * a la oreja y baja por fuera y atrás. `reach` es lo que mide estirado.
+ */
+const shoulderCircle = (reach: number) =>
+  facing({
+    camera: { azimuth: -12, focus: 172, size: 420 },
+    extra: (at) => {
+      const turn = at * 2 * Math.PI
+      const [up, ahead] = [0 - Math.cos(turn), Math.sin(turn)]
+      const behind = Math.max(0, 0 - ahead)
+      const way = [
+        -0.22 - 0.95 * behind,
+        up,
+        ahead > 0 ? ahead : ahead * 0.4,
+      ] as const
+      const size = Math.hypot(...way) / reach
+      return {
+        // El dibujo ladeaba el pecho; el texto pide el tronco quieto.
+        chest: [0, 0, 3 * swell(at)],
+        palms: {
+          L: { on: 'pelvis', to: [-1, 0, 0] },
+          R: { to: [1, 0, 1.6 * behind] },
+        },
+        hands: {
+          L: OTHER_ON_HIP,
+          R: {
+            on: 'chest',
+            to: [
+              SHOULDER_R[0] + way[0] / size,
+              SHOULDER_R[1] + way[1] / size,
+              SHOULDER_R[2] + way[2] / size,
+            ],
+            bend: [0, 0 - ahead, up],
+          },
+        },
+      }
+    },
+  })
 
 const plankRig = {
   anchor: { bone: 'footR', x: 84 },
@@ -90,6 +145,7 @@ export const shoulderClips = [
     rig: frontRig,
     frames: armCircle(156),
     still: 0.48,
+    depth: shoulderCircle(80),
   }),
   clip('shoulder-cars', {
     view: 'front',
@@ -98,6 +154,7 @@ export const shoulderClips = [
     rig: frontRig,
     frames: armCircle(150),
     still: 0.48,
+    depth: shoulderCircle(89),
   }),
   clip('wall-slide-liftoff', {
     view: 'side',
@@ -288,6 +345,31 @@ export const shoulderClips = [
       ],
     ],
     still: 0.5,
+    depth: facing({
+      camera: { azimuth: -14, focus: 168, size: 400 },
+      extra: (at) => {
+        // El antebrazo gira alrededor del codo, que no se mueve.
+        const open = ((48 - 98 * plateau(at)) * Math.PI) / 180
+        return {
+          palms: {
+            L: { on: 'pelvis', to: [-1, 0, 0] },
+            R: { to: [Math.cos(open), 0, 0 - Math.sin(open)] },
+          },
+          hands: {
+            L: OTHER_ON_HIP,
+            R: {
+              on: 'chest',
+              to: [
+                ELBOW_R[0] + 44 * Math.sin(open),
+                ELBOW_R[1],
+                ELBOW_R[2] + 44 * Math.cos(open),
+              ],
+              bend: [-4, -46, 0],
+            },
+          },
+        }
+      },
+    }),
   }),
   clip('band-pull-apart', {
     view: 'front',
@@ -318,6 +400,31 @@ export const shoulderClips = [
         breath: 0.5,
       },
     ),
+    depth: facing({
+      camera: { azimuth: -30, focus: 172, size: 410 },
+      extra: (at) => {
+        const open = ((-6 + 72 * swell(at)) * Math.PI) / 180
+        const [across, ahead] = [Math.sin(open) * 89, Math.cos(open) * 89]
+        return {
+          palms: palmsTo([0, -1, 0]),
+          shoulders: { forward: 4 - 9 * swell(at), up: 0 },
+          hands: {
+            L: {
+              on: 'chest',
+              to: [30 + across, 31, ahead],
+              bend: [0.3, -1, 0],
+              straight: true,
+            },
+            R: {
+              on: 'chest',
+              to: [-30 - across, 31, ahead],
+              bend: [-0.3, -1, 0],
+              straight: true,
+            },
+          },
+        }
+      },
+    }),
   }),
   clip('band-face-pull', {
     view: 'side',
@@ -617,5 +724,26 @@ export const shoulderClips = [
       {},
       { shoulderR: -86 },
     ),
+    depth: facing({
+      camera: { azimuth: -16, focus: 172, size: 410 },
+      extra: (at) => ({
+        palms: {
+          L: { on: 'chest', to: [0, 0, -1] },
+          R: { on: 'chest', to: [0, -1, 0] },
+        },
+        hands: {
+          R: {
+            on: 'chest',
+            to: [48, 29, 42 - 6 * swell(at)],
+            bend: [0, -1, 0.3],
+          },
+          L: {
+            on: 'chest',
+            to: [20, 28, 46 - 6 * swell(at)],
+            bend: [0.8, -1, 0.3],
+          },
+        },
+      }),
+    }),
   }),
 ]

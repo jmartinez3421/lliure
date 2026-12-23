@@ -193,6 +193,20 @@ export function depthIssues(clip: WolfAnimationClip): string[] {
   }
 
   const issues = new Set<string>()
+  if (depth.kind === 'own') {
+    // Entre dos referencias no se puede interpolar: habría un salto.
+    for (const [name, limb] of [
+      ['arms', 'arm'],
+      ['legs', 'leg'],
+    ] as const) {
+      for (const side of SIDES) {
+        const uses = depth.stances.map((stance) => stance[name][side].on)
+        if (uses.some((on) => on !== uses[0])) {
+          issues.add(`${limb}${side} cambia de referencia entre posturas`)
+        }
+      }
+    }
+  }
   for (let step = 0; step <= SAMPLES; step += 1) {
     const { pose } = sampleDepth(clip, step / SAMPLES)!
     const { bones, misses } = solvePose3d(pose)

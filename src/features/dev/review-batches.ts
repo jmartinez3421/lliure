@@ -1,4 +1,4 @@
-/** Tandas de la fase 4, en el orden en que se revisan. */
+/** Tandas de las fases 4 y 5, en el orden en que se revisan. */
 export const REVIEW_BATCHES: readonly {
   readonly name: string
   readonly ids: readonly string[]
@@ -106,6 +106,71 @@ export const REVIEW_BATCHES: readonly {
       'drop-landing-stick',
       'change-of-direction-brake-step',
       'shadow-kick-progression',
+    ],
+  },
+  {
+    name: 'Brazo y tronco',
+    ids: [
+      'forearm-pronation-supination',
+      'wrist-car',
+      'shoulder-car',
+      'shoulder-cars',
+      'band-external-rotation',
+      'band-pull-apart',
+      'cross-body-posterior-shoulder-stretch',
+      'pallof-press-hold',
+      'half-kneeling-thoracic-rotation',
+    ],
+  },
+  {
+    name: 'Sentado y cuello',
+    ids: [
+      'cervical-rotation',
+      'neck-controlled-rotation',
+      'upper-trap-stretch',
+      'levator-scapulae-stretch',
+      'seated-thoracic-rotation',
+      'box-breathing',
+      'adductor-squeeze-isometric',
+      'ankle-eversion-isometric',
+    ],
+  },
+  {
+    name: 'En el suelo',
+    ids: [
+      'open-book',
+      'open-book-rotation',
+      'thoracic-windmill',
+      'sleeper-stretch',
+      'side-lying-breathing',
+      'crocodile-breathing',
+      'prone-y-t-w',
+      'prone-external-rotation',
+      'piriformis-stretch',
+    ],
+  },
+  {
+    name: 'Cadera y piernas',
+    ids: [
+      'ninety-ninety-hip-switch',
+      'hip-90-90-lift-off',
+      'ninety-ninety-hip-lift-off',
+      'adductor-rock-back',
+      'cossack-squat',
+      'lateral-lunge-shift',
+      'hip-cars',
+      'copenhagen-plank-short-lever',
+      'copenhagen-adduction-long-lever',
+      'lateral-band-walk',
+    ],
+  },
+  {
+    name: 'Dinámicos de lado',
+    ids: [
+      'lateral-bound-stick',
+      'lateral-shuffle-brake',
+      'shadow-swing-progression',
+      'practice-swing-progression',
     ],
   },
 ]

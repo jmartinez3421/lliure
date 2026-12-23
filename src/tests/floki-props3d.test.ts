@@ -136,4 +136,25 @@ describe('objetos en 3D', () => {
       expect(base + extra).toBeLessThan(147_000)
     }
   })
+
+  it.each(['band-external-rotation', 'pallof-press-hold'])(
+    '%s: la banda pasa por delante del cuerpo',
+    (id) => {
+      const clip = find(id)
+      for (const at of [0, 0.25, 0.5, 0.75]) {
+        const { prop, solved } = setUp(clip, { at })
+        prop.object.updateMatrixWorld(true)
+        const strap = new Vector3()
+        const { chest, spine } = solved.bones
+        // La banda, muestreada a lo largo.
+        for (let t = -0.5; t <= 0.5; t += 0.05) {
+          prop.object.children[0]!.localToWorld(strap.set(0, t, 0))
+          const [cx, , cz] =
+            strap.y > chest.position[1] ? chest.position : spine.position
+          const inside = Math.hypot((strap.x - cx) / 27, (strap.z - cz) / 24)
+          expect(inside).toBeGreaterThan(1)
+        }
+      }
+    },
+  )
 })

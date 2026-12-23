@@ -8,7 +8,9 @@ import {
   palmsTo,
   seated,
   standing,
+  plateau,
 } from './depth-presets'
+import { halfKneelingStance } from './stances'
 import {
   FOOT,
   HAND,
@@ -181,6 +183,22 @@ const SWEEPING: Extra = {
     R: { on: 'chest', to: [-94, 36, 34], bend: [-0.4, -1, 0], aligned: true },
   },
 }
+/** Medio arrodillado con las manos juntas: gira el pecho, no la pelvis. */
+const turnedChest = (at: number, degrees: number) =>
+  halfKneelingStance({
+    at,
+    spine: [0, degrees * 0.22, 0],
+    chest: [0, degrees * 0.78, 0],
+    neck: [0, degrees * 0.12, 0],
+    head: [0, degrees * 0.12, 0],
+    palms: palmsTo([1, 0, 0], 'chest'),
+    arms: {
+      L: { on: 'chest', to: [6, 20, 40], bend: [1, -0.7, -0.1] },
+      R: { on: 'chest', to: [-6, 20, 40], bend: [-1, -0.7, -0.1] },
+    },
+    expression: 'focused',
+  })
+
 const REACH_FROM: Extra = {
   ...lowered(12),
   hands: {
@@ -444,6 +462,18 @@ export const spineClips = [
         headTurn: 1,
       },
     ),
+    depth: {
+      kind: 'own',
+      camera: { azimuth: -24, polar: 76, focus: 130, size: 360 },
+      stances: [
+        turnedChest(0, 0),
+        turnedChest(0.2, 46),
+        turnedChest(0.3, 46),
+        turnedChest(0.5, 0),
+        turnedChest(0.7, -46),
+        turnedChest(0.8, -46),
+      ],
+    },
   }),
   clip('seated-thoracic-rotation', {
     view: 'front',
@@ -650,6 +680,27 @@ export const spineClips = [
         },
       ],
     ],
+    depth: facing({
+      camera: { azimuth: -32, focus: 170, size: 410 },
+      extra: (at) => {
+        const out = plateau(at)
+        return {
+          palms: palmsTo([1, 0, 0]),
+          hands: {
+            L: {
+              on: 'chest',
+              to: [6, 16 + 10 * out, 32 + 52 * out],
+              bend: [1, -0.7, -0.1],
+            },
+            R: {
+              on: 'chest',
+              to: [-6, 16 + 10 * out, 32 + 52 * out],
+              bend: [-1, -0.7, -0.1],
+            },
+          },
+        }
+      },
+    }),
   }),
   clip('breathing-360', {
     view: 'front',

@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import { exerciseClips } from '@/content/animations'
-import { sampleDepth, type Extra } from '@/domain/mascot/depth'
+import { swapStance } from '@/content/animations/build'
+import {
+  chairStance,
+  halfKneelingStance,
+  ninetyStance,
+  sideLyingStance,
+  uprightStance,
+} from '@/content/animations/stances'
+import { sampleDepth, type Extra, type Stance } from '@/domain/mascot/depth'
 import { eyeOf, inFrame } from '@/domain/mascot/framing'
 import { rotate, solvePose3d, type Vec3 } from '@/domain/mascot/pose3d'
+import type { WolfAnimationClip } from '@/domain/mascot/types'
+import { depthIssues } from '@/domain/mascot/validate3d'
 
 const at = (id: string, progress: number) => {
   const clip = exerciseClips.find((item) => item.id === id)!
@@ -377,6 +387,105 @@ describe('la palma mira a donde toca', () => {
       }
     },
   )
+})
+
+describe('posturas escritas en 3D', () => {
+  const clipOf = (...stances: Stance[]): WolfAnimationClip => ({
+    ...exerciseClips.find(({ id }) => id === 'hip-90-90-switch')!,
+    scene: [],
+    rig: undefined,
+    depth: {
+      kind: 'own',
+      camera: { azimuth: 0, polar: 78, focus: 100, size: 380 },
+      stances,
+    },
+  })
+  const solve = (clip: WolfAnimationClip, progress = 0) => {
+    const { pose } = sampleDepth(clip, progress)!
+    return { pose, ...solvePose3d(pose) }
+  }
+
+  it.each([
+    ['sentado', chairStance],
+    ['tumbado de lado', sideLyingStance],
+    ['medio arrodillado', halfKneelingStance],
+    ['90/90', ninetyStance],
+    ['de pie', uprightStance],
+  ])('%s: la postura base es posible', (_, base) => {
+    expect(depthIssues(clipOf(base()))).toEqual([])
+  })
+
+  it('una mano pegada a la cabeza la sigue también aquí', () => {
+    const arm = { on: 'head', to: [-20, 30, -38], bend: [-1, 0, 0] } as const
+    const base = uprightStance()
+    const at = (twist: number) =>
+      solve(
+        clipOf({
+          ...base,
+          chest: [0, twist, 0],
+          arms: { ...base.arms, R: arm },
+        }),
+      ).bones
+    for (const twist of [0, 40]) {
+      const { head, pawR } = at(twist)
+      const offset = rotate(arm.to, head.rotation)
+      offset.forEach((n, axis) =>
+        expect(pawR.position[axis]).toBeCloseTo(head.position[axis]! + n, 0),
+      )
+    }
+  })
+
+  it('las palmas y el codo recto también valen', () => {
+    const base = uprightStance()
+    const { bones } = solve(
+      clipOf({
+        ...base,
+        palms: { L: { to: [0, 1, 0] }, R: { to: [0, 1, 0] } },
+        arms: {
+          L: { to: [30, 200, 40], bend: [0, -1, 0], straight: true },
+          R: { to: [-30, 200, 40], bend: [0, -1, 0], straight: true },
+        },
+      }),
+    )
+    expect(rotate([0, 0, -1], bones.pawL.rotation)[1]).toBeGreaterThan(0.9)
+    expect(bones.pawL.position[2]).toBeGreaterThan(80)
+  })
+
+  it('avisa si una mano cambia de hueso entre posturas', () => {
+    const base = uprightStance()
+    const held = {
+      ...base,
+      at: 0.5,
+      arms: {
+        ...base.arms,
+        R: { on: 'head', to: [-52, 34, 6], bend: [-1, 0, 0] } as const,
+      },
+    }
+    expect(depthIssues(clipOf(base, held))).toContain(
+      'armR cambia de referencia entre posturas',
+    )
+  })
+
+  it('cambiar de lado cambia también dedos, puños, orejas y palmas', () => {
+    const swapped = swapStance(
+      {
+        ...uprightStance(),
+        toes: { L: 1, R: 2 },
+        grip: { L: 3, R: 4 },
+        ears: [5, 6],
+        roll: { L: 7, R: 8 },
+        palms: { L: { to: [1, 0, 0] } },
+      },
+      0.5,
+    )
+    expect(swapped).toMatchObject({
+      toes: { L: 2, R: 1 },
+      grip: { L: 4, R: 3 },
+      ears: [6, 5],
+      roll: { L: 8, R: 7 },
+      palms: { R: { to: [-1, 0, 0] } },
+    })
+  })
 })
 
 describe('encuadre', () => {

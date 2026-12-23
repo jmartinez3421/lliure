@@ -10,6 +10,7 @@ import {
   palmsTo,
   seated,
   standing,
+  plateau,
 } from './depth-presets'
 import {
   HAND,
@@ -199,6 +200,17 @@ export const upperClips = [
       [0.75, { ...TABLE_ARM, wristR: 0, gripR: 0.9 }],
     ],
     still: 0,
+    depth: standing({
+      camera: { azimuth: -58, polar: 66, focus: 168, size: 170, ahead: 34 },
+      extra: (at) => ({
+        bent: {
+          R: [46 * Math.cos(2 * Math.PI * at), 34 * Math.sin(2 * Math.PI * at)],
+        },
+        hands: {
+          R: { on: 'chest', to: [-32, -6, 70], bend: [-0.3, -1, 0] },
+        },
+      }),
+    }),
   }),
   clip('wrist-flexor-stretch', {
     view: 'side',
@@ -242,6 +254,16 @@ export const upperClips = [
         shoulderL: 12,
       },
     ),
+    depth: facing({
+      camera: { azimuth: -52, polar: 46, focus: 162, size: 150, ahead: 26 },
+      extra: (at) => ({
+        // Palma abajo y palma arriba, con el codo pegado al costado.
+        roll: { R: 180 * plateau(at) },
+        hands: {
+          R: { on: 'chest', to: [-34, -15, 44], bend: [-4, -46, 0] },
+        },
+      }),
+    }),
   }),
   clip('wrist-extension-rock', {
     view: 'side',

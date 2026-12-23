@@ -1,6 +1,13 @@
 import type { Depth, Stance } from '../../domain/mascot/depth'
 import type { SceneProp } from '../../domain/mascot/types'
-import { ON_HIPS, facing, lying, standing } from './depth-presets'
+import {
+  HANDS_ON_HIPS,
+  ON_HIPS,
+  facing,
+  lying,
+  standing,
+} from './depth-presets'
+import { ninetyStance } from './stances'
 import {
   FOOT,
   HAND,
@@ -71,29 +78,7 @@ const NINETY_SWITCH: Frame[] = [
   [0.62, swap(NINETY)],
   [0.8, KNEES_UP],
 ]
-/**
- * En 3D los pies quedan plantados y las rodillas caen a un lado y a otro. Sin
- * manos y con el tronco alto, como piden las instrucciones.
- */
-const DROPPED: Stance = {
-  at: 0,
-  pelvis: [0, 25, -14],
-  turn: [3, 62, 0],
-  spine: [2, -6, 0],
-  chest: [0, -8, 0],
-  neck: [0, -12, 0],
-  head: [2, -16, 0],
-  tail: 18,
-  arms: {
-    L: { to: [42, 86, -4], bend: [0.28, -0.8, -0.53] },
-    R: { to: [30, 86, 17], bend: [-0.28, -0.8, 0.53] },
-  },
-  legs: {
-    L: { to: [55, 11, 40], bend: [1, -0.03, 0] },
-    R: { to: [-55, 11, 40], bend: [1, 0.08, 0] },
-  },
-  expression: 'focused',
-}
+const DROPPED = ninetyStance()
 const RISEN: Stance = {
   at: 0.31,
   pelvis: [0, 25, -14],
@@ -367,7 +352,7 @@ export const hipClips = [
     depth: standing({
       camera: { focus: 135, size: 350 },
       toeOut: 2,
-      extra: () => ({ palms: ON_HIPS }),
+      extra: () => HANDS_ON_HIPS,
     }),
   }),
   clip('hip-airplane', {
@@ -543,7 +528,7 @@ export const hipClips = [
     },
     frames: hold({ pelvisRot: 4 }, { face: 'effort' }),
     depth: standing({
-      extra: () => ({ palms: ON_HIPS }),
+      extra: () => HANDS_ON_HIPS,
       toeOut: 2,
       camera: { focus: 140, size: 360 },
     }),

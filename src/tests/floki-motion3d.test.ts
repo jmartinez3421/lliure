@@ -47,8 +47,11 @@ const knee = (id: string, step: number, side: 'L' | 'R') => {
 }
 
 const SAMPLES = 200
-const slow = REVIEW_BATCHES.slice(0, 5).flatMap(({ ids }) => ids)
-const all = REVIEW_BATCHES.flatMap(({ ids }) => ids)
+const done = REVIEW_BATCHES.slice(0, 7)
+const slow = done
+  .filter(({ name }) => !name.startsWith('Dinámicos'))
+  .flatMap(({ ids }) => ids)
+const all = done.flatMap(({ ids }) => ids)
 
 describe('el movimiento es continuo', () => {
   it.each(slow)('%s: ni codos ni manos dan tirones', (id) => {
@@ -180,6 +183,112 @@ describe('técnica', () => {
     for (const step of steps) {
       const { bones } = at('thoracic-rotation-quadruped', step)
       expect(bones.shinR.position[1]).toBeLessThan(16)
+    }
+  })
+})
+
+describe('brazo y tronco', () => {
+  const track = <T>(read: (step: number) => T) =>
+    steps.map((step) => read(step))
+  const spread = (points: readonly Vec3[]) =>
+    Math.max(
+      ...([0, 1, 2] as const).map((axis) => {
+        const values = points.map((point) => point[axis])
+        return Math.max(...values) - Math.min(...values)
+      }),
+    )
+  const bone = (id: string, name: 'forearmR' | 'pawR' | 'chest' | 'pelvis') =>
+    track((step) => at(id, step).bones[name].position)
+  /** Hacia dónde mira un hueso, en grados a su izquierda. */
+  const yaw = (id: string, step: number, name: 'chest' | 'pelvis' | 'head') => {
+    const [x, , z] = rotate([0, 0, 1], at(id, step).bones[name].rotation)
+    return (Math.atan2(x, z) * 180) / Math.PI
+  }
+
+  it.each(['forearm-pronation-supination', 'band-external-rotation'])(
+    '%s: el codo no se mueve del costado',
+    (id) => {
+      expect(spread(bone(id, 'forearmR'))).toBeLessThan(3)
+      for (const step of steps) {
+        const { forearmR, chest } = at(id, step).bones
+        expect(chest.position[0] - forearmR.position[0]).toBeLessThan(42)
+      }
+    },
+  )
+  it('la prono-supinación lleva la palma de abajo arriba', () => {
+    const id = 'forearm-pronation-supination'
+    const palm = track((step) => {
+      const { pawR } = at(id, step).bones
+      return rotate([0, 0, -1], pawR.rotation)[1]
+    })
+    expect(Math.min(...palm)).toBeLessThan(-0.95)
+    expect(Math.max(...palm)).toBeGreaterThan(0.95)
+  })
+  it('la rotación externa abre el antebrazo hacia fuera', () => {
+    const hand = bone('band-external-rotation', 'pawR').map(([x]) => x)
+    expect(Math.max(...hand)).toBeGreaterThan(-15)
+    expect(Math.min(...hand)).toBeLessThan(-62)
+  })
+  it.each(['shoulder-car', 'shoulder-cars'])(
+    '%s: el brazo da la vuelta entera y el tronco no se mueve',
+    (id) => {
+      const hand = bone(id, 'pawR')
+      const range = (axis: 0 | 1 | 2) => {
+        const values = hand.map((point) => point[axis])
+        return Math.max(...values) - Math.min(...values)
+      }
+      expect(range(1)).toBeGreaterThan(150)
+      expect(range(2)).toBeGreaterThan(90)
+      expect(spread(bone(id, 'chest'))).toBeLessThan(2)
+    },
+  )
+  it('el círculo de muñeca es entero y no mueve el antebrazo', () => {
+    const tips = track((step) =>
+      rotate([0, -20, 0], at('wrist-car', step).bones.pawR.rotation),
+    )
+    for (const axis of [0, 1] as const) {
+      const values = tips.map((tip) => tip[axis])
+      expect(Math.max(...values) - Math.min(...values)).toBeGreaterThan(16)
+    }
+    expect(spread(bone('wrist-car', 'pawR'))).toBeLessThan(1)
+  })
+  it('la apertura con banda va con los codos rectos', () => {
+    for (const step of steps) {
+      expect(elbow('band-pull-apart', step, 'R')).toBeLessThan(15)
+    }
+    const hand = bone('band-pull-apart', 'pawR').map(([x]) => x)
+    expect(Math.min(...hand)).toBeLessThan(-100)
+  })
+  it('el Pallof estira los brazos sin girar el tronco', () => {
+    expect(elbow('pallof-press-hold', 0.5, 'R')).toBeLessThan(35)
+    expect(elbow('pallof-press-hold', 0, 'R')).toBeGreaterThan(80)
+    for (const step of steps) {
+      expect(Math.abs(yaw('pallof-press-hold', step, 'chest'))).toBeLessThan(2)
+    }
+  })
+  it('el brazo cruzado pasa por delante del pecho y el otro lo sujeta', () => {
+    for (const step of steps) {
+      const { pawL, pawR, forearmR } = at(
+        'cross-body-posterior-shoulder-stretch',
+        step,
+      ).bones
+      expect(pawR.position[0]).toBeGreaterThan(30)
+      const arm = subtract(pawR.position, forearmR.position)
+      const hold = subtract(pawL.position, forearmR.position)
+      // Distancia de la mano que tira a la línea del antebrazo.
+      const along =
+        arm.reduce((sum, n, i) => sum + n * hold[i]!, 0) / length(arm) ** 2
+      const gap = hold.map((n, i) => n - arm[i]! * along)
+      expect(Math.hypot(...gap)).toBeLessThan(20)
+    }
+  })
+  it('arrodillado, gira el pecho a los dos lados y la pelvis no', () => {
+    const id = 'half-kneeling-thoracic-rotation'
+    const chest = track((step) => yaw(id, step, 'chest'))
+    expect(Math.max(...chest)).toBeGreaterThan(35)
+    expect(Math.min(...chest)).toBeLessThan(-35)
+    for (const step of steps) {
+      expect(Math.abs(yaw(id, step, 'pelvis'))).toBeLessThan(5)
     }
   })
 })

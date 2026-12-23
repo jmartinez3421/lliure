@@ -43,36 +43,6 @@ export type Camera3d = {
   readonly ahead?: number
 }
 
-export type LimbKey = {
-  readonly to: Vec3
-  readonly bend: Vec3
-  /** Pie plano, palma en el suelo o (por defecto) lo que siga al miembro. */
-  readonly end?: 'flat' | 'follow' | 'palm'
-  /** Con el pie `flat`, lo que cae la punta, en grados. */
-  readonly pitch?: number
-  /** Hacia dónde apuntan los dedos, en grados: 0 es hacia delante. */
-  readonly yaw?: number
-}
-
-/** Postura escrita en 3D. */
-export type Stance = {
-  readonly at: number
-  readonly pelvis: Vec3
-  readonly turn: Turn
-  readonly spine?: Turn
-  readonly chest?: Turn
-  readonly neck?: Turn
-  readonly head?: Turn
-  readonly tail?: number
-  readonly breath?: number
-  readonly ears?: readonly [L: number, R: number]
-  readonly toes?: Readonly<Record<Side, number>>
-  readonly grip?: Readonly<Record<Side, number>>
-  readonly arms: Readonly<Record<Side, LimbKey>>
-  readonly legs: Readonly<Record<Side, LimbKey>>
-  readonly expression?: WolfExpression
-}
-
 /** Una mano o un pie fuera de donde lo deja el dibujo. */
 export type Placed = {
   /** En el escenario o, con `on`, respecto a ese hueso y girando con él. */
@@ -88,8 +58,48 @@ export type Placed = {
 }
 
 type PerSide<T> = { readonly L?: T; readonly R?: T }
+/** Giro de las manos sobre el antebrazo. */
+export type HandTurn = {
+  /** Grados: a 180 se ve la otra cara. */
+  readonly roll?: PerSide<number>
+  /** Muñeca doblada, en grados: hacia el dorso y hacia fuera. */
+  readonly bent?: PerSide<readonly [back: number, out: number]>
+  /** Hacia dónde mira la palma. */
+  readonly palms?: PerSide<{ readonly to: Vec3; readonly on?: Placed['on'] }>
+}
+
+export type LimbKey = Placed & {
+  readonly bend: Vec3
+  /** Pie plano, palma en el suelo o (por defecto) lo que siga al miembro. */
+  readonly end?: 'flat' | 'follow' | 'palm'
+  /** Con el pie `flat`, lo que cae la punta, en grados. */
+  readonly pitch?: number
+  /** Hacia dónde apuntan los dedos, en grados: 0 es hacia delante. */
+  readonly yaw?: number
+}
+
+/** Postura escrita en 3D. */
+export type Stance = HandTurn & {
+  readonly at: number
+  readonly pelvis: Vec3
+  readonly turn: Turn
+  readonly spine?: Turn
+  readonly chest?: Turn
+  readonly neck?: Turn
+  readonly head?: Turn
+  readonly tail?: number
+  readonly breath?: number
+  readonly ears?: readonly [L: number, R: number]
+  readonly toes?: Readonly<Record<Side, number>>
+  readonly grip?: Readonly<Record<Side, number>>
+  readonly shoulders?: Pose3d['shoulders']
+  readonly arms: Readonly<Record<Side, LimbKey>>
+  readonly legs: Readonly<Record<Side, LimbKey>>
+  readonly expression?: WolfExpression
+}
+
 /** Lo que se sale del plano del dibujo en un punto del ciclo. */
-export type Extra = {
+export type Extra = HandTurn & {
   /** Unidades de más hacia fuera. */
   readonly knee?: PerSide<number>
   readonly ankle?: PerSide<number>
@@ -113,10 +123,6 @@ export type Extra = {
   readonly shift?: Vec3
   /** Escápulas: hacia delante (separarlas) y hacia las orejas. */
   readonly shoulders?: Pose3d['shoulders']
-  /** Giro de la mano sobre el antebrazo: a 180 se ve la otra cara. */
-  readonly roll?: PerSide<number>
-  /** Hacia dónde mira la palma, girando solo sobre el antebrazo. */
-  readonly palms?: PerSide<{ readonly to: Vec3; readonly on?: Placed['on'] }>
   readonly hands?: PerSide<Placed>
   readonly feet?: PerSide<Placed>
   /** Grados de más: flexión, giro lateral e inclinación. */
@@ -182,14 +188,14 @@ const inverse = ([x, y, z, w]: Quat): Quat => [0 - x, 0 - y, 0 - z, w]
 
 /** Lleva manos y pies a donde diga el ejercicio, ya con el tronco colocado. */
 function placed(extra: Extra, start: Pose3d): Pose3d {
-  const { palms, roll, straight } = extra
+  const { palms, roll, bent, straight } = extra
   const pose = limbsPlaced(extra, start)
   const reached = straight ? stretched(pose, straight) : pose
-  return palms || roll ? handsTurned(reached, extra) : reached
+  return palms || roll || bent ? handsTurned(reached, extra) : reached
 }
 
 /** Gira las manos sobre el antebrazo: hacia un sitio o unos grados. */
-function handsTurned(pose: Pose3d, { palms, roll }: Extra): Pose3d {
+function handsTurned(pose: Pose3d, { palms, roll, bent }: Extra): Pose3d {
   const { bones } = solvePose3d(pose)
   const turn = (side: Side): LimbPose => {
     let { rotation } = bones[`paw${side}`]
@@ -206,7 +212,14 @@ function handsTurned(pose: Pose3d, { palms, roll }: Extra): Pose3d {
     }
     return {
       ...pose.arms[side],
-      end: multiply(rotation, around(Y, OUT[side] * (roll?.[side] ?? 0))),
+      end: multiply(
+        multiply(rotation, around(Y, OUT[side] * (roll?.[side] ?? 0))),
+        fromTurn([
+          0 - (bent?.[side]?.[0] ?? 0),
+          0,
+          OUT[side] * (bent?.[side]?.[1] ?? 0),
+        ]),
+      ),
     }
   }
   return { ...pose, arms: { L: turn('L'), R: turn('R') } }
@@ -495,6 +508,25 @@ function ownPose({
       ...(end && { end }),
     }
   }
+  /** Lo que va pegado a un hueso, girado o estirado se coloca al final. */
+  const spot = (a: LimbKey, b: LimbKey): Placed | undefined =>
+    a.on || a.tilt !== undefined || a.aligned || a.straight
+      ? {
+          ...a,
+          to: mix3(a.to, b.to, t),
+          bend: unit(mix3(a.bend, b.bend, t)) ?? a.bend,
+          tilt: a.tilt === undefined ? undefined : mix(a.tilt, b.tilt ?? 0, t),
+        }
+      : undefined
+  const spots = (name: 'arms' | 'legs') => ({
+    L: spot(from[name].L, to[name].L),
+    R: spot(from[name].R, to[name].R),
+  })
+  const palm = (side: Side) => {
+    const [a, b] = [from.palms?.[side], to.palms?.[side]]
+    if (!a || !b) return a
+    return { ...a, to: mix3(a.to, b.to, t) }
+  }
   const limbs = (name: 'arms' | 'legs') => ({
     L: limb('L', from[name].L, to[name].L),
     R: limb('R', from[name].R, to[name].R),
@@ -503,7 +535,7 @@ function ownPose({
     L: mix(from[name]?.L ?? 0, to[name]?.L ?? 0, t),
     R: mix(from[name]?.R ?? 0, to[name]?.R ?? 0, t),
   })
-  return {
+  const pose: Pose3d = {
     pelvis: mix3(from.pelvis, to.pelvis, t),
     turn: fromTurn(mix3(from.turn, to.turn, t)),
     spine: turn('spine'),
@@ -518,9 +550,33 @@ function ownPose({
     ],
     toes: sides('toes'),
     grip: sides('grip'),
+    ...((from.shoulders ?? to.shoulders) && {
+      shoulders: {
+        forward: mix(
+          from.shoulders?.forward ?? 0,
+          to.shoulders?.forward ?? 0,
+          t,
+        ),
+        up: mix(from.shoulders?.up ?? 0, to.shoulders?.up ?? 0, t),
+      },
+    }),
     arms: limbs('arms'),
     legs: limbs('legs'),
   }
+  return placed(
+    {
+      hands: spots('arms'),
+      feet: spots('legs'),
+      ...(from.palms && { palms: { L: palm('L'), R: palm('R') } }),
+      ...((from.roll ?? to.roll) && {
+        roll: {
+          L: mix(from.roll?.L ?? 0, to.roll?.L ?? 0, t),
+          R: mix(from.roll?.R ?? 0, to.roll?.R ?? 0, t),
+        },
+      }),
+    },
+    pose,
+  )
 }
 
 /** Postura 3D en un punto del ciclo, si el clip sabe hacerse en 3D. */

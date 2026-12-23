@@ -81,6 +81,14 @@ export const palmsTo = (
 /** Manos apoyadas a los lados de la cadera. */
 export const ON_HIPS = palmsTo([1, 0, 0], 'pelvis')
 
+export const HANDS_ON_HIPS: Extra = {
+  palms: ON_HIPS,
+  hands: {
+    L: { on: 'pelvis', to: [29, 8, 8], bend: [1, 0.2, -0.4] },
+    R: { on: 'pelvis', to: [-29, 8, 8], bend: [-1, 0.2, -0.4] },
+  },
+}
+
 /** Manos sobre el abdomen. */
 export const BELLY_HANDS: Extra = {
   palms: palmsTo([0, 0, -1], 'spine'),
@@ -88,4 +96,12 @@ export const BELLY_HANDS: Extra = {
     L: { on: 'spine', to: [11, 22, 24], bend: [1, -0.3, -0.4] },
     R: { on: 'spine', to: [-11, 22, 24], bend: [-1, -0.3, -0.4] },
   },
+}
+
+/** De 0 a 1 y vuelta, para lo que acompaña a una repetición. */
+export const swell = (at: number) => Math.sin(Math.PI * at) ** 2
+/** Como `swell`, con una pausa arriba. */
+export const plateau = (at: number) => {
+  const rise = Math.min(1, Math.max(0, swell(at) * 1.5))
+  return rise * rise * (3 - 2 * rise)
 }
