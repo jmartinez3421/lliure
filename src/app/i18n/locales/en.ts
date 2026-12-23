@@ -96,17 +96,9 @@ export const en = {
     },
     preferences: {
       title: 'Session preferences',
-      help: 'Adjust session length and reminders.',
+      help: 'Adjust session length and rests.',
       minutes: 'Session length (minutes)',
       setRest: 'Rest between sets',
-      reminder: 'Add a reminder',
-      reminderTime: 'Reminder time',
-    },
-    assessment: {
-      title: 'Optional assessment',
-      help: 'You can do a first assessment now or later.',
-      skip: 'Skip for now',
-      later: 'Remind me later',
     },
     plan: {
       title: 'Your starting plan',

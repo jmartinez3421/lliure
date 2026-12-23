@@ -679,59 +679,6 @@ function ProfileEditor({ profile }: { profile: UserProfile }) {
                 ))}
               </div>
             </div>
-            <CheckRow
-              id="reminder"
-              label={t('onboarding.preferences.reminder')}
-              checked={draft.reminderEnabled}
-              onChange={(checked) => update({ reminderEnabled: checked })}
-            />
-            <label
-              className="flex flex-col gap-1 text-sm"
-              htmlFor="reminder-time"
-            >
-              <span>{t('onboarding.preferences.reminderTime')}</span>
-              <TextField
-                id="reminder-time"
-                type="time"
-                value={draft.reminderTime}
-                disabled={!draft.reminderEnabled}
-                onChange={(event) =>
-                  update({ reminderTime: event.target.value })
-                }
-                fullWidth={false}
-                className="w-32"
-              />
-            </label>
-          </div>
-        )
-
-      case 'assessment':
-        return (
-          <div className="flex flex-col gap-3">
-            <SectionHeader
-              title={t('onboarding.assessment.title')}
-              help={t('onboarding.assessment.help')}
-            />
-            <label className="flex items-center gap-3 rounded-2xl bg-surface p-3 text-sm">
-              <input
-                type="radio"
-                name="assessment"
-                checked={draft.assessmentChoice === 'skip'}
-                onChange={() => update({ assessmentChoice: 'skip' })}
-                style={{ accentColor: 'var(--accent)' }}
-              />
-              {t('onboarding.assessment.skip')}
-            </label>
-            <label className="flex items-center gap-3 rounded-2xl bg-surface p-3 text-sm">
-              <input
-                type="radio"
-                name="assessment"
-                checked={draft.assessmentChoice === 'later'}
-                onChange={() => update({ assessmentChoice: 'later' })}
-                style={{ accentColor: 'var(--accent)' }}
-              />
-              {t('onboarding.assessment.later')}
-            </label>
           </div>
         )
 

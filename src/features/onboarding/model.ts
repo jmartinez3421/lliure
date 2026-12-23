@@ -28,7 +28,6 @@ export const EDITOR_STEPS = [
   'equipment',
   'sensitive',
   'preferences',
-  'assessment',
   'plan',
 ] as const
 
@@ -71,9 +70,6 @@ export type OnboardingDraft = {
   sensitiveRegions: UserProfile['sensitiveRegions']
   preferredSessionMinutes: number
   setRestSeconds: number
-  reminderEnabled: boolean
-  reminderTime: string
-  assessmentChoice: 'skip' | 'later'
   locale: SupportedLocale
 }
 
@@ -103,9 +99,6 @@ export function createDraft(locale: SupportedLocale): OnboardingDraft {
     sensitiveRegions: [],
     preferredSessionMinutes: 20,
     setRestSeconds: DEFAULT_SET_REST_SECONDS,
-    reminderEnabled: false,
-    reminderTime: '20:00',
-    assessmentChoice: 'skip',
     locale,
   }
 }
@@ -171,7 +164,6 @@ export function isStepValid(draft: OnboardingDraft, step: EditorStep): boolean {
     case 'schedule':
     case 'equipment':
     case 'sensitive':
-    case 'assessment':
     case 'plan':
       return true
   }

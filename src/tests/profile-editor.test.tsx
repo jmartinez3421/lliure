@@ -126,4 +126,18 @@ describe('profile editor', () => {
       expect(router.state.location.pathname).toBe('/onboarding')
     })
   })
+
+  it('no ofrece opciones que no se guardan', async () => {
+    const { show } = await renderEditor({
+      ...withSport,
+      goals: ['ankle-dorsiflexion'],
+    })
+    show()
+    await screen.findByRole('checkbox', { name: /CrossFit/ })
+    while (screen.queryByRole('button', { name: 'Siguiente' })) {
+      expect(screen.queryByText(/recordatorio/i)).not.toBeInTheDocument()
+      expect(screen.queryByText(/evaluación/i)).not.toBeInTheDocument()
+      await userEvent.click(next())
+    }
+  })
 })

@@ -98,17 +98,9 @@ export const es: Translations = {
     },
     preferences: {
       title: 'Preferencias de sesión',
-      help: 'Ajusta la duración y los recordatorios.',
+      help: 'Ajusta la duración y los descansos.',
       minutes: 'Duración de la sesión (minutos)',
       setRest: 'Descanso entre series',
-      reminder: 'Añadir recordatorio',
-      reminderTime: 'Hora del recordatorio',
-    },
-    assessment: {
-      title: 'Evaluación opcional',
-      help: 'Puedes hacer una primera evaluación ahora o más tarde.',
-      skip: 'Omitir por ahora',
-      later: 'Recordármelo más tarde',
     },
     plan: {
       title: 'Tu plan de partida',

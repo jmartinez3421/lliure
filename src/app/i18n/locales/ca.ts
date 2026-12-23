@@ -98,17 +98,9 @@ export const ca: Translations = {
     },
     preferences: {
       title: 'Preferències de sessió',
-      help: 'Ajusta la durada i els recordatoris.',
+      help: 'Ajusta la durada i els descansos.',
       minutes: 'Durada de la sessió (minuts)',
       setRest: 'Descans entre sèries',
-      reminder: 'Afegir recordatori',
-      reminderTime: 'Hora del recordatori',
-    },
-    assessment: {
-      title: 'Avaluació opcional',
-      help: 'Pots fer una primera avaluació ara o més tard.',
-      skip: 'Ometre per ara',
-      later: "Recorda-m'ho més tard",
     },
     plan: {
       title: 'El teu pla de partida',
