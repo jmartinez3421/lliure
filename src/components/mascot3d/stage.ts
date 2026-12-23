@@ -1,0 +1,539 @@
+import {
+  CanvasTexture,
+  CircleGeometry,
+  DirectionalLight,
+  HemisphereLight,
+  MathUtils,
+  Mesh,
+  MeshStandardMaterial,
+  PCFShadowMap,
+  PerspectiveCamera,
+  Scene,
+  Sprite,
+  SpriteMaterial,
+  WebGLRenderer,
+  type Camera,
+  type Object3D,
+} from 'three'
+import { sampleDepth } from '@/domain/mascot/depth'
+import { mirrorPose3d, solvePose3d } from '@/domain/mascot/pose3d'
+import type { WolfAnimationClip } from '@/domain/mascot/types'
+import meshUrl from './floki.mesh?url'
+import type { Lid } from './face'
+import { decodeMesh, type FlokiMesh } from './mesh-format'
+import { createFloki } from './model'
+import { createProp, disposeProp } from './props'
+import {
+  createMonitor,
+  initialLevel,
+  rememberLevel,
+  type Level,
+} from './quality'
+
+/** Qué se enseña y cómo. */
+export type Shot = {
+  readonly clip: WolfAnimationClip
+  /** Hace el ejercicio con el lado izquierdo. */
+  readonly mirror: boolean
+  readonly paused: boolean
+  /** Movimiento reducido: solo la postura clave. */
+  readonly still: boolean
+  readonly marks: boolean
+  readonly turnable: boolean
+}
+
+export type Seat = {
+  update(shot: Shot): void
+  /** Un cuarto de vuelta. */
+  turn(): void
+  resetView(): void
+  /** Punto del ciclo; crece sin dar la vuelta. */
+  progress(): number
+  leave(): void
+}
+
+export type Stage = {
+  /** `onLive`: si Floki se ve ahí o hay que enseñar otra cosa. */
+  sit(host: HTMLElement, shot: Shot, onLive: (live: boolean) => void): Seat
+  /** Para la página de revisión. */
+  inspect(): { level: Level; frames: number; triangles: number }
+  force(level: 'full' | 'light'): void
+  dispose(): void
+}
+
+/** Lo que se usa de `WebGLRenderer`. */
+export type StageRenderer = {
+  readonly domElement: HTMLCanvasElement
+  readonly shadowMap: { enabled: boolean }
+  readonly info: { readonly render: { triangles: number; calls: number } }
+  setSize(width: number, height: number, style: boolean): void
+  setPixelRatio(ratio: number): void
+  render(scene: Scene, camera: Camera): void
+  getContext(): unknown
+  dispose?(): void
+}
+
+/** Turnos: manda el último en llegar; al irse, vuelve el anterior. */
+export function createSeats<T>(onChange: (active: T | undefined) => void): {
+  add(item: T): () => void
+} {
+  const seats: { item: T }[] = []
+  return {
+    add(item) {
+      const seat = { item }
+      seats.push(seat)
+      onChange(item)
+      return () => {
+        const index = seats.indexOf(seat)
+        if (index < 0) return
+        const active = index === seats.length - 1
+        seats.splice(index, 1)
+        if (active) onChange(seats.at(-1)?.item)
+      }
+    },
+  }
+}
+
+const { degToRad: rad } = MathUtils
+const FOV = 26
+const DRAG = 0.5
+const LIGHT_FRAME = 1000 / 30
+/** La pantalla no da el fotograma en el instante exacto. */
+const SLACK = 4
+const BLINK_EVERY = 3900
+const BLINK = 180
+const RING = 36
+
+type Guest = {
+  readonly host: HTMLElement
+  readonly onLive: (live: boolean) => void
+  shot: Shot
+  elapsed: number
+  azimuth: number
+  goal: number
+}
+
+const progressOf = ({ shot, elapsed }: Guest) =>
+  shot.still ? (shot.clip.stillAt ?? 0) : elapsed / shot.clip.cycleDurationMs
+
+/** Ángulo de partida del clip, al otro lado si trabaja el izquierdo. */
+const startOf = ({ clip, mirror }: Shot) =>
+  (clip.depth?.camera.azimuth ?? 0) * (mirror ? -1 : 1)
+
+function ringTexture(color: string): CanvasTexture {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 128
+  const pen = canvas.getContext('2d')
+  if (pen) {
+    pen.lineWidth = 11
+    pen.strokeStyle = color
+    pen.beginPath()
+    pen.arc(64, 64, 52, 0, Math.PI * 2)
+    pen.stroke()
+  }
+  return new CanvasTexture(canvas)
+}
+
+/** El único escenario de la app: se muda a la pantalla que tenga el turno. */
+export function createStage(
+  renderer: StageRenderer,
+  mesh: FlokiMesh,
+  start: 'full' | 'light',
+): Stage {
+  const canvas = renderer.domElement
+  canvas.style.cssText = 'display:block;width:100%;height:100%'
+  const scene = new Scene()
+  const camera = new PerspectiveCamera(FOV, 1, 50, 2500)
+
+  scene.add(new HemisphereLight('#ffffff', '#cdd3ee', 1.85))
+  const sun = new DirectionalLight('#fffdf2', 1.6)
+  sun.shadow.mapSize.set(1024, 1024)
+  sun.shadow.radius = 5
+  sun.shadow.bias = -0.0008
+  sun.shadow.normalBias = 2.5
+  Object.assign(sun.shadow.camera, {
+    left: -190,
+    right: 190,
+    top: 230,
+    bottom: -140,
+    near: 50,
+    far: 1000,
+  })
+  const ground = new Mesh(
+    new CircleGeometry(135, 64),
+    new MeshStandardMaterial({ color: '#a9dccb', roughness: 1 }),
+  )
+  ground.rotation.x = -Math.PI / 2
+  ground.receiveShadow = true
+  const floki = createFloki(mesh)
+  scene.add(sun, sun.target, ground, floki.root)
+
+  const rings: Sprite[] = []
+  let ringMap = ringTexture('#0a8f6b')
+  let ringColor = ''
+  const ring = (index: number): Sprite => {
+    const known = rings[index]
+    if (known) return known
+    const sprite = new Sprite(
+      new SpriteMaterial({
+        map: ringMap,
+        depthTest: false,
+        transparent: true,
+        opacity: 0.85,
+      }),
+    )
+    sprite.renderOrder = 10
+    scene.add(sprite)
+    rings.push(sprite)
+    return sprite
+  }
+
+  let level: Level = start
+  let monitor = createMonitor(start)
+  let active: Guest | undefined
+  const guests = new Set<Guest>()
+  let props: Object3D[] = []
+  let propsOf: WolfAnimationClip | undefined
+  let request = 0
+  let previous: number | undefined
+  let drawn = -Infinity
+  let frames = 0
+  let dirty = false
+  let live = false
+  let onScreen = true
+  let tailSide: 1 | -1 = 1
+
+  const visible = () => document.visibilityState !== 'hidden'
+  const moving = () =>
+    active !== undefined && !active.shot.paused && !active.shot.still
+  const settling = () =>
+    active !== undefined && Math.abs(active.goal - active.azimuth) > 0.05
+
+  const schedule = () => {
+    if (request || level === 'off' || !active || !visible() || !onScreen) return
+    if (dirty || moving() || settling()) request = requestAnimationFrame(step)
+  }
+  /** Deja de contar el tiempo: lo siguiente no es un fotograma largo. */
+  const rest = () => {
+    previous = undefined
+    monitor.reset()
+  }
+
+  const setLevel = (next: 'full' | 'light') => {
+    level = next
+    monitor = createMonitor(next)
+    const full = next === 'full'
+    floki.setLevel(next)
+    renderer.shadowMap.enabled = full
+    sun.castShadow = full
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio || 1, full ? 2 : 1.5),
+    )
+    resize()
+  }
+  const giveUp = () => {
+    level = 'off'
+    rememberLevel('off')
+    cancelAnimationFrame(request)
+    request = 0
+    canvas.remove()
+    for (const guest of guests) guest.onLive(false)
+  }
+
+  function resize() {
+    if (!active) return
+    const { clientWidth, clientHeight } = active.host
+    renderer.setSize(clientWidth, clientHeight, false)
+    camera.aspect = clientWidth / Math.max(1, clientHeight) || 1
+    camera.updateProjectionMatrix()
+    dirty = true
+    schedule()
+  }
+
+  const dress = (clip: WolfAnimationClip) => {
+    if (propsOf === clip) return
+    propsOf = clip
+    for (const prop of props) {
+      scene.remove(prop)
+      disposeProp(prop)
+    }
+    props = (clip.scene ?? []).flatMap((prop) => createProp(prop) ?? [])
+    if (props.length > 0) scene.add(...props)
+  }
+
+  const draw = (guest: Guest, now: number) => {
+    const { shot } = guest
+    const sample = sampleDepth(shot.clip, progressOf(guest))
+    const view = shot.clip.depth?.camera
+    if (!sample || !view) return
+    dress(shot.clip)
+
+    const distance = (view.size * 0.53) / Math.tan(rad(FOV / 2))
+    const flat = Math.sin(rad(view.polar)) * distance
+    const [sin, cos] = [
+      Math.sin(rad(guest.azimuth)),
+      Math.cos(rad(guest.azimuth)),
+    ]
+    camera.position.set(
+      sin * flat,
+      view.focus + Math.cos(rad(view.polar)) * distance,
+      cos * flat,
+    )
+    camera.lookAt(0, view.focus, 0)
+    // La luz acompaña a la cámara: la cara nunca queda en sombra.
+    sun.position.set(sin * 330 - cos * 210, 430, cos * 330 + sin * 210)
+    // Con margen, para que la cola no dude con la cámara justo en medio.
+    if (Math.abs(camera.position.x) > 60) {
+      tailSide = camera.position.x < 0 ? 1 : -1
+    }
+
+    const pose = shot.mirror ? mirrorPose3d(sample.pose) : sample.pose
+    const solved = solvePose3d(pose)
+    const alive = moving()
+    const beat = now % BLINK_EVERY
+    const closed =
+      alive && beat < BLINK ? Math.sin((beat / BLINK) * Math.PI) : 0
+    const lid: Lid = closed > 0.75 ? 2 : closed > 0.3 ? 1 : 0
+    floki.apply(solved, pose, {
+      sway: alive ? Math.sin(now / 520) : 0,
+      tailSide,
+      snap: !alive,
+    })
+    floki.setFace(sample.expression, lid)
+
+    const marks = shot.marks
+      ? shot.clip.highlightJoints.flatMap((joint) => solved.marks[joint])
+      : []
+    // En primer plano, el anillo no debe tapar la articulación.
+    const scale = RING * Math.min(1, view.size / 280)
+    marks.forEach((position, index) => {
+      ring(index).position.set(...position)
+      ring(index).scale.setScalar(scale)
+    })
+    rings.forEach((sprite, index) => {
+      sprite.visible = index < marks.length
+    })
+
+    renderer.render(scene, camera)
+    frames += 1
+    dirty = false
+    if (!live) {
+      live = true
+      guest.onLive(true)
+    }
+  }
+
+  function step(now: number) {
+    request = 0
+    if (!active || level === 'off') return
+    if (level === 'light' && now - drawn < LIGHT_FRAME - SLACK) {
+      schedule()
+      return
+    }
+    const passed = previous === undefined ? 0 : now - previous
+    previous = now
+    drawn = now
+    if (moving()) active.elapsed += passed
+    if (settling()) {
+      active.azimuth = active.shot.still
+        ? active.goal
+        : MathUtils.damp(active.azimuth, active.goal, 9, (passed || 16) / 1000)
+    }
+    draw(active, now)
+    if (moving()) {
+      const next = monitor.frame(now)
+      if (next === 'off') {
+        giveUp()
+        return
+      }
+      if (next === 'light') {
+        rememberLevel('light')
+        setLevel('light')
+      }
+    } else if (!settling()) {
+      rest()
+    }
+    schedule()
+  }
+
+  const themeRing = (host: HTMLElement) => {
+    const color = getComputedStyle(host).getPropertyValue('--accent').trim()
+    if (!color || color === ringColor) return
+    ringColor = color
+    ringMap.dispose()
+    ringMap = ringTexture(color)
+    for (const { material } of rings) material.map = ringMap
+  }
+
+  const resizer =
+    typeof ResizeObserver === 'undefined'
+      ? undefined
+      : new ResizeObserver(resize)
+  const watcher =
+    typeof IntersectionObserver === 'undefined'
+      ? undefined
+      : new IntersectionObserver((entries) => {
+          onScreen = entries.at(-1)?.isIntersecting ?? true
+          rest()
+          schedule()
+        })
+
+  const seats = createSeats<Guest>((next) => {
+    const before = active
+    if (before) {
+      resizer?.unobserve(before.host)
+      watcher?.unobserve(before.host)
+      if (guests.has(before)) before.onLive(false)
+    }
+    active = next
+    live = false
+    onScreen = true
+    rest()
+    if (!next || level === 'off') {
+      canvas.remove()
+      return
+    }
+    next.host.append(canvas)
+    themeRing(next.host)
+    resizer?.observe(next.host)
+    watcher?.observe(next.host)
+    resize()
+  })
+
+  const onVisibility = () => {
+    rest()
+    if (!visible()) {
+      cancelAnimationFrame(request)
+      request = 0
+    } else {
+      dirty = true
+      schedule()
+    }
+  }
+  const onLost = (event: Event) => {
+    event.preventDefault()
+    giveUp()
+  }
+  document.addEventListener('visibilitychange', onVisibility)
+  canvas.addEventListener('webglcontextlost', onLost)
+  setLevel(start)
+
+  return {
+    sit(host, shot, onLive) {
+      const azimuth = startOf(shot)
+      const guest: Guest = {
+        host,
+        shot,
+        onLive,
+        elapsed: 0,
+        azimuth,
+        goal: azimuth,
+      }
+      guests.add(guest)
+      if (level === 'off') onLive(false)
+
+      let dragging: { id: number; x: number } | undefined
+      const down = (event: PointerEvent) => {
+        if (guest.shot.turnable)
+          dragging = { id: event.pointerId, x: event.clientX }
+      }
+      const move = (event: PointerEvent) => {
+        if (dragging?.id !== event.pointerId) return
+        guest.azimuth -= (event.clientX - dragging.x) * DRAG
+        guest.goal = guest.azimuth
+        dragging.x = event.clientX
+        dirty = true
+        schedule()
+      }
+      const up = () => {
+        dragging = undefined
+      }
+      const resetView = () => {
+        guest.goal = startOf(guest.shot)
+        schedule()
+      }
+      const twice = () => {
+        if (guest.shot.turnable) resetView()
+      }
+      host.addEventListener('pointerdown', down)
+      host.addEventListener('dblclick', twice)
+      // En la ventana: el dedo puede salirse del dibujo sin soltar.
+      window.addEventListener('pointermove', move)
+      window.addEventListener('pointerup', up)
+      window.addEventListener('pointercancel', up)
+
+      const release = seats.add(guest)
+      return {
+        update(next) {
+          const { clip, mirror } = guest.shot
+          guest.shot = next
+          if (next.clip !== clip) guest.elapsed = 0
+          if (next.clip !== clip || next.mirror !== mirror) {
+            guest.azimuth = guest.goal = startOf(next)
+          }
+          if (active !== guest) return
+          rest()
+          dirty = true
+          schedule()
+        },
+        turn() {
+          guest.goal += 90
+          schedule()
+        },
+        resetView,
+        progress: () => progressOf(guest),
+        leave() {
+          host.removeEventListener('pointerdown', down)
+          host.removeEventListener('dblclick', twice)
+          window.removeEventListener('pointermove', move)
+          window.removeEventListener('pointerup', up)
+          window.removeEventListener('pointercancel', up)
+          guests.delete(guest)
+          release()
+        },
+      }
+    },
+    inspect: () => ({
+      level,
+      frames,
+      triangles: renderer.info.render.triangles,
+    }),
+    force: setLevel,
+    dispose() {
+      cancelAnimationFrame(request)
+      document.removeEventListener('visibilitychange', onVisibility)
+      canvas.removeEventListener('webglcontextlost', onLost)
+      resizer?.disconnect()
+      watcher?.disconnect()
+      canvas.remove()
+      for (const prop of props) disposeProp(prop)
+      floki.dispose()
+      ringMap.dispose()
+      for (const { material } of rings) material.dispose()
+      ground.geometry.dispose()
+      ground.material.dispose()
+      renderer.dispose?.()
+    },
+  }
+}
+
+let loading: Promise<Stage> | undefined
+
+/** Descarga la malla y monta el escenario, una sola vez. */
+export function loadStage(): Promise<Stage> {
+  loading ??= (async () => {
+    const level = initialLevel()
+    if (level === 'off') throw new Error('Este aparato no puede con el 3D')
+    const response = await fetch(meshUrl)
+    if (!response.ok) throw new Error(`floki.mesh: ${response.status}`)
+    const mesh = decodeMesh(new Uint8Array(await response.arrayBuffer()))
+    const renderer = new WebGLRenderer({ antialias: true, alpha: true })
+    renderer.shadowMap.type = PCFShadowMap
+    return createStage(renderer, mesh, level)
+  })().catch((error: unknown) => {
+    // Permite reintentar en la próxima visita.
+    loading = undefined
+    throw error
+  })
+  return loading
+}
