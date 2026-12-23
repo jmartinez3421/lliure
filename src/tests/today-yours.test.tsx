@@ -153,7 +153,7 @@ describe('today your routines', () => {
 
     await renderToday(repositories)
     await userEvent.click(
-      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+      await screen.findByRole('button', { name: 'Contarlo con detalle' }),
     )
     const sheet = await screen.findByRole('dialog')
     await userEvent.click(

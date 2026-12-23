@@ -229,10 +229,6 @@ export const en = {
     trend: {
       title: 'Trend (7 days)',
     },
-    recommendation: {
-      baseHint:
-        'Baseline recommendation using your schedule, recent load and preferences. Do the check-in to tailor it to how you feel.',
-    },
     plan: {
       title: "Today's plan",
       empty: 'No sessions planned for today.',
@@ -252,6 +248,13 @@ export const en = {
     },
     checkIn: {
       quick: 'How are you feeling today?',
+      detail: 'Tell me more',
+      mood: {
+        great: 'Fired up',
+        rusty: 'Rusty',
+        drained: 'Wiped out',
+        pain: 'One sore spot',
+      },
       done: 'Check-in done · edit',
       sheet: 'How are you feeling',
       title: "Today's check-in",

@@ -231,10 +231,6 @@ export const es: Translations = {
     trend: {
       title: 'Tendencia (7 días)',
     },
-    recommendation: {
-      baseHint:
-        'Recomendación base con tu agenda, carga reciente y preferencias. Haz el check-in para ajustarla a cómo te encuentras.',
-    },
     plan: {
       title: 'Plan de hoy',
       empty: 'Sin sesiones planificadas para hoy.',
@@ -254,6 +250,13 @@ export const es: Translations = {
     },
     checkIn: {
       quick: '¿Cómo te encuentras hoy?',
+      detail: 'Contarlo con detalle',
+      mood: {
+        great: 'A tope',
+        rusty: 'Oxidado',
+        drained: 'Fundido',
+        pain: 'Molestia puntual',
+      },
       done: 'Check-in hecho · editar',
       sheet: 'Cómo te encuentras',
       title: 'Check-in de hoy',

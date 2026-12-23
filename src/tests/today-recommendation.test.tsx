@@ -84,7 +84,7 @@ describe('today recommendation card', () => {
   it('keeps the safety banner outside the sheet', async () => {
     await renderToday()
     await userEvent.click(
-      screen.getByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+      screen.getByRole('button', { name: 'Contarlo con detalle' }),
     )
     const form = await screen.findByRole('dialog')
     await userEvent.click(

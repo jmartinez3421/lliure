@@ -61,7 +61,7 @@ async function renderToday(
 /** Abre el check-in desde su botón y envía la hoja. */
 async function submitCheckIn({ redFlag = false } = {}) {
   await userEvent.click(
-    await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+    await screen.findByRole('button', { name: 'Contarlo con detalle' }),
   )
   const sheet = await screen.findByRole('dialog')
   if (redFlag) {
@@ -143,7 +143,7 @@ describe('today check-in', () => {
   it('starts with a compact check-in and reveals details on demand', async () => {
     await renderToday()
     await userEvent.click(
-      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+      await screen.findByRole('button', { name: 'Contarlo con detalle' }),
     )
     const sheet = await screen.findByRole('dialog')
     expect(within(sheet).queryByText('Zonas con dolor')).not.toBeInTheDocument()

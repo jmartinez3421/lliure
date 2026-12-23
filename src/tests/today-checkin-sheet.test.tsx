@@ -47,11 +47,11 @@ async function renderToday() {
   return repositories
 }
 
-describe('check-in button', () => {
+describe('check-in sheet', () => {
   it('opens the form as a sheet', async () => {
     await renderToday()
     await userEvent.click(
-      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+      await screen.findByRole('button', { name: 'Contarlo con detalle' }),
     )
     const sheet = await screen.findByRole('dialog')
     expect(
@@ -62,7 +62,7 @@ describe('check-in button', () => {
   it('does not save when the sheet is cancelled', async () => {
     const repositories = await renderToday()
     await userEvent.click(
-      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+      await screen.findByRole('button', { name: 'Contarlo con detalle' }),
     )
     const sheet = await screen.findByRole('dialog')
     await userEvent.click(
@@ -71,26 +71,15 @@ describe('check-in button', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+      screen.getByRole('button', { name: 'Contarlo con detalle' }),
     ).toBeInTheDocument()
     expect(await repositories.checkIns.list()).toHaveLength(0)
-  })
-
-  it('sits right after the session card, before the week summary', async () => {
-    await renderToday()
-    const checkIn = await screen.findByRole('button', {
-      name: '¿Cómo te encuentras hoy?',
-    })
-    const week = screen.getByText('Semana')
-    expect(
-      checkIn.compareDocumentPosition(week) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy()
   })
 
   it('switches to the done state after submitting', async () => {
     await renderToday()
     await userEvent.click(
-      await screen.findByRole('button', { name: '¿Cómo te encuentras hoy?' }),
+      await screen.findByRole('button', { name: 'Contarlo con detalle' }),
     )
     const sheet = await screen.findByRole('dialog')
     await userEvent.click(

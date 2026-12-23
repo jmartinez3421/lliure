@@ -232,10 +232,6 @@ export const ca: Translations = {
     trend: {
       title: 'Tendència (7 dies)',
     },
-    recommendation: {
-      baseHint:
-        'Recomanació base amb la teva agenda, càrrega recent i preferències. Fes el check-in per ajustar-la a com et trobes.',
-    },
     plan: {
       title: "Pla d'avui",
       empty: 'Sense sessions planificades per a avui.',
@@ -255,6 +251,13 @@ export const ca: Translations = {
     },
     checkIn: {
       quick: 'Com et trobes avui?',
+      detail: 'Explica-ho amb detall',
+      mood: {
+        great: 'A tope',
+        rusty: 'Rovellat',
+        drained: 'Fos',
+        pain: 'Molèstia puntual',
+      },
       done: 'Check-in fet · edita',
       sheet: 'Com et trobes',
       title: "Check-in d'avui",

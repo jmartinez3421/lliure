@@ -55,10 +55,10 @@ import { weekStartOf } from '@/features/onboarding/model'
 import { useProfile } from '@/hooks/useProfile'
 import { nowEpochMs } from '@/lib/time'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
-import { CheckInButton } from './CheckInButton'
 import { RecommendationSheet } from './RecommendationSheet'
 import { RecommendationView } from './RecommendationView'
 import { AdjustDrawer } from './AdjustDrawer'
+import { QuickCheckIn } from './QuickCheckIn'
 import { YourRoutines } from './YourRoutines'
 
 const WEEKDAY_BY_INDEX: Weekday[] = [
@@ -333,18 +333,19 @@ export function TodayPage() {
     setActiveSession(undefined)
   }
 
+  // Primero el estado: dos toques seguidos deben reutilizar el mismo registro.
   async function handleSubmit(checkIn: DailyCheckIn) {
-    if (repositories) {
-      try {
-        await repositories.checkIns.save(checkIn)
-      } catch {
-        // Sin persistencia: seguimos mostrando la recomendación.
-      }
-    }
     setCheckIns((current) => [
       ...current.filter((item) => item.id !== checkIn.id),
       checkIn,
     ])
+    if (repositories) {
+      try {
+        await repositories.checkIns.save(checkIn)
+      } catch {
+        // Sin persistencia: ya se muestra; seguimos mostrando la recomendación.
+      }
+    }
   }
 
   function startSession(routine: NonNullable<Recommendation['primary']>) {
@@ -462,6 +463,15 @@ export function TodayPage() {
         />
       ) : null}
 
+      <QuickCheckIn
+        checkIn={todayCheckIn}
+        history={checkIns}
+        availableMinutesDefault={profile.preferredSessionMinutes}
+        onSubmit={(checkIn) => {
+          void handleSubmit(checkIn)
+        }}
+      />
+
       {programIsPrimary && programRoutine && enrolledProgram && programState ? (
         <Card>
           <Card.Header>
@@ -510,12 +520,6 @@ export function TodayPage() {
         </Card>
       ) : recommendation ? (
         <div className="flex flex-col gap-3">
-          {!todayCheckIn ? (
-            <p className="text-xs text-muted">
-              {t('today.recommendation.baseHint')}
-            </p>
-          ) : null}
-
           <RecommendationView
             recommendation={recommendation}
             onStart={startSession}
@@ -563,15 +567,6 @@ export function TodayPage() {
           includePrimary={programIsPrimary}
         />
       ) : null}
-
-      <CheckInButton
-        checkIn={todayCheckIn}
-        history={checkIns}
-        availableMinutesDefault={profile.preferredSessionMinutes}
-        onSubmit={(checkIn) => {
-          void handleSubmit(checkIn)
-        }}
-      />
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
