@@ -20,7 +20,7 @@ function pose(
 /** De pie y de frente, visto un poco de lado para que se note el volumen. */
 const STANDING: Depth = {
   kind: 'front',
-  camera: { azimuth: -18, polar: 82, focus: 164, size: 348 },
+  camera: { azimuth: -18, polar: 82, focus: 168, size: 364 },
   toeOut: 14,
   forward: { knee: 4, ankle: 0, elbow: -10, wrist: 6 },
 }
@@ -181,14 +181,72 @@ function lifted(frame: WolfKeyframe, height: number): WolfKeyframe {
   return { ...frame, joints: { ...joints, pelvisY: joints.pelvisY - height } }
 }
 
+/**
+ * En 3D el aullido se ve de frente: brazos en V, para no taparle la cara, y la
+ * cabeza hacia atrás lo justo para que se le vea la lengua.
+ */
+const COILED: Stance = {
+  at: 0,
+  pelvis: [0, 100, -8],
+  turn: [18, 0, 0],
+  spine: [8, 0, 0],
+  neck: [-8, 0, 0],
+  head: [-10, 0, 0],
+  tail: 14,
+  arms: {
+    L: { to: [48, 120, -26], bend: [0.4, 0, -1] },
+    R: { to: [-48, 120, -26], bend: [-0.4, 0, -1] },
+  },
+  legs: {
+    L: { to: [19, 13, 0], bend: [0.3, 0, 1], end: 'flat' },
+    R: { to: [-19, 13, 0], bend: [-0.3, 0, 1], end: 'flat' },
+  },
+  expression: 'focused',
+}
+const HOWLING: Stance = {
+  ...COILED,
+  pelvis: [0, 130, 0],
+  turn: [-3, 0, 0],
+  spine: [-4, 0, 0],
+  chest: [-4, 0, 0],
+  neck: [-8, 0, 0],
+  head: [-14, 0, 0],
+  tail: 48,
+  breath: 0.6,
+  ears: [-22, -22],
+  arms: {
+    L: { to: [68, 278, 8], bend: [1, -0.2, 0.2] },
+    R: { to: [-68, 278, 8], bend: [-1, -0.2, 0.2] },
+  },
+  expression: 'howl-happy',
+}
+const LEAPING: Stance = {
+  ...HOWLING,
+  pelvis: [0, 172, 0],
+  arms: {
+    L: { to: [72, 316, 8], bend: [1, -0.2, 0.2] },
+    R: { to: [-72, 316, 8], bend: [-1, -0.2, 0.2] },
+  },
+  legs: {
+    L: { to: [20, 66, -18], bend: [0.3, 0, 1], end: 'flat' },
+    R: { to: [-20, 74, 2], bend: [-0.3, 0, 1], end: 'flat' },
+  },
+}
+const HOWL_DEPTH: Depth = {
+  kind: 'own',
+  camera: { azimuth: -14, polar: 84, focus: 180, size: 392 },
+  stances: [
+    COILED,
+    { ...LEAPING, at: 0.18 },
+    { ...HOWLING, at: 0.36, pelvis: [0, 124, -2] },
+    { ...HOWLING, at: 0.6, head: [-20, 0, 0], tail: 62, breath: 1 },
+    { ...HOWLING, at: 0.82 },
+  ],
+}
+
 const celebrateHowl: WolfAnimationClip = {
   id: 'floki-celebrate-howl',
-  depth: {
-    kind: 'profile',
-    camera: { azimuth: -6, polar: 86, focus: 178, size: 420 },
-    toeOut: 10,
-    width: { knee: 22, ankle: 18, elbow: 44, wrist: 46 },
-  },
+  depth: HOWL_DEPTH,
   view: 'side',
   cycleDurationMs: 2400,
   highlightJoints: [],

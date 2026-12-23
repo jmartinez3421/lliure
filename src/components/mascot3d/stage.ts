@@ -41,8 +41,11 @@ export type Shot = {
   readonly still: boolean
   readonly marks: boolean
   readonly turnable: boolean
-  /** Disco amplio de los ejercicios o su esterilla. */
-  readonly floor: 'disc' | 'mat'
+  /**
+   * Disco amplio de los ejercicios, su esterilla o, en las fotos, una sombra
+   * que vale con cualquier tema.
+   */
+  readonly floor: 'disc' | 'mat' | 'shade'
   readonly outfit?: WolfOutfit
   /** Punto del ciclo marcado desde fuera; sustituye al reloj. */
   readonly progressAt?: () => number
@@ -124,6 +127,7 @@ const BARE: WolfOutfit = {}
 const DISC = '#a9dccb'
 const GOLD = '#e3b04a'
 const MAT_SIZE = 0.72
+const SHADE = '#10181b'
 
 type Guest = {
   readonly host: HTMLElement
@@ -197,7 +201,7 @@ export function createStage(
   })
   const ground = new Mesh(
     new CircleGeometry(135, 64),
-    new MeshStandardMaterial({ color: DISC, roughness: 1 }),
+    new MeshStandardMaterial({ color: DISC, roughness: 1, transparent: true }),
   )
   ground.name = 'floor'
   ground.rotation.x = -Math.PI / 2
@@ -269,6 +273,8 @@ export function createStage(
   const watch = () => {
     if (level !== 'off') monitor = createMonitor(level, active?.shot.calm)
   }
+  const ratio = () =>
+    Math.min(window.devicePixelRatio || 1, level === 'full' ? 2 : 1.5)
   const setLevel = (next: 'full' | 'light') => {
     level = next
     watch()
@@ -276,9 +282,7 @@ export function createStage(
     floki.setLevel(next)
     renderer.shadowMap.enabled = full
     sun.castShadow = full
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, full ? 2 : 1.5),
-    )
+    renderer.setPixelRatio(ratio())
     resize()
   }
   const giveUp = () => {
@@ -333,11 +337,12 @@ export function createStage(
     dress(shot.clip)
 
     floki.wear(shot.outfit ?? BARE)
-    const mat = shot.floor === 'mat'
-    ground.scale.setScalar(mat ? MAT_SIZE : 1)
+    const golden = shot.floor !== 'disc' && shot.outfit?.mat === 'golden-mat'
+    ground.scale.setScalar(shot.floor === 'disc' ? 1 : MAT_SIZE)
     ground.material.color.set(
-      !mat ? DISC : shot.outfit?.mat === 'golden-mat' ? GOLD : matColor,
+      golden ? GOLD : { disc: DISC, mat: matColor, shade: SHADE }[shot.floor],
     )
+    ground.material.opacity = shot.floor === 'shade' && !golden ? 0.18 : 1
 
     const distance = (view.size * 0.53) / Math.tan(rad(FOV / 2))
     const flat = Math.sin(rad(view.polar)) * distance
@@ -617,6 +622,8 @@ export function createStage(
       const azimuth = startOf(shot)
       const side = tailSide
       const restore = floki.hold()
+      // La foto mide lo que se pide, sin multiplicar por la densidad.
+      renderer.setPixelRatio(1)
       renderer.setSize(size, size, false)
       camera.aspect = 1
       camera.updateProjectionMatrix()
@@ -636,6 +643,7 @@ export function createStage(
       fitted = ''
       tailSide = side
       restore()
+      renderer.setPixelRatio(ratio())
       // Devuelve el tamaño y repinta lo que hubiera en pantalla.
       resize()
       return picture

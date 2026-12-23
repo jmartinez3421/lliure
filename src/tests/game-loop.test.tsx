@@ -23,11 +23,12 @@ import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
 
 // Lo que lleva puesto se comprueba en lo que recibe Floki: en 3D no hay DOM.
 vi.mock('@/components/mascot3d/Floki', () => ({
-  Floki: ({ clip, outfit, turnable }: FlokiProps) => (
+  Floki: ({ clip, outfit, turnable, trying }: FlokiProps) => (
     <div
       data-floki={clip.id}
       data-outfit={JSON.stringify(outfit ?? {})}
       data-turnable={turnable}
+      data-trying={trying}
     />
   ),
 }))
@@ -265,6 +266,7 @@ describe('Guarida', () => {
     expect(floki().dataset.turnable).toBe('true')
     // Se prueba antes de pagar.
     expect(worn()).toBe(true)
+    expect(floki().dataset.trying).toBe('true')
     expect(await repositories.gamification.list()).toHaveLength(1)
 
     await userEvent.click(

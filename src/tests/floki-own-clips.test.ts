@@ -64,6 +64,20 @@ describe('las animaciones propias de Floki en 3D', () => {
     expect(Math.min(...heights)).toBeLessThan(2)
   })
 
+  it('al aullar se le ve la cara: ni brazos delante ni la cabeza vuelta', () => {
+    const howl = find('floki-celebrate-howl')
+    for (const step of [0.18, 0.36, 0.5, 0.6, 0.8]) {
+      const { bones } = at(howl, step)
+      const [x, y, z, w] = bones.head.rotation
+      // Hacia dónde mira: en 0 de frente, en 1 al techo.
+      expect(2 * (w * -x + y * z)).toBeLessThan(0.65)
+      for (const side of ['L', 'R'] as const) {
+        const out = Math.abs(bones[`forearm${side}`].position[0])
+        expect(out).toBeGreaterThan(45)
+      }
+    }
+  })
+
   it.each(['floki-meditate-lotus', 'floki-breathe-cycle'])(
     '%s: piernas cruzadas y manos en las rodillas',
     (id) => {

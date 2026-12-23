@@ -69,6 +69,8 @@ export function FlokiDen({ game, onBuy, onEquip }: FlokiDenProps) {
         <div className="relative flex flex-col items-center gap-3">
           <Floki
             turnable
+            onTone
+            trying={selected?.slot !== undefined && !owned}
             clip={IDLE}
             outfit={outfit}
             className="w-full max-w-64"

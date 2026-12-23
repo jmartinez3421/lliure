@@ -185,15 +185,18 @@ export function Floki3dReviewPage() {
   /** Fotos de fábrica: una por animación propia, sin accesorios. */
   const makePhotos = async () => {
     if (!stage) return
+    // Con todo el detalle, vaya como vaya este navegador.
+    stage.force('full')
     const pictures = Object.fromEntries(
       WOLF_CLIPS.map((item) => [
         item.id,
         stage.snapshot(
-          shotOf(item, { still: true, marks: false, floor: 'mat' }),
+          shotOf(item, { still: true, marks: false, floor: 'shade' }),
           480,
         ),
       ]),
     )
+    stage.force(undefined)
     const { default: mesh } =
       await import('@/components/mascot3d/floki.mesh?inline')
     const response = await fetch('/__floki/photos', {

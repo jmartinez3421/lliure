@@ -385,6 +385,32 @@ describe('escenario', () => {
     expect(stage.inspect().level).not.toBe('full')
   })
 
+  it('las fotos miden lo que se pide y su suelo vale en claro y oscuro', () => {
+    vi.stubGlobal('devicePixelRatio', 3)
+    stage.sit(host(), shot({ paused: true }), vi.fn())
+    tick(2)
+    const ratios = vi.mocked(renderer.setPixelRatio)
+    ratios.mockClear()
+    let floor: MeshStandardMaterial | undefined
+    vi.spyOn(renderer.domElement, 'toDataURL').mockImplementation(() => {
+      const { material } = part('floor') as Mesh<
+        BufferGeometry,
+        MeshStandardMaterial
+      >
+      floor = material.clone()
+      return 'data:foto'
+    })
+    stage.snapshot(shot({ floor: 'shade', still: true }), 480)
+    expect(ratios.mock.calls).toEqual([[1], [2]])
+    expect(floor!.opacity).toBeLessThan(0.3)
+    // Lo que había en pantalla recupera su suelo.
+    const { material } = part('floor') as Mesh<
+      BufferGeometry,
+      MeshStandardMaterial
+    >
+    expect(material.opacity).toBe(1)
+  })
+
   it('al pausar, la cola se queda donde estaba', () => {
     const seat = stage.sit(host(), shot({ clip: other }), vi.fn())
     // Un cuarto del vaivén: el punto más alejado del centro.

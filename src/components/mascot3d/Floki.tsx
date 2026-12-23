@@ -17,6 +17,10 @@ export type FlokiProps = {
   /** Al cambiar, el movimiento vuelve a empezar. */
   take?: number
   turnable?: boolean
+  /** Está sobre un bloque de color. */
+  onTone?: boolean
+  /** Se prueba algo que no es suyo: no se guarda foto. */
+  trying?: boolean
   /** Siempre foto: avisos pequeños. */
   photo?: boolean
   /** 30 imágenes por segundo: sesiones largas. */
@@ -58,6 +62,8 @@ function ModelFloki({
   onEnd,
   take,
   turnable = false,
+  onTone = false,
+  trying = false,
   photo = false,
   calm = false,
   className = '',
@@ -111,16 +117,18 @@ function ModelFloki({
 
   // Con ropa, la foto de la próxima vez la hace este aparato.
   useEffect(() => {
-    if (!live || !isDressed(dressed) || ownPhoto(clip.id, dressed)) return
+    // Un gesto dura poco: hacer la foto a la vez se notaría.
+    const worth = !trying && clip.loop !== false && isDressed(dressed)
+    if (!live || !worth || ownPhoto(clip.id, dressed)) return
     const timer = setTimeout(() => {
       const picture = stage.current?.snapshot(
-        { ...shot, still: true, progressAt: undefined },
+        { ...shot, still: true, progressAt: undefined, floor: 'shade' },
         PHOTO,
       )
       if (picture) keepPhoto(clip.id, dressed, picture)
     }, 400)
     return () => clearTimeout(timer)
-  }, [live, clip, dressed, shot, stage])
+  }, [live, trying, clip, dressed, shot, stage])
 
   return (
     <div className={`relative aspect-square ${className}`}>
@@ -138,7 +146,7 @@ function ModelFloki({
         />
       )}
       {live && turnable ? (
-        <TurnButton onTurn={() => seat.current?.turn()} />
+        <TurnButton onTone={onTone} onTurn={() => seat.current?.turn()} />
       ) : null}
     </div>
   )

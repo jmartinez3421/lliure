@@ -118,6 +118,26 @@ describe('Floki en cualquier pantalla', () => {
     expect(seat.turn).toHaveBeenCalledOnce()
   })
 
+  it('sobre un bloque de color, la flecha usa la tinta del bloque', async () => {
+    render(<Floki clip={idle} turnable onTone />)
+    await seated()
+    act(() => sat[0]!.onState('live'))
+    expect(screen.getByRole('button')).toHaveClass('text-tone-ink')
+    expect(screen.getByRole('button')).not.toHaveClass('text-muted')
+  })
+
+  it('no guarda foto de lo que solo se prueba ni de un gesto', async () => {
+    const outfit = { neck: 'red-bandana' }
+    render(<Floki clip={idle} outfit={outfit} trying />)
+    await seated()
+    act(() => sat[0]!.onState('live'))
+    render(<Floki clip={wink} outfit={outfit} />)
+    await waitFor(() => expect(sat).toHaveLength(2))
+    act(() => sat[1]!.onState('live'))
+    await act(() => new Promise((done) => setTimeout(done, 600)))
+    expect(localStorage).toHaveLength(0)
+  })
+
   it('avisa al acabar aunque no haya 3D ni movimiento', async () => {
     fake.level = 'off'
     const onEnd = vi.fn()

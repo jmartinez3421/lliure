@@ -4,6 +4,7 @@ import { FlokiBubble } from '@/components/gamification/FlokiBubble'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { TundraScene } from '@/components/mascot/TundraScene'
 import { Floki } from '@/components/mascot3d/Floki'
+import { openStage } from '@/components/mascot3d/open-stage'
 import { FLOKI_TAP_KEYS, type FlokiLine } from '@/domain/gamification'
 import type { WolfOutfit } from '@/domain/mascot/types'
 import { useFeedback } from '@/hooks/useFeedback'
@@ -53,7 +54,9 @@ export function FlokiStage({
         <h1 className="text-3xl leading-tight tracking-tight">{title}</h1>
         {children}
       </header>
-      <div className="relative mt-1 flex items-center gap-1 pr-4 pb-1">
+      <div
+        className={`relative flex items-center gap-1 pr-4 pb-1 ${openStage ? 'mt-1' : '-mt-3'}`}
+      >
         <button
           type="button"
           aria-label={t('floki.greet')}
