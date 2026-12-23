@@ -36,6 +36,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/gamification-domain.test.ts` — XP, niveles, racha con escudos, misiones, armería e insignias.
 - `src/tests/gamification-persistence.test.ts` — Dexie v14, migración desde v13 y exportación v4.
 - `src/tests/today-gamification.test.tsx` — estadísticas, misiones y rango en Senda y Guarida.
+- `src/tests/wolf-rig.test.tsx` — esqueleto, interpolación, clips dentro del escenario y animación de Floki.
 - `src/tests/gamification-kit.test.tsx` — kit de gamificación: háptica, valores accesibles, estados y axe.
 - `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).
 - `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.

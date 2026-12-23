@@ -54,6 +54,13 @@ HeroUI a partir de los base, por lo que **no** se redefinen.
 Tiñen iconos, texto corto y rellenos de progreso, siempre con número o texto al lado.
 Nunca sustituyen al acento en la acción primaria.
 
+### Floki (ADR 0043)
+
+Lobo siberiano gris pizarra y blanco nieve, ojos menta, mechón rebelde y media sonrisa.
+Colores `--floki-*` en `globals.css`, solo para el dibujo. Contorno oscuro continuo y
+extremidades lejanas más oscuras. Expresiones: `smirk-rebel`, `focused`, `zen-closed`,
+`effort`, `howl-happy`, `sleepy` y `wink`.
+
 ### Tono de respiración guiada
 
 La pantalla del player de respiración tiñe el orbe, el progreso y el halo según

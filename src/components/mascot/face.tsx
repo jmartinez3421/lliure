@@ -1,0 +1,188 @@
+import { COLOR } from './art'
+import type { WolfExpression, WolfView } from './pose-types'
+
+type EyeShape =
+  'open' | 'half' | 'heavy' | 'closed' | 'happy' | 'squint-in' | 'squint-out'
+
+const stroke = {
+  fill: 'none',
+  stroke: COLOR.line,
+  strokeWidth: 3,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const
+
+const LINES: Partial<Record<EyeShape, string>> = {
+  closed: 'M-8 -1Q0 6 8 -1',
+  happy: 'M-8 3Q0 -8 8 3',
+  'squint-in': 'M-7 -5L5 0L-7 5',
+  'squint-out': 'M7 -5L-5 0L7 5',
+}
+
+function Eye({ x, y, shape }: { x: number; y: number; shape: EyeShape }) {
+  const line = LINES[shape]
+  if (line) {
+    return <path {...stroke} d={line} transform={`translate(${x} ${y})`} />
+  }
+  // El párpado tapa la parte alta del ojo; su borde marca la mirada.
+  const lid = shape === 'half' ? -3 : shape === 'heavy' ? 1 : undefined
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse rx="9" ry="8.5" fill={COLOR.line} />
+      <circle r="6.5" fill={COLOR.eye} />
+      <circle cx="0.5" r="3.2" fill={COLOR.line} />
+      <circle cx="2.5" cy="-2" r="1.5" fill={COLOR.snow} />
+      {lid !== undefined ? (
+        <>
+          <path fill={COLOR.fur} d={`M-10 ${lid}C-11 -13 11 -13 10 ${lid}Z`} />
+          <path {...stroke} d={`M-10 ${lid}H10`} />
+        </>
+      ) : null}
+    </g>
+  )
+}
+
+type Face = {
+  /** Ojo derecho e izquierdo de Floki (en pantalla, izquierda y derecha). */
+  eyes: readonly [EyeShape, EyeShape]
+  /** Cejas de frente; de perfil se usa la segunda. */
+  brows?: readonly [string, string]
+  mouth: 'smirk' | 'flat' | 'soft' | 'teeth' | 'howl'
+}
+
+const FACES: Record<WolfExpression, Face> = {
+  'smirk-rebel': {
+    eyes: ['half', 'half'],
+    brows: ['M-9 -11L8 -8', 'M-8 -11Q1 -19 9 -14'],
+    mouth: 'smirk',
+  },
+  focused: {
+    eyes: ['open', 'open'],
+    brows: ['M-9 -13L8 -8', 'M-8 -8L9 -13'],
+    mouth: 'flat',
+  },
+  'zen-closed': { eyes: ['closed', 'closed'], mouth: 'soft' },
+  effort: {
+    eyes: ['squint-in', 'squint-out'],
+    brows: ['M-9 -14L8 -9', 'M-8 -9L9 -14'],
+    mouth: 'teeth',
+  },
+  'howl-happy': { eyes: ['happy', 'happy'], mouth: 'howl' },
+  sleepy: { eyes: ['heavy', 'heavy'], mouth: 'flat' },
+  wink: {
+    eyes: ['happy', 'open'],
+    brows: ['M-9 -10L8 -8', 'M-8 -13Q1 -20 9 -15'],
+    mouth: 'smirk',
+  },
+}
+
+const MOUTH = {
+  front: {
+    smirk: 'M0 -19V-15M-9 -14Q-4 -10 0 -15Q7 -7 17 -17',
+    flat: 'M0 -19V-14M-8 -12Q0 -15 8 -12',
+    soft: 'M0 -19V-15M-9 -15Q-4 -10 0 -15Q4 -10 9 -15',
+  },
+  side: {
+    smirk: 'M56 -20Q46 -13 34 -18Q30 -20 30 -25',
+    flat: 'M57 -20Q46 -16 35 -18',
+    soft: 'M56 -20Q46 -14 35 -20',
+  },
+} as const
+
+function Mouth({ view, kind }: { view: WolfView; kind: Face['mouth'] }) {
+  const front = view === 'front'
+  if (kind === 'teeth') {
+    return front ? (
+      <g>
+        <rect
+          x="-11"
+          y="-15"
+          width="22"
+          height="9"
+          rx="4"
+          fill={COLOR.snow}
+          stroke={COLOR.line}
+          strokeWidth="2.5"
+        />
+        <path {...stroke} strokeWidth="1.5" d="M-4 -15V-6M4 -15V-6" />
+      </g>
+    ) : (
+      <g>
+        <path
+          d="M56 -21L34 -20Q34 -11 42 -11Q52 -13 56 -21Z"
+          fill={COLOR.snow}
+          stroke={COLOR.line}
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <path {...stroke} strokeWidth="1.5" d="M42 -20V-12M49 -20V-14" />
+      </g>
+    )
+  }
+  if (kind === 'howl') {
+    return (
+      <g>
+        <path
+          d={
+            front
+              ? 'M-10 -16Q0 -20 10 -16Q9 -1 0 -1Q-9 -1 -10 -16Z'
+              : 'M57 -21L33 -20Q34 -4 45 -5Q54 -8 57 -21Z'
+          }
+          fill={COLOR.line}
+        />
+        <ellipse
+          cx={front ? 0 : 44}
+          cy={front ? -5 : -10}
+          rx="5.5"
+          ry="3.5"
+          fill={COLOR.ear}
+        />
+      </g>
+    )
+  }
+  return <path {...stroke} strokeWidth="2.5" d={MOUTH[view][kind]} />
+}
+
+/** Cara de Floki en coordenadas de la cabeza. */
+export function WolfFace({
+  view,
+  expression,
+}: {
+  view: WolfView
+  expression: WolfExpression
+}) {
+  const face = FACES[expression]
+  const front = view === 'front'
+  const eyes = front
+    ? [
+        { x: -17, y: -40, index: 0 as const },
+        { x: 17, y: -40, index: 1 as const },
+      ]
+    : [{ x: 20, y: -42, index: 1 as const }]
+  return (
+    <g data-expression={expression}>
+      {eyes.map(({ x, y, index }) => (
+        <g key={index}>
+          <Eye x={x} y={y} shape={face.eyes[index]} />
+          {face.brows ? (
+            <path
+              {...stroke}
+              strokeWidth="3.5"
+              d={face.brows[index]}
+              transform={`translate(${x} ${y})`}
+            />
+          ) : null}
+        </g>
+      ))}
+      <path
+        fill={COLOR.line}
+        d={
+          front
+            ? 'M-8 -27Q0 -31 8 -27Q8 -20 0 -18Q-8 -20 -8 -27Z'
+            : 'M55 -40Q64 -39 66 -32Q63 -27 58 -29Q53 -33 55 -40Z'
+        }
+      />
+      <Mouth view={view} kind={face.mouth} />
+    </g>
+  )
+}

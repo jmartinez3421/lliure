@@ -1,0 +1,69 @@
+import type { BreathPhase } from '@/domain/breathing/types'
+import type {
+  JointAngles,
+  JointName,
+  WolfAnimationClip,
+  WolfExpression,
+} from './pose-types'
+import { NEUTRAL } from './poses'
+
+export type WolfFrame = { joints: JointAngles; expression: WolfExpression }
+
+const DEFAULT_EXPRESSION: WolfExpression = 'smirk-rebel'
+
+/** Arranca y frena suave entre fotogramas. */
+function ease(t: number): number {
+  return (1 - Math.cos(Math.PI * t)) / 2
+}
+
+/** Pose y expresión en un punto del ciclo (0..1; más allá, da la vuelta). */
+export function sampleClip(
+  clip: WolfAnimationClip,
+  progress: number,
+): WolfFrame {
+  const { keyframes, loop = true } = clip
+  const time = loop
+    ? progress - Math.floor(progress)
+    : Math.min(1, Math.max(0, progress))
+
+  let index = 0
+  while (index + 1 < keyframes.length && keyframes[index + 1]!.at <= time) {
+    index += 1
+  }
+  const from = keyframes[index]!
+  const last = index === keyframes.length - 1
+  const to = last ? (loop ? keyframes[0]! : from) : keyframes[index + 1]!
+  const end = last ? 1 : to.at
+  const t = end > from.at ? ease((time - from.at) / (end - from.at)) : 0
+
+  const neutral = NEUTRAL[clip.view]
+  const joints = { ...neutral } as Record<JointName, number>
+  for (const name of Object.keys(neutral) as JointName[]) {
+    const a = from.joints[name] ?? neutral[name]
+    const b = to.joints[name] ?? neutral[name]
+    joints[name] = a + (b - a) * t
+  }
+
+  const expression =
+    keyframes.slice(0, index + 1).findLast((frame) => frame.expression)
+      ?.expression ?? DEFAULT_EXPRESSION
+  return { joints, expression }
+}
+
+/**
+ * Aire en el pecho según la fase y su avance (0..1). Es el `progress` del clip
+ * `floki-breathe-cycle`, así Floki respira al ritmo exacto de la sesión.
+ */
+export function breathFullness(phase: BreathPhase, progress: number): number {
+  const t = Math.min(1, Math.max(0, progress))
+  switch (phase) {
+    case 'inhale':
+      return t
+    case 'hold-in':
+      return 1
+    case 'exhale':
+      return 1 - t
+    case 'hold-out':
+      return 0
+  }
+}

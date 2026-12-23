@@ -80,6 +80,21 @@ const loadPlayer = () =>
     default: m.PlayerPage,
   }))
 
+/** Herramientas internas: el bundle de producción no las incluye. */
+const devRoutes: RouteObject[] = import.meta.env.DEV
+  ? [
+      {
+        path: '/dev/floki-lab',
+        element: page(() =>
+          import('@/features/dev/FlokiLabPage').then((m) => ({
+            default: m.FlokiLabPage,
+          })),
+        ),
+        errorElement: <RouteErrorPage />,
+      },
+    ]
+  : []
+
 /** Rutas de la 1.x que siguen funcionando como redirección. */
 const legacyRedirects: RouteObject[] = [
   ['today', '/'],
@@ -135,5 +150,6 @@ export const routes: RouteObject[] = [
     element: page(loadBreathingSession),
     errorElement: <RouteErrorPage />,
   },
+  ...devRoutes,
   { path: '*', element: <NotFoundPage /> },
 ]
