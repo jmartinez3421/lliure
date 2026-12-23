@@ -14,6 +14,7 @@ import {
   RedFormat,
   Skeleton,
   SkinnedMesh,
+  Vector3,
   type Object3D,
 } from 'three'
 import {
@@ -25,7 +26,8 @@ import {
   type Turn,
 } from '@/domain/mascot/pose3d'
 import { BONE } from '@/domain/mascot/skeleton'
-import type { WolfExpression } from '@/domain/mascot/types'
+import type { WolfExpression, WolfOutfit } from '@/domain/mascot/types'
+import { createAccessory, disposeAccessory, placeBehind } from './accessories'
 import { INK, createFace, type Lid } from './face'
 import type { FlokiMesh, MeshDetail, MeshPart } from './mesh-format'
 
@@ -45,6 +47,10 @@ export type FlokiModel = {
     },
   ): void
   setFace(expression: WolfExpression, lid: Lid): void
+  /** Lo que lleva puesto; lo que no cambia, no se vuelve a crear. */
+  wear(outfit: WolfOutfit): void
+  /** Desde dónde se mira: el aura va siempre detrás. */
+  lookFrom(eye: Vector3): void
   /** Guarda cómo está la cola; lo que devuelve la deja igual. */
   hold(): () => void
   dispose(): void
@@ -204,6 +210,18 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
     }),
   )
 
+  /** Dónde cuelga cada hueco; la esterilla es cosa del escenario. */
+  const places = { neck, head, aura: root }
+  const worn = new Map<keyof typeof places, Object3D>()
+  const takeOff = (slot: keyof typeof places) => {
+    const item = worn.get(slot)
+    if (!item) return
+    item.removeFromParent()
+    disposeAccessory(item)
+    worn.delete(slot)
+  }
+  const body = new Vector3()
+
   const turned = new Quaternion()
   const setTurn = (item: Object3D, [flex, twist, lean]: Turn) =>
     item.rotation.set(rad(flex), rad(twist), rad(lean), 'YXZ')
@@ -241,11 +259,27 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
       root.updateMatrixWorld(true)
     },
     setFace: face.set,
+    wear(outfit) {
+      for (const slot of ['neck', 'head', 'aura'] as const) {
+        const id = outfit[slot]
+        if (worn.get(slot)?.name === id) continue
+        takeOff(slot)
+        const item = id ? createAccessory(id) : undefined
+        if (!item) continue
+        places[slot].add(item)
+        worn.set(slot, item)
+      }
+    },
+    lookFrom(eye) {
+      const aura = worn.get('aura')
+      if (aura) placeBehind(aura, chest.getWorldPosition(body), eye)
+    },
     hold() {
       const before = tail.quaternion.clone()
       return () => tail.quaternion.copy(before)
     },
     dispose() {
+      for (const slot of worn.keys()) takeOff(slot)
       for (const item of kept) item.dispose()
     },
   }

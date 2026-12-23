@@ -18,7 +18,7 @@ import {
 } from 'three'
 import { sampleDepth } from '@/domain/mascot/depth'
 import { mirrorPose3d, solvePose3d } from '@/domain/mascot/pose3d'
-import type { WolfAnimationClip } from '@/domain/mascot/types'
+import type { WolfAnimationClip, WolfOutfit } from '@/domain/mascot/types'
 import meshUrl from './floki.mesh?url'
 import type { Lid } from './face'
 import { decodeMesh, type FlokiMesh } from './mesh-format'
@@ -41,6 +41,9 @@ export type Shot = {
   readonly still: boolean
   readonly marks: boolean
   readonly turnable: boolean
+  /** Disco amplio de los ejercicios o su esterilla. */
+  readonly floor: 'disc' | 'mat'
+  readonly outfit?: WolfOutfit
 }
 
 /** `covered`: otra pantalla tiene el turno. `off`: no hay 3D. */
@@ -109,6 +112,10 @@ const SLACK = 4
 const BLINK_EVERY = 3900
 const BLINK = 180
 const RING = 36
+const BARE: WolfOutfit = {}
+const DISC = '#a9dccb'
+const GOLD = '#e3b04a'
+const MAT_SIZE = 0.72
 
 type Guest = {
   readonly host: HTMLElement
@@ -142,6 +149,16 @@ function ringTexture(color: string): CanvasTexture {
   return texture
 }
 
+/** Un color del tema (`oklch`, mezclas…) en la forma que entiende `three`. */
+function plainColor(css: string, otherwise: string): string {
+  const pen = document.createElement('canvas').getContext('2d')
+  if (!pen || !css.trim()) return otherwise
+  pen.fillStyle = css
+  pen.fillRect(0, 0, 1, 1)
+  const [r, g, b, a] = pen.getImageData(0, 0, 1, 1)?.data ?? []
+  return a ? `rgb(${r}, ${g}, ${b})` : otherwise
+}
+
 /** El único escenario de la app: se muda a la pantalla que tenga el turno. */
 export function createStage(
   renderer: StageRenderer,
@@ -169,8 +186,9 @@ export function createStage(
   })
   const ground = new Mesh(
     new CircleGeometry(135, 64),
-    new MeshStandardMaterial({ color: '#a9dccb', roughness: 1 }),
+    new MeshStandardMaterial({ color: DISC, roughness: 1 }),
   )
+  ground.name = 'floor'
   ground.rotation.x = -Math.PI / 2
   ground.receiveShadow = true
   const floki = createFloki(mesh)
@@ -179,6 +197,7 @@ export function createStage(
   const rings: Sprite[] = []
   let ringMap = ringTexture('#0a8f6b')
   let ringColor = ''
+  let matColor = '#dfe7e4'
   const ring = (index: number): Sprite => {
     const known = rings[index]
     if (known) return known
@@ -298,6 +317,13 @@ export function createStage(
     if (!sample || !view) return false
     dress(shot.clip)
 
+    floki.wear(shot.outfit ?? BARE)
+    const mat = shot.floor === 'mat'
+    ground.scale.setScalar(mat ? MAT_SIZE : 1)
+    ground.material.color.set(
+      !mat ? DISC : shot.outfit?.mat === 'golden-mat' ? GOLD : matColor,
+    )
+
     const distance = (view.size * 0.53) / Math.tan(rad(FOV / 2))
     const flat = Math.sin(rad(view.polar)) * distance
     const [sin, cos] = [
@@ -330,6 +356,7 @@ export function createStage(
       tailSide,
       seconds: shot.still || passed === undefined ? undefined : passed / 1000,
     })
+    floki.lookFrom(camera.position)
     floki.setFace(sample.expression, lid)
 
     const marks = shot.marks
@@ -398,7 +425,12 @@ export function createStage(
   }
 
   const themeRing = (host: HTMLElement) => {
-    const color = getComputedStyle(host).getPropertyValue('--accent').trim()
+    const style = getComputedStyle(host)
+    matColor = plainColor(
+      style.getPropertyValue('--surface-tertiary'),
+      matColor,
+    )
+    const color = style.getPropertyValue('--accent').trim()
     if (!color || color === ringColor) return
     ringColor = color
     ringMap.dispose()

@@ -185,7 +185,7 @@ const celebrateHowl: WolfAnimationClip = {
   id: 'floki-celebrate-howl',
   depth: {
     kind: 'profile',
-    camera: { azimuth: -30, polar: 82, focus: 178, size: 420 },
+    camera: { azimuth: -6, polar: 86, focus: 178, size: 420 },
     toeOut: 10,
     width: { knee: 22, ankle: 18, elbow: 44, wrist: 46 },
   },

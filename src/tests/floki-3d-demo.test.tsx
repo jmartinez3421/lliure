@@ -63,6 +63,7 @@ describe('Floki 3D en un ejercicio', () => {
       paused: false,
       still: false,
       turnable: true,
+      floor: 'disc',
     })
     expect(drawing()).toBeNull()
   })

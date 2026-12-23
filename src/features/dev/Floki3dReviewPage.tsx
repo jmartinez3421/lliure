@@ -27,6 +27,7 @@ const shotOf = (clip: WolfAnimationClip, change: Partial<Shot>): Shot => ({
   still: false,
   marks: true,
   turnable: true,
+  floor: 'disc',
   ...change,
 })
 

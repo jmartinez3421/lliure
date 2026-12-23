@@ -48,7 +48,15 @@ export function Floki3d({
   const shot = useRef<Shot | undefined>(undefined)
 
   useLayoutEffect(() => {
-    shot.current = { clip, mirror, paused, still, marks: true, turnable: true }
+    shot.current = {
+      clip,
+      mirror,
+      paused,
+      still,
+      marks: true,
+      turnable: true,
+      floor: 'disc',
+    }
     seat.current?.update(shot.current)
   }, [clip, mirror, paused, still])
 

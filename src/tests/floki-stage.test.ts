@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   Quaternion,
+  type BufferGeometry,
   type Camera,
+  type Mesh,
+  type MeshStandardMaterial,
   type Object3D,
   type Scene,
   type Sprite,
@@ -26,6 +29,7 @@ const shot = (change: Partial<Shot> = {}): Shot => ({
   still: false,
   marks: true,
   turnable: true,
+  floor: 'disc',
   ...change,
 })
 
@@ -324,6 +328,25 @@ describe('escenario', () => {
     expect(views).toHaveLength(before + 2)
     expect(azimuth()).toBeCloseTo(-58)
     seat.leave()
+  })
+
+  it('viste a Floki con lo que lleva esa pantalla y solo ahí', () => {
+    const outfit = { neck: 'red-bandana', mat: 'golden-mat' }
+    stage.sit(host(), shot({ outfit, floor: 'mat' }), vi.fn())
+    tick(2)
+    expect(part('red-bandana')).toBeDefined()
+    const floor = () =>
+      (part('floor') as Mesh<BufferGeometry, MeshStandardMaterial>).material
+        .color
+    expect(floor().getHexString()).toBe('e3b04a')
+    // El ejercicio se abre encima y va sin nada.
+    const seat = stage.sit(host(), shot(), vi.fn())
+    tick(2)
+    expect(part('red-bandana')).toBeUndefined()
+    expect(floor().getHexString()).toBe('a9dccb')
+    seat.leave()
+    tick(2)
+    expect(part('red-bandana')).toBeDefined()
   })
 
   it('al pausar, la cola se queda donde estaba', () => {
