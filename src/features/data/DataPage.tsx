@@ -1,6 +1,7 @@
 import { Button, Card } from '@heroui/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { APP_VERSION } from '@/app/version'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
@@ -223,7 +224,7 @@ export function DataPage() {
     const events = await repositories.analytics.list().catch(() => [])
     const report = buildDiagnosticReport({
       generatedAt: new Date().toISOString(),
-      appVersion: '1.1.0',
+      appVersion: APP_VERSION,
       schemaVersion: SCHEMA_VERSION,
       contentVersion: contentManifest.version,
       events,

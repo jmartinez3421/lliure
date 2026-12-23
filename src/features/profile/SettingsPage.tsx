@@ -1,3 +1,4 @@
+import { isSpeechSupported } from '@/infrastructure/audio/speech'
 import { Button, Card } from '@heroui/react'
 import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -301,11 +302,13 @@ function SettingsSection() {
             checked={current.sound}
             onChange={(value) => void update({ sound: value })}
           />
-          <CheckRow
-            label={t('settings.voice')}
-            checked={current.voice}
-            onChange={(value) => void update({ voice: value })}
-          />
+          {isSpeechSupported() ? (
+            <CheckRow
+              label={t('settings.voice')}
+              checked={current.voice}
+              onChange={(value) => void update({ voice: value })}
+            />
+          ) : null}
           <CheckRow
             label={t('settings.analytics')}
             checked={current.analyticsConsent ?? false}
