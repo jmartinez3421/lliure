@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotionConfig } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
 import { tapScale } from '@/components/motion/variants'
@@ -24,7 +24,7 @@ const items = [
  */
 export function BottomNav() {
   const { t } = useTranslation()
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotionConfig()
   const activeId = activeNavId(useLocation().pathname)
 
   return (

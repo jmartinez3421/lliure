@@ -1,4 +1,4 @@
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotionConfig } from 'framer-motion'
 import type { BreathPhase } from '@/domain/breathing/types'
 
 type BreathingOrbProps = {
@@ -18,10 +18,10 @@ const PHASE_SCALE: Record<BreathPhase, number> = {
 /**
  * Orbe que sigue el ritmo de la respiración. El tamaño transiciona con la
  * duración de la fase y el color toma el tono de la fase actual
- * (`--breath-tone`). Con `prefers-reduced-motion` se desactiva el tamaño.
+ * (`--breath-tone`). Con movimiento reducido (sistema o Ajustes) se desactiva el tamaño.
  */
 export function BreathingOrb({ phase, durationMs, active }: BreathingOrbProps) {
-  const reduced = useReducedMotion()
+  const reduced = useReducedMotionConfig()
   const scale = phase ? PHASE_SCALE[phase] : 0.62
   const transformDuration = reduced || !active ? 0 : durationMs
 
