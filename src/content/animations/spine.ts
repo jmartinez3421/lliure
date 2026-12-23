@@ -1,5 +1,6 @@
 import type { Extra } from '../../domain/mascot/depth'
 import {
+  BELLY_HANDS,
   facing,
   lowered,
   lying,
@@ -184,8 +185,8 @@ const REACH_TO: Extra = {
 /** Manos tras la nuca con los codos abiertos: siguen a la cabeza. */
 const NAPE_HANDS: Extra = {
   hands: {
-    L: { on: 'head', to: [15, 24, -23], bend: [1, 0.2, 0.25] },
-    R: { on: 'head', to: [-15, 24, -23], bend: [-1, 0.2, 0.25] },
+    L: { on: 'head', to: [16, 28, -38], bend: [1, 0.2, 0.25] },
+    R: { on: 'head', to: [-16, 28, -38], bend: [-1, 0.2, 0.25] },
   },
 }
 
@@ -289,7 +290,7 @@ export const spineClips = [
           chest: [0, open * 0.75, 0],
           neck: [-12, open * 0.2, 0],
           hands: {
-            R: { on: 'head', to: [-17, 24, -21], bend: [-1, 0, 0.15] },
+            R: { on: 'head', to: [-18, 28, -37], bend: [-1, 0, 0.15] },
           },
         }
       },
@@ -390,6 +391,7 @@ export const spineClips = [
     ],
     depth: lying({
       camera: { azimuth: -62, focus: 55, size: 390 },
+      neckLift: 14,
       extra: () => NAPE_HANDS,
     }),
   }),
@@ -739,12 +741,7 @@ export const spineClips = [
     ),
     depth: lying({
       camera: { focus: 65, size: 350 },
-      extra: () => ({
-        hands: {
-          L: { on: 'spine', to: [11, 22, 24], bend: [1, -0.3, -0.4] },
-          R: { on: 'spine', to: [-11, 22, 24], bend: [-1, -0.3, -0.4] },
-        },
-      }),
+      extra: () => BELLY_HANDS,
     }),
   }),
   clip('side-lying-breathing', {

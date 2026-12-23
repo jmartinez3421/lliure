@@ -1,5 +1,6 @@
 import { sampleDepth } from './depth'
 import {
+  FINGER_JOINT,
   HEAD_SIZE,
   SIDES,
   TOE_JOINT,
@@ -16,6 +17,7 @@ import {
   type BonePose,
   type Pose3d,
   type Quat,
+  type Solved3d,
   type Vec3,
 } from './pose3d'
 import { CONTACTS, JOINT_LIMITS, STAGE } from './skeleton'
@@ -77,6 +79,44 @@ function throughWall(
     }
   }
   return deepest
+}
+
+/** El cráneo, en reposo: centro y radios. */
+const SKULL = { at: [0, 41, 0], radius: [41, 35, 36] } as const
+/** La mano puede hundirse un poco en el pelo. */
+const FUR = 0.92
+
+/** Lo que lleva la mano, desde la muñeca: centro y radio de cada bulto. */
+const HELD: Readonly<Record<string, readonly Contact[]>> = {
+  dumbbell: [
+    [0, -8, 18, 10],
+    [0, -8, -18, 10],
+  ],
+  kettlebell: [[0, -31, 0, 14]],
+}
+
+/** Si la mano, o la pesa que sujeta, está dentro de la cabeza. */
+function insideHead(
+  { scene = [] }: WolfAnimationClip,
+  { head, ...bones }: Solved3d['bones'],
+  side: (typeof SIDES)[number],
+): boolean {
+  const paw = bones[`paw${side}`]
+  const [qx, qy, qz, qw] = head.rotation
+  const back: Quat = [0 - qx, 0 - qy, 0 - qz, qw]
+  const held = scene.flatMap((prop) =>
+    'side' in prop && prop.side === side ? (HELD[prop.kind] ?? []) : [],
+  )
+  return [[...FINGER_JOINT, 0] as Contact, ...held].some(([x, y, z, bulk]) => {
+    const world = add(paw.position, rotate([x, y, z], paw.rotation))
+    const local = rotate(subtract(world, head.position), back)
+    const depth = local.map(
+      (value, axis) =>
+        (value - SKULL.at[axis]! * HEAD_SIZE) /
+        (SKULL.radius[axis]! * HEAD_SIZE + bulk),
+    )
+    return Math.hypot(...depth) < FUR
+  })
 }
 
 /** Altura del punto más bajo de la figura; el suelo está en 0. */
@@ -154,7 +194,10 @@ export function depthIssues(clip: WolfAnimationClip): string[] {
     if (!(lowestPoint(pose) >= -SINK))
       issues.add('la figura atraviesa el suelo')
     for (const side of SIDES) {
-      const planted = clip.rig?.palms?.[side] === 'floor'
+      if (insideHead(clip, bones, side)) {
+        issues.add(`arm${side} se mete en la cabeza`)
+      }
+      const planted = clip.rig?.palms?.[side]?.startsWith('floor')
       if (planted && bones[`paw${side}`].position[1] > PALM + SINK) {
         issues.add(`arm${side} no apoya la mano`)
       }

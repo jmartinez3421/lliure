@@ -1,3 +1,6 @@
+import type { Depth, Stance } from '../../domain/mascot/depth'
+import { around, rotate, type Vec3 } from '../../domain/mascot/pose3d'
+import { standing } from './depth-presets'
 import { FOOT, both, clip, type Pose } from './build'
 
 /** Recepción: cadera y rodillas dobladas, brazos atrás. */
@@ -42,6 +45,138 @@ const STICK_L: Pose = {
   elbowL: 50,
 }
 
+/** Guardia, rodilla arriba y patada a la altura de `hip`. */
+const GUARD: Pose = {
+  hipL: 8,
+  kneeL: 12,
+  hipR: -16,
+  kneeR: 30,
+  ankleR: -10,
+  shoulderL: 70,
+  shoulderR: 50,
+  ...both({ elbow: 110 }),
+}
+const CHAMBER: Pose = {
+  pelvisRot: -6,
+  hipL: 4,
+  kneeL: 12,
+  hipR: 76,
+  kneeR: 94,
+  shoulderL: 70,
+  shoulderR: 30,
+  ...both({ elbow: 110 }),
+}
+const kick = (hip: number, back: number): Pose => ({
+  pelvisRot: back,
+  hipL: 12 + back,
+  kneeL: 12,
+  hipR: hip,
+  kneeR: 6,
+  ankleR: -30,
+  neckRot: 0 - back * 0.7,
+  shoulderL: 70,
+  shoulderR: -30,
+  elbowL: 110,
+  elbowR: 40,
+})
+
+/** Una postura de carrera mirando a `yaw`: el brazo contrario va delante. */
+function runner(
+  at: number,
+  {
+    pelvis,
+    yaw = 0,
+    lean = 8,
+    front,
+    legs,
+    ...rest
+  }: Pick<Stance, 'pelvis' | 'legs'> &
+    Partial<Stance> & {
+      yaw?: number
+      lean?: number
+      /** Brazo que va delante. */
+      front: 'L' | 'R'
+    },
+): Stance {
+  const facing = around([0, 1, 0], yaw)
+  const arm = (side: 'L' | 'R') => {
+    const out = side === 'L' ? 1 : -1
+    const local: Vec3 =
+      front === side ? [out * 24, 60, 52] : [out * 40, 34, -12]
+    const [x, y, z] = rotate(local, facing)
+    return {
+      to: [pelvis[0] + x, pelvis[1] + y, pelvis[2] + z] as const,
+      bend: rotate([out * 0.4, -0.5, -1], facing),
+    }
+  }
+  return {
+    at,
+    pelvis,
+    turn: [lean, yaw, 0],
+    neck: [-lean * 0.6, 0, 0],
+    arms: { L: arm('L'), R: arm('R') },
+    legs,
+    ...rest,
+  }
+}
+/** Dos pasos, frenada con el pie de fuera, giro y salida en otra dirección. */
+const BRAKE: Stance['legs'] = {
+  L: { to: [22, 13, -30], bend: [0.3, 0, 1], end: 'flat', yaw: 10 },
+  R: { to: [-58, 13, 30], bend: [-0.45, 0, 1], end: 'flat', yaw: -12 },
+}
+const CUT: Depth = {
+  kind: 'own',
+  camera: { azimuth: -30, polar: 76, focus: 158, size: 400 },
+  stances: [
+    runner(0, {
+      pelvis: [-6, 125, -44],
+      front: 'L',
+      legs: {
+        L: { to: [14, 30, -98], bend: [0, 0, 1] },
+        R: { to: [-16, 13, -22], bend: [0, 0, 1], end: 'flat', yaw: 0 },
+      },
+      expression: 'focused',
+    }),
+    runner(0.16, {
+      pelvis: [-2, 122, -14],
+      front: 'R',
+      legs: {
+        L: { to: [16, 13, 14], bend: [0, 0, 1], end: 'flat', yaw: 0 },
+        R: { to: [-18, 42, -58], bend: [0, 0, 1] },
+      },
+    }),
+    runner(0.34, {
+      pelvis: [-8, 94, -4],
+      lean: 24,
+      front: 'L',
+      legs: BRAKE,
+      expression: 'effort',
+    }),
+    runner(0.46, { pelvis: [-6, 92, -4], lean: 24, front: 'L', legs: BRAKE }),
+    runner(0.6, {
+      pelvis: [12, 106, 0],
+      yaw: 62,
+      lean: 18,
+      front: 'R',
+      legs: {
+        L: { to: [44, 40, 2], bend: [1, 0.2, 0.4] },
+        R: { to: [-58, 18, 30], bend: [0.5, 0, 0.8] },
+      },
+    }),
+    runner(0.76, {
+      pelvis: [34, 122, 8],
+      yaw: 74,
+      lean: 10,
+      front: 'L',
+      legs: {
+        L: { to: [40, 13, -4], bend: [1, 0, 0.3], end: 'flat', yaw: 74 },
+        R: { to: [44, 58, 26], bend: [1, 0.3, 0.3] },
+      },
+      expression: 'focused',
+    }),
+  ],
+}
+
 export const dynamicClips = [
   clip('snap-down-to-stick', {
     view: 'side',
@@ -62,6 +197,7 @@ export const dynamicClips = [
       [0.72, LANDING],
     ],
     still: 0.3,
+    depth: standing({ camera: { focus: 178, size: 440 } }),
   }),
   clip('pogo-hop-low', {
     view: 'side',
@@ -83,6 +219,7 @@ export const dynamicClips = [
         },
       ],
     ],
+    depth: standing({ camera: { focus: 178, size: 440 }, toeOut: 4 }),
   }),
   clip('lateral-bound-stick', {
     view: 'front',
@@ -134,6 +271,9 @@ export const dynamicClips = [
       [0.86, { ...LANDING, shift: 88 }],
     ],
     still: 0.46,
+    depth: standing({
+      camera: { azimuth: -58, focus: 178, size: 470, ahead: 14 },
+    }),
   }),
   clip('change-of-direction-brake-step', {
     view: 'side',
@@ -203,6 +343,7 @@ export const dynamicClips = [
       ],
     ],
     still: 0.45,
+    depth: CUT,
   }),
   clip('lateral-shuffle-brake', {
     view: 'front',
@@ -371,69 +512,21 @@ export const dynamicClips = [
   }),
   clip('shadow-kick-progression', {
     view: 'side',
-    ms: 2600,
+    ms: 5200,
     on: ['hips', 'ankles'],
     rig: { anchor: { bone: 'footL', x: 184, y: FOOT }, flat: ['L'] },
+    // Primero baja y luego algo más alta: es una progresión.
     frames: [
-      [
-        0,
-        {
-          hipL: 8,
-          kneeL: 12,
-          hipR: -16,
-          kneeR: 30,
-          ankleR: -10,
-          shoulderL: 70,
-          shoulderR: 50,
-          ...both({ elbow: 110 }),
-        },
-        { face: 'focused' },
-      ],
-      [
-        0.3,
-        {
-          pelvisRot: -8,
-          hipL: 2,
-          kneeL: 12,
-          hipR: 80,
-          kneeR: 96,
-          shoulderL: 70,
-          shoulderR: 30,
-          ...both({ elbow: 110 }),
-        },
-      ],
-      [
-        0.45,
-        {
-          pelvisRot: -20,
-          hipL: -8,
-          kneeL: 12,
-          hipR: 78,
-          kneeR: 6,
-          ankleR: -30,
-          neckRot: 14,
-          shoulderL: 70,
-          shoulderR: -30,
-          elbowL: 110,
-          elbowR: 40,
-        },
-        { face: 'effort' },
-      ],
-      [
-        0.62,
-        {
-          pelvisRot: -6,
-          hipL: 4,
-          kneeL: 12,
-          hipR: 74,
-          kneeR: 90,
-          shoulderL: 70,
-          shoulderR: 30,
-          ...both({ elbow: 110 }),
-        },
-        { face: 'focused' },
-      ],
+      [0, GUARD, { face: 'focused' }],
+      [0.14, CHAMBER],
+      [0.22, kick(48, -10), { face: 'effort' }],
+      [0.31, CHAMBER, { face: 'focused' }],
+      [0.46, GUARD],
+      [0.62, CHAMBER],
+      [0.71, kick(78, -20), { face: 'effort' }],
+      [0.81, CHAMBER, { face: 'focused' }],
     ],
-    still: 0.45,
+    still: 0.71,
+    depth: standing({ camera: { azimuth: -62, focus: 165, size: 420 } }),
   }),
 ]

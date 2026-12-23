@@ -344,8 +344,8 @@ export const shoulderClips = [
               at,
               {
                 hands: {
-                  L: { on: 'chest', to: [38, 62, 24], bend: [1, 0.1, -0.5] },
-                  R: { on: 'chest', to: [-38, 62, 24], bend: [-1, 0.1, -0.5] },
+                  L: { on: 'chest', to: [54, 60, 28], bend: [1, 0.1, -0.5] },
+                  R: { on: 'chest', to: [-54, 60, 28], bend: [-1, 0.1, -0.5] },
                 },
               },
             ] as const,

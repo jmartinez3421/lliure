@@ -1,8 +1,27 @@
+import type { Extra } from '../../domain/mascot/depth'
 import type { SceneProp, Side } from '../../domain/mascot/types'
-import { HAND, both, clip, hold, rep, type Frame, type Pose } from './build'
+import {
+  BELLY_HANDS,
+  facing,
+  lowered,
+  lying,
+  onAllFours,
+  seated,
+  standing,
+} from './depth-presets'
+import {
+  HAND,
+  both,
+  clip,
+  hold,
+  keys,
+  rep,
+  type Frame,
+  type Pose,
+} from './build'
 
 const STANCE: Pose = both({ hip: 8, knee: 8 })
-const standing = { anchor: { bone: 'pelvis', x: 200 } } as const
+const upright = { anchor: { bone: 'pelvis', x: 200 } } as const
 
 /** Sentado de frente en una silla, con las manos en los muslos. */
 const SEATED: Pose = both({ hip: 30, knee: 30, thighLen: 0.32, shinLen: 0.8 })
@@ -75,6 +94,81 @@ const QUAD = (tilt: number): Pose => ({
   ...both({ ankle: -62 }),
 })
 
+/**
+ * El brazo se estira hacia el centro y la otra mano lleva los dedos hacia el
+ * suelo: `from` y `to` son los grados que ya ha doblado la muñeca.
+ */
+const pulled = (from: number, to: number) =>
+  standing({
+    camera: { azimuth: -64, polar: 76, focus: 196, size: 170, ahead: 46 },
+    extra: (at) => ({
+      hands: {
+        R: {
+          on: 'chest',
+          to: [-10, 32, 86],
+          tilt: -90 + from + (to - from) * Math.sin(Math.PI * at) ** 2,
+        },
+        L: { on: 'chest', to: [2, 18, 80], bend: [1, -0.7, 0], tilt: -60 },
+      },
+    }),
+  })
+/** Primer plano de la mano derecha, a la altura de la cara. */
+const handUp = standing({
+  camera: { azimuth: -72, polar: 80, focus: 202, size: 130, ahead: 32 },
+  width: { wrist: 34, elbow: 36 },
+})
+
+/** Isométricos de cuello: cada mano, en la cabeza o descansando. */
+const ASIDE = {
+  L: { on: 'head', to: [42, -96, 4], bend: [1, 0, -0.6] },
+  R: { on: 'head', to: [-42, -96, 4], bend: [-1, 0, -0.6] },
+} as const
+const FOREHEAD: Extra = {
+  hands: {
+    L: ASIDE.L,
+    R: { on: 'head', to: [-14, 46, 44], bend: [-1, -0.4, 0.5] },
+  },
+}
+const RIGHT_SIDE: Extra = {
+  hands: {
+    L: ASIDE.L,
+    R: { on: 'head', to: [-52, 34, 6], bend: [-1, -0.2, 0.3] },
+  },
+}
+const NAPE: Extra = {
+  hands: {
+    L: ASIDE.L,
+    R: { on: 'head', to: [-12, 30, -42], bend: [-1, 0.1, 0] },
+  },
+}
+const LEFT_SIDE: Extra = {
+  hands: {
+    R: ASIDE.R,
+    L: { on: 'head', to: [52, 34, 6], bend: [1, -0.2, 0.3] },
+  },
+}
+
+/** De un sitio a otro sin cruzar la cabeza. */
+const AROUND_FRONT: Extra = {
+  hands: {
+    L: ASIDE.L,
+    R: { on: 'head', to: [-48, 40, 40], bend: [-1, -0.3, 0.4] },
+  },
+}
+const AROUND_BACK: Extra = {
+  hands: {
+    L: ASIDE.L,
+    R: { on: 'head', to: [-50, 32, -36], bend: [-1, 0, 0.1] },
+  },
+}
+/** De camino, la mano rodea el hombro por fuera. */
+const BETWEEN: Extra = {
+  hands: {
+    L: { on: 'head', to: [72, -30, 6], bend: [1, -0.4, -0.3] },
+    R: { on: 'head', to: [-72, -30, 6], bend: [-1, -0.4, -0.3] },
+  },
+}
+
 export const upperClips = [
   clip('wrist-car', {
     view: 'side',
@@ -98,6 +192,7 @@ export const upperClips = [
     rig: pullRig,
     camera: [246, 152, 190],
     frames: wristPull(72, -0.9),
+    depth: pulled(50, 72),
   }),
   clip('wrist-extensor-stretch', {
     view: 'side',
@@ -106,12 +201,13 @@ export const upperClips = [
     rig: pullRig,
     camera: [246, 152, 190],
     frames: wristPull(86, 0),
+    depth: pulled(64, 86),
   }),
   clip('forearm-pronation-supination', {
     view: 'front',
     ms: 3600,
     on: ['wrists'],
-    rig: standing,
+    rig: upright,
     camera: [170, 214, 180],
     frames: rep(
       {
@@ -146,6 +242,10 @@ export const upperClips = [
       { ...QUAD(72), ...both({ hip: 56, knee: 74, ankle: -62 }) },
       { hold: 0.08 },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -60, focus: 75 },
+      extra: () => lowered(12),
+    }),
   }),
   clip('wrist-flexion-rock', {
     view: 'side',
@@ -161,6 +261,10 @@ export const upperClips = [
       { ...QUAD(66), ...both({ hip: 74, knee: 98, ankle: -62 }) },
       { hold: 0.08 },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -60, focus: 75 },
+      extra: () => lowered(6),
+    }),
   }),
   clip('finger-tendon-glides', {
     view: 'side',
@@ -174,6 +278,7 @@ export const upperClips = [
       [0.55, { ...STANCE, shoulderR: 40, elbowR: 112, gripR: 1 }],
       [0.7, { ...STANCE, shoulderR: 40, elbowR: 112, gripR: 1 }],
     ],
+    depth: handUp,
   }),
   clip('finger-extension-band', {
     view: 'side',
@@ -192,6 +297,7 @@ export const upperClips = [
       { ...STANCE, shoulderR: 40, elbowR: 112, gripR: 0.6 },
       { ...STANCE, shoulderR: 40, elbowR: 112, gripR: -1 },
     ),
+    depth: handUp,
   }),
   clip('eccentric-wrist-extension', {
     view: 'side',
@@ -206,6 +312,10 @@ export const upperClips = [
       [0.3, { ...TABLE_ARM, wristR: 40, gripR: 1 }],
     ],
     still: 0.2,
+    depth: standing({
+      camera: { azimuth: -62, polar: 70, focus: 160, size: 210, ahead: 48 },
+      width: { wrist: 28, elbow: 32 },
+    }),
   }),
   clip('chin-tuck', {
     view: 'side',
@@ -227,6 +337,9 @@ export const upperClips = [
       },
       { hold: 0.35 },
     ),
+    depth: seated({
+      camera: { azimuth: -76, polar: 82, focus: 186, size: 235, ahead: -6 },
+    }),
   }),
   clip('deep-neck-flexor-hold', {
     view: 'side',
@@ -257,6 +370,11 @@ export const upperClips = [
       },
       { hold: 0.45 },
     ),
+    depth: lying({
+      camera: { azimuth: -70, polar: 74, focus: 55, size: 240, ahead: -62 },
+      neckLift: 14,
+      extra: () => BELLY_HANDS,
+    }),
   }),
   clip('cervical-rotation', {
     view: 'front',
@@ -277,7 +395,7 @@ export const upperClips = [
     view: 'front',
     ms: 6400,
     on: ['neck'],
-    rig: standing,
+    rig: upright,
     camera: [200, 130, 230],
     frames: [
       [0, { ...STANCE, headTurn: -1 }, { face: 'focused' }],
@@ -334,7 +452,7 @@ export const upperClips = [
     view: 'front',
     ms: 9000,
     on: ['neck'],
-    rig: { ...standing, flipElbow: ['L', 'R'], armsOver: true },
+    rig: { ...upright, flipElbow: ['L', 'R'], armsOver: true },
     camera: [200, 130, 240],
     frames: [
       [
@@ -351,6 +469,24 @@ export const upperClips = [
       [0.92, STANCE, { hands: { L: { bone: 'head', x: 30, y: -72 } } }],
     ],
     still: 0.27,
+    depth: facing({
+      camera: { azimuth: -52, polar: 78, focus: 222, size: 255 },
+      // El orden de las instrucciones: frente, un lado, nuca y el otro.
+      extra: keys([
+        [0, FOREHEAD],
+        [0.18, FOREHEAD],
+        [0.23, AROUND_FRONT],
+        [0.28, RIGHT_SIDE],
+        [0.43, RIGHT_SIDE],
+        [0.48, AROUND_BACK],
+        [0.53, NAPE],
+        [0.69, NAPE],
+        [0.735, BETWEEN],
+        [0.79, LEFT_SIDE],
+        [0.92, LEFT_SIDE],
+        [0.96, BETWEEN],
+      ]),
+    }),
   }),
   clip('bottoms-up-carry', {
     view: 'side',
@@ -364,6 +500,12 @@ export const upperClips = [
       gripR: 1,
       shoulderL: 0,
       elbowL: 16,
+    }),
+    depth: standing({
+      camera: { azimuth: -20 },
+      toeOut: 4,
+      // La pesa, por fuera de la cara.
+      extra: () => ({ wrist: { R: 28 }, elbow: { R: 6 } }),
     }),
   }),
   clip('overhead-carry', {
@@ -379,6 +521,15 @@ export const upperClips = [
       shoulderL: 0,
       elbowL: 16,
     }),
+    depth: standing({
+      camera: { azimuth: -20, focus: 188, size: 440 },
+      toeOut: 4,
+      width: { wrist: 40 },
+      // Junto a la oreja, por fuera: la cabeza en 3D es más ancha.
+      extra: () => ({
+        hands: { R: { on: 'chest', to: [-58, 114, 6], tilt: 180 } },
+      }),
+    }),
   }),
   clip('grip-carry', {
     view: 'side',
@@ -390,6 +541,7 @@ export const upperClips = [
       { kind: 'dumbbell', side: 'R' },
     ],
     frames: walk({ ...both({ shoulder: 4, elbow: 6, grip: 1 }) }, 'effort'),
+    depth: standing({ toeOut: 4, width: { wrist: 48, elbow: 42 } }),
   }),
   clip('farmer-carry', {
     view: 'side',
@@ -401,5 +553,6 @@ export const upperClips = [
       { kind: 'kettlebell', side: 'R' },
     ],
     frames: walk({ ...both({ shoulder: 2, elbow: 4, grip: 1 }), chestRot: -2 }),
+    depth: standing({ toeOut: 4, width: { wrist: 48, elbow: 42 } }),
   }),
 ]

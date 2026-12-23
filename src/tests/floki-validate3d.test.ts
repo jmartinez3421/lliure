@@ -112,6 +112,24 @@ describe('validación del 3D', () => {
     expect(depthIssues(lifted)).toContain('armL no apoya la mano')
   })
 
+  it.each([
+    ['una mano', 'bench-thoracic-extension', undefined],
+    ['una pesa', 'overhead-carry', 'dumbbell'],
+  ])('avisa si %s se mete en la cabeza', (_, id, weight) => {
+    const clip = exerciseClips.find((item) => item.id === id)!
+    const profile = clip.depth as Extract<Depth, { kind: 'profile' }>
+    const to = weight ? ([-36, 58, 4] as const) : ([-12, 34, -14] as const)
+    const inside = {
+      ...clip,
+      depth: {
+        ...profile,
+        extra: () => ({ hands: { R: { on: 'head' as const, to } } }),
+      },
+    }
+    expect(depthIssues(inside)).toContain('armR se mete en la cabeza')
+    expect(depthIssues(clip)).toEqual([])
+  })
+
   it('avisa si la cabeza atraviesa una pared', () => {
     const rock = exerciseClips.find(
       ({ id }) => id === 'ankle-dorsiflexion-rock',
@@ -122,7 +140,7 @@ describe('validación del 3D', () => {
     expect(depthIssues(rock)).toEqual([])
   })
 
-  const converted = REVIEW_BATCHES.slice(0, 4).flatMap(({ ids }) => ids)
+  const converted = REVIEW_BATCHES.flatMap(({ ids }) => ids)
   it.each(converted)('%s: en 3D, posible y con su zona a la vista', (id) => {
     const clip = exerciseClips.find((item) => item.id === id)!
     expect(clip.depth).toBeDefined()

@@ -66,7 +66,7 @@ export type Stance = {
 export type Placed = {
   /** En el escenario o, con `on`, respecto a ese hueso y girando con él. */
   readonly to: Vec3
-  readonly on?: 'pelvis' | 'spine' | 'chest' | 'head'
+  readonly on?: 'pelvis' | 'spine' | 'chest' | 'head' | 'pawL' | 'pawR'
   readonly bend?: Vec3
   /** Giro de la mano (0 cuelga, 180 dedos arriba); si falta, sigue al hueso. */
   readonly tilt?: number
@@ -194,7 +194,8 @@ function profilePose(
   /** Una mano de apoyo va al punto exacto: al dibujo podía faltarle un poco. */
   const support = (side: Side): Vec3 | undefined => {
     const spot = clip.rig?.hands?.[side]
-    if (clip.rig?.palms?.[side] !== 'floor' || !spot || 'bone' in spot) {
+    const planted = clip.rig?.palms?.[side]?.startsWith('floor')
+    if (!planted || !spot || 'bone' in spot) {
       return undefined
     }
     return [out('wrist', side), GROUND_Y - spot[1], spot[0] - STAGE / 2]

@@ -67,3 +67,11 @@ export const lowered = (degrees: number): Extra => ({
   pelvis: [degrees, 0, 0],
   neck: [-degrees, 0, 0],
 })
+
+/** Manos sobre el abdomen. */
+export const BELLY_HANDS: Extra = {
+  hands: {
+    L: { on: 'spine', to: [11, 22, 24], bend: [1, -0.3, -0.4] },
+    R: { on: 'spine', to: [-11, 22, 24], bend: [-1, -0.3, -0.4] },
+  },
+}

@@ -120,6 +120,8 @@ describe('cadera y rodilla', () => {
     'spanish-squat-isometric',
     'adductor-sumo-stretch',
     'deep-squat-pry',
+    'snap-down-to-stick',
+    'drop-landing-stick',
   ])('%s: la rodilla que trabaja no cae hacia dentro', (id) => {
     for (const step of steps) {
       const { thighR, shinR, footR } = at(id, step).bones
@@ -165,15 +167,15 @@ describe('columna y respiración', () => {
       shut.forearmR.position[1] + 50,
     )
     for (const step of steps) {
-      expect(apart(id, step, 'pawR')('head')).toBeLessThan(42)
+      expect(apart(id, step, 'pawR')('head')).toBeLessThan(55)
     }
   })
   it.each(['bench-thoracic-extension', 'foam-roller-thoracic'])(
     '%s: las manos sostienen la cabeza',
     (id) => {
       for (const step of steps) {
-        expect(apart(id, step, 'pawL')('head')).toBeLessThan(42)
-        expect(apart(id, step, 'pawR')('head')).toBeLessThan(42)
+        expect(apart(id, step, 'pawL')('head')).toBeLessThan(55)
+        expect(apart(id, step, 'pawR')('head')).toBeLessThan(55)
       }
     },
   )
@@ -235,6 +237,70 @@ describe('hombro', () => {
     expect(bones.pawL.position[2]).toBeGreaterThan(
       bones.upperArmL.position[2] + 45,
     )
+  })
+})
+
+describe('muñeca, cuello y cargas', () => {
+  it.each(['wrist-flexor-stretch', 'wrist-extensor-stretch'])(
+    '%s: la otra mano sujeta la que se estira',
+    (id) => {
+      for (const step of steps) {
+        const { pawL, pawR } = at(id, step).bones
+        const gap = pawL.position.map((n, axis) => n - pawR.position[axis]!)
+        expect(Math.hypot(...gap)).toBeLessThan(22)
+      }
+    },
+  )
+  it('los isométricos de cuello van a la frente, un lado, la nuca y el otro', () => {
+    const spot = (step: number, hand: 'pawL' | 'pawR') => {
+      const { bones } = at('neck-isometric-four-way', step)
+      return bones[hand].position.map((n, i) => n - bones.head.position[i]!)
+    }
+    expect(spot(0.1, 'pawR')[2]).toBeGreaterThan(24)
+    expect(spot(0.36, 'pawR')[0]).toBeLessThan(-28)
+    expect(spot(0.62, 'pawR')[2]).toBeLessThan(-20)
+    expect(spot(0.86, 'pawL')[0]).toBeGreaterThan(28)
+  })
+  it.each(['grip-carry', 'farmer-carry'])(
+    '%s: los pesos no atraviesan las piernas',
+    (id) => {
+      for (const step of steps) {
+        const { bones } = at(id, step)
+        expect(bones.pawL.position[0]).toBeGreaterThan(38)
+      }
+    },
+  )
+})
+
+describe('dinámicos', () => {
+  it('el cambio de dirección frena y baja antes de girar', () => {
+    const track = steps.map((step) => {
+      const { bones } = at('change-of-direction-brake-step', step)
+      const [x, , z] = rotate([0, 0, 1], bones.pelvis.rotation)
+      return {
+        yaw: (Math.atan2(x, z) * 180) / Math.PI,
+        height: bones.pelvis.position[1],
+      }
+    })
+    const lowest = track.reduce(
+      (best, item, index) => (item.height < track[best]!.height ? index : best),
+      0,
+    )
+    const turned = track.findIndex(({ yaw }) => yaw > 45)
+    expect(track[0]!.height - track[lowest]!.height).toBeGreaterThan(18)
+    expect(turned).toBeGreaterThan(lowest)
+  })
+  it('las patadas suben de altura poco a poco', () => {
+    const height = (from: number, to: number) =>
+      Math.max(
+        ...steps
+          .filter((step) => step >= from && step < to)
+          .map(
+            (step) =>
+              at('shadow-kick-progression', step).bones.footR.position[1],
+          ),
+      )
+    expect(height(0.5, 1)).toBeGreaterThan(height(0, 0.5) + 20)
   })
 })
 

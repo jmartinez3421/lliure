@@ -156,6 +156,25 @@ Cada ejercicio del catálogo necesita un clip con su mismo `id` en
    Lo que apunta a quien mira se dibuja con escorzo (`thighLenL: 0.35`).
 4. Trabaja con el lado derecho: el izquierdo sale en espejo.
 5. Míralo en `/dev/floki-lab` y pasa `bun run content:validate`.
-6. Opcional por ahora: `depth` lo lleva al 3D. `kind: 'profile'` si el perfil basta (separación
-   lateral, puntas de los pies y cámara) o `kind: 'own'` con posturas propias si hay giros o
-   profundidad. Las instrucciones mandan sobre el dibujo. Revísalo en `/dev/floki-3d`.
+6. Opcional por ahora: `depth` lo lleva al 3D (ver abajo). Las instrucciones mandan sobre el
+   dibujo. Revísalo en `/dev/floki-3d`.
+
+### Llevarlo al 3D (`depth`)
+
+Empieza por el preajuste de su postura en `depth-presets.ts` y cambia solo lo suyo (cámara, `width`,
+`toeOut`): `standing`, `seated`, `lying`, `onAllFours` para clips de perfil y `facing` para los de
+frente. Si el dibujo no puede contar el gesto, escríbelo entero con `kind: 'own'`.
+
+- **`extra(progreso)`** añade lo que sale del plano: `pelvis`/`spine`/`chest`/`neck`/`head`
+  (flexión, giro, inclinación), `shift`, `foot`, `toes`/`bigToes`, `shoulders` (deslizamiento de la
+  escápula) y `hands`/`feet`. Para varios momentos usa `keys([[0, …], [0.5, …]])` y repite en todos
+  los mismos campos.
+- **`hands`/`feet`**: `to` va en el escenario o, con `on: 'head' | 'chest' | …`, pegado a ese hueso.
+  Sin `tilt` la mano sigue al antebrazo.
+- **Objetos** (`scene`): pared, cajón o mesa, silla, barra, pelota o rulo, banda y pesas se dibujan
+  solos. Una pared entre la cámara y Floki se vuelve cristal.
+- `content:validate` falla si un apoyo no llega, una mano de apoyo flota, algo cruza el suelo, la
+  cabeza cruza una pared o una mano o pesa se mete en la cabeza. Los tests exigen además que la zona
+  marcada y Floki entero salgan en el encuadre inicial, salvo en primeros planos.
+- La cabeza en 3D es más ancha que en el dibujo: las manos junto a ella van a unas 50 unidades del
+  centro, no a 30.
