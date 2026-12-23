@@ -6,9 +6,11 @@ import { describe, expect, it } from 'vitest'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
+import { exercisesById } from '@/content'
 import { exerciseClips } from '@/content/animations'
 import { ARMORY } from '@/domain/gamification'
 import { WOLF_EXPRESSIONS } from '@/domain/mascot/types'
+import { REVIEW_BATCHES } from '@/features/dev/review-batches'
 
 const figure = () =>
   document.querySelector('[data-testid="stage"] [data-bone="thighR"]')!
@@ -80,6 +82,49 @@ describe('revisión del 3D', () => {
     expect(
       screen.getByRole('button', { name: 'rebel-headband' }),
     ).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('las tandas suman 75 ejercicios del catálogo, sin repetir', () => {
+    const ids = REVIEW_BATCHES.flatMap((batch) => batch.ids)
+    expect(ids).toHaveLength(75)
+    expect(new Set(ids).size).toBe(75)
+    for (const id of ids)
+      expect(exerciseClips.some((clip) => clip.id === id)).toBe(true)
+  })
+
+  it('se da el visto bueno o se pide un cambio, y se recuerda', async () => {
+    localStorage.clear()
+    const view = open3d()
+    await userEvent.click(await screen.findByRole('button', { name: 'Bien' }))
+    // Pasa solo al siguiente.
+    const picker = () =>
+      screen.getByRole<HTMLSelectElement>('combobox', { name: 'Ejercicio' })
+    const second = picker().value
+    const first = picker().options[0]!.value
+    expect(second).not.toBe(first)
+
+    await userEvent.type(
+      screen.getByRole('textbox', { name: 'Qué cambiarías' }),
+      'La rodilla se va hacia dentro',
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Cambiar' }))
+    view.unmount()
+
+    open3d()
+    const summary = await screen.findByTestId('summary')
+    expect(summary).toHaveTextContent('1 bien, 1 por cambiar')
+    expect(summary).toHaveTextContent('La rodilla se va hacia dentro')
+    expect(summary).toHaveTextContent(second)
+  })
+
+  it('al lado del 3D se leen instrucciones y errores', async () => {
+    open3d()
+    const picker = await screen.findByRole<HTMLSelectElement>('combobox', {
+      name: 'Ejercicio',
+    })
+    const exercise = exercisesById.get(picker.value)!
+    expect(screen.getByText(exercise.instructions.es[0]!)).toBeInTheDocument()
+    expect(screen.getByText(exercise.commonMistakes.es[0]!)).toBeInTheDocument()
   })
 
   it('dice cuántos faltan y cuáles', async () => {

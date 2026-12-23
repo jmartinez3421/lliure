@@ -3,6 +3,8 @@ import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { openStage } from '@/components/mascot3d/open-stage'
 import { photoFingerprint } from '@/components/mascot3d/photo-fingerprint'
+import { REVIEW_BATCHES } from './review-batches'
+import { ReviewVerdict } from './ReviewVerdict'
 import type { Seat, Shot, Stage } from '@/components/mascot3d/stage'
 import { Select } from '@/components/ui/Select'
 import { exercisesById } from '@/content'
@@ -26,6 +28,14 @@ const ANGLES = [0, 60, 120] as const
 const PHOTO = 360
 /** Segundos por ejercicio y nivel que cuentan en la medida. */
 const SECONDS = 6
+
+/** Los que ya tienen 3D de una tanda; sin nombre, todos. */
+const readyIn = (batch: string): readonly WolfAnimationClip[] => {
+  const ids = REVIEW_BATCHES.find(({ name }) => name === batch)?.ids
+  return ids
+    ? ids.flatMap((id) => EXERCISES.find((clip) => clip.id === id) ?? [])
+    : READY
+}
 
 const nameOf = (id: string) => exercisesById.get(id)?.name.es ?? id
 
@@ -104,6 +114,14 @@ function Action({
 
 export function Floki3dReviewPage() {
   const [id, setId] = useState(READY[0]!.id)
+  const [batch, setBatch] = useState('')
+  const shown = readyIn(batch)
+  const next = () => {
+    const index = shown.findIndex((item) => item.id === id)
+    setId(shown[(index + 1) % shown.length]!.id)
+    setPhotos([])
+    setScrub(undefined)
+  }
   const [expression, setExpression] = useState<WolfExpression>()
   const [outfit, setOutfit] = useState<WolfOutfit>({})
   const clip = useMemo(
@@ -236,66 +254,43 @@ export function Floki3dReviewPage() {
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-4 p-4">
       <h1 className="font-display text-2xl">Revisión de Floki en 3D</h1>
-      <label className="flex flex-col gap-1 text-sm">
-        Ejercicio
-        <Select
-          value={id}
-          onChange={(event) => {
-            setId(event.target.value)
-            setPhotos([])
-          }}
-        >
-          {READY.map((item) => (
-            <option key={item.id} value={item.id}>
-              {nameOf(item.id)}
-            </option>
-          ))}
-        </Select>
-      </label>
-
-      <label className="flex flex-col gap-1 text-sm">
-        Expresión
-        <Select
-          value={expression ?? ''}
-          onChange={(event) =>
-            setExpression(
-              WOLF_EXPRESSIONS.find((item) => item === event.target.value),
-            )
-          }
-        >
-          <option value="">La del movimiento</option>
-          {WOLF_EXPRESSIONS.map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </Select>
-      </label>
-      <div className="flex flex-wrap gap-2">
-        {ARMORY.map(({ id: item, slot }) =>
-          slot ? (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={outfit[slot] === item}
-              onClick={() =>
-                setOutfit({
-                  ...outfit,
-                  [slot]: outfit[slot] === item ? undefined : item,
-                })
-              }
-              className={`min-h-11 rounded-full px-4 text-sm ${
-                outfit[slot] === item
-                  ? 'bg-accent text-accent-foreground'
-                  : 'bg-surface-secondary'
-              }`}
-            >
-              {item}
-            </button>
-          ) : null,
-        )}
+      <div className="grid gap-2 sm:grid-cols-2">
+        <label className="flex flex-col gap-1 text-sm">
+          Tanda
+          <Select
+            value={batch}
+            onChange={(event) => {
+              const next = event.target.value
+              setBatch(next)
+              setPhotos([])
+              setId(readyIn(next)[0]?.id ?? READY[0]!.id)
+            }}
+          >
+            <option value="">Todo</option>
+            {REVIEW_BATCHES.map(({ name, ids }) => (
+              <option key={name} value={name} disabled={!readyIn(name).length}>
+                {`${name}: ${readyIn(name).length} de ${ids.length}`}
+              </option>
+            ))}
+          </Select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          Ejercicio
+          <Select
+            value={id}
+            onChange={(event) => {
+              setId(event.target.value)
+              setPhotos([])
+            }}
+          >
+            {shown.map((item) => (
+              <option key={item.id} value={item.id}>
+                {nameOf(item.id)}
+              </option>
+            ))}
+          </Select>
+        </label>
       </div>
-
       <div className="grid gap-4 sm:grid-cols-2">
         <figure className="flex flex-col gap-1">
           <div
@@ -326,6 +321,8 @@ export function Floki3dReviewPage() {
           </figcaption>
         </figure>
       </div>
+
+      <ReviewVerdict key={id} id={id} onNext={next} />
 
       <label className="flex flex-col gap-1 text-sm">
         Punto del movimiento
@@ -403,6 +400,56 @@ export function Floki3dReviewPage() {
           </tbody>
         </table>
       ) : null}
+
+      <details className="text-sm" open={own}>
+        <summary className="min-h-11 content-center font-semibold">
+          Expresión y accesorios
+        </summary>
+        <div className="flex flex-col gap-3">
+          <label className="flex flex-col gap-1 text-sm">
+            Expresión
+            <Select
+              value={expression ?? ''}
+              onChange={(event) =>
+                setExpression(
+                  WOLF_EXPRESSIONS.find((item) => item === event.target.value),
+                )
+              }
+            >
+              <option value="">La del movimiento</option>
+              {WOLF_EXPRESSIONS.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {ARMORY.map(({ id: item, slot }) =>
+              slot ? (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={outfit[slot] === item}
+                  onClick={() =>
+                    setOutfit({
+                      ...outfit,
+                      [slot]: outfit[slot] === item ? undefined : item,
+                    })
+                  }
+                  className={`min-h-11 rounded-full px-4 text-sm ${
+                    outfit[slot] === item
+                      ? 'bg-accent text-accent-foreground'
+                      : 'bg-surface-secondary'
+                  }`}
+                >
+                  {item}
+                </button>
+              ) : null,
+            )}
+          </div>
+        </div>
+      </details>
 
       <details className="text-sm">
         <summary className="min-h-11 content-center font-semibold">
