@@ -36,18 +36,15 @@ export const es: Translations = {
   common: {
     loading: 'Cargando…',
     error: 'Algo ha ido mal',
-    comingSoon: 'Próximamente',
   },
   onboarding: {
     title: 'Configuración inicial',
-    subtitle: 'Responde unas preguntas para crear tu plan de partida.',
     start: 'Comenzar',
     progress: 'Paso {{current}} de {{total}}',
     next: 'Siguiente',
     back: 'Atrás',
     finish: 'Finalizar',
     perWeek: '{{count}}/semana',
-    optional: 'Opcional',
     decrease: 'Menos',
     increase: 'Más',
     quick: {
@@ -152,7 +149,6 @@ export const es: Translations = {
     },
     player: {
       title: 'Sesión',
-      exit: 'Salir de la sesión',
     },
     notFound: {
       title: 'Página no encontrada',
@@ -392,7 +388,6 @@ export const es: Translations = {
     yours: {
       title: 'Tus rutinas',
       all: 'Ver todas',
-      start: 'Empezar',
     },
     adjust: {
       title: 'Ajustar la recomendación',
@@ -414,10 +409,6 @@ export const es: Translations = {
     noProfile: {
       body: 'Configura tu perfil para obtener un plan de partida.',
     },
-    profileReady: {
-      title: 'Perfil listo',
-      body: 'Tu plan de partida está guardado. Explora las rutinas para empezar.',
-    },
     greeting: {
       morning: 'Buenos días',
       afternoon: 'Buenas tardes',
@@ -426,32 +417,17 @@ export const es: Translations = {
     week: {
       sessions: 'Sesiones',
       minutes: 'Minutos',
-      planned: 'Planificadas',
       caption: 'Semana',
-    },
-    hero: {
-      checkIn: 'Haz tu check-in para una recomendación a medida.',
-      ready: 'Tu recomendación de hoy está lista.',
     },
     trend: {
       title: 'Tendencia (7 días)',
     },
     plan: {
-      title: 'Plan de hoy',
-      empty: 'Sin sesiones planificadas para hoy.',
       rest: 'Día de descanso',
-      routines: '{{count}} rutina(s) prevista(s)',
     },
     program: {
       paused: 'En pausa',
       manage: 'Ver programa',
-    },
-    quick: {
-      title: 'Rutinas rápidas',
-      body: 'Sesiones cortas para empezar ya.',
-      five: '5 minutos',
-      breathe: 'Respirar',
-      progress: 'Progreso',
     },
     checkIn: {
       quick: '¿Cómo te encuentras hoy?',
@@ -480,10 +456,6 @@ export const es: Translations = {
     minutes: 'Sesión preferida',
     minutesValue: '{{count}} min',
   },
-  bootstrap: {
-    heading: 'Base lista',
-    body: 'La shell, el tema, el enrutado y las traducciones están conectados. Siguiente: dominio y contenido.',
-  },
   enums: {
     regions: {
       'ankle-foot': 'Tobillo y pie',
@@ -506,12 +478,6 @@ export const es: Translations = {
       eccentric: 'Excéntrico',
       'foam-rolling': 'Foam rolling',
       breathing: 'Respiración',
-    },
-    sports: {
-      crossfit: 'CrossFit',
-      kickboxing: 'Kickboxing',
-      mma: 'MMA',
-      hiking: 'Senderismo',
     },
     goals: {
       'ankle-dorsiflexion': 'Dorsiflexión de tobillo',
@@ -557,12 +523,7 @@ export const es: Translations = {
       sun: 'Domingo',
     },
     activities: {
-      crossfit: 'CrossFit',
-      kickboxing: 'Kickboxing',
-      mma: 'MMA',
-      hiking: 'Senderismo',
       rest: 'Descanso',
-      other: 'Otra',
     },
     redFlags: {
       'acute-pain': 'Dolor agudo',
@@ -579,18 +540,6 @@ export const es: Translations = {
       'chest-pain': 'Dolor torácico',
       dyspnea: 'Disnea anormal',
       syncope: 'Síncope',
-    },
-    routineKinds: {
-      morning: 'Mañana',
-      night: 'Noche',
-      'pre-workout': 'Pre-entreno',
-      'pre-crossfit': 'Pre-CrossFit',
-      'pre-combat': 'Pre-combate',
-      'post-workout': 'Post-entreno',
-      focus: 'Específica',
-      recovery: 'Recuperación',
-      mobility: 'Movilidad',
-      universal: 'Universal',
     },
     evidence: {
       high: 'Alta',
@@ -712,10 +661,6 @@ export const es: Translations = {
     },
   },
   library: {
-    count: '{{count}} ejercicios',
-    allRegions: 'Todas las regiones',
-    filterByRegion: 'Filtrar por región',
-    empty: 'No hay ejercicios en esta región.',
     disclaimer:
       'Contenido educativo. Detente si notas dolor agudo o articular.',
   },
@@ -742,16 +687,13 @@ export const es: Translations = {
     redFlagsHelp:
       'Marca solo si están presentes. Cualquiera de ellas detiene la rutina.',
     painRegions: 'Zonas con dolor',
-    domsRegions: 'Zonas con agujetas',
     moreDetails: 'Más detalles (opcional)',
-    lessDetails: 'Menos detalles',
     energy: 'Energía (1–5)',
     recovery: 'Recuperación (1–5)',
     preferNotToAnswer: 'Prefiero no responder',
     stiffnessByRegion: 'Rigidez por zona',
     sorenessByRegion: 'Agujetas por zona',
     activeRestrictions: 'Restricciones activas',
-    manageRestrictions: 'Gestionar en Perfil',
     usedForRecommendation: 'Estos datos se usan para personalizar tu rutina.',
     submit: 'Obtener recomendación',
     cancel: 'Cancelar',
@@ -785,7 +727,6 @@ export const es: Translations = {
     until: 'Hasta {{date}}',
   },
   recommendation: {
-    title: 'Recomendación',
     status: {
       ready: 'Listo para entrenar',
       modify: 'Sesión modificada',
@@ -793,7 +734,6 @@ export const es: Translations = {
     },
     primary: 'Rutina principal',
     alternatives: 'Alternativas',
-    reasons: 'Por qué',
     why: '¿Por qué esta rutina?',
     excluded: 'Excluido',
     minutes: '{{count}} min',
@@ -841,17 +781,13 @@ export const es: Translations = {
       stop: 'No entrenes con estos síntomas. Detén la sesión y busca valoración profesional. Esta app es educativa y no diagnóstica.',
     },
     context: {
-      title: 'Adaptado por',
       activity: 'Próxima: {{name}}',
       minutes: '{{count}} min',
       fatigue: 'Fatiga alta',
       pain: 'Dolor informado',
     },
-    moreOptions: 'Otras opciones',
     adjust: 'Ajustar',
     changes: {
-      show: 'Ver cambios',
-      hide: 'Ocultar cambios',
       title: 'Cambios desde el último cálculo',
       status: 'Estado: {{from}} → {{to}}',
       minutes: 'Duración: {{from}} → {{to}} min',
@@ -860,8 +796,6 @@ export const es: Translations = {
       excluded: 'Ahora se excluye',
     },
     exercises: '{{count}} ejercicios',
-    showAll: 'Ver todos los ejercicios ({{count}})',
-    showLess: 'Ver solo los primeros',
     trace: {
       sportDemand: 'Encaja con la demanda de tus deportes.',
       nextSession: 'Prepara la próxima sesión.',
@@ -896,9 +830,6 @@ export const es: Translations = {
   plan: {
     routine: {
       preSport: 'Preparación para tu sesión',
-      preCrossfit: 'Preparación CrossFit',
-      preCombat: 'Preparación combate',
-      preHike: 'Preparación montaña',
       recovery: 'Recuperación y movilidad',
     },
   },
@@ -913,7 +844,6 @@ export const es: Translations = {
     pause: 'Pausar',
     resume: 'Reanudar',
     skip: 'Saltar',
-    substitute: 'Menos intenso',
     finish: 'Terminar',
     abandon: 'Abandonar',
     abandonConfirm: '¿Abandonar esta sesión?',
@@ -948,11 +878,9 @@ export const es: Translations = {
     done: 'Hecho',
   },
   customExercises: {
-    title: 'Ejercicio propio',
     newTitle: 'Nuevo ejercicio propio',
     editTitle: 'Editar ejercicio propio',
     new: 'Nuevo ejercicio',
-    all: 'Todas',
     mine: 'Solo míos',
     own: 'Propio',
     edit: 'Editar ejercicio',
@@ -992,7 +920,6 @@ export const es: Translations = {
     required: 'Obligatorio.',
     chooseRegion: 'Elige al menos una región.',
     chooseMethod: 'Elige al menos un método.',
-    listRequired: 'Añade al menos un elemento.',
     createFromBuilder: 'Crear ejercicio propio',
     unavailable: 'Ejercicio no disponible',
     notFound: 'Ejercicio propio no encontrado.',
@@ -1022,16 +949,6 @@ export const es: Translations = {
       action: 'Acción',
       phase: 'Fase',
       impact: 'Impacto',
-      allRegions: 'Todas las regiones',
-      allMethods: 'Todos los métodos',
-      allEquipment: 'Todo el equipo',
-      allSports: 'Todos los deportes',
-      allCapacities: 'Todas las capacidades',
-      allActions: 'Todas las acciones',
-      allPhases: 'Todas las fases',
-      allImpacts: 'Todos los impactos',
-      more: 'Más filtros',
-      less: 'Menos filtros',
       clear: 'Limpiar filtros',
     },
     detail: {
@@ -1083,7 +1000,6 @@ export const es: Translations = {
     emptyMine: 'Todavía no tienes rutinas propias.',
     search: 'Buscar rutina',
     kindFilter: 'Tipo de rutina',
-    allKinds: 'Todos los tipos',
     noMatches: 'No hay rutinas que coincidan con el filtro.',
     minutes: '~{{count}} min',
     notFound: 'Rutina no encontrada.',
@@ -1181,11 +1097,7 @@ export const es: Translations = {
       thisWeek: 'Esta semana',
       avgPain: 'Dolor medio',
     },
-    byRegion: 'Minutos por región',
-    byMethod: 'Minutos por método',
     checkIns: {
-      title: 'Check-ins',
-      help: 'Cómo te has sentido cada día (escala 1–5).',
       empty: 'Todavía no hay check-ins.',
       pain: 'Dolor',
       fatigue: 'Fatiga',
@@ -1217,7 +1129,6 @@ export const es: Translations = {
     },
     followUps: {
       title: 'Seguimiento 24 h',
-      empty: 'No hay seguimientos pendientes.',
       pain: 'Dolor',
       stiffness: 'Rigidez',
       save: 'Guardar',
@@ -1346,7 +1257,6 @@ export const es: Translations = {
       abortNo: 'Seguir',
     },
     custom: {
-      title: 'Respiración personalizada',
       inhale: 'Inhalación (s)',
       holdIn: 'Retención tras inhalar (s)',
       exhale: 'Exhalación (s)',
@@ -1431,10 +1341,17 @@ export const es: Translations = {
     },
     kinds: { morning: 'Mañana', night: 'Noche', assessment: 'Evaluación' },
     notification: {
-      title: 'Lliure',
-      morning: 'Toca movilidad de mañana.',
-      night: 'Momento de relajarse: movilidad suave.',
-      assessment: 'Toca registrar una evaluación.',
+      title: 'Floki',
+      'morning-1':
+        'Dos minutos antes de que el día te doble. Yo ya estoy en pie.',
+      'morning-2': 'Buenos días. Las bisagras piden aceite, no café.',
+      'morning-3': '¿Empezamos con algo corto? Prometo no dar discursos.',
+      'night-1': 'Apaga la pantalla y estira un poco. Suave, que es tarde.',
+      'night-2': 'Cierre del día: unos minutos de Calma y a la guarida.',
+      'night-3': 'La espalda te ha llevado todo el día. Dale un rato.',
+      'assessment-1': '¿Medimos cómo vas? Un dato y listo.',
+      'assessment-2': 'Toca comparar contigo, con nadie más.',
+      'assessment-3': 'Una evaluación rápida y sabemos por dónde seguir.',
     },
   },
   data: {

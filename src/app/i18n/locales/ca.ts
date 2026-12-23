@@ -36,18 +36,15 @@ export const ca: Translations = {
   common: {
     loading: 'Carregant…',
     error: 'Alguna cosa ha fallat',
-    comingSoon: 'Properament',
   },
   onboarding: {
     title: 'Configuració inicial',
-    subtitle: 'Respon unes preguntes per crear el teu pla de partida.',
     start: 'Comença',
     progress: 'Pas {{current}} de {{total}}',
     next: 'Següent',
     back: 'Enrere',
     finish: 'Finalitza',
     perWeek: '{{count}}/setmana',
-    optional: 'Opcional',
     decrease: 'Menys',
     increase: 'Més',
     quick: {
@@ -150,7 +147,6 @@ export const ca: Translations = {
     },
     player: {
       title: 'Sessió',
-      exit: 'Surt de la sessió',
     },
     notFound: {
       title: 'Pàgina no trobada',
@@ -387,7 +383,6 @@ export const ca: Translations = {
     yours: {
       title: 'Les teves rutines',
       all: 'Veure totes',
-      start: 'Comença',
     },
     adjust: {
       title: 'Ajustar la recomanació',
@@ -409,10 +404,6 @@ export const ca: Translations = {
     noProfile: {
       body: 'Configura el teu perfil per obtenir un pla de partida.',
     },
-    profileReady: {
-      title: 'Perfil a punt',
-      body: 'El teu pla de partida està desat. Explora les rutines per començar.',
-    },
     greeting: {
       morning: 'Bon dia',
       afternoon: 'Bona tarda',
@@ -421,32 +412,17 @@ export const ca: Translations = {
     week: {
       sessions: 'Sessions',
       minutes: 'Minuts',
-      planned: 'Planificades',
       caption: 'Setmana',
-    },
-    hero: {
-      checkIn: 'Fes el teu check-in per a una recomanació a mida.',
-      ready: 'La teva recomanació d’avui està a punt.',
     },
     trend: {
       title: 'Tendència (7 dies)',
     },
     plan: {
-      title: "Pla d'avui",
-      empty: 'Sense sessions planificades per a avui.',
       rest: 'Dia de descans',
-      routines: '{{count}} rutina(es) prevista(es)',
     },
     program: {
       paused: 'En pausa',
       manage: 'Veure programa',
-    },
-    quick: {
-      title: 'Rutines ràpides',
-      body: 'Sessions curtes per començar ara.',
-      five: '5 minuts',
-      breathe: 'Respirar',
-      progress: 'Progrés',
     },
     checkIn: {
       quick: 'Com et trobes avui?',
@@ -475,10 +451,6 @@ export const ca: Translations = {
     minutes: 'Sessió preferida',
     minutesValue: '{{count}} min',
   },
-  bootstrap: {
-    heading: 'Base llesta',
-    body: "La shell, el tema, l'encaminament i les traduccions estan connectats. Següent: domini i contingut.",
-  },
   enums: {
     regions: {
       'ankle-foot': 'Turmell i peu',
@@ -501,12 +473,6 @@ export const ca: Translations = {
       eccentric: 'Excèntric',
       'foam-rolling': 'Foam rolling',
       breathing: 'Respiració',
-    },
-    sports: {
-      crossfit: 'CrossFit',
-      kickboxing: 'Kickboxing',
-      mma: 'MMA',
-      hiking: 'Senderisme',
     },
     goals: {
       'ankle-dorsiflexion': 'Dorsiflexió de turmell',
@@ -552,12 +518,7 @@ export const ca: Translations = {
       sun: 'Diumenge',
     },
     activities: {
-      crossfit: 'CrossFit',
-      kickboxing: 'Kickboxing',
-      mma: 'MMA',
-      hiking: 'Senderisme',
       rest: 'Descans',
-      other: 'Altra',
     },
     redFlags: {
       'acute-pain': 'Dolor agut',
@@ -574,18 +535,6 @@ export const ca: Translations = {
       'chest-pain': 'Dolor toràcic',
       dyspnea: 'Dispnea anormal',
       syncope: 'Síncope',
-    },
-    routineKinds: {
-      morning: 'Matí',
-      night: 'Nit',
-      'pre-workout': 'Pre-entrenament',
-      'pre-crossfit': 'Pre-CrossFit',
-      'pre-combat': 'Pre-combat',
-      'post-workout': 'Post-entrenament',
-      focus: 'Específica',
-      recovery: 'Recuperació',
-      mobility: 'Mobilitat',
-      universal: 'Universal',
     },
     evidence: {
       high: 'Alta',
@@ -707,10 +656,6 @@ export const ca: Translations = {
     },
   },
   library: {
-    count: '{{count}} exercicis',
-    allRegions: 'Totes les regions',
-    filterByRegion: 'Filtra per regió',
-    empty: 'No hi ha exercicis en aquesta regió.',
     disclaimer: "Contingut educatiu. Atura't si notes dolor agut o articular.",
   },
   units: {
@@ -736,16 +681,13 @@ export const ca: Translations = {
     redFlagsHelp:
       "Marca només si són presents. Qualsevol d'elles atura la rutina.",
     painRegions: 'Zones amb dolor',
-    domsRegions: 'Zones amb agulletes',
     moreDetails: 'Més detalls (opcional)',
-    lessDetails: 'Menys detalls',
     energy: 'Energia (1–5)',
     recovery: 'Recuperació (1–5)',
     preferNotToAnswer: 'Prefereixo no respondre',
     stiffnessByRegion: 'Rigidesa per zona',
     sorenessByRegion: 'Agulletes per zona',
     activeRestrictions: 'Restriccions actives',
-    manageRestrictions: 'Gestiona al Perfil',
     usedForRecommendation:
       'Aquestes dades es fan servir per personalitzar la rutina.',
     submit: 'Obtenir recomanació',
@@ -780,7 +722,6 @@ export const ca: Translations = {
     until: 'Fins {{date}}',
   },
   recommendation: {
-    title: 'Recomanació',
     status: {
       ready: 'A punt per entrenar',
       modify: 'Sessió modificada',
@@ -788,7 +729,6 @@ export const ca: Translations = {
     },
     primary: 'Rutina principal',
     alternatives: 'Alternatives',
-    reasons: 'Per què',
     why: 'Per què aquesta rutina?',
     excluded: 'Exclòs',
     minutes: '{{count}} min',
@@ -836,17 +776,13 @@ export const ca: Translations = {
       stop: 'No entrenis amb aquests símptomes. Atura la sessió i busca valoració professional. Aquesta app és educativa i no diagnòstica.',
     },
     context: {
-      title: 'Adaptat per',
       activity: 'Propera: {{name}}',
       minutes: '{{count}} min',
       fatigue: 'Fatiga alta',
       pain: 'Dolor informat',
     },
-    moreOptions: 'Altres opcions',
     adjust: 'Ajusta',
     changes: {
-      show: 'Veure canvis',
-      hide: 'Amagar canvis',
       title: "Canvis des de l'últim càlcul",
       status: 'Estat: {{from}} → {{to}}',
       minutes: 'Durada: {{from}} → {{to}} min',
@@ -855,8 +791,6 @@ export const ca: Translations = {
       excluded: "Ara s'exclou",
     },
     exercises: '{{count}} exercicis',
-    showAll: 'Veure tots els exercicis ({{count}})',
-    showLess: 'Veure només els primers',
     trace: {
       sportDemand: 'Encaixa amb la demanda dels teus esports.',
       nextSession: 'Prepara la propera sessió.',
@@ -891,9 +825,6 @@ export const ca: Translations = {
   plan: {
     routine: {
       preSport: 'Preparació per a la teva sessió',
-      preCrossfit: 'Preparació CrossFit',
-      preCombat: 'Preparació combat',
-      preHike: 'Preparació muntanya',
       recovery: 'Recuperació i mobilitat',
     },
   },
@@ -908,7 +839,6 @@ export const ca: Translations = {
     pause: 'Pausar',
     resume: 'Reprendre',
     skip: 'Saltar',
-    substitute: 'Menys intens',
     finish: 'Acabar',
     abandon: 'Abandonar',
     abandonConfirm: 'Abandonar aquesta sessió?',
@@ -943,11 +873,9 @@ export const ca: Translations = {
     done: 'Fet',
   },
   customExercises: {
-    title: 'Exercici propi',
     newTitle: 'Nou exercici propi',
     editTitle: "Edita l'exercici propi",
     new: 'Nou exercici',
-    all: 'Totes',
     mine: 'Només meus',
     own: 'Propi',
     edit: "Edita l'exercici",
@@ -987,7 +915,6 @@ export const ca: Translations = {
     required: 'Obligatori.',
     chooseRegion: 'Tria almenys una regió.',
     chooseMethod: 'Tria almenys un mètode.',
-    listRequired: 'Afegeix almenys un element.',
     createFromBuilder: 'Crea un exercici propi',
     unavailable: 'Exercici no disponible',
     notFound: 'Exercici propi no trobat.',
@@ -1017,16 +944,6 @@ export const ca: Translations = {
       action: 'Acció',
       phase: 'Fase',
       impact: 'Impacte',
-      allRegions: 'Totes les regions',
-      allMethods: 'Tots els mètodes',
-      allEquipment: "Tot l'equip",
-      allSports: 'Tots els esports',
-      allCapacities: 'Totes les capacitats',
-      allActions: 'Totes les accions',
-      allPhases: 'Totes les fases',
-      allImpacts: 'Tots els impactes',
-      more: 'Més filtres',
-      less: 'Menys filtres',
       clear: 'Netejar filtres',
     },
     detail: {
@@ -1078,7 +995,6 @@ export const ca: Translations = {
     emptyMine: 'Encara no tens rutines pròpies.',
     search: 'Cercar rutina',
     kindFilter: 'Tipus de rutina',
-    allKinds: 'Tots els tipus',
     noMatches: 'No hi ha rutines que coincideixin amb el filtre.',
     minutes: '~{{count}} min',
     notFound: 'Rutina no trobada.',
@@ -1176,11 +1092,7 @@ export const ca: Translations = {
       thisWeek: 'Aquesta setmana',
       avgPain: 'Dolor mitjà',
     },
-    byRegion: 'Minuts per regió',
-    byMethod: 'Minuts per mètode',
     checkIns: {
-      title: 'Check-ins',
-      help: "Com t'has sentit cada dia (escala 1–5).",
       empty: 'Encara no hi ha check-ins.',
       pain: 'Dolor',
       fatigue: 'Fatiga',
@@ -1211,7 +1123,6 @@ export const ca: Translations = {
     },
     followUps: {
       title: 'Seguiment 24 h',
-      empty: 'No hi ha seguiments pendents.',
       pain: 'Dolor',
       stiffness: 'Rigidesa',
       save: 'Desa',
@@ -1345,7 +1256,6 @@ export const ca: Translations = {
       abortNo: 'Continuar',
     },
     custom: {
-      title: 'Respiració personalitzada',
       inhale: 'Inhalació (s)',
       holdIn: 'Retenció després d’inhalar (s)',
       exhale: 'Exhalació (s)',
@@ -1429,10 +1339,16 @@ export const ca: Translations = {
     },
     kinds: { morning: 'Matí', night: 'Nit', assessment: 'Avaluació' },
     notification: {
-      title: 'Lliure',
-      morning: 'Toca mobilitat del matí.',
-      night: 'Moment de relaxar-se: mobilitat suau.',
-      assessment: 'Toca registrar una avaluació.',
+      title: 'Floki',
+      'morning-1': 'Dos minuts abans que el dia et doblegui. Jo ja estic dret.',
+      'morning-2': 'Bon dia. Les frontisses demanen oli, no cafè.',
+      'morning-3': 'Comencem amb una cosa curta? Prometo no fer discursos.',
+      'night-1': 'Apaga la pantalla i estira una mica. Suau, que és tard.',
+      'night-2': 'Tancament del dia: uns minuts de Calma i cap al cau.',
+      'night-3': 'L’esquena t’ha portat tot el dia. Dedica-li una estona.',
+      'assessment-1': 'Mesurem com vas? Una dada i llestos.',
+      'assessment-2': 'Toca comparar-te amb tu, amb ningú més.',
+      'assessment-3': 'Una avaluació ràpida i sabem per on seguir.',
     },
   },
   data: {

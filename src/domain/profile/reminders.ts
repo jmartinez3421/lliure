@@ -37,11 +37,30 @@ export const ISO_WEEKDAY: Record<Weekday, number> = {
   sun: 7,
 }
 
-export const REMINDER_BODY_KEY: Record<Reminder['kind'], string> = {
-  morning: 'reminders.notification.morning',
-  night: 'reminders.notification.night',
-  assessment: 'reminders.notification.assessment',
+/** Tres frases por tipo. */
+const REMINDER_BODY_KEYS: Record<
+  Reminder['kind'],
+  readonly [string, string, string]
+> = {
+  morning: [
+    'reminders.notification.morning-1',
+    'reminders.notification.morning-2',
+    'reminders.notification.morning-3',
+  ],
+  night: [
+    'reminders.notification.night-1',
+    'reminders.notification.night-2',
+    'reminders.notification.night-3',
+  ],
+  assessment: [
+    'reminders.notification.assessment-1',
+    'reminders.notification.assessment-2',
+    'reminders.notification.assessment-3',
+  ],
 }
+
+/** Frase de cada día, de lunes a domingo: nunca la misma dos días seguidos. */
+const BODY_BY_WEEKDAY = [0, 1, 2, 0, 1, 2, 1] as const
 
 export type ReminderNotificationPlan = {
   id: number
@@ -102,7 +121,8 @@ export function buildReminderNotificationPlans(
       plans.push({
         id: notificationId(reminder.id, weekday),
         titleKey: REMINDER_TITLE_KEY,
-        bodyKey: REMINDER_BODY_KEY[reminder.kind],
+        bodyKey:
+          REMINDER_BODY_KEYS[reminder.kind][BODY_BY_WEEKDAY[weekday - 1]!]!,
         weekday,
         hour,
         minute,

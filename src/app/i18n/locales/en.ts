@@ -34,18 +34,15 @@ export const en = {
   common: {
     loading: 'Loading…',
     error: 'Something went wrong',
-    comingSoon: 'Coming soon',
   },
   onboarding: {
     title: 'Initial setup',
-    subtitle: 'Answer a few questions to build your starting plan.',
     start: 'Start',
     progress: 'Step {{current}} of {{total}}',
     next: 'Next',
     back: 'Back',
     finish: 'Finish',
     perWeek: '{{count}}/week',
-    optional: 'Optional',
     decrease: 'Less',
     increase: 'More',
     quick: {
@@ -147,7 +144,6 @@ export const en = {
     },
     player: {
       title: 'Session',
-      exit: 'Exit session',
     },
     notFound: {
       title: 'Page not found',
@@ -374,7 +370,6 @@ export const en = {
     yours: {
       title: 'Your routines',
       all: 'See all',
-      start: 'Start',
     },
     adjust: {
       title: 'Adjust the recommendation',
@@ -396,10 +391,6 @@ export const en = {
     noProfile: {
       body: 'Set up your profile to get a starting plan.',
     },
-    profileReady: {
-      title: 'Profile ready',
-      body: 'Your starting plan is saved. Explore routines to begin.',
-    },
     greeting: {
       morning: 'Good morning',
       afternoon: 'Good afternoon',
@@ -408,32 +399,17 @@ export const en = {
     week: {
       sessions: 'Sessions',
       minutes: 'Minutes',
-      planned: 'Planned',
       caption: 'Week',
-    },
-    hero: {
-      checkIn: 'Do your check-in for a tailored recommendation.',
-      ready: 'Your recommendation for today is ready.',
     },
     trend: {
       title: 'Trend (7 days)',
     },
     plan: {
-      title: "Today's plan",
-      empty: 'No sessions planned for today.',
       rest: 'Rest day',
-      routines: '{{count}} routine(s) planned',
     },
     program: {
       paused: 'Paused',
       manage: 'View program',
-    },
-    quick: {
-      title: 'Quick routines',
-      body: 'Short sessions to get started now.',
-      five: '5 minutes',
-      breathe: 'Breathe',
-      progress: 'Progress',
     },
     checkIn: {
       quick: 'How are you feeling today?',
@@ -462,10 +438,6 @@ export const en = {
     minutes: 'Preferred session',
     minutesValue: '{{count}} min',
   },
-  bootstrap: {
-    heading: 'Base ready',
-    body: 'The shell, theme, routing and translations are wired. Next: domain and content.',
-  },
   enums: {
     regions: {
       'ankle-foot': 'Ankle & foot',
@@ -488,12 +460,6 @@ export const en = {
       eccentric: 'Eccentric',
       'foam-rolling': 'Foam rolling',
       breathing: 'Breathing',
-    },
-    sports: {
-      crossfit: 'CrossFit',
-      kickboxing: 'Kickboxing',
-      mma: 'MMA',
-      hiking: 'Hiking',
     },
     goals: {
       'ankle-dorsiflexion': 'Ankle dorsiflexion',
@@ -539,12 +505,7 @@ export const en = {
       sun: 'Sunday',
     },
     activities: {
-      crossfit: 'CrossFit',
-      kickboxing: 'Kickboxing',
-      mma: 'MMA',
-      hiking: 'Hiking',
       rest: 'Rest',
-      other: 'Other',
     },
     redFlags: {
       'acute-pain': 'Acute pain',
@@ -561,18 +522,6 @@ export const en = {
       'chest-pain': 'Chest pain',
       dyspnea: 'Abnormal shortness of breath',
       syncope: 'Fainting',
-    },
-    routineKinds: {
-      morning: 'Morning',
-      night: 'Night',
-      'pre-workout': 'Pre-workout',
-      'pre-crossfit': 'Pre-CrossFit',
-      'pre-combat': 'Pre-combat',
-      'post-workout': 'Post-workout',
-      focus: 'Focus',
-      recovery: 'Recovery',
-      mobility: 'Mobility',
-      universal: 'Universal',
     },
     evidence: {
       high: 'High',
@@ -694,10 +643,6 @@ export const en = {
     },
   },
   library: {
-    count: '{{count}} exercises',
-    allRegions: 'All regions',
-    filterByRegion: 'Filter by region',
-    empty: 'No exercises in this region.',
     disclaimer: 'Educational content. Stop if you feel sharp or joint pain.',
   },
   units: {
@@ -722,16 +667,13 @@ export const en = {
     redFlags: 'Warning signs',
     redFlagsHelp: 'Tick only if present. Any of these stops the routine.',
     painRegions: 'Pain areas',
-    domsRegions: 'Sore areas',
     moreDetails: 'More details (optional)',
-    lessDetails: 'Fewer details',
     energy: 'Energy (1–5)',
     recovery: 'Recovery (1–5)',
     preferNotToAnswer: 'Prefer not to answer',
     stiffnessByRegion: 'Stiffness by area',
     sorenessByRegion: 'Soreness by area',
     activeRestrictions: 'Active restrictions',
-    manageRestrictions: 'Manage in Profile',
     usedForRecommendation: 'This data is used to personalise your routine.',
     submit: 'Get recommendation',
     cancel: 'Cancel',
@@ -765,7 +707,6 @@ export const en = {
     until: 'Until {{date}}',
   },
   recommendation: {
-    title: 'Recommendation',
     status: {
       ready: 'Ready to train',
       modify: 'Modified session',
@@ -773,7 +714,6 @@ export const en = {
     },
     primary: 'Main routine',
     alternatives: 'Alternatives',
-    reasons: 'Why',
     why: 'Why this routine?',
     excluded: 'Excluded',
     minutes: '{{count}} min',
@@ -819,17 +759,13 @@ export const en = {
       stop: 'Do not train through these symptoms. Stop the session and seek professional assessment. This app is educational and not diagnostic.',
     },
     context: {
-      title: 'Adapted by',
       activity: 'Next: {{name}}',
       minutes: '{{count}} min',
       fatigue: 'High fatigue',
       pain: 'Reported pain',
     },
-    moreOptions: 'Other options',
     adjust: 'Adjust',
     changes: {
-      show: 'View changes',
-      hide: 'Hide changes',
       title: 'Changes since the last calculation',
       status: 'Status: {{from}} → {{to}}',
       minutes: 'Duration: {{from}} → {{to}} min',
@@ -838,8 +774,6 @@ export const en = {
       excluded: 'Now excluded',
     },
     exercises: '{{count}} exercises',
-    showAll: 'Show all exercises ({{count}})',
-    showLess: 'Show first only',
     trace: {
       sportDemand: 'Fits your sports demands.',
       nextSession: 'Prepares the next session.',
@@ -874,9 +808,6 @@ export const en = {
   plan: {
     routine: {
       preSport: 'Preparation for your session',
-      preCrossfit: 'CrossFit prep',
-      preCombat: 'Combat prep',
-      preHike: 'Hike prep',
       recovery: 'Recovery and mobility',
     },
   },
@@ -891,7 +822,6 @@ export const en = {
     pause: 'Pause',
     resume: 'Resume',
     skip: 'Skip',
-    substitute: 'Less intense',
     finish: 'Finish',
     abandon: 'Abandon',
     abandonConfirm: 'Abandon this session?',
@@ -926,11 +856,9 @@ export const en = {
     done: 'Done',
   },
   customExercises: {
-    title: 'Custom exercise',
     newTitle: 'New custom exercise',
     editTitle: 'Edit custom exercise',
     new: 'New exercise',
-    all: 'All',
     mine: 'My exercises only',
     own: 'Custom',
     edit: 'Edit exercise',
@@ -970,7 +898,6 @@ export const en = {
     required: 'Required.',
     chooseRegion: 'Choose at least one region.',
     chooseMethod: 'Choose at least one method.',
-    listRequired: 'Add at least one item.',
     createFromBuilder: 'Create custom exercise',
     unavailable: 'Exercise not available',
     notFound: 'Custom exercise not found.',
@@ -999,16 +926,6 @@ export const en = {
       action: 'Action',
       phase: 'Phase',
       impact: 'Impact',
-      allRegions: 'All regions',
-      allMethods: 'All methods',
-      allEquipment: 'All equipment',
-      allSports: 'All sports',
-      allCapacities: 'All capacities',
-      allActions: 'All actions',
-      allPhases: 'All phases',
-      allImpacts: 'All impacts',
-      more: 'More filters',
-      less: 'Fewer filters',
       clear: 'Clear filters',
     },
     detail: {
@@ -1060,7 +977,6 @@ export const en = {
     emptyMine: 'You have no custom routines yet.',
     search: 'Search routine',
     kindFilter: 'Routine type',
-    allKinds: 'All types',
     noMatches: 'No routines match the filter.',
     minutes: '~{{count}} min',
     notFound: 'Routine not found.',
@@ -1158,11 +1074,7 @@ export const en = {
       thisWeek: 'This week',
       avgPain: 'Avg pain',
     },
-    byRegion: 'Minutes by region',
-    byMethod: 'Minutes by method',
     checkIns: {
-      title: 'Check-ins',
-      help: 'How you felt each day (1–5 scale).',
       empty: 'No check-ins yet.',
       pain: 'Pain',
       fatigue: 'Fatigue',
@@ -1193,7 +1105,6 @@ export const en = {
     },
     followUps: {
       title: '24 h follow-up',
-      empty: 'No pending follow-ups.',
       pain: 'Pain',
       stiffness: 'Stiffness',
       save: 'Save',
@@ -1321,7 +1232,6 @@ export const en = {
       abortNo: 'Keep going',
     },
     custom: {
-      title: 'Custom breathing',
       inhale: 'Inhale (s)',
       holdIn: 'Hold after inhaling (s)',
       exhale: 'Exhale (s)',
@@ -1405,10 +1315,19 @@ export const en = {
     },
     kinds: { morning: 'Morning', night: 'Night', assessment: 'Assessment' },
     notification: {
-      title: 'Lliure',
-      morning: 'Time for your morning mobility.',
-      night: 'Time to unwind: gentle mobility.',
-      assessment: 'Time to record an assessment.',
+      title: 'Floki',
+      'morning-1':
+        'Two minutes before the day folds you up. I am already on my feet.',
+      'morning-2': 'Morning. Your hinges want oil, not coffee.',
+      'morning-3':
+        'Shall we start with something short? No speeches, I promise.',
+      'night-1': 'Screen off and stretch a little. Gently, it is late.',
+      'night-2': 'Closing time: a few minutes of Calm, then back to the den.',
+      'night-3': 'Your back carried you all day. Give it a minute.',
+      'assessment-1':
+        'Shall we measure how you are doing? One number and done.',
+      'assessment-2': 'Time to compare yourself with you, nobody else.',
+      'assessment-3': 'A quick assessment and we know where to go next.',
     },
   },
   data: {

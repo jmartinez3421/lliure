@@ -1,5 +1,9 @@
 import 'fake-indexeddb/auto'
 import { afterEach, describe, expect, it } from 'vitest'
+import { ca } from '@/app/i18n/locales/ca'
+import { en } from '@/app/i18n/locales/en'
+import { es } from '@/app/i18n/locales/es'
+import { BANNED_PHRASES } from '@/content/validation'
 import type { NotificationScheduler } from '@/application/ports/notifications'
 import { reconcileReminders } from '@/application/services/reminders'
 import {
@@ -68,7 +72,48 @@ describe('reminder planning', () => {
     const plans = buildReminderNotificationPlans(reminders)
     const scheduled = toScheduledNotifications(plans, (key) => `t:${key}`)
     expect(scheduled[0]?.title).toBe('t:reminders.notification.title')
-    expect(scheduled[0]?.body).toBe('t:reminders.notification.morning')
+    expect(scheduled[0]?.body).toMatch(/^t:reminders\.notification\.morning-/)
+  })
+
+  it('no repite la misma frase dos días seguidos', () => {
+    const daily = buildReminderNotificationPlans([
+      {
+        ...reminders[0]!,
+        days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+      },
+    ])
+    const bodies = daily.map((plan) => plan.bodyKey)
+    bodies.forEach((body, index) => {
+      expect(body).not.toBe(bodies[(index + 1) % bodies.length])
+    })
+  })
+
+  it('Floki avisa en los tres idiomas, sin promesas ni culpa', () => {
+    const kinds = ['morning', 'night', 'assessment'] as const
+    const keys = kinds.flatMap((kind) =>
+      buildReminderNotificationPlans([
+        {
+          ...reminders[0]!,
+          kind,
+          days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+        },
+      ]).map((plan) => plan.bodyKey.split('.').at(-1)!),
+    )
+    const guilt =
+      /fallad|abandon|decepcion|perder[aá]s|fallat|decebut|failed|disappoint|you will lose/i
+    for (const locale of [es, ca, en]) {
+      const texts: Record<string, string> = locale.reminders.notification
+      expect(texts.title).toBe('Floki')
+      for (const key of keys) {
+        const text = texts[key]
+        expect(text, key).toBeTruthy()
+        expect(text!.length).toBeLessThanOrEqual(90)
+        expect(text).not.toMatch(guilt)
+        for (const phrase of BANNED_PHRASES) {
+          expect(text!.toLowerCase()).not.toContain(phrase)
+        }
+      }
+    }
   })
 
   it('detects quiet hours, including windows across midnight', () => {
