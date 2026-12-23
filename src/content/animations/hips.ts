@@ -17,7 +17,7 @@ const SUPINE: Pose = {
   pelvisRot: -90,
   neckRot: 4,
   headRot: 6,
-  tailRot: -78,
+  tailRot: -140,
   ...both({ shoulder: -8, elbow: 6 }),
 }
 const FLOOR = { anchor: { bone: 'pelvis', x: 214 } } as const

@@ -18,7 +18,8 @@
    `applyPose`; React solo interviene al cambiar de expresión. Admite un `progress`
    externo: `breathFullness` acopla `floki-breathe-cycle` a la fase exacta.
 5. **Movimiento reducido** (sistema o Ajustes): se muestra la pose `stillAt`, sin reloj.
-6. **Aspecto** a semejanza de un perro real (ver `docs/BRAND.md`); sustituye al lobo gris de
+6. **Aspecto** a semejanza de un perro real (ver `docs/BRAND.md`), con la cola enroscada: boca
+   arriba necesita `tailRot` ≈ -140 para no hundirse en el suelo; sustituye al lobo gris de
    ojos menta del plan maestro. **Colores** en `globals.css` (`--floki-*`), iguales en ambos temas. El contorno es
    continuo: cada capa se pinta primero con trazo y luego rellena.
 7. **Laboratorio** en `/dev/floki-lab`, solo en desarrollo. Sus textos no se traducen

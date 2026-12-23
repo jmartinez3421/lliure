@@ -252,7 +252,7 @@ const SUPINE: Partial<JointAngles> = {
   hipR: 44,
   kneeR: 86,
   ankleR: -20,
-  tailRot: -78,
+  tailRot: -140,
 }
 
 const restSupine: WolfAnimationClip = {

@@ -11,10 +11,9 @@ import { BONE, type BoneId } from '@/domain/mascot/skeleton'
 export type BoneArt = { shape: ReactNode; detail?: ReactNode }
 
 export const COLOR = {
-  /** Manto gris: lomo, hombros y gorro. */
+  /** Gris: gorro y costados. */
   fur: 'var(--floki-fur)',
-  furFar: 'var(--floki-fur-far)',
-  /** Borde de las orejas y antifaz junto a los ojos. */
+  /** Silla del lomo, base de la cola y canto de las orejas; y banda del ojo a la oreja. */
   dark: 'var(--floki-fur-dark)',
   mask: 'var(--floki-fur-mask)',
   /** Pelo crema: la base de todo el cuerpo. */
@@ -23,6 +22,7 @@ export const COLOR = {
   line: 'var(--floki-line)',
   eye: 'var(--floki-eye)',
   ear: 'var(--floki-ear)',
+  tongue: 'var(--floki-tongue)',
   lens: 'var(--floki-lens)',
   red: 'var(--floki-red)',
   gold: 'var(--floki-gold)',
@@ -47,7 +47,6 @@ const thin = {
 } as const
 
 const snow = (far: boolean) => (far ? COLOR.snowFar : COLOR.snow)
-const fur = (far: boolean) => (far ? COLOR.furFar : COLOR.fur)
 
 /** Mechones de pelo sobre el crema. */
 const tuft = { ...thin, stroke: COLOR.snowFar } as const
@@ -60,21 +59,9 @@ const mirrored = (path: ReactNode) => (
   </>
 )
 
-const arms = (key: 'L' | 'R', far: boolean, view: WolfView) =>
+const arms = (key: 'L' | 'R', far: boolean) =>
   ({
-    [`upperArm${key}`]: {
-      shape: <path d={limb(13, 10, BONE.upperArm)} />,
-      detail: (
-        <path
-          fill={fur(far)}
-          d={
-            view === 'side' && !far
-              ? 'M-16.4 -2A16.4 16.4 0 0 1 16.4 -2L12.5 15L8 10L4 21L-1 13L-6 22L-12.2 13Z'
-              : 'M-13 0A13 13 0 0 1 13 0L12 15L7.5 10L4 20L-1 12L-6 21L-12 13Z'
-          }
-        />
-      ),
-    },
+    [`upperArm${key}`]: { shape: <path d={limb(13, 10, BONE.upperArm)} /> },
     [`forearm${key}`]: { shape: <path d={limb(10.5, 8, BONE.forearm)} /> },
     [`paw${key}`]: {
       shape: <ellipse cy="5" rx="10" ry="9" />,
@@ -142,10 +129,11 @@ const HEAD_FRONT =
   'M0 1C-12 1 -22 -2 -29 -8L-43 -3L-39 -15L-52 -18L-42 -30C-46 -58 -28 -76 0 -76C28 -76 46 -58 42 -30L52 -18L39 -15L43 -3L29 -8C22 -2 12 1 0 1Z'
 
 const EAR = 'M-15 12C-16 -8 -9 -25 1 -36C11 -26 17 -8 15 12Z'
-const EAR_CREAM = 'M-12.3 13C-13 -6 -7.5 -19 0.5 -28.5C8 -19 14 -6 12.6 13Z'
-const EAR_INNER = 'M-7 11C-7.5 -4 -3.5 -13 1 -20C5.5 -12 8 -3 7.5 11Z'
+const EAR_EDGE =
+  'M-15.2 4C-15 -11 -8.5 -26 1 -36C10.5 -26 15.5 -11 15.3 4C14 -9 8.5 -21 0.6 -30C-7.5 -21 -13 -9 -15.2 4Z'
+const EAR_INNER = 'M-8.5 11C-9 -5 -4.5 -16 1 -23.5C7 -15 10 -4 9 11Z'
 
-/** Punta y borde negros, dentro crema y rosa. */
+/** Crema y rosa, con un canto oscuro fino y la punta negra. */
 const ear = (tilt: number, far: boolean): BoneArt => ({
   shape: (
     <g transform={`rotate(${tilt})`}>
@@ -154,47 +142,68 @@ const ear = (tilt: number, far: boolean): BoneArt => ({
   ),
   detail: (
     <g transform={`rotate(${tilt})`}>
-      <path d={EAR} fill={COLOR.dark} />
-      <path d={EAR_CREAM} fill={snow(far)} />
+      <path d={EAR_EDGE} fill={COLOR.dark} />
       <path d={EAR_INNER} fill={COLOR.ear} opacity={far ? 0.7 : 1} />
     </g>
   ),
 })
 
+/** Plumero enroscado hacia el lomo. */
+const TAIL =
+  'M8 9C-6 14 -20 15 -26 19Q-39.3 26.9 -50.0 27.1L-46.6 19.7Q-57.4 23.7 -66.9 18.7L-60.3 13.8Q-71.7 12.1 -77.6 3.2L-69.5 2.1Q-78.6 -4.9 -79.6 -15.6L-71.9 -12.6Q-76.6 -23.1 -72.3 -33.0L-66.9 -26.7Q-66.0 -38.2 -57.5 -44.7L-55.9 -36.6Q-49.5 -46.2 -38.9 -47.9L-41.3 -40.0Q-31.1 -45.4 -18.3 -44.7C-14 -30 -16 -20 -24 -14C-16 -8 -6 -8 8 -9Z'
+
+const tail = (transform?: string): BoneArt => ({
+  shape: <path d={TAIL} transform={transform} />,
+  detail: (
+    <g transform={transform}>
+      <path
+        fill={COLOR.dark}
+        d="M9 -9C-4 -8 -14 -8 -20 -11L-17 -3L-25 2L-17 6L-22 13C-12 12 -2 11 9 9Z"
+      />
+      <path
+        {...tuft}
+        d="M-30 -10C-40 -6 -48 -12 -45 -22M-50 6L-57 1L-57 9M-36 9L-42 5M-56 -14L-60 -20"
+      />
+    </g>
+  ),
+})
+
 const SIDE: Partial<Record<BoneId, BoneArt>> = {
-  ...arms('L', true, 'side'),
-  ...arms('R', false, 'side'),
+  ...arms('L', true),
+  ...arms('R', false),
   ...legs('L', true, 'side'),
   ...legs('R', false, 'side'),
-  tail: {
-    shape: (
-      <path d="M8 -9C-10 -16 -32 -10 -46 6C-58 20 -58 38 -46 46C-46 34 -34 30 -20 22C-8 16 6 14 10 8Z" />
-    ),
-    detail: (
-      <path
-        fill={COLOR.fur}
-        d="M8 -9C-10 -16 -32 -10 -46 6C-50 11 -53 17 -54 23C-49 19 -46 14 -42 14C-40 8 -34 10 -31 4C-26 8 -22 2 -18 6C-12 2 -4 6 2 2L9 2Z"
-      />
-    ),
-  },
+  tail: tail(),
 
   pelvis: {
     shape: <ellipse cx="-1" cy="-1" rx="25" ry="24" />,
     detail: (
-      <path
-        fill={COLOR.fur}
-        d="M4 -25C-12 -27 -26 -14 -26 -1C-26 13 -14 23 -4 23L-9 14L-3 8L-9 0L-2 -8L-6 -16Z"
-      />
+      <>
+        <path
+          fill={COLOR.fur}
+          d="M2 -25C-14 -27 -26 -14 -26 -1C-26 9 -20 17 -14 20L-13 10L-6 4L-9 -4L0 -10L-3 -17Z"
+        />
+        <path
+          fill={COLOR.dark}
+          d="M-6 -25C-18 -22 -26 -12 -26 -1C-26 4 -25 8 -23 11L-19 3L-14 -1L-16 -9L-9 -14Z"
+        />
+      </>
     ),
   },
 
   spine: {
     shape: <path d={trunk(23, 24, BONE.spine)} />,
     detail: (
-      <path
-        fill={COLOR.fur}
-        d="M-23 5L-24.5 -44L-2 -44L-7 -33L-1 -25L-8 -14L-2 -5L-7 5Z"
-      />
+      <>
+        <path
+          fill={COLOR.fur}
+          d="M-23 5L-24.5 -46L3 -46L-1 -37L5 -29L-2 -19L3 -9L-3 5Z"
+        />
+        <path
+          fill={COLOR.dark}
+          d="M-23 5L-24.5 -46L-7 -46L-11 -36L-6 -28L-13 -18L-8 -8L-12 5Z"
+        />
+      </>
     ),
   },
 
@@ -204,9 +213,17 @@ const SIDE: Partial<Record<BoneId, BoneArt>> = {
       <>
         <path
           fill={COLOR.fur}
-          d="M-4 11C-18 10 -27 -4 -27 -19C-27 -36 -16 -49 0 -49L-4 -40L3 -34L-5 -26L1 -16L-7 -8L-1 2Z"
+          d="M4 11C-14 12 -24 4 -26.5 -12L-15 -13L-8 -9L-2 -12L5 -4Z"
         />
-        <path {...tuft} d="M12 -30L17 -22L20 -29M8 -14L13 -5L18 -13" />
+        <path
+          fill={COLOR.dark}
+          d="M-9 9C-18 6 -25 -2 -26.5 -12L-15 -13L-11 -4L-14 1Z"
+        />
+        <path
+          fill={COLOR.dark}
+          d="M-27 -20C-26.6 -26 -25 -32 -22 -37C-13 -34 -4 -27 2 -14L7 -2L0 -7C-6 -15 -15 -20 -27 -20Z"
+        />
+        <path {...tuft} d="M12 -30L17 -22L20 -29M10 -14L15 -5L20 -13" />
       </>
     ),
   },
@@ -214,10 +231,7 @@ const SIDE: Partial<Record<BoneId, BoneArt>> = {
   neck: {
     shape: <path d="M-24 14C-25 2 -17 -6 -17 -20L16 -20C17 -8 26 -2 28 12Z" />,
     detail: (
-      <path
-        fill={COLOR.fur}
-        d="M-24 14C-25 2 -17 -6 -17 -20L0 -20L-5 -11L1 -5L-8 2L-5 14Z"
-      />
+      <path {...tuft} d="M-15 -4L-10 4L-7 -5M-4 2L1 10L5 1M9 -4L14 4L17 -4" />
     ),
   },
 
@@ -229,11 +243,11 @@ const SIDE: Partial<Record<BoneId, BoneArt>> = {
       <>
         <path
           fill={COLOR.fur}
-          d="M-30 -34C-33 -56 -16 -74 8 -73C22 -72 31 -64 35.5 -53L30 -49C26 -57 14 -57 10 -48C8 -39 0 -32 -10 -30C-18 -29 -25 -30 -30 -34Z"
+          d="M-22 -65C-14 -71 -3 -74 8 -73C22 -72 31 -64 35.5 -53L31 -49C33 -41 28 -33 21 -31L15 -26L10 -31L3 -27L-1 -34L-11 -33L-10 -41L-21 -44L-17 -51L-26 -58Z"
         />
         <path
           fill={COLOR.mask}
-          d="M13 -48C11 -40 5 -35 -3 -32C-12 -29 -22 -29 -29 -33C-22 -36 -19 -41 -10 -44C-2 -47 6 -49 13 -48Z"
+          d="M13 -47C6 -48 -4 -54 -12 -63L-21 -58C-15 -48 -4 -39 11 -37Z"
         />
         <ellipse
           cx="22"
@@ -243,35 +257,25 @@ const SIDE: Partial<Record<BoneId, BoneArt>> = {
           fill={COLOR.snow}
           transform="rotate(20 22 -60)"
         />
-        <path {...tuft} d="M-20 -14L-12 -9L-12 -18M-4 -8L3 -3" />
+        <path {...tuft} d="M-20 -26L-13 -19L-12 -28M-16 -11L-9 -5L-6 -14" />
       </>
     ),
   },
 }
 
 const FRONT: Partial<Record<BoneId, BoneArt>> = {
-  ...arms('L', false, 'front'),
-  ...arms('R', false, 'front'),
+  ...arms('L', false),
+  ...arms('R', false),
   ...legs('L', false, 'front'),
   ...legs('R', false, 'front'),
-  tail: {
-    shape: (
-      <path d="M-6 4C18 14 34 8 44 -8C52 -22 64 -26 74 -20C80 4 66 32 36 36C16 38 0 26 -8 14Z" />
-    ),
-    detail: (
-      <path
-        fill={COLOR.fur}
-        d="M-6 4C18 14 34 8 44 -8C50 -19 59 -24 67 -22C61 -14 60 -8 54 -4C52 4 46 4 42 10C36 10 32 16 26 14C18 20 6 16 -4 12Z"
-      />
-    ),
-  },
+  tail: tail('translate(20 0) rotate(-26) scale(-1 1)'),
 
   pelvis: {
     shape: <ellipse cx="0" cy="0" rx="31" ry="25" />,
     detail: mirrored(
       <path
         fill={COLOR.fur}
-        d="M-28.5 -11C-33 -2 -32 11 -22.5 18L-24 8L-20 2L-26 -4Z"
+        d="M-30 -8C-32 0 -30 8 -26 13L-26 5L-23 0L-28 -4Z"
       />,
     ),
   },
@@ -281,7 +285,7 @@ const FRONT: Partial<Record<BoneId, BoneArt>> = {
     detail: mirrored(
       <path
         fill={COLOR.fur}
-        d="M-27 2L-28 -42L-20 -42L-24 -32L-19 -24L-24 -14L-20 -5L-24 2Z"
+        d="M-27 2L-28 -42L-23 -36L-25 -28L-21 -20L-25 -12L-22 -5L-25 2Z"
       />,
     ),
   },
@@ -289,30 +293,17 @@ const FRONT: Partial<Record<BoneId, BoneArt>> = {
   chest: {
     shape: <ellipse cx="0" cy="-18" rx="35" ry="30" />,
     detail: (
-      <>
-        {mirrored(
-          <path
-            fill={COLOR.fur}
-            d="M-17 -44C-29 -40 -35 -29 -35 -18C-35 -6 -31 3 -26 6L-20 -2L-26 -10L-20 -18L-26 -27L-19 -34Z"
-          />,
-        )}
-        <path {...tuft} d="M-12 -12L-6 -3L0 -11L6 -3L12 -12M-6 4L0 11L6 4" />
-      </>
+      <path {...tuft} d="M-12 -12L-6 -3L0 -11L6 -3L12 -12M-6 4L0 11L6 4" />
     ),
   },
 
   neck: {
     shape: <path d="M-34 12C-32 2 -24 -4 -22 -18L22 -18C24 -4 32 2 34 12Z" />,
     detail: (
-      <>
-        {mirrored(
-          <path
-            fill={COLOR.fur}
-            d="M-22 -18L-15 -18C-17 -8 -21 -2 -24 5L-27 13L-34 12C-32 2 -24 -4 -22 -18Z"
-          />,
-        )}
-        <path {...tuft} d="M-15 1L-10 9L-4 2L0 10L4 2L10 9L15 1" />
-      </>
+      <path
+        {...tuft}
+        d="M-23 -2L-19 7L-14 0L-9 9L-4 2L0 10L4 2L9 9L14 0L19 7L23 -2"
+      />
     ),
   },
 
@@ -327,11 +318,11 @@ const FRONT: Partial<Record<BoneId, BoneArt>> = {
           <>
             <path
               fill={COLOR.fur}
-              d="M-5 -75.500C-28 -75 -45 -57 -42.5 -33L-37 -29C-30 -31 -28 -39 -26 -45C-20 -51 -12 -51 -7 -45L-4 -56Z"
+              d="M-4.5 -75.5C-28 -75 -45 -57 -42.5 -33L-38 -28L-33 -31L-28 -25L-23 -28C-17 -26 -11 -29 -9 -34C-6 -40 -7 -47 -5.5 -51L-3.5 -57Z"
             />
             <path
               fill={COLOR.mask}
-              d="M-43 -47C-43.8 -41 -43.4 -36 -42.8 -33L-37 -28.5C-34 -32 -29 -33 -26 -36L-25 -46C-31 -45 -38 -49 -43 -47Z"
+              d="M-24 -45C-31 -46 -37 -52 -40.5 -57C-43 -51 -43.8 -45 -43.5 -40C-37 -36 -31 -34 -25 -35Z"
             />
             <ellipse
               cx="-14"

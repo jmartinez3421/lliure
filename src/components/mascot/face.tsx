@@ -130,12 +130,21 @@ function Mouth({ view, kind }: { view: WolfView; kind: Face['mouth'] }) {
           }
           fill={COLOR.line}
         />
-        <ellipse
-          cx={front ? 0 : 44}
-          cy={front ? -5 : -10}
-          rx="5.5"
-          ry="3.5"
-          fill={COLOR.ear}
+        <path
+          d={
+            front
+              ? 'M-6 -9Q0 -12 6 -9L5.5 3Q5 10 0 10Q-5 10 -5.5 3Z'
+              : 'M37 -12Q44 -16 52 -13L50 1Q48 9 42 7Q37 4 37 -12Z'
+          }
+          fill={COLOR.tongue}
+          stroke={COLOR.line}
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path
+          {...stroke}
+          strokeWidth="1.5"
+          d={front ? 'M0 -6V3' : 'M45 -9L44 0'}
         />
       </g>
     )

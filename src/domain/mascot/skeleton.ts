@@ -38,7 +38,7 @@ const SIDE_LIMITS: JointLimits = {
   headRot: [-50, 50],
   earLRot: [-60, 60],
   earRRot: [-60, 60],
-  tailRot: [-90, 120],
+  tailRot: [-150, 120],
   // Hasta -100: brazo que se abre hacia atrás al girar el tronco.
   shoulderL: [-100, 190],
   shoulderR: [-100, 190],

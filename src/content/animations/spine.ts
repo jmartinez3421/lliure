@@ -115,7 +115,7 @@ const CAT_COW: Frame[] = [
   ],
 ]
 
-const SUPINE: Pose = { pelvisRot: -90, neckRot: 4, headRot: 6, tailRot: -78 }
+const SUPINE: Pose = { pelvisRot: -90, neckRot: 4, headRot: 6, tailRot: -140 }
 
 export const spineClips = [
   clip('cat-camel', {
@@ -250,20 +250,32 @@ export const spineClips = [
     frames: [
       [
         0,
-        { pelvisRot: -82, tailRot: -88, chestRot: 4, neckRot: 8, shift: -8 },
+        { pelvisRot: -82, tailRot: -148, chestRot: 4, neckRot: 8, shift: -8 },
         { face: 'focused' },
       ],
       [
         0.3,
-        { pelvisRot: -82, tailRot: -88, chestRot: -18, neckRot: -4, shift: -8 },
+        {
+          pelvisRot: -82,
+          tailRot: -148,
+          chestRot: -18,
+          neckRot: -4,
+          shift: -8,
+        },
       ],
       [
         0.55,
-        { pelvisRot: -82, tailRot: -88, chestRot: -18, neckRot: -4, shift: 14 },
+        {
+          pelvisRot: -82,
+          tailRot: -148,
+          chestRot: -18,
+          neckRot: -4,
+          shift: 14,
+        },
       ],
       [
         0.8,
-        { pelvisRot: -82, tailRot: -88, chestRot: 4, neckRot: 8, shift: 14 },
+        { pelvisRot: -82, tailRot: -148, chestRot: 4, neckRot: 8, shift: 14 },
       ],
     ],
   }),
