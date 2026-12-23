@@ -411,6 +411,17 @@ describe('escenario', () => {
     expect(material.opacity).toBe(1)
   })
 
+  it('con el halo se aleja lo justo para que quepa', () => {
+    const far = () => Math.hypot(views.at(-1)!.x, views.at(-1)!.z)
+    const seat = stage.sit(host(), shot({ paused: true }), vi.fn())
+    tick(2)
+    const plain = far()
+    seat.update(shot({ paused: true, outfit: { aura: 'aurora-aura' } }))
+    tick(2)
+    expect(far() / plain).toBeGreaterThan(1.05)
+    expect(far() / plain).toBeLessThan(1.25)
+  })
+
   it('al pausar, la cola se queda donde estaba', () => {
     const seat = stage.sit(host(), shot({ clip: other }), vi.fn())
     // Un cuarto del vaivén: el punto más alejado del centro.

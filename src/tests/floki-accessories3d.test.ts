@@ -1,11 +1,4 @@
-import {
-  InstancedMesh,
-  Matrix4,
-  Mesh,
-  Vector3,
-  type BufferGeometry,
-  type Object3D,
-} from 'three'
+import { Mesh, Vector3, type BufferGeometry, type Object3D } from 'three'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createAccessory } from '@/components/mascot3d/accessories'
 import { drawnTriangles } from '@/components/mascot3d/mesh-format'
@@ -37,9 +30,7 @@ const triangles = (item: Object3D) => {
   let total = 0
   item.traverse((part) => {
     if (part instanceof Mesh)
-      total +=
-        ((part.geometry as BufferGeometry).index!.count / 3) *
-        (part instanceof InstancedMesh ? part.count : 1)
+      total += (part.geometry as BufferGeometry).index!.count / 3
   })
   return total
 }
@@ -87,41 +78,53 @@ describe('accesorios en 3D', () => {
   })
 
   const eye = new Vector3(0, 200, 700)
-  /** Centro de cada nubecilla del halo. */
-  const puffs = (now = 0) => {
+  /** Línea central del halo, de una punta a la otra. */
+  const ribbon = (now = 0) => {
     floki.lookFrom(eye, now)
-    const cloud = floki.root.getObjectByName('halo') as InstancedMesh
-    return Array.from({ length: cloud.count }, (_, i) => {
-      const matrix = new Matrix4()
-      cloud.getMatrixAt(i, matrix)
-      return new Vector3().setFromMatrixPosition(matrix)
-    })
+    const { geometry } = floki.root.getObjectByName('halo') as Mesh
+    const edge = geometry.getAttribute('position')
+    return Array.from({ length: edge.count / 2 }, (_, i) =>
+      new Vector3()
+        .fromBufferAttribute(edge, i * 2)
+        .add(new Vector3().fromBufferAttribute(edge, i * 2 + 1))
+        .multiplyScalar(0.5),
+    )
   }
+  const at = (name: string, y = 0) =>
+    floki.root.getObjectByName(name)!.localToWorld(new Vector3(0, y, 0))
 
-  it('el halo pasa tras los hombros y sube por los lados', () => {
+  it('el halo se cierra por encima de la cabeza', () => {
     floki.wear({ aura: 'aurora-aura' })
-    const at = (name: string, y = 0) =>
-      floki.root.getObjectByName(name)!.localToWorld(new Vector3(0, y, 0))
-    const cloud = puffs()
-    const middle = cloud[Math.floor(cloud.length / 2)]!
-    expect(middle.y).toBeLessThan(at('neck').y)
-    expect(middle.z).toBeLessThan(at('chest').z - 25)
-    const top = cloud.reduce((a, b) => (a.y > b.y ? a : b))
-    expect(top.y).toBeGreaterThan(at('head', 20).y)
-    // Las puntas quedan fuera de la cara.
-    expect(Math.abs(top.x)).toBeGreaterThan(65)
+    const line = ribbon()
+    const top = line.reduce((a, b) => (a.y > b.y ? a : b))
+    // Por encima de las orejas y por detrás.
+    expect(top.y).toBeGreaterThan(at('head', 98).y)
+    expect(top.z).toBeLessThan(at('head').z - 20)
+    // De una pieza: ningún hueco en el arco.
+    const gaps = line.slice(1).map((point, i) => point.distanceTo(line[i]!))
+    expect(Math.max(...gaps)).toBeLessThan(10)
+  })
+
+  it('las puntas caen por delante de los hombros', () => {
+    floki.wear({ aura: 'aurora-aura' })
+    const line = ribbon()
+    for (const tip of [line[0]!, line.at(-1)!]) {
+      expect(tip.y).toBeLessThan(at('chest', 31).y)
+      expect(tip.z).toBeGreaterThan(at('chest').z + 10)
+    }
+    expect([line[0]!.x, line.at(-1)!.x].map(Math.sign)).toEqual([-1, 1])
   })
 
   it('el halo flota y va con el cuerpo', () => {
     floki.wear({ aura: 'aurora-aura' })
-    const before = puffs(0)
-    const after = puffs(400)
+    const before = ribbon(0)
+    const after = ribbon(400)
     const moved = before.map((point, i) => point.distanceTo(after[i]!))
     expect(Math.max(...moved)).toBeGreaterThan(1)
     expect(Math.max(...moved)).toBeLessThan(15)
     floki.root.getObjectByName('pelvis')!.position.y += 50
     floki.root.updateMatrixWorld(true)
-    expect(puffs(0)[0]!.y - before[0]!.y).toBeCloseTo(50, 0)
+    expect(ribbon(0)[60]!.y - before[60]!.y).toBeCloseTo(50, 0)
   })
 
   it('las gafas son de nieve: una sola lente', () => {

@@ -3,17 +3,12 @@ import {
   BufferGeometry,
   CanvasTexture,
   CatmullRomCurve3,
-  CircleGeometry,
-  Color,
   DoubleSide,
   Group,
-  InstancedMesh,
   Material,
-  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshToonMaterial,
-  Quaternion,
   SphereGeometry,
   SRGBColorSpace,
   Vector3,
@@ -404,90 +399,90 @@ function buff(): Object3D[] {
   })
 }
 
-/** Nubecillas de cada lado del halo, además de la del centro. */
-const PUFFS = 27
+/** Tramos del halo, de una punta a la otra. */
+const STEPS = 140
 /**
- * Medio halo, en coordenadas del pecho: pasa tras los hombros, se abre por
- * encima de los brazos y sube hasta acabar en punta, con una onda.
+ * Medio halo en coordenadas del pecho: arranca encima de la cabeza, por detrás,
+ * baja por el lado, pasa sobre el hombro y cae por delante hasta una punta que
+ * se abre hacia fuera.
  */
 const SWEEP = new CatmullRomCurve3(
   (
     [
-      [0, 26, -38],
-      [40, 17, -34],
-      [80, 27, -20],
-      [101, 60, -8],
-      [90, 98, -4],
-      [104, 130, -2],
+      [0, 178, -46],
+      [50, 168, -46],
+      [87, 126, -40],
+      [87, 80, -30],
+      [64, 46, -12],
+      [50, 22, 18],
+      [56, -8, 27],
+      [82, -22, 24],
     ] as const
   ).map((point) => new Vector3(...point)),
 )
-/** Grosor a lo largo de ese recorrido. */
-const GIRTH = [11, 14, 17, 14.5, 9, 1.6] as const
-/** Jirones sueltos que se han desprendido de la nube. */
-const LOOSE: readonly (readonly [...Point, radius: number])[] = [
-  [119, 92, 0, 4.2],
-  [77, 128, -4, 3.2],
-]
-const SIDE_COUNT = PUFFS + LOOSE.length
-const spot = new Vector3()
-
-/** `s` va de -1 a 1; por encima de 1 en cada lado, los jirones. */
-function haloAt(i: number): readonly [...Point, radius: number, s: number] {
-  const side = Math.sign(i) || 1
-  const step = Math.abs(i)
-  const wisp = LOOSE[step - PUFFS - 1]
-  if (wisp) return [side * wisp[0], wisp[1], wisp[2], wisp[3], side]
-  // Más juntas hacia la punta, donde son pequeñas.
-  const t = 1 - (1 - step / PUFFS) ** 1.35
-  SWEEP.getPoint(t, spot)
-  const at = Math.min(0.9999, t) * (GIRTH.length - 1)
-  const from = Math.floor(at)
-  const girth = GIRTH[from]! + (GIRTH[from + 1]! - GIRTH[from]!) * (at - from)
-  return [side * spot.x, spot.y, spot.z, girth, side * t]
-}
-
-/**
- * Tres capas de discos de cara a la cámara: tinta, sombra y blanco. Se separan
- * en profundidad más que un disco del siguiente, para no rayarse entre ellos.
- */
-const LAYERS = [
-  { name: 'halo-ink', grow: 2, shift: 0, push: -16 },
-  { name: 'halo-shade', grow: 0, shift: 0, push: -5 },
-  { name: 'halo', grow: -1.6, shift: 0.2, push: 6 },
+/** Media anchura a lo largo de ese recorrido. */
+const GIRTH = [12, 13.5, 14, 12, 8.5, 7, 5, 0.3] as const
+/** Lenguas que se despegan: dónde nacen (-1 a 1), cuánto miden y su grosor. */
+const LICKS = [
+  [-0.62, 40, 5.5],
+  [-0.49, 58, 10],
+  [-0.33, 66, 11.5],
+  [-0.15, 52, 10.5],
+  [0.1, 58, 11],
+  [0.27, 50, 10],
+  [0.42, 68, 11.5],
+  [0.57, 48, 7],
 ] as const
+const LICK_STEPS = 18
+/** Dónde lleva dibujadas las espirales, de -1 a 1, y su tamaño. */
+const SWIRLS = [
+  [-0.46, 7],
+  [-0.24, 8.4],
+  [-0.03, 6.6],
+  [0.18, 8.2],
+  [0.39, 7.8],
+  [0.6, 4.6],
+] as const
+const SWIRL_STEPS = 22
+const LILAC = '#8f82c4'
+const HAZE = '#c9c3ea'
+
+/** Cinta de dos bordes cuyos puntos se recalculan en cada fotograma. */
+function strip(name: string, color: string, strands: number, steps: number) {
+  const geometry = new BufferGeometry()
+  const points = (steps + 1) * 2 * strands
+  geometry.setAttribute(
+    'position',
+    new BufferAttribute(new Float32Array(points * 3), 3),
+  )
+  const index: number[] = []
+  for (let strand = 0; strand < strands; strand += 1)
+    for (let i = 0; i < steps; i += 1) {
+      const a = (strand * (steps + 1) + i) * 2
+      index.push(a, a + 1, a + 2, a + 2, a + 1, a + 3)
+    }
+  geometry.setIndex(index)
+  const mesh = new Mesh(
+    geometry,
+    new MeshBasicMaterial({ color, side: DoubleSide }),
+  )
+  mesh.name = name
+  mesh.frustumCulled = false
+  return mesh
+}
 
 /**
- * Halo de nube que flota. Son discos planos: juntos forman una nube de dibujo
- * animado con un solo contorno, y cuestan muy pocos triángulos.
+ * Halo de humo: una cinta lisa y de una pieza, con llamas en el borde, sombra
+ * por dentro, contorno lila y espirales dibujadas.
  */
-function halo(): Object3D[] {
-  const count = SIDE_COUNT * 2 + 1
-  const violet = new Color('#b9adf6')
-  const mint = new Color('#9deed8')
-  return LAYERS.map(({ name }) => {
-    const color =
-      name === 'halo-ink' ? INK : name === 'halo' ? '#ffffff' : undefined
-    const mesh = new InstancedMesh(
-      new CircleGeometry(1, 14),
-      new MeshBasicMaterial(color ? { color } : {}),
-      count,
-    )
-    mesh.name = name
-    mesh.frustumCulled = false
-    if (!color) {
-      // La aurora se queda en la sombra: violeta arriba, verde en las puntas.
-      for (let i = 0; i < count; i += 1)
-        mesh.setColorAt(
-          i,
-          violet
-            .clone()
-            .lerp(mint, Math.min(1, Math.abs(i - SIDE_COUNT) / PUFFS)),
-        )
-    }
-    return mesh
-  })
-}
+const halo = (): Object3D[] => [
+  strip('halo-line', LILAC, 1, STEPS),
+  strip('halo', '#ffffff', 1, STEPS),
+  strip('halo-haze', HAZE, 1, STEPS),
+  strip('halo-swirls', LILAC, SWIRLS.length, SWIRL_STEPS),
+  strip('halo-licks-line', LILAC, LICKS.length, LICK_STEPS),
+  strip('halo-licks', '#ffffff', LICKS.length, LICK_STEPS),
+]
 
 const MAKERS: Readonly<Record<string, () => Object3D[]>> = {
   'red-bandana': buff,
@@ -510,7 +505,6 @@ export function disposeAccessory(accessory: Object3D): void {
   accessory.traverse((item) => {
     if (!(item instanceof Mesh)) return
     item.geometry.dispose()
-    if (item instanceof InstancedMesh) item.dispose()
     if (item.material instanceof Material) {
       if ('map' in item.material) (item.material.map as Texture)?.dispose()
       item.material.dispose()
@@ -518,51 +512,151 @@ export function disposeAccessory(accessory: Object3D): void {
   })
 }
 
-const place = {
-  matrix: new Matrix4(),
-  center: new Vector3(),
-  toEye: new Vector3(),
-  up: new Vector3(),
-  facing: new Quaternion(),
-  size: new Vector3(),
-  look: new Matrix4(),
-}
 const UP = new Vector3(0, 1, 0)
-
-/** Coloca el halo alrededor del pecho, de cara a quien mira y flotando. */
+/** Coloca el halo alrededor de Floki, de cara a quien mira y flotando. */
 export function drift(
   aura: Object3D,
   chest: Object3D,
   eye: Vector3,
   now: number,
 ): void {
-  const { matrix, center, toEye, up, facing, size, look } = place
+  const world = chest.matrixWorld
   // Tumbado, lo de detrás quedaría bajo el suelo: se adelanta.
-  up.set(0, 1, 0).transformDirection(chest.matrixWorld)
-  const lying = 46 * Math.min(1, Math.max(0, 1 - up.y))
-  for (const [index, { grow, shift, push }] of LAYERS.entries()) {
-    const mesh = aura.children[index]
-    if (!(mesh instanceof InstancedMesh)) continue
-    for (let i = 0; i < mesh.count; i += 1) {
-      const [x, y, z, radius, s] = haloAt(i - SIDE_COUNT)
-      // Una onda lenta recorre la nube desde el centro hacia las puntas.
-      const wave = Math.sin(now / 620 - Math.abs(s) * 6)
-      const loose = 1.5 + Math.abs(s) * 3.5
-      center
-        .set(
-          x + Math.sign(s) * wave * loose * 0.6,
-          y + Math.cos(now / 760 - Math.abs(s) * 5) * loose,
-          z + lying,
-        )
-        .applyMatrix4(chest.matrixWorld)
-      const lumpy = 1 + 0.13 * Math.sin(i * 2.4) + 0.07 * wave
-      const r = Math.max(1, radius * lumpy + grow)
-      toEye.subVectors(eye, center).normalize()
-      facing.setFromRotationMatrix(look.lookAt(eye, center, UP))
-      center.addScaledVector(toEye, push)
-      center.y += shift * r
-      mesh.setMatrixAt(i, matrix.compose(center, facing, size.set(r, r, r)))
-    }
-    mesh.instanceMatrix.needsUpdate = true
+  const upright = new Vector3(0, 1, 0).transformDirection(world).y
+  const lying = 54 * Math.min(1, Math.max(0, 1 - upright))
+  const forward = new Vector3(0, 0, 1).transformDirection(world)
+
+  /** Punto central del halo; `s` va de -1 a 1 pasando por encima de la cabeza. */
+  const along = (s: number): Vector3 => {
+    const a = Math.min(1, Math.abs(s))
+    const point = SWEEP.getPoint(a)
+    // Una onda lenta baja desde lo alto; las puntas son lo más suelto.
+    const loose = 1.4 + a * 3.4
+    point.x += Math.sin(now / 640 - a * 6) * loose * 0.7
+    point.y += Math.cos(now / 780 - a * 5) * loose
+    point.x *= Math.sign(s) || 1
+    point.z += lying
+    return point.applyMatrix4(world)
   }
+  const frame = (s: number) => {
+    const point = along(s)
+    const toEye = eye.clone().sub(point).normalize()
+    const tangent = along(Math.min(1, s + 0.01))
+      .sub(along(Math.max(-1, s - 0.01)))
+      .normalize()
+    // Hacia fuera del arco, se mire de frente o por la espalda.
+    const outward = new Vector3().crossVectors(toEye, tangent).normalize()
+    if (toEye.dot(forward) < 0) outward.negate()
+    return { point, toEye, tangent, outward }
+  }
+
+  const [line, white, haze, swirls, licksLine, licks] = aura.children as Mesh[]
+  if (!line || !white || !haze || !swirls || !licksLine || !licks) return
+  const edges = [line, white, haze].map(({ geometry }) =>
+    geometry.getAttribute('position'),
+  )
+  for (let i = 0; i <= STEPS; i += 1) {
+    const s = (i / STEPS) * 2 - 1
+    const a = Math.abs(s)
+    const { point, toEye, outward } = frame(s)
+    const at = Math.min(0.9999, a) * (GIRTH.length - 1)
+    const from = Math.floor(at)
+    const half =
+      (GIRTH[from]! + (GIRTH[from + 1]! - GIRTH[from]!) * (at - from)) *
+      (1 + 0.13 * Math.sin(s * 17 + now / 900))
+    const put = (layer: number, reach: number, push: number) =>
+      [-reach, reach].forEach((offset, edge) => {
+        const vertex = point
+          .clone()
+          .addScaledVector(outward, offset)
+          .addScaledVector(toEye, push)
+        edges[layer]!.setXYZ(i * 2 + edge, vertex.x, vertex.y, vertex.z)
+      })
+    put(0, half + 2 * Math.min(1, half / 5), -7)
+    put(1, half, 0)
+    const wave = 0.24 + 0.2 * Math.sin(s * 15 - now / 1100)
+    // La sombra va por dentro y no sigue a las lenguas.
+    const shade = point
+      .clone()
+      .addScaledVector(outward, -half * wave)
+      .addScaledVector(toEye, 3)
+    const rim = point
+      .clone()
+      .addScaledVector(outward, -half)
+      .addScaledVector(toEye, 3)
+    edges[2]!.setXYZ(i * 2, rim.x, rim.y, rim.z)
+    edges[2]!.setXYZ(i * 2 + 1, shade.x, shade.y, shade.z)
+  }
+
+  // Lenguas: nacen dentro de la cinta y siguen la corriente del humo.
+  const flames = [licksLine, licks].map(({ geometry }) =>
+    geometry.getAttribute('position'),
+  )
+  LICKS.forEach(([s, length, girth], strand) => {
+    const { point, toEye, tangent, outward } = frame(s)
+    const side = Math.sign(s)
+    const beat = now / 520 + strand * 1.9
+    const reach = length * (1 + 0.14 * Math.sin(beat * 0.8))
+    const spine = Array.from({ length: LICK_STEPS + 2 }, (_, i) => {
+      const t = i / LICK_STEPS
+      // Empieza yendo con la cinta, hacia arriba, y se separa cada vez más;
+      // acaba en un gancho, como el humo cuando pierde fuerza.
+      const sway = Math.sin(t * 3.6 - beat) * 4.5 * t
+      return point
+        .clone()
+        .addScaledVector(tangent, -side * reach * (0.86 * t - 0.14 * t * t))
+        .addScaledVector(outward, 4 + reach * (0.1 * t + 0.34 * t * t) + sway)
+        .addScaledVector(UP, reach * 0.12 * t * t)
+    })
+    for (let i = 0; i <= LICK_STEPS; i += 1) {
+      const t = i / LICK_STEPS
+      const across = new Vector3()
+        .crossVectors(toEye, spine[i + 1]!.clone().sub(spine[i]!))
+        .normalize()
+      // La raíz es redondeada, para no asomar por el otro lado de la cinta.
+      const half = girth * (1 - t) ** 0.72 * Math.min(1, 0.3 + t * 4)
+      flames.forEach((flame, layer) => {
+        const wide = half + (layer === 0 ? 2 * (1 - t * 0.7) : 0)
+        for (const edge of [0, 1] as const) {
+          const vertex = spine[i]!.clone()
+            .addScaledVector(across, edge ? wide : -wide)
+            .addScaledVector(toEye, layer === 0 ? -8 : -1)
+          flame.setXYZ(
+            (strand * (LICK_STEPS + 1) + i) * 2 + edge,
+            vertex.x,
+            vertex.y,
+            vertex.z,
+          )
+        }
+      })
+    }
+  })
+
+  const ink = swirls.geometry.getAttribute('position')
+  SWIRLS.forEach(([s, size], strand) => {
+    const { point, toEye, tangent, outward } = frame(s)
+    const side = Math.sign(s)
+    for (let i = 0; i <= SWIRL_STEPS; i += 1) {
+      const t = i / SWIRL_STEPS
+      const angle = t * Math.PI * 3.1 + 0.6
+      const reach = size * (1 - t * 0.86)
+      const thick = 0.95 * Math.sin(Math.PI * Math.min(1, t * 0.85 + 0.12))
+      for (const edge of [0, 1] as const) {
+        const r = reach + (edge ? thick : -thick)
+        const vertex = point
+          .clone()
+          .addScaledVector(tangent, Math.cos(angle) * r * side)
+          .addScaledVector(outward, Math.sin(angle) * r + size * 0.25)
+          .addScaledVector(toEye, 5)
+        ink.setXYZ(
+          (strand * (SWIRL_STEPS + 1) + i) * 2 + edge,
+          vertex.x,
+          vertex.y,
+          vertex.z,
+        )
+      }
+    }
+  })
+  for (const attribute of [...edges, ...flames, ink])
+    attribute.needsUpdate = true
 }

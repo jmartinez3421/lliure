@@ -395,6 +395,7 @@ Diseño en `docs/superpowers/specs/2026-12-23-floki-3d-design.md`. Solo existe e
   cara, rehazlas a mano. Con accesorios, cada aparato guarda la suya en `localStorage`.
 - **Accesorios** (`accessories.ts`): cuelgan del cuello o la cabeza; el halo flota tras los hombros y la
   esterilla es cosa del escenario. En los ejercicios no lleva ninguno. Bandana tubular, gafas de
-  nieve, cinta ninja con emblema propio (un zarpazo) y halo de nube. Si cambias uno, sube `LOOK` en
+  nieve, cinta ninja con emblema propio (un zarpazo) y halo de humo, que se
+  recalcula en cada fotograma (`drift`). Si cambias uno, sube `LOOK` en
   `photos.ts` para que caduquen las fotos guardadas.
 - **Revisión:** `/dev/floki-3d`, con animaciones, expresiones, accesorios y medida.
