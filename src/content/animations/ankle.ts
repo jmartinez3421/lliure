@@ -221,7 +221,12 @@ export const ankleClips = [
     },
     scene: [
       { kind: 'chair', x: 159, y: 308 },
-      { kind: 'band', from: { bone: 'footR', x: -8, y: 4 }, to: [40, 350] },
+      // Une los dos pies: el izquierdo la sujeta y ella tira hacia dentro.
+      {
+        kind: 'band',
+        from: { bone: 'footR', x: -7, y: 5 },
+        to: { bone: 'footL', x: 7, y: 5 },
+      },
     ],
     frames: hold(
       both({ hip: 14, knee: 14, thighLen: 0.3, shinLen: 0.8 }),
@@ -235,7 +240,10 @@ export const ankleClips = [
         return chairStance({
           at,
           arms,
-          legs: { ...legs, R: { ...legs.R, yaw: -9 } },
+          legs: {
+            L: { ...legs.L, to: [25, 13, 56] },
+            R: { ...legs.R, to: [-25, 13, 56], yaw: -9 },
+          },
           breath: at ? 1 : 0,
           expression: 'effort',
         })

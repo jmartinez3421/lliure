@@ -270,24 +270,24 @@ export const advancedExercises = [
       en: 'Spanish squat isometric',
     },
     summary: {
-      es: 'Isométrico de cuádriceps con banda y espalda apoyada.',
-      ca: 'Isomètric de quàdriceps amb banda i esquena recolzada.',
-      en: 'Quadriceps isometric with a band and back support.',
+      es: 'Isométrico de cuádriceps con banda y la espalda recta.',
+      ca: 'Isomètric de quàdriceps amb banda i l’esquena recta.',
+      en: 'Quadriceps isometric with a band and a straight back.',
     },
     instructions: {
       es: [
         'Coloca una banda detrás de las rodillas y fíjala delante.',
-        'Baja hasta unos 60–70° de rodilla con la espalda apoyada.',
+        'Baja hasta unos 60–70° de rodilla con la espalda recta.',
         'Mantén sin dolor y respira.',
       ],
       ca: [
         'Col·loca una banda darrere dels genolls i fixa-la davant.',
-        'Baixa fins a uns 60–70° de genoll amb l’esquena recolzada.',
+        'Baixa fins a uns 60–70° de genoll amb l’esquena recta.',
         'Mantén sense dolor i respira.',
       ],
       en: [
         'Place a band behind the knees and anchor it in front.',
-        'Lower to about 60–70° of knee bend with the back supported.',
+        'Lower to about 60–70° of knee bend with the back straight.',
         'Hold without pain and breathe.',
       ],
     },

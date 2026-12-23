@@ -182,4 +182,16 @@ describe('objetos en 3D', () => {
       expect(foot[1]).toBeGreaterThan(left.box.max.y + 4)
     },
   )
+
+  it('en la eversión, la banda tira del pie hacia dentro, a los dos lados', () => {
+    const clip = find('ankle-eversion-isometric')
+    for (const mirror of [false, true]) {
+      const { box, solved } = setUp(clip, { index: 1, at: 0.5, mirror })
+      const working = solved.bones[mirror ? 'footL' : 'footR'].position[0]
+      const pull = box.getCenter(new Vector3()).x - working
+      // Hacia el centro del cuerpo: al contrario de como empuja.
+      expect(Math.sign(pull)).toBe(-Math.sign(working))
+      expect(box.max.x - box.min.x).toBeGreaterThan(20)
+    }
+  })
 })
