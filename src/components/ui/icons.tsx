@@ -755,8 +755,8 @@ export function SnowGogglesIcon({ className }: IconProps) {
   )
 }
 
-/** Ki: una llama de varias puntas. */
-export function KiIcon({ className }: IconProps) {
+/** Halo de nube con las puntas hacia arriba. */
+export function CloudHaloIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
@@ -764,11 +764,9 @@ export function KiIcon({ className }: IconProps) {
       fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M12 1c.6 2.5 1.8 3.5 2.6 5.5L16.5 4c.4 2.5 1.7 4 2.5 6l2-1.5c.6 3.5 0 6-1.5 9C18 20.7 15.5 22.5 12 22.5S6 20.7 4.5 17.5C3 14.5 2.4 12 3 8.5L5 10c.8-2 2.1-3.5 2.5-6l1.9 2.5C10.2 4.5 11.4 3.5 12 1Z" />
-      <path
-        d="M12 9c1.5 2.5 3.5 4 3.5 6.8 0 2.2-1.5 3.7-3.5 3.7s-3.5-1.5-3.5-3.7C8.5 13 10.5 11.5 12 9Z"
-        fill="var(--tone-edge)"
-      />
+      <path d="M3 3c.4 2 2.3 3 2 5.5-.2 1.5.2 2.5 1.2 3.3a3.5 3.5 0 0 1 3 1.7 4 4 0 0 1 5.6 0 3.5 3.5 0 0 1 3-1.7c1-.8 1.4-1.8 1.2-3.3-.3-2.5 1.6-3.5 2-5.5 1.7 3.5 2.6 6.5 1.9 9.5a4 4 0 0 1-3.7 5.3 4.3 4.3 0 0 1-4.6 1.9 4 4 0 0 1-5.2 0 4.3 4.3 0 0 1-4.6-1.9 4 4 0 0 1-3.7-5.3C.4 9.5 1.3 6.5 3 3Z" />
+      <circle cx="7.3" cy="4" r="1.2" />
+      <circle cx="16.7" cy="4" r="1.2" />
     </svg>
   )
 }

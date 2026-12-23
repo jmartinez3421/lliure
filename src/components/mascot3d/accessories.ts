@@ -2,24 +2,26 @@ import {
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
+  CatmullRomCurve3,
+  CircleGeometry,
+  Color,
   DoubleSide,
   Group,
+  InstancedMesh,
   Material,
+  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshToonMaterial,
+  Quaternion,
   SphereGeometry,
-  Sprite,
   SRGBColorSpace,
-  SpriteMaterial,
   Vector3,
   type Object3D,
   type Texture,
 } from 'three'
 import { INK } from './face'
 
-const RED = '#d2483a'
-const RED_DEEP = '#a83228'
 const NAVY = '#2c3654'
 const NAVY_DEEP = '#1f2740'
 const STEEL = '#c9d1dc'
@@ -229,7 +231,7 @@ const mask = (
   depth: number,
   bulge: number,
 ): BufferGeometry =>
-  cloth(48, 8, (u, v) => {
+  cloth(36, 5, (u, v) => {
     const [x, y] = maskShape(v, u * Math.PI * 2, halfWidth, halfHeight)
     return [x, y, depth - (x / 21) ** 2 * 6 + (1 - v * v) * bulge]
   })
@@ -339,39 +341,55 @@ function goggles(): Object3D[] {
   return [...inkedCloth(strap, 40, 2, around(9, 60)), front]
 }
 
-/** Estampado de la bandana: montes nevados, puntos y pliegues. */
+/** Camuflaje oscuro: manchas de contorno limpio sobre verde oliva. */
 const buffPrint = () =>
   print(2048, 256, (pen) => {
-    pen.fillStyle = RED
+    pen.fillStyle = '#3d4632'
     pen.fillRect(0, 0, 2048, 256)
-    pen.fillStyle = RED_DEEP
-    for (const y of [56, 128, 200]) pen.fillRect(0, y, 2048, 9)
-    pen.fillStyle = CREAM
-    for (let x = 0; x < 2048; x += 128) {
-      pen.beginPath()
-      pen.moveTo(x + 18, 122)
-      pen.lineTo(x + 50, 74)
-      pen.lineTo(x + 82, 122)
-      pen.fill()
-      for (const [dx, y] of [
-        [106, 98],
-        [50, 34],
-        [114, 34],
-        [18, 166],
-        [82, 166],
-        [50, 228],
-        [114, 228],
-      ] as const) {
+    /** Mancha irregular; la del borde se repite para que no haya costura. */
+    const blot = (x: number, y: number, size: number, seed: number) => {
+      for (const shift of [-2048, 0, 2048]) {
         pen.beginPath()
-        pen.arc(x + dx, y, 7, 0, Math.PI * 2)
+        const points = 9
+        for (let i = 0; i <= points; i += 1) {
+          const angle = (i / points) * Math.PI * 2
+          const reach = size * (0.72 + 0.34 * Math.sin(i * 2.3 + seed * 1.7))
+          pen.lineTo(
+            x + shift + Math.cos(angle) * reach * 1.7,
+            y + Math.sin(angle) * reach * 0.8,
+          )
+        }
         pen.fill()
       }
     }
+    const layer = (
+      color: string,
+      count: number,
+      size: number,
+      seed: number,
+    ) => {
+      pen.fillStyle = color
+      for (let i = 0; i < count; i += 1)
+        blot(
+          ((i + 0.5) / count) * 2048 + Math.sin(i * 4.1 + seed) * 40,
+          128 + Math.sin(i * 2.7 + seed) * 104,
+          size * (0.8 + 0.35 * Math.sin(i * 1.9 + seed * 2)),
+          i + seed,
+        )
+    }
+    layer('#667052', 15, 44, 1)
+    layer('#262d22', 17, 46, 4)
+    layer('#151a15', 13, 30, 8)
+    // Sombra de los pliegues.
+    pen.globalAlpha = 0.35
+    pen.fillStyle = '#0c100c'
+    for (const y of [56, 128, 200]) pen.fillRect(0, y, 2048, 10)
+    pen.globalAlpha = 1
   })
 
 /** Bandana tubular: rodea el cuello entero y se arruga en pliegues. */
 function buff(): Object3D[] {
-  return inkedCloth(buffPrint(), 44, 14, (u, v, edge, lift) => {
+  return inkedCloth(buffPrint(), 40, 12, (u, v, edge, lift) => {
     const angle = u * Math.PI * 2
     const front = Math.max(0, Math.cos(angle))
     // Tres pliegues que no van del todo rectos: es tela suelta.
@@ -386,132 +404,88 @@ function buff(): Object3D[] {
   })
 }
 
-/** Dibujos de la llama: pocos, como en animación limitada. */
-const FLAMES = 6
-const FLAME_MS = 80
-/** Tamaño del lienzo de la llama. */
-const [FW, FH] = [320, 400]
+/** Nubecillas de cada lado del halo, además de la del centro. */
+const PUFFS = 27
+/**
+ * Medio halo, en coordenadas del pecho: pasa tras los hombros, se abre por
+ * encima de los brazos y sube hasta acabar en punta, con una onda.
+ */
+const SWEEP = new CatmullRomCurve3(
+  (
+    [
+      [0, 26, -38],
+      [40, 17, -34],
+      [80, 27, -20],
+      [101, 60, -8],
+      [90, 98, -4],
+      [104, 130, -2],
+    ] as const
+  ).map((point) => new Vector3(...point)),
+)
+/** Grosor a lo largo de ese recorrido. */
+const GIRTH = [11, 14, 17, 14.5, 9, 1.6] as const
+/** Jirones sueltos que se han desprendido de la nube. */
+const LOOSE: readonly (readonly [...Point, radius: number])[] = [
+  [119, 92, 0, 4.2],
+  [77, 128, -4, 3.2],
+]
+const SIDE_COUNT = PUFFS + LOOSE.length
+const spot = new Vector3()
 
-/** Media anchura de la llama según la altura (0 abajo, 1 en la punta). */
-const GIRTH = [0.5, 0.86, 1, 0.98, 0.88, 0.72, 0.52, 0.3, 0] as const
-function girth(t: number): number {
-  const at = Math.min(0.9999, Math.max(0, t)) * (GIRTH.length - 1)
-  const i = Math.floor(at)
-  return GIRTH[i]! + (GIRTH[i + 1]! - GIRTH[i]!) * (at - i)
+/** `s` va de -1 a 1; por encima de 1 en cada lado, los jirones. */
+function haloAt(i: number): readonly [...Point, radius: number, s: number] {
+  const side = Math.sign(i) || 1
+  const step = Math.abs(i)
+  const wisp = LOOSE[step - PUFFS - 1]
+  if (wisp) return [side * wisp[0], wisp[1], wisp[2], wisp[3], side]
+  // Más juntas hacia la punta, donde son pequeñas.
+  const t = 1 - (1 - step / PUFFS) ** 1.35
+  SWEEP.getPoint(t, spot)
+  const at = Math.min(0.9999, t) * (GIRTH.length - 1)
+  const from = Math.floor(at)
+  const girth = GIRTH[from]! + (GIRTH[from + 1]! - GIRTH[from]!) * (at - from)
+  return [side * spot.x, spot.y, spot.z, girth, side * t]
 }
 
 /**
- * Una llama con pocas lenguas, largas y afiladas, que se estiran hacia arriba
- * y rematan en una corona. `size` la encoge hacia dentro.
+ * Tres capas de discos de cara a la cámara: tinta, sombra y blanco. Se separan
+ * en profundidad más que un disco del siguiente, para no rayarse entre ellos.
  */
-function flame(
-  pen: CanvasRenderingContext2D,
-  color: string,
-  size: number,
-  frame: number,
-) {
-  const turn = (frame / FLAMES) * Math.PI * 2
-  const base = FH - 6 - (1 - size) * 14
-  const tall = (FH - 14) * (0.55 + size * 0.45)
-  const wide = (FW / 2 - 4) * size * 0.8
-  const point = (sign: number, across: number, t: number) =>
-    [FW / 2 + sign * wide * across, base - t * tall] as const
-  /** Lenguas de un lado, de abajo arriba: raíz, punta y siguiente raíz. */
-  const tongues = [0, 0.16, 0.33, 0.5].map((root, i) => {
-    const shake = Math.sin(turn + i * 2.4)
-    return { root, tip: root + 0.36 + shake * 0.04, next: root + 0.17, shake }
-  })
-  const trace = (sign: 1 | -1) => {
-    for (const { root, tip, next, shake } of tongues) {
-      // Sube panzuda por fuera y baja casi recta por dentro.
-      pen.quadraticCurveTo(
-        ...point(sign, girth(root + 0.1) * 1.16, root + 0.08),
-        ...point(sign, girth(tip) * 1.04 + 0.2 + shake * 0.05, tip),
-      )
-      pen.quadraticCurveTo(
-        ...point(sign, girth(next) * 0.86, next + 0.1),
-        ...point(sign, girth(next) * 0.78, next),
-      )
-    }
-  }
-  const crown = Math.sin(turn + 1) * 0.07
-  pen.fillStyle = color
-  for (const sign of [1, -1] as const) {
-    pen.beginPath()
-    pen.moveTo(FW / 2 - sign, base)
-    pen.lineTo(...point(sign, 0.5, 0))
-    trace(sign)
-    // Corona: una lengua lateral y la punta más alta, en el centro.
-    pen.quadraticCurveTo(
-      ...point(sign, 0.62, 0.78),
-      ...point(sign, 0.36 + sign * crown, 0.92 + sign * crown * 0.3),
-    )
-    pen.quadraticCurveTo(...point(sign, 0.26, 0.8), ...point(sign, 0.2, 0.78))
-    pen.quadraticCurveTo(
-      ...point(sign, 0.12, 0.88),
-      ...point(sign, sign * crown, 1),
-    )
-    pen.lineTo(FW / 2 - sign, base - tall * 0.7)
-    pen.closePath()
-    pen.fill()
-  }
-}
+const LAYERS = [
+  { name: 'halo-ink', grow: 2, shift: 0, push: -16 },
+  { name: 'halo-shade', grow: 0, shift: 0, push: -5 },
+  { name: 'halo', grow: -1.6, shift: 0.2, push: 6 },
+] as const
 
-/** Ki de aurora: violeta por fuera, verde vivo y un resplandor junto al cuerpo. */
-const kiBehind = (frame: number) =>
-  print(FW, FH, (pen) => {
-    flame(pen, '#7a5cf5', 1, frame)
-    flame(pen, '#22d3a5', 0.86, frame + 2)
-    flame(pen, '#a6ffdf', 0.7, frame + 4)
-    // Estelas que suben por dentro.
-    pen.fillStyle = CREAM
-    for (let i = 0; i < 6; i += 1) {
-      const life = (i * 0.29 + frame / FLAMES) % 1
-      const x = FW / 2 + (i - 2.5) * 34
-      const y = FH * (0.85 - life * 0.6)
-      pen.globalAlpha = 0.7 * (1 - life)
-      pen.beginPath()
-      pen.moveTo(x, y - 46)
-      pen.quadraticCurveTo(x + 5, y, x, y + 26)
-      pen.quadraticCurveTo(x - 5, y, x, y - 46)
-      pen.fill()
-    }
-  })
-
-/** Por delante, solo chispas que suben: no pueden tapar a Floki. */
-const kiFront = (frame: number) =>
-  print(FW, FH, (pen) => {
-    for (let i = 0; i < 9; i += 1) {
-      const life = (i * 0.37 + frame / FLAMES) % 1
-      const edge = i % 2 ? 1 : -1
-      const x = FW / 2 + edge * (92 + ((i * 47) % 52)) * (1 - life * 0.25)
-      const y = FH - 30 - life * (FH * 0.72)
-      const long = 26 * (1 - life) + 8
-      pen.globalAlpha = 0.95 * (1 - life)
-      pen.fillStyle = i % 3 ? '#d9fff0' : '#b9a8ff'
-      pen.beginPath()
-      pen.moveTo(x, y - long)
-      pen.quadraticCurveTo(x + 4, y, x, y + long * 0.5)
-      pen.quadraticCurveTo(x - 4, y, x, y - long)
-      pen.fill()
-    }
-  })
-
-function ki(): Object3D[] {
-  return [kiBehind, kiFront].map((draw, index) => {
-    const frames = Array.from({ length: FLAMES }, (_, i) => draw(i))
-    const sprite = new Sprite(
-      new SpriteMaterial({
-        map: frames[0],
-        transparent: true,
-        depthWrite: false,
-        depthTest: index === 0,
-        opacity: index === 0 ? 0.86 : 1,
-      }),
+/**
+ * Halo de nube que flota. Son discos planos: juntos forman una nube de dibujo
+ * animado con un solo contorno, y cuestan muy pocos triángulos.
+ */
+function halo(): Object3D[] {
+  const count = SIDE_COUNT * 2 + 1
+  const violet = new Color('#b9adf6')
+  const mint = new Color('#9deed8')
+  return LAYERS.map(({ name }) => {
+    const color =
+      name === 'halo-ink' ? INK : name === 'halo' ? '#ffffff' : undefined
+    const mesh = new InstancedMesh(
+      new CircleGeometry(1, 14),
+      new MeshBasicMaterial(color ? { color } : {}),
+      count,
     )
-    sprite.renderOrder = index === 0 ? -1 : 8
-    sprite.userData.frames = frames
-    return sprite
+    mesh.name = name
+    mesh.frustumCulled = false
+    if (!color) {
+      // La aurora se queda en la sombra: violeta arriba, verde en las puntas.
+      for (let i = 0; i < count; i += 1)
+        mesh.setColorAt(
+          i,
+          violet
+            .clone()
+            .lerp(mint, Math.min(1, Math.abs(i - SIDE_COUNT) / PUFFS)),
+        )
+    }
+    return mesh
   })
 }
 
@@ -519,7 +493,7 @@ const MAKERS: Readonly<Record<string, () => Object3D[]>> = {
   'red-bandana': buff,
   'rebel-headband': headband,
   'blizzard-goggles': goggles,
-  'aurora-aura': ki,
+  'aurora-aura': halo,
 }
 
 /** Accesorio de la armería, o `undefined` si no se lleva en el cuerpo. */
@@ -534,58 +508,61 @@ export function createAccessory(id: string): Object3D | undefined {
 
 export function disposeAccessory(accessory: Object3D): void {
   accessory.traverse((item) => {
-    if (item instanceof Mesh) {
-      item.geometry.dispose()
-      if (item.material instanceof Material) {
-        if ('map' in item.material) (item.material.map as Texture)?.dispose()
-        item.material.dispose()
-      }
-    } else if (item instanceof Sprite) {
-      for (const frame of item.userData.frames as Texture[]) frame.dispose()
+    if (!(item instanceof Mesh)) return
+    item.geometry.dispose()
+    if (item instanceof InstancedMesh) item.dispose()
+    if (item.material instanceof Material) {
+      if ('map' in item.material) (item.material.map as Texture)?.dispose()
       item.material.dispose()
     }
   })
 }
 
-/** Cuánto queda el ki por detrás del cuerpo y las chispas por delante. */
-const BEHIND = 130
-const AHEAD = 60
+const place = {
+  matrix: new Matrix4(),
+  center: new Vector3(),
+  toEye: new Vector3(),
+  up: new Vector3(),
+  facing: new Quaternion(),
+  size: new Vector3(),
+  look: new Matrix4(),
+}
 const UP = new Vector3(0, 1, 0)
 
-/**
- * Envuelve a Floki en su ki, se mire desde donde se mire: ocupa lo que ocupe la
- * postura (`points`), así vale de pie, sentado o tumbado.
- */
-export function burn(
+/** Coloca el halo alrededor del pecho, de cara a quien mira y flotando. */
+export function drift(
   aura: Object3D,
-  points: readonly Vector3[],
+  chest: Object3D,
   eye: Vector3,
   now: number,
 ): void {
-  const middle = new Vector3()
-  for (const point of points) middle.addScaledVector(point, 1 / points.length)
-  const away = middle.clone().sub(eye)
-  const distance = away.length()
-  away.normalize()
-  const right = new Vector3().crossVectors(away, UP).normalize()
-  const across = points.map((point) => point.clone().sub(middle).dot(right))
-  const top = Math.max(...points.map((point) => point.y)) + 98
-  const bottom = -16
-  const width = Math.max(...across) - Math.min(...across) + 262
-  const center = middle
-    .clone()
-    .addScaledVector(right, (Math.max(...across) + Math.min(...across)) / 2)
-  center.y = (top + bottom) / 2
-
-  aura.position.copy(center).addScaledVector(away, BEHIND)
-  const frame = Math.floor(now / FLAME_MS) % FLAMES
-  aura.children.forEach((item, index) => {
-    if (!(item instanceof Sprite)) return
-    const shift = index === 0 ? 0 : -BEHIND - AHEAD
-    item.position.copy(away).multiplyScalar(shift)
-    // Más lejos se ve más pequeño: se compensa para que abarque lo mismo.
-    const scale = (distance + BEHIND + shift) / distance
-    item.scale.set(width * scale, (top - bottom) * scale, 1)
-    item.material.map = (item.userData.frames as Texture[])[frame]!
-  })
+  const { matrix, center, toEye, up, facing, size, look } = place
+  // Tumbado, lo de detrás quedaría bajo el suelo: se adelanta.
+  up.set(0, 1, 0).transformDirection(chest.matrixWorld)
+  const lying = 46 * Math.min(1, Math.max(0, 1 - up.y))
+  for (const [index, { grow, shift, push }] of LAYERS.entries()) {
+    const mesh = aura.children[index]
+    if (!(mesh instanceof InstancedMesh)) continue
+    for (let i = 0; i < mesh.count; i += 1) {
+      const [x, y, z, radius, s] = haloAt(i - SIDE_COUNT)
+      // Una onda lenta recorre la nube desde el centro hacia las puntas.
+      const wave = Math.sin(now / 620 - Math.abs(s) * 6)
+      const loose = 1.5 + Math.abs(s) * 3.5
+      center
+        .set(
+          x + Math.sign(s) * wave * loose * 0.6,
+          y + Math.cos(now / 760 - Math.abs(s) * 5) * loose,
+          z + lying,
+        )
+        .applyMatrix4(chest.matrixWorld)
+      const lumpy = 1 + 0.13 * Math.sin(i * 2.4) + 0.07 * wave
+      const r = Math.max(1, radius * lumpy + grow)
+      toEye.subVectors(eye, center).normalize()
+      facing.setFromRotationMatrix(look.lookAt(eye, center, UP))
+      center.addScaledVector(toEye, push)
+      center.y += shift * r
+      mesh.setMatrixAt(i, matrix.compose(center, facing, size.set(r, r, r)))
+    }
+    mesh.instanceMatrix.needsUpdate = true
+  }
 }

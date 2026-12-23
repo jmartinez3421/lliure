@@ -303,11 +303,11 @@ export const es: Translations = {
     armory: {
       items: {
         'frost-shield': 'Escudo de Escarcha',
-        'red-bandana': 'Bandana Roja Montaña',
+        'red-bandana': 'Bandana de Montaña',
         'rebel-headband': 'Cinta Ninja Rebelde',
         'blizzard-goggles': 'Gafas Ventisca',
         'golden-mat': 'Esterilla Dorada',
-        'aurora-aura': 'Aura Boreal',
+        'aurora-aura': 'Halo Boreal',
       },
       error: {
         unknown: 'No está en la armería.',

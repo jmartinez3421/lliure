@@ -1,9 +1,10 @@
 import {
+  InstancedMesh,
+  Matrix4,
   Mesh,
   Vector3,
   type BufferGeometry,
   type Object3D,
-  type Sprite,
 } from 'three'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createAccessory } from '@/components/mascot3d/accessories'
@@ -36,7 +37,9 @@ const triangles = (item: Object3D) => {
   let total = 0
   item.traverse((part) => {
     if (part instanceof Mesh)
-      total += (part.geometry as BufferGeometry).index!.count / 3
+      total +=
+        ((part.geometry as BufferGeometry).index!.count / 3) *
+        (part instanceof InstancedMesh ? part.count : 1)
   })
   return total
 }
@@ -83,17 +86,42 @@ describe('accesorios en 3D', () => {
     expect(() => floki.wear({ head: 'sombrero-raro' })).not.toThrow()
   })
 
-  it('el aura queda detrás de Floki, se mire desde donde se mire', () => {
+  const eye = new Vector3(0, 200, 700)
+  /** Centro de cada nubecilla del halo. */
+  const puffs = (now = 0) => {
+    floki.lookFrom(eye, now)
+    const cloud = floki.root.getObjectByName('halo') as InstancedMesh
+    return Array.from({ length: cloud.count }, (_, i) => {
+      const matrix = new Matrix4()
+      cloud.getMatrixAt(i, matrix)
+      return new Vector3().setFromMatrixPosition(matrix)
+    })
+  }
+
+  it('el halo pasa tras los hombros y sube por los lados', () => {
     floki.wear({ aura: 'aurora-aura' })
-    for (const x of [-600, 600]) {
-      const eye = new Vector3(x, 200, 300)
-      floki.lookFrom(eye)
-      const aura = worn('aurora-aura')!.getWorldPosition(new Vector3())
-      const body = floki.root
-        .getObjectByName('chest')!
-        .getWorldPosition(new Vector3())
-      expect(aura.distanceTo(eye)).toBeGreaterThan(body.distanceTo(eye) + 80)
-    }
+    const at = (name: string, y = 0) =>
+      floki.root.getObjectByName(name)!.localToWorld(new Vector3(0, y, 0))
+    const cloud = puffs()
+    const middle = cloud[Math.floor(cloud.length / 2)]!
+    expect(middle.y).toBeLessThan(at('neck').y)
+    expect(middle.z).toBeLessThan(at('chest').z - 25)
+    const top = cloud.reduce((a, b) => (a.y > b.y ? a : b))
+    expect(top.y).toBeGreaterThan(at('head', 20).y)
+    // Las puntas quedan fuera de la cara.
+    expect(Math.abs(top.x)).toBeGreaterThan(65)
+  })
+
+  it('el halo flota y va con el cuerpo', () => {
+    floki.wear({ aura: 'aurora-aura' })
+    const before = puffs(0)
+    const after = puffs(400)
+    const moved = before.map((point, i) => point.distanceTo(after[i]!))
+    expect(Math.max(...moved)).toBeGreaterThan(1)
+    expect(Math.max(...moved)).toBeLessThan(15)
+    floki.root.getObjectByName('pelvis')!.position.y += 50
+    floki.root.updateMatrixWorld(true)
+    expect(puffs(0)[0]!.y - before[0]!.y).toBeCloseTo(50, 0)
   })
 
   it('las gafas son de nieve: una sola lente', () => {
@@ -110,21 +138,6 @@ describe('accesorios en 3D', () => {
     // Delante del cráneo y por encima de las cejas.
     expect(at.z).toBeGreaterThan(20)
     expect(at.y).toBeGreaterThan(62)
-  })
-
-  it('el ki arde: cambia con el tiempo y crece con la postura', () => {
-    floki.wear({ aura: 'aurora-aura' })
-    const eye = new Vector3(0, 200, 700)
-    const flame = () => worn('aurora-aura')!.children[0] as Sprite
-    floki.lookFrom(eye, 0)
-    const first = flame().material.map
-    floki.lookFrom(eye, 100)
-    expect(flame().material.map).not.toBe(first)
-    const seated = flame().scale.y
-    floki.root.getObjectByName('pelvis')!.position.y += 100
-    floki.root.updateMatrixWorld(true)
-    floki.lookFrom(eye, 100)
-    expect(flame().scale.y).toBeGreaterThan(seated + 80)
   })
 
   it('vestido del todo sigue dentro del presupuesto', () => {

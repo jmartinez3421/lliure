@@ -11,10 +11,10 @@ import { IconTile } from '@/components/ui/IconTile'
 import {
   BandanaIcon,
   BuffIcon,
+  CloudHaloIcon,
   CrystalIcon,
   GogglesIcon,
   HeadbandIcon,
-  KiIcon,
   MatIcon,
   NinjaBandIcon,
   ShieldIcon,
@@ -42,10 +42,10 @@ const COSMETIC: Record<string, { tone: Tone; icon: ReactNode }> = {
   'aurora-aura': { tone: 'mint', icon: <SunIcon /> },
   // Los accesorios en 3D tienen otro diseño que los del dibujo.
   ...(openStage && {
-    'red-bandana': { tone: 'berry', icon: <BuffIcon /> },
+    'red-bandana': { tone: 'mint', icon: <BuffIcon /> },
     'rebel-headband': { tone: 'glacier', icon: <NinjaBandIcon /> },
-    'blizzard-goggles': { tone: 'aurora', icon: <SnowGogglesIcon /> },
-    'aurora-aura': { tone: 'mint', icon: <KiIcon /> },
+    'blizzard-goggles': { tone: 'ember', icon: <SnowGogglesIcon /> },
+    'aurora-aura': { tone: 'aurora', icon: <CloudHaloIcon /> },
   }),
 }
 

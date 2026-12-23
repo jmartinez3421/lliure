@@ -301,11 +301,11 @@ export const ca: Translations = {
     armory: {
       items: {
         'frost-shield': 'Escut de Gebre',
-        'red-bandana': 'Bandana Vermella Muntanya',
+        'red-bandana': 'Bandana de Muntanya',
         'rebel-headband': 'Cinta Ninja Rebel',
         'blizzard-goggles': 'Ulleres de Torb',
         'golden-mat': 'Estora Daurada',
-        'aurora-aura': 'Aura Boreal',
+        'aurora-aura': 'Halo Boreal',
       },
       error: {
         unknown: 'No és a l’armeria.',

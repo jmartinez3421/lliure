@@ -260,7 +260,7 @@ describe('Guarida', () => {
     const worn = () => floki().dataset.outfit!.includes('red-bandana')
 
     await userEvent.click(
-      screen.getByRole('button', { name: 'Probar Bandana Roja Montaña' }),
+      screen.getByRole('button', { name: 'Probar Bandana de Montaña' }),
     )
     // En la Guarida se le puede dar la vuelta para verlo.
     expect(floki().dataset.turnable).toBe('true')

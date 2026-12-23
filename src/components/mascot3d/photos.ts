@@ -2,7 +2,7 @@ import type { WolfOutfit } from '@/domain/mascot/types'
 
 const KEY = 'lliure.floki3d.photo.'
 /** Súbelo al cambiar la cara, la malla o un accesorio: caducan las guardadas. */
-const LOOK = 2
+const LOOK = 3
 
 // Como `open-stage.ts`: el build no las incluye mientras el 3D sea de desarrollo.
 const factory: Readonly<Record<string, string>> = import.meta.env.DEV
