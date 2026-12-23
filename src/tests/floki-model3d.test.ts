@@ -1,0 +1,117 @@
+import { Mesh, Vector3, type BufferGeometry, type Object3D } from 'three'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createFloki, type FlokiModel } from '@/components/mascot3d/model'
+import { createProp } from '@/components/mascot3d/props'
+import { exerciseClips } from '@/content/animations'
+import { sampleDepth } from '@/domain/mascot/depth'
+import { solvePose3d } from '@/domain/mascot/pose3d'
+import { fakeCanvas2d, flokiMesh } from './floki-mesh'
+
+const pose = (id: string, at = 0) =>
+  sampleDepth(
+    exerciseClips.find((clip) => clip.id === id)!,
+    at,
+  )!.pose
+const life = { sway: 0, tailSide: 1, snap: true } as const
+
+let floki: FlokiModel
+beforeEach(() => {
+  vi.stubGlobal('Path2D', class {})
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation((() =>
+    fakeCanvas2d()) as never)
+  floki = createFloki(flokiMesh)
+})
+afterEach(() => {
+  floki.dispose()
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
+const named = (name: string): Object3D => floki.root.getObjectByName(name)!
+const meshes = () => {
+  const found: Mesh[] = []
+  floki.root.traverse((item) => {
+    if (item instanceof Mesh) found.push(item)
+  })
+  return found
+}
+
+describe('Floki en three', () => {
+  it('coloca cada hueso donde dice la cinemática', () => {
+    const ninety = pose('hip-90-90-switch')
+    const solved = solvePose3d(ninety)
+    floki.apply(solved, ninety, life)
+    for (const bone of ['footL', 'pawR', 'shinR', 'head'] as const) {
+      const at = named(bone).getWorldPosition(new Vector3())
+      expect(
+        at.distanceTo(new Vector3(...solved.bones[bone].position)),
+      ).toBeLessThan(0.01)
+    }
+  })
+
+  it('el nivel ligero quita sombra y triángulos', () => {
+    const count = () =>
+      meshes().reduce(
+        (sum, { geometry }) => sum + (geometry as BufferGeometry).index!.count,
+        0,
+      )
+    const full = count()
+    expect(meshes().some((mesh) => mesh.castShadow)).toBe(true)
+    floki.setLevel('light')
+    expect(meshes().some((mesh) => mesh.castShadow)).toBe(false)
+    expect(count()).toBeLessThan(full * 0.65)
+  })
+
+  it('al esforzarse enseña los dientes; si no, sonríe de lado', () => {
+    floki.setFace('effort', 0)
+    expect([named('teeth').visible, named('smirk').visible]).toEqual([
+      true,
+      false,
+    ])
+    floki.setFace('focused', 0)
+    expect([named('teeth').visible, named('smirk').visible]).toEqual([
+      false,
+      true,
+    ])
+  })
+
+  it('boca arriba aparta la cola al lado que se le pide', () => {
+    const bridge = pose('glute-bridge-march')
+    const tip = (tailSide: 1 | -1) => {
+      floki.apply(solvePose3d(bridge), bridge, { ...life, tailSide })
+      return named('tail').localToWorld(new Vector3(0, 0, -50)).x
+    }
+    expect(tip(1)).toBeGreaterThan(25)
+    expect(tip(-1)).toBeLessThan(-25)
+  })
+
+  it('al terminar libera todas las geometrías', () => {
+    const geometries = new Set(
+      meshes().map((mesh) => mesh.geometry as BufferGeometry),
+    )
+    let freed = 0
+    for (const geometry of geometries)
+      geometry.addEventListener('dispose', () => (freed += 1))
+    floki.dispose()
+    expect(freed).toBe(geometries.size)
+  })
+})
+
+describe('objetos', () => {
+  it('un apoyo se levanta desde el suelo, donde lo pone el dibujo', () => {
+    const post = createProp({ kind: 'box', x: 278, y: 130, w: 18, h: 232 })!
+    post.updateMatrixWorld(true)
+    const mesh = post.getObjectByName('box') as Mesh
+    mesh.geometry.computeBoundingBox()
+    const box = mesh.geometry
+      .boundingBox!.clone()
+      .applyMatrix4(mesh.matrixWorld)
+    expect(box.min.y).toBeCloseTo(0)
+    expect(box.max.y).toBeCloseTo(232)
+    expect(box.min.z).toBeCloseTo(78)
+  })
+
+  it('lo que aún no se sabe dibujar no se inventa', () => {
+    expect(createProp({ kind: 'bar', y: 40 })).toBeUndefined()
+  })
+})

@@ -1,0 +1,239 @@
+import {
+  BackSide,
+  Bone,
+  BufferAttribute,
+  BufferGeometry,
+  DataTexture,
+  Euler,
+  Group,
+  MathUtils,
+  Matrix4,
+  Mesh,
+  MeshBasicMaterial,
+  MeshToonMaterial,
+  NearestFilter,
+  Quaternion,
+  RedFormat,
+  Skeleton,
+  SkinnedMesh,
+  Vector3,
+  type Object3D,
+} from 'three'
+import type { Pose3d, Solved3d, Turn } from '@/domain/mascot/pose3d'
+import { BONE } from '@/domain/mascot/skeleton'
+import type { WolfExpression } from '@/domain/mascot/types'
+import { INK, createFace, type Lid } from './face'
+import type { FlokiMesh, MeshDetail, MeshPart } from './mesh-format'
+
+export type FlokiModel = {
+  readonly root: Group
+  setLevel(level: 'full' | 'light'): void
+  apply(
+    solved: Solved3d,
+    pose: Pose3d,
+    /** Vaivén (-1..1), lado de la cola al tumbarse y si llega de golpe. */
+    life: { sway: number; tailSide: 1 | -1; snap: boolean },
+  ): void
+  setFace(expression: WolfExpression, lid: Lid): void
+  dispose(): void
+}
+
+const { degToRad: rad, smoothstep } = MathUtils
+const HEAD_SCALE = 1.1
+/** Más allá de esto está boca arriba y la cola estorba. */
+const SUPINE = -100
+
+/** Dos tonos con el corte limpio, como en un anime. */
+function ramp(): DataTexture {
+  const texture = new DataTexture(
+    new Uint8Array([96, 96, 255, 255]),
+    4,
+    1,
+    RedFormat,
+  )
+  texture.minFilter = texture.magFilter = NearestFilter
+  texture.needsUpdate = true
+  return texture
+}
+
+/** Contorno: la misma malla, algo más gorda y vista por dentro. */
+function inkMaterial(width: number): MeshBasicMaterial {
+  const material = new MeshBasicMaterial({ color: INK, side: BackSide })
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace(
+      '#include <begin_vertex>',
+      `vec3 transformed = position + normal * ${width.toFixed(2)};`,
+    )
+  }
+  return material
+}
+
+/** Floki en 3D, con las medidas del esqueleto del dibujo. */
+export function createFloki(mesh: FlokiMesh): FlokiModel {
+  const root = new Group()
+  const kept: { dispose(): void }[] = []
+  const keep = <T extends { dispose(): void }>(item: T): T => {
+    kept.push(item)
+    return item
+  }
+  const paint = keep(
+    new MeshToonMaterial({ vertexColors: true, gradientMap: keep(ramp()) }),
+  )
+  const ink = keep(inkMaterial(1.5))
+  /** Los niveles de una pieza comparten vértices. */
+  const geometries = new Map<string, BufferGeometry>()
+  const geometry = (part: MeshPart, detail: MeshDetail): BufferGeometry => {
+    const key = `${part}/${detail}`
+    const known = geometries.get(key)
+    if (known) return known
+    const { index, ...data } = mesh[part][detail]
+    const made = keep(new BufferGeometry())
+    if (detail === 'full') {
+      for (const name of ['position', 'normal', 'color'] as const)
+        made.setAttribute(name, new BufferAttribute(data[name], 3))
+    } else {
+      const base = geometry(part, 'full')
+      for (const name of Object.keys(base.attributes))
+        made.setAttribute(name, base.getAttribute(name))
+    }
+    made.setIndex(new BufferAttribute(index, 1))
+    geometries.set(key, made)
+    return made
+  }
+  const bodies: { mesh: Mesh; part: MeshPart }[] = []
+  const outlines: Mesh[] = []
+  const inked = (part: MeshPart): Group => {
+    const group = new Group()
+    const body = new Mesh(geometry(part, 'full'), paint)
+    const outline = new Mesh(geometry(part, 'ink'), ink)
+    // La sombra sale del contorno, que tiene muchos menos triángulos.
+    outline.castShadow = true
+    bodies.push({ mesh: body, part })
+    outlines.push(outline)
+    group.add(body, outline)
+    return group
+  }
+
+  // Tronco con huesos.
+  const bone = (parent: Object3D, x: number, y: number, z: number) => {
+    const item = new Bone()
+    item.position.set(x, y, z)
+    parent.add(item)
+    return item
+  }
+  const pelvis = new Bone()
+  pelvis.name = 'pelvis'
+  root.add(pelvis)
+  const spine = bone(pelvis, 0, 8, 0)
+  const chest = bone(spine, 0, BONE.spine, 0)
+  const neck = bone(chest, 0, BONE.chest, 3)
+  const head = bone(neck, 0, BONE.neck, 0)
+
+  const torsoGeometry = geometry('torso', 'full')
+  const heights = torsoGeometry.getAttribute('position')
+  const skinIndex = new Uint16Array(heights.count * 4)
+  const skinWeight = new Float32Array(heights.count * 4)
+  for (let i = 0; i < heights.count; i += 1) {
+    const y = heights.getY(i)
+    const a = smoothstep(y, -8, 24)
+    const b = smoothstep(y, 32, 64)
+    const c = smoothstep(y, 82, 102)
+    skinIndex.set([0, 1, 2, 3], i * 4)
+    skinWeight.set([1 - a, a * (1 - b), b * (1 - c), b * c], i * 4)
+  }
+  torsoGeometry.setAttribute('skinIndex', new BufferAttribute(skinIndex, 4))
+  torsoGeometry.setAttribute('skinWeight', new BufferAttribute(skinWeight, 4))
+  root.updateMatrixWorld(true)
+  const skeleton = new Skeleton([pelvis, spine, chest, neck])
+  const torso = new SkinnedMesh(torsoGeometry, paint)
+  const torsoInk = new SkinnedMesh(geometry('torso', 'ink'), ink)
+  torsoInk.castShadow = true
+  bodies.push({ mesh: torso, part: 'torso' })
+  outlines.push(torsoInk)
+  for (const item of [torso, torsoInk]) {
+    item.bind(skeleton)
+    item.frustumCulled = false
+    root.add(item)
+  }
+
+  spine.name = 'spine'
+  chest.name = 'chest'
+  neck.name = 'neck'
+  head.name = 'head'
+  chest.add(inked('ruff'))
+
+  head.scale.setScalar(HEAD_SCALE)
+  const face = createFace(mesh.face, keep)
+  head.add(inked('head'), face.root)
+  const ears = ([1, -1] as const).map((side) => {
+    const pivot = new Group()
+    pivot.position.set(side * 24, 62, -3)
+    const ear = inked('ear')
+    ear.rotation.set(-0.08, side * 0.3, side * -0.24)
+    pivot.add(ear)
+    head.add(pivot)
+    return pivot
+  })
+
+  const tail = new Group()
+  tail.name = 'tail'
+  tail.position.set(0, 2, -18)
+  tail.add(inked('tail'))
+  pelvis.add(tail)
+
+  const limbs = (
+    ['upperArm', 'forearm', 'paw', 'thigh', 'shin', 'foot'] as const
+  ).flatMap((part) =>
+    (['L', 'R'] as const).map((side) => {
+      const item = inked(part)
+      item.name = `${part}${side}`
+      root.add(item)
+      return { id: `${part}${side}` as const, item }
+    }),
+  )
+
+  const turned = new Quaternion()
+  const setTurn = (item: Object3D, [flex, twist, lean]: Turn) =>
+    item.rotation.set(rad(flex), rad(twist), rad(lean), 'YXZ')
+
+  return {
+    root,
+    setLevel(level) {
+      for (const { mesh: body, part } of bodies)
+        body.geometry = geometry(part, level)
+      for (const outline of outlines) outline.castShadow = level === 'full'
+    },
+    apply({ bones }, pose, { sway, tailSide, snap }) {
+      pelvis.position.set(...pose.pelvis)
+      pelvis.quaternion.set(...pose.turn)
+      setTurn(spine, pose.spine)
+      setTurn(chest, pose.chest)
+      setTurn(neck, pose.neck)
+      setTurn(head, pose.head)
+      const air = 1 + pose.breath * 0.045
+      chest.scale.set(air, 1, air)
+      neck.scale.set(1 / air, 1, 1 / air)
+      for (const ear of ears) ear.rotation.z = rad(sway * 1.5)
+      for (const { id, item } of limbs) {
+        item.position.set(...bones[id].position)
+        item.quaternion.set(...bones[id].rotation)
+      }
+      if (pose.tail < SUPINE) {
+        // Tendida en el suelo, tras el cuerpo y hacia la cabeza.
+        const curl = new Vector3(-tailSide * 0.6, 0.8, 0)
+        const z = new Vector3(-tailSide * 0.8, -0.6, 0)
+        turned.setFromRotationMatrix(
+          new Matrix4().makeBasis(new Vector3().crossVectors(curl, z), curl, z),
+        )
+      } else {
+        turned.setFromEuler(new Euler(rad(pose.tail), 0, rad(sway * 7)))
+      }
+      tail.quaternion.slerp(turned, snap ? 1 : 0.15)
+      root.updateMatrixWorld(true)
+    },
+    setFace: face.set,
+    dispose() {
+      for (const item of kept) item.dispose()
+    },
+  }
+}

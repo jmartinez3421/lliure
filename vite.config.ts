@@ -11,6 +11,7 @@ function pathResolve(dir: string) {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  assetsInclude: ['**/*.mesh'],
   server: {
     port: 3000,
     host: '0.0.0.0',
