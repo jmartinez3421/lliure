@@ -1,6 +1,6 @@
 # ADR 0043 — Floki: un único dibujo articulado
 
-- Estado: aceptado
+- Estado: aceptado; desde el ADR 0051 el dibujo es solo el respaldo de los ejercicios
 - Fecha: 2026-12-23
 - Origen: Fase 4 de `docs/plan_maestro_lliure_2_0_floki.md`
 

@@ -142,10 +142,11 @@ Además de `regions`/`methods`/`goals`, cada ejercicio debe declarar:
 `bun run content:report` muestra los huecos; el test de cobertura impide que vuelvan a
 crecer en `capacities`, `phases`, `complexity` e `impact`.
 
-## Animación de un ejercicio (ADR 0044)
+## Animación de un ejercicio (ADR 0044 y 0051)
 
 Cada ejercicio del catálogo necesita un clip con su mismo `id` en
-`src/content/animations`. Sin él, `content:validate` falla.
+`src/content/animations`, con su dibujo y su parte 3D (`depth`). Sin alguna de las dos,
+`content:validate` falla.
 
 1. Elige el archivo por patrón (`ankle`, `hips`, `knees`, `spine`, `shoulders`, `upper`,
    `dynamic`) y la vista: `side` (mira a la derecha) o `front`.
@@ -156,8 +157,8 @@ Cada ejercicio del catálogo necesita un clip con su mismo `id` en
    Lo que apunta a quien mira se dibuja con escorzo (`thighLenL: 0.35`).
 4. Trabaja con el lado derecho: el izquierdo sale en espejo.
 5. Míralo en `/dev/floki-lab` y pasa `bun run content:validate`.
-6. Opcional por ahora: `depth` lo lleva al 3D (ver abajo). Las instrucciones mandan sobre el
-   dibujo. Revísalo en `/dev/floki-3d`.
+6. Añade `depth` (ver abajo): es lo que ve casi todo el mundo; el dibujo es el respaldo. Las
+   instrucciones mandan sobre los dos. Revísalo en `/dev/floki-3d`.
 
 ### Llevarlo al 3D (`depth`)
 

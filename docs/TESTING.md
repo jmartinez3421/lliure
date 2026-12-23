@@ -44,10 +44,12 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `scripts/floki3d/mesh.test.ts` — malla de Floki en presupuesto y al día.
 - `src/tests/floki-{pose3d,depth,validate3d,model3d,quality,stage}.test.ts` — Floki 3D: cinemática, conversión, validación, modelo, niveles y escenario (sin WebGL real).
 - `src/tests/floki-{own-clips,accessories3d,component,photos,screens}.test.*` — sus animaciones, accesorios, fotos y pantallas.
+- `src/tests/floki-{extra,motion3d,props3d,presets}.test.ts` — técnica de los ejercicios en 3D: apoyos, palmas, continuidad del movimiento, contactos y objetos.
+- `src/tests/floki-build.test.ts` — presupuesto del build: 3D fuera del arranque y pesos.
 - `src/tests/floki-3d-demo.test.tsx` — Floki 3D en un ejercicio y sus respaldos.
 - `src/tests/floki-voice.test.ts` — qué dice Floki, Calma sugerida y recompensas.
 - `src/tests/game-loop.test.tsx` — Senda, celebraciones, armería e insignias.
-- `src/tests/wolf-rig.test.tsx` — esqueleto, interpolación, clips dentro del escenario y animación de Floki.
+- `src/tests/wolf-rig.test.tsx` — dibujo de respaldo: esqueleto, interpolación, caras y animación.
 - `src/tests/gamification-kit.test.tsx` — kit de gamificación: háptica, valores accesibles, estados y axe.
 - `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).
 - `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.

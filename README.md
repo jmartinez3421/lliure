@@ -26,7 +26,7 @@ Android · Español, catalán e inglés · 100 % local
 
 - 🧭 **Abres y empiezas.** Dices cómo estás con un toque y tienes la sesión de hoy lista.
 - 🔄 **No repites siempre lo mismo.** Unos pocos ejercicios de tu objetivo se mantienen para que progreses; el resto va cambiando cada día.
-- 🐺 **Floki te lo enseña.** Los 118 ejercicios tienen su propia animación.
+- 🐺 **Floki te lo enseña.** Los 118 ejercicios tienen su propia animación en 3D, y puedes girarla para verla desde otro lado.
 - 🌿 **También para parar.** Respiraciones, meditaciones y silencio, sin conexión.
 - 🏔️ **Engancha sin castigar.** Experiencia, rachas y misiones, sin culpa. Saltarte algo por dolor nunca penaliza.
 - 🔒 **Tus datos son tuyos.** Nada sale del teléfono.
@@ -75,7 +75,7 @@ Cinco respiraciones, siete meditaciones guiadas y un temporizador. Floki marca e
 
 ### Un lobo con carácter
 
-Gana experiencia, sube **20 niveles**, completa misiones y consigue **20 insignias**. Con los cristales vistes a Floki en la armería: pañuelo, cinta, gafas de ventisca… Todo se paga con cristales, **nunca con dinero**. Si un día no puedes, los escudos protegen tu racha.
+Gana experiencia, sube **20 niveles**, completa misiones y consigue **20 insignias**. Con los cristales vistes a Floki en la armería: bandana, cinta ninja, gafas de ventisca… Todo se paga con cristales, **nunca con dinero**. Si un día no puedes, los escudos protegen tu racha.
 
 <p align="center">
   <img src="docs/img/guarida.png" width="230" alt="La Guarida, con el rango de Floki y la armería" />

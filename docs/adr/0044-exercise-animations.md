@@ -1,6 +1,6 @@
 # ADR 0044 — Animaciones de los 118 ejercicios
 
-- Estado: aceptado
+- Estado: aceptado; ampliado por el ADR 0051 (parte 3D de cada clip)
 - Fecha: 2026-12-23
 - Amplía: ADR 0043 (Floki) y ADR 0038 (ejercicios propios)
 - Origen: Fase 5 de `docs/plan_maestro_lliure_2_0_floki.md`

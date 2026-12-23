@@ -376,10 +376,10 @@ Reglas del contenido:
   y fuentes. El contenido inválido rompe el build.
 - Guía para editar contenido: `docs/CONTENT_GUIDE.md`.
 
-## Floki en 3D (en desarrollo)
+## Floki en 3D
 
-Diseño en `docs/superpowers/specs/2026-12-23-floki-3d-design.md`. Solo existe en desarrollo:
-`open-stage.ts` decide si se carga y el build de producción no incluye `three`.
+ADR 0051. `open-stage.ts` carga `three` y la malla bajo demanda, después de pintar;
+`scripts/check-build.ts` rompe el build si se cuelan en el arranque o pesan de más.
 
 - **Malla:** las formas viven en `scripts/floki3d`. `bun run floki:mesh` genera
   `src/components/mascot3d/floki.mesh`; un test falla si se queda antigua o pasa de 600 kB.
@@ -387,10 +387,11 @@ Diseño en `docs/superpowers/specs/2026-12-23-floki-3d-design.md`. Solo existe e
   coloca los huesos y `validate3d.ts` avisa si algo es imposible.
 - **Escenario** (`src/components/mascot3d/stage.ts`): uno solo para toda la app. Se muda a la
   última pantalla que lo pide y vuelve a la anterior al cerrarla.
-- **Niveles** (`quality.ts`): completo, ligero y sin 3D (sale el dibujo). Baja solo si va lento.
+- **Niveles** (`quality.ts`): completo, ligero y sin 3D. Baja solo si va lento. Si el sistema retira
+  la gráfica, sale el respaldo y Floki vuelve al recuperarla (hasta tres veces).
 - **En las pantallas** se usa `Floki` (`src/components/mascot3d/Floki.tsx`): en vivo si se puede y,
   si no, una foto del modelo. `ExerciseDemo` usa `Floki3d`, cuyo respaldo es el dibujo animado.
-- **Fotos** (`photos/`): una por animación propia, sin accesorios. Se rehacen con «Generar fotos de
+- **Fotos** (`photos/`): una por animación propia y, en `worn/`, una por accesorio. Se rehacen con «Generar fotos de
   fábrica» en `/dev/floki-3d`; un test falla si cambian la malla o las animaciones. Si cambias la
   cara, rehazlas a mano. Con accesorios, cada aparato guarda la suya en `localStorage`.
 - **Accesorios** (`accessories.ts`): cuelgan del cuello o la cabeza; el halo flota tras los hombros y la
@@ -398,4 +399,5 @@ Diseño en `docs/superpowers/specs/2026-12-23-floki-3d-design.md`. Solo existe e
   nieve, cinta ninja con emblema propio (un zarpazo) y halo de humo, que se
   recalcula en cada fotograma (`drift`). Si cambias uno, sube `LOOK` en
   `photos.ts` para que caduquen las fotos guardadas.
-- **Revisión:** `/dev/floki-3d`, con animaciones, expresiones, accesorios y medida.
+- **Herramientas de desarrollo:** `/dev/floki-3d` (cada clip en 3D junto a su dibujo e instrucciones,
+  expresiones, accesorios, fotos y medida) y `/dev/floki-lab` (ángulos del dibujo).

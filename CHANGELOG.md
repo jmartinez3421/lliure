@@ -2,6 +2,16 @@
 
 Todas las versiones relevantes de Lliure.
 
+## Sin publicar
+
+- **Floki en 3D** en toda la app (ADR 0051): los 118 ejercicios, Senda, Calma, la Guarida y las
+  celebraciones. En los ejercicios y la Guarida se puede girar.
+- **Accesorios rediseñados:** bandana de montaña, cinta ninja, gafas de nieve y halo.
+- En móviles sin 3D, los ejercicios siguen con el dibujo animado y el resto enseña una foto.
+- **Técnica corregida en el dibujo** de diez ejercicios, entre ellos el dead bug, que ahora alterna
+  los dos lados, y la eversión de tobillo, cuya banda ya ofrece resistencia.
+- **Sentadilla española:** las instrucciones piden la espalda recta, no apoyada.
+
 ## 2.0.0 — 2026-12-23
 
 Proyecto «Floki» (ADR 0040–0050).
