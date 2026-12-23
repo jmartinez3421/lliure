@@ -57,8 +57,8 @@ const TOE_OUT = 24
 const FOOT_DROP = 14
 
 const DOWN: Vec3 = [0, -1, 0]
-const X: Vec3 = [1, 0, 0]
-const Y: Vec3 = [0, 1, 0]
+export const X: Vec3 = [1, 0, 0]
+export const Y: Vec3 = [0, 1, 0]
 const Z: Vec3 = [0, 0, 1]
 
 export const add = (a: Vec3, b: Vec3, scale = 1): Vec3 => [
@@ -98,7 +98,7 @@ export function rotate(v: Vec3, q: Quat): Vec3 {
   return add(add(v, double, q[3]), cross(axis, double))
 }
 
-function around(axis: Vec3, degrees: number): Quat {
+export function around(axis: Vec3, degrees: number): Quat {
   const half = (degrees * Math.PI) / 360
   const sin = Math.sin(half)
   return [axis[0] * sin, axis[1] * sin, axis[2] * sin, Math.cos(half)]

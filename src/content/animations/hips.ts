@@ -1,3 +1,4 @@
+import type { Depth, Stance } from '../../domain/mascot/depth'
 import type { SceneProp } from '../../domain/mascot/types'
 import {
   FOOT,
@@ -8,6 +9,7 @@ import {
   hold,
   rep,
   swap,
+  swapStance,
   type Frame,
   type Pose,
 } from './build'
@@ -68,6 +70,58 @@ const NINETY_SWITCH: Frame[] = [
   [0.62, swap(NINETY)],
   [0.8, KNEES_UP],
 ]
+/** En 3D los pies quedan plantados y las rodillas caen a un lado y a otro. */
+const DROPPED: Stance = {
+  at: 0,
+  pelvis: [0, 25, -14],
+  turn: [4, 62, 0],
+  spine: [2, -9, 0],
+  chest: [2, -12, 0],
+  neck: [0, -10, 0],
+  head: [4, -14, 0],
+  tail: -28,
+  arms: {
+    L: { to: [-2, 9, -79], bend: [-0.65, 0.45, -0.62], end: 'palm', yaw: 207 },
+    R: { to: [-65, 9, -12], bend: [-0.65, 0.45, -0.62], end: 'palm', yaw: 246 },
+  },
+  legs: {
+    L: { to: [55, 11, 40], bend: [1, -0.03, 0] },
+    R: { to: [-55, 11, 40], bend: [1, -0.03, 0] },
+  },
+  expression: 'focused',
+}
+const RISEN: Stance = {
+  at: 0.31,
+  pelvis: [0, 25, -14],
+  turn: [-26, 0, 0],
+  spine: [8, 0, 0],
+  chest: [8, 0, 0],
+  neck: [8, 0, 0],
+  head: [4, 0, 0],
+  tail: -28,
+  breath: 1,
+  arms: {
+    L: { to: [46, 9, -60], bend: [0, 0.45, -0.9], end: 'palm', yaw: 161 },
+    R: { to: [-46, 9, -60], bend: [0, 0.45, -0.9], end: 'palm', yaw: -161 },
+  },
+  legs: {
+    L: { to: [55, 13, 40], bend: [0, 1, 0] },
+    R: { to: [-55, 13, 40], bend: [0, 1, 0] },
+  },
+  expression: 'smirk-rebel',
+}
+const NINETY_DEPTH: Depth = {
+  kind: 'own',
+  camera: { azimuth: 0, polar: 58, focus: 88, size: 330 },
+  stances: [
+    DROPPED,
+    { ...DROPPED, at: 0.12 },
+    RISEN,
+    swapStance(DROPPED, 0.5),
+    swapStance(DROPPED, 0.62),
+    { ...RISEN, at: 0.81 },
+  ],
+}
 const NINETY_LIFT = rep(
   NINETY,
   { ...NINETY, hipR: 106, kneeR: -4 },
@@ -119,6 +173,7 @@ export const hipClips = [
     on: ['hips'],
     rig: ninetyRig,
     frames: NINETY_SWITCH,
+    depth: NINETY_DEPTH,
   }),
   clip('ninety-ninety-hip-switch', {
     view: 'front',
@@ -239,6 +294,12 @@ export const hipClips = [
     },
     scene: [{ kind: 'box', x: 278, y: 130, w: 18, h: 232 }],
     frames: hold({ pelvisRot: 14, spineRot: 6 }),
+    depth: {
+      kind: 'profile',
+      camera: { azimuth: -52, polar: 78, focus: 120, size: 385 },
+      toeOut: 16,
+      width: { knee: 34, ankle: 25, elbow: 36, wrist: 24 },
+    },
   }),
   clip('couch-stretch', {
     view: 'side',
@@ -440,6 +501,12 @@ export const hipClips = [
       [0.35, bridge(18, { hipR: 82, kneeR: 92 })],
       [0.55, bridge(18, { hipR: 82, kneeR: 92 })],
     ],
+    depth: {
+      kind: 'profile',
+      camera: { azimuth: -58, polar: 70, focus: 50, size: 330 },
+      toeOut: 4,
+      width: { knee: 17, ankle: 17, elbow: 46, wrist: 48 },
+    },
   }),
   clip('single-leg-hamstring-bridge', {
     view: 'side',

@@ -1,4 +1,5 @@
 import type { CosmeticSlot } from '../gamification/types'
+import type { Depth } from './depth'
 
 /**
  * Ángulos en grados. En reposo todo vale 0: Floki de pie, brazos y piernas
@@ -187,6 +188,8 @@ export type WolfAnimationClip = {
   readonly camera?: readonly [x: number, y: number, size: number]
   /** Fotograma (0..1) que se muestra con movimiento reducido. */
   readonly stillAt?: number
+  /** Lo que el dibujo plano no dice y Floki en 3D necesita. */
+  readonly depth?: Depth
 }
 
 /** Accesorios que lleva puestos, por hueco. */

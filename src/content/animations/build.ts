@@ -1,3 +1,4 @@
+import type { Depth, LimbKey, Stance } from '../../domain/mascot/depth'
 import { ZERO_POSE, resolveRig } from '../../domain/mascot/skeleton'
 import type {
   HighlightJoint,
@@ -36,6 +37,7 @@ type ClipSpec = {
   camera?: readonly [number, number, number]
   /** Fotograma para movimiento reducido; por defecto, el segundo. */
   still?: number
+  depth?: Depth
 }
 
 /** Construye el clip de un ejercicio. */
@@ -74,6 +76,7 @@ export function clip(id: string, spec: ClipSpec): WolfAnimationClip {
     scene: spec.scene,
     camera: spec.camera,
     stillAt: spec.still ?? frames[1]?.[0] ?? 0,
+    depth: spec.depth,
   }
 }
 
@@ -132,3 +135,30 @@ export const FOOT = 349
 export const HAND = 353
 /** Tobillo del pie de puntillas. */
 export const TIPTOE = 337
+
+/** Una postura 3D con los lados cambiados. Restar de 0 evita el -0. */
+export function swapStance(stance: Stance, at: number): Stance {
+  const limb = ({ to, bend, yaw, ...rest }: LimbKey): LimbKey => ({
+    ...rest,
+    to: [0 - to[0], to[1], to[2]],
+    bend: [0 - bend[0], bend[1], bend[2]],
+    ...(yaw !== undefined && { yaw: 0 - yaw }),
+  })
+  const turn = (value: Stance['turn']): Stance['turn'] => [
+    value[0],
+    0 - value[1],
+    0 - value[2],
+  ]
+  return {
+    ...stance,
+    at,
+    pelvis: [0 - stance.pelvis[0], stance.pelvis[1], stance.pelvis[2]],
+    turn: turn(stance.turn),
+    spine: stance.spine && turn(stance.spine),
+    chest: stance.chest && turn(stance.chest),
+    neck: stance.neck && turn(stance.neck),
+    head: stance.head && turn(stance.head),
+    arms: { L: limb(stance.arms.R), R: limb(stance.arms.L) },
+    legs: { L: limb(stance.legs.R), R: limb(stance.legs.L) },
+  }
+}
