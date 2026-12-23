@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import i18n from '@/app/i18n'
 import { ExerciseDemo } from '@/components/mascot/ExerciseDemo'
-import type { Seat, Shot, Stage } from '@/components/mascot3d/stage'
+import type { Seat, SeatState, Shot, Stage } from '@/components/mascot3d/stage'
 import { exercisesById } from '@/content'
 
 const fake = vi.hoisted(() => ({
@@ -25,7 +25,11 @@ const flat = exercisesById.get('hip-cars')!
 const drawing = () => document.querySelector('[data-bone="head"]')
 
 let seat: { [K in keyof Seat]: ReturnType<typeof vi.fn<Seat[K]>> }
-let sat: { shot: Shot; host: HTMLElement; onLive: (live: boolean) => void }[]
+let sat: {
+  shot: Shot
+  host: HTMLElement
+  onState: (state: SeatState) => void
+}[]
 const lastShot = () => seat.update.mock.lastCall?.[0] ?? sat.at(-1)!.shot
 
 beforeEach(async () => {
@@ -39,9 +43,9 @@ beforeEach(async () => {
     leave: vi.fn<Seat['leave']>(),
   }
   const stage: Pick<Stage, 'sit'> = {
-    sit: (host, shot, onLive) => {
-      sat.push({ host, shot, onLive })
-      onLive(true)
+    sit: (host, shot, onState) => {
+      sat.push({ host, shot, onState })
+      onState('live')
       return seat
     },
   }
@@ -87,9 +91,19 @@ describe('Floki 3D en un ejercicio', () => {
   it('si el 3D se retira a mitad, vuelve el dibujo', async () => {
     render(<ExerciseDemo exercise={ninety} />)
     await waitFor(() => expect(sat).toHaveLength(1))
-    act(() => sat[0]!.onLive(false))
+    act(() => sat[0]!.onState('off'))
     expect(drawing()).toBeInTheDocument()
     expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('tapado por otra pantalla espera, sin arrancar el dibujo', async () => {
+    render(<ExerciseDemo exercise={ninety} />)
+    await waitFor(() => expect(sat).toHaveLength(1))
+    act(() => sat[0]!.onState('covered'))
+    expect(drawing()).toBeNull()
+    expect(screen.queryByRole('button')).toBeNull()
+    act(() => sat[0]!.onState('live'))
+    expect(screen.getByRole('button')).toBeInTheDocument()
   })
 
   it('si cambia el ejercicio mientras carga, enseña el último', async () => {

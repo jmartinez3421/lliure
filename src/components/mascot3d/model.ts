@@ -17,6 +17,7 @@ import {
   type Object3D,
 } from 'three'
 import {
+  HEAD_SIZE,
   TAIL_BASE,
   tailTurn,
   type Pose3d,
@@ -34,15 +35,25 @@ export type FlokiModel = {
   apply(
     solved: Solved3d,
     pose: Pose3d,
-    /** Vaivén (-1..1), lado de la cola al tumbarse y si llega de golpe. */
-    life: { sway: number; tailSide: 1 | -1; snap: boolean },
+    life: {
+      /** Vaivén, de -1 a 1. */
+      sway: number
+      /** Hacia dónde aparta la cola al tumbarse. */
+      tailSide: 1 | -1
+      /** Tiempo desde el fotograma anterior; sin él, llega de golpe. */
+      seconds?: number
+    },
   ): void
   setFace(expression: WolfExpression, lid: Lid): void
+  /** Guarda cómo está la cola; lo que devuelve la deja igual. */
+  hold(): () => void
   dispose(): void
 }
 
 const { degToRad: rad, smoothstep } = MathUtils
-const HEAD_SCALE = 1.1
+const HEAD_SCALE = HEAD_SIZE
+/** Con qué rapidez la cola alcanza su sitio. */
+const TAIL_SPEED = 9.75
 
 /** Dos tonos con el corte limpio, como en un anime. */
 function ramp(): DataTexture {
@@ -204,7 +215,7 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
         body.geometry = geometry(part, level)
       for (const outline of outlines) outline.castShadow = level === 'full'
     },
-    apply({ bones }, pose, { sway, tailSide, snap }) {
+    apply({ bones }, pose, { sway, tailSide, seconds }) {
       pelvis.position.set(...pose.pelvis)
       pelvis.quaternion.set(...pose.turn)
       setTurn(spine, pose.spine)
@@ -220,10 +231,17 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
         item.quaternion.set(...bones[id].rotation)
       }
       turned.set(...tailTurn(pose.tail, tailSide, sway * 7))
-      tail.quaternion.slerp(turned, snap ? 1 : 0.15)
+      tail.quaternion.slerp(
+        turned,
+        seconds === undefined ? 1 : 1 - Math.exp(-TAIL_SPEED * seconds),
+      )
       root.updateMatrixWorld(true)
     },
     setFace: face.set,
+    hold() {
+      const before = tail.quaternion.clone()
+      return () => tail.quaternion.copy(before)
+    },
     dispose() {
       for (const item of kept) item.dispose()
     },

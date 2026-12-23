@@ -53,6 +53,14 @@ describe('validación del 3D', () => {
     )
   })
 
+  it('la cabeza cuenta con su tamaño en 3D', () => {
+    const bridge = exerciseClips.find(({ id }) => id === 'glute-bridge-march')!
+    const profile = bridge.depth as Extract<Depth, { kind: 'profile' }>
+    const sunk = { ...bridge, depth: { ...profile, neckLift: 0 } }
+    expect(lowestPoint(sampleDepth(sunk, 0)!.pose)).toBeLessThan(-4)
+    expect(lowestPoint(sampleDepth(bridge, 0)!.pose)).toBeGreaterThan(-4)
+  })
+
   it('las puntas de los pies también cuentan como contacto', () => {
     const { pose } = sampleDepth(ninety, 0.31)!
     const pointing = (degrees: number) =>

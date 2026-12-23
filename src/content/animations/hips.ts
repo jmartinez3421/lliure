@@ -508,6 +508,7 @@ export const hipClips = [
       kind: 'profile',
       camera: { azimuth: -58, polar: 70, focus: 50, size: 330 },
       toeOut: 4,
+      neckLift: 4,
       width: { knee: 17, ankle: 17, elbow: 46, wrist: 48 },
     },
   }),

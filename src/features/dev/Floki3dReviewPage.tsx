@@ -118,8 +118,10 @@ export function Floki3dReviewPage() {
 
   useEffect(() => {
     if (!stage || !host.current) return
-    seat.current = stage.sit(host.current, latest.current, (live) =>
-      setStatus(live ? 'Arrastra para girar' : 'Sin 3D en este aparato'),
+    seat.current = stage.sit(host.current, latest.current, (state) =>
+      setStatus(
+        state === 'off' ? 'Sin 3D en este aparato' : 'Arrastra para girar',
+      ),
     )
     return () => {
       seat.current?.leave()

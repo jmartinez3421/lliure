@@ -3,6 +3,7 @@ import {
   createMonitor,
   initialLevel,
   rememberLevel,
+  resetQuality,
   type Level,
 } from '@/components/mascot3d/quality'
 
@@ -72,9 +73,12 @@ describe('nivel de partida', () => {
       return { drawImage() {}, getImageData: () => ({ data: pixel }) }
     }) as never)
 
-  beforeEach(() => localStorage.clear())
+  beforeEach(() => {
+    localStorage.clear()
+    resetQuality()
+  })
   afterEach(() => {
-    rememberLevel('full')
+    resetQuality()
     vi.restoreAllMocks()
   })
 
@@ -86,6 +90,15 @@ describe('nivel de partida', () => {
   it('si lo dibujado no llega a la pantalla, no hay 3D', () => {
     browser({ pixel: [0, 0, 0, 0] })
     expect(initialLevel()).toBe('off')
+  })
+
+  it('comprueba la gráfica una sola vez', () => {
+    const context = browser()
+    for (let i = 0; i < 5; i += 1) initialLevel()
+    const probes = context.mock.calls.filter(
+      ([kind]) => (kind as string) === 'webgl2',
+    )
+    expect(probes).toHaveLength(1)
   })
 
   it('recuerda el ligero en este aparato', () => {

@@ -1,5 +1,6 @@
 import { sampleDepth } from './depth'
 import {
+  HEAD_SIZE,
   SIDES,
   add,
   length,
@@ -34,6 +35,11 @@ function bending(a: Vec3, joint: Vec3, b: Vec3): number {
 
 /** [x, y, z, radio] en la punta del pie y a lo largo de la cola enroscada. */
 type Contact = readonly [x: number, y: number, z: number, radius: number]
+/** Cráneo y hocico, algo más grandes que en el dibujo. */
+const HEAD: readonly Contact[] = [
+  [0, 41, 0, 35.5],
+  [0, 28, 48, 10],
+]
 const TOES: Contact = [0, -7, 22, 6]
 const TAIL: readonly Contact[] = [
   [0, -9, -14, 10],
@@ -56,7 +62,17 @@ export function lowestPoint(pose: Pose3d): number {
   }
   // Los contactos del perfil: su X es nuestra Z y su Y va hacia abajo.
   for (const [id, x, y, radius] of CONTACTS.side) {
-    if (id in bones) touch(bones[id as Bone3d], [0, -y, x, radius])
+    if (id !== 'head' && id in bones) {
+      touch(bones[id as Bone3d], [0, -y, x, radius])
+    }
+  }
+  for (const [x, y, z, radius] of HEAD) {
+    touch(bones.head, [
+      x * HEAD_SIZE,
+      y * HEAD_SIZE,
+      z * HEAD_SIZE,
+      radius * HEAD_SIZE,
+    ])
   }
   touch(bones.footL, TOES)
   touch(bones.footR, TOES)

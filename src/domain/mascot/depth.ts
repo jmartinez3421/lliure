@@ -57,6 +57,8 @@ export type Depth =
       readonly kind: 'profile'
       readonly camera: Camera3d
       readonly toeOut: number
+      /** Flexión extra del cuello: boca arriba, la cabeza en 3D abulta más. */
+      readonly neckLift?: number
       readonly width: {
         readonly knee: number
         readonly ankle: number
@@ -79,7 +81,7 @@ const TOE_OUT = 24
 
 function profilePose(
   clip: WolfAnimationClip,
-  { width, toeOut }: Profile,
+  { width, toeOut, neckLift = 0 }: Profile,
   progress: number,
 ): { pose: Pose3d; expression: WolfExpression } {
   const { joints, expression } = sampleClip(clip, progress)
@@ -123,7 +125,7 @@ function profilePose(
       turn: tilt('pelvis'),
       spine: [joints.spineRot, 0, 0],
       chest: [joints.chestRot, 0, 0],
-      neck: [joints.neckRot, 0, 0],
+      neck: [joints.neckRot + neckLift, 0, 0],
       head: [joints.headRot, 0, 0],
       tail: joints.tailRot,
       breath: joints.breath,

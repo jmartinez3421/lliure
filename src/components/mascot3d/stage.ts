@@ -9,6 +9,7 @@ import {
   PCFShadowMap,
   PerspectiveCamera,
   Scene,
+  SRGBColorSpace,
   Sprite,
   SpriteMaterial,
   WebGLRenderer,
@@ -42,6 +43,9 @@ export type Shot = {
   readonly turnable: boolean
 }
 
+/** `covered`: otra pantalla tiene el turno. `off`: no hay 3D. */
+export type SeatState = 'live' | 'covered' | 'off'
+
 export type Seat = {
   update(shot: Shot): void
   /** Un cuarto de vuelta. */
@@ -53,8 +57,7 @@ export type Seat = {
 }
 
 export type Stage = {
-  /** `onLive`: si Floki se ve ahí o hay que enseñar otra cosa. */
-  sit(host: HTMLElement, shot: Shot, onLive: (live: boolean) => void): Seat
+  sit(host: HTMLElement, shot: Shot, onState: (state: SeatState) => void): Seat
   /** Una foto cuadrada, sin quitarle el turno a nadie. */
   snapshot(shot: Shot, size: number): string | undefined
   /** Para la página de revisión. */
@@ -109,7 +112,7 @@ const RING = 36
 
 type Guest = {
   readonly host: HTMLElement
-  readonly onLive: (live: boolean) => void
+  readonly onState: (state: SeatState) => void
   shot: Shot
   elapsed: number
   azimuth: number
@@ -134,7 +137,9 @@ function ringTexture(color: string): CanvasTexture {
     pen.arc(64, 64, 52, 0, Math.PI * 2)
     pen.stroke()
   }
-  return new CanvasTexture(canvas)
+  const texture = new CanvasTexture(canvas)
+  texture.colorSpace = SRGBColorSpace
+  return texture
 }
 
 /** El único escenario de la app: se muda a la pantalla que tenga el turno. */
@@ -209,6 +214,10 @@ export function createStage(
   let live = false
   let onScreen = true
   let tailSide: 1 | -1 = 1
+  /** Vaivén del cuerpo: en pausa se queda donde estaba. */
+  let sway = 0
+  /** Fotograma suelto: el tiempo que se le supone. */
+  const ONE_FRAME = 1000 / 60
 
   const visible = () => document.visibilityState !== 'hidden'
   const moving = () =>
@@ -245,7 +254,7 @@ export function createStage(
     cancelAnimationFrame(request)
     request = 0
     canvas.remove()
-    for (const guest of guests) guest.onLive(false)
+    for (const guest of guests) guest.onState('off')
   }
 
   function resize() {
@@ -277,7 +286,12 @@ export function createStage(
     if (props.length > 0) scene.add(...props)
   }
 
-  const paintShot = (guest: Guest, now: number): boolean => {
+  const paintShot = (
+    guest: Guest,
+    now: number,
+    /** Desde el anterior; sin él, todo aparece ya colocado. */
+    passed?: number,
+  ): boolean => {
     const { shot } = guest
     const sample = sampleDepth(shot.clip, progressOf(guest))
     const view = shot.clip.depth?.camera
@@ -306,14 +320,15 @@ export function createStage(
     const pose = shot.mirror ? mirrorPose3d(sample.pose) : sample.pose
     const solved = solvePose3d(pose)
     const alive = guest === active && moving()
+    if (alive) sway = Math.sin(now / 520)
     const beat = now % BLINK_EVERY
     const closed =
       alive && beat < BLINK ? Math.sin((beat / BLINK) * Math.PI) : 0
     const lid: Lid = closed > 0.75 ? 2 : closed > 0.3 ? 1 : 0
     floki.apply(solved, pose, {
-      sway: alive ? Math.sin(now / 520) : 0,
+      sway: shot.still ? 0 : sway,
       tailSide,
-      snap: !alive,
+      seconds: shot.still || passed === undefined ? undefined : passed / 1000,
     })
     floki.setFace(sample.expression, lid)
 
@@ -334,13 +349,18 @@ export function createStage(
     return true
   }
 
-  const draw = (guest: Guest, now: number) => {
-    if (!paintShot(guest, now)) return
+  /** Movimiento que se dibujó por última vez en la escena viva. */
+  let shown: string | undefined
+  const draw = (guest: Guest, now: number, passed = 0) => {
+    // Al aparecer o cambiar de movimiento, sin barridos desde la postura previa.
+    const same = live && shown === guest.shot.clip.id
+    if (!paintShot(guest, now, same ? passed || ONE_FRAME : undefined)) return
+    shown = guest.shot.clip.id
     frames += 1
     dirty = false
     if (!live) {
       live = true
-      guest.onLive(true)
+      guest.onState('live')
     }
   }
 
@@ -360,7 +380,7 @@ export function createStage(
         ? active.goal
         : MathUtils.damp(active.azimuth, active.goal, 9, (passed || 16) / 1000)
     }
-    draw(active, now)
+    draw(active, now, passed)
     if (moving()) {
       const next = pinned ? undefined : monitor.frame(now)
       if (next === 'off') {
@@ -420,7 +440,7 @@ export function createStage(
     if (before) {
       resizer?.unobserve(before.host)
       watcher?.unobserve(before.host)
-      if (guests.has(before)) before.onLive(false)
+      if (guests.has(before) && level !== 'off') before.onState('covered')
     }
     active = next
     enter(next)
@@ -440,27 +460,36 @@ export function createStage(
     event.preventDefault()
     giveUp()
   }
+  const theme = new MutationObserver(() => {
+    if (!active) return
+    themeRing(active.host)
+    dirty = true
+    schedule()
+  })
+  theme.observe(document.documentElement, {
+    attributeFilter: ['class', 'data-theme', 'style'],
+  })
   document.addEventListener('visibilitychange', onVisibility)
   canvas.addEventListener('webglcontextlost', onLost)
   setLevel(start)
 
   return {
-    sit(host, shot, onLive) {
+    sit(host, shot, onState) {
       const azimuth = startOf(shot)
       const guest: Guest = {
         host,
         shot,
-        onLive,
+        onState,
         elapsed: 0,
         azimuth,
         goal: azimuth,
       }
       guests.add(guest)
-      if (level === 'off') onLive(false)
+      if (level === 'off') onState('off')
 
       let dragging: { id: number; x: number } | undefined
       const down = (event: PointerEvent) => {
-        if (guest.shot.turnable)
+        if (guest.shot.turnable && !dragging)
           dragging = { id: event.pointerId, x: event.clientX }
       }
       const move = (event: PointerEvent) => {
@@ -471,8 +500,8 @@ export function createStage(
         dirty = true
         schedule()
       }
-      const up = () => {
-        dragging = undefined
+      const up = (event: PointerEvent) => {
+        if (dragging?.id === event.pointerId) dragging = undefined
       }
       const resetView = () => {
         guest.goal = startOf(guest.shot)
@@ -522,13 +551,15 @@ export function createStage(
     snapshot(shot, size) {
       if (level === 'off') return undefined
       const azimuth = startOf(shot)
+      const side = tailSide
+      const restore = floki.hold()
       renderer.setSize(size, size, false)
       camera.aspect = 1
       camera.updateProjectionMatrix()
       paintShot(
         {
           host: canvas,
-          onLive: () => undefined,
+          onState: () => undefined,
           shot,
           elapsed: 0,
           azimuth,
@@ -538,6 +569,8 @@ export function createStage(
       )
       const picture = canvas.toDataURL('image/webp')
       fitted = ''
+      tailSide = side
+      restore()
       // Devuelve el tamaño y repinta lo que hubiera en pantalla.
       resize()
       return picture
@@ -561,6 +594,7 @@ export function createStage(
       cancelAnimationFrame(request)
       document.removeEventListener('visibilitychange', onVisibility)
       canvas.removeEventListener('webglcontextlost', onLost)
+      theme.disconnect()
       resizer?.disconnect()
       watcher?.disconnect()
       canvas.remove()

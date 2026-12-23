@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Camera, Scene } from 'three'
-import { rememberLevel } from '@/components/mascot3d/quality'
+import {
+  Quaternion,
+  type Camera,
+  type Object3D,
+  type Scene,
+  type Sprite,
+} from 'three'
+import { resetQuality } from '@/components/mascot3d/quality'
 import {
   createSeats,
   createStage,
@@ -50,6 +56,7 @@ describe('escenario', () => {
   let frames: FrameRequestCallback[]
   let now: number
   let hidden: boolean
+  let scene: Scene
   let views: { x: number; y: number; z: number }[]
   let renderer: StageRenderer
   let stage: Stage
@@ -71,6 +78,11 @@ describe('escenario', () => {
     const { x, z } = views.at(-1)!
     return (Math.atan2(x, z) * 180) / Math.PI
   }
+
+  const part = (name: string): Object3D => scene.getObjectByName(name)!
+  const tailNow = () => part('tail').quaternion.clone()
+  const degrees = (a: Quaternion, b: Quaternion) =>
+    (a.angleTo(b) * 180) / Math.PI
 
   beforeEach(() => {
     frames = []
@@ -95,7 +107,8 @@ describe('escenario', () => {
       info: { render: { triangles: 0, calls: 0 } },
       setSize: vi.fn(),
       setPixelRatio: vi.fn(),
-      render: vi.fn((_: Scene, camera: Camera) => {
+      render: vi.fn((drawn: Scene, camera: Camera) => {
+        scene = drawn
         const { x, y, z } = camera.position
         views.push({ x, y, z })
       }),
@@ -105,7 +118,7 @@ describe('escenario', () => {
   })
   afterEach(() => {
     stage.dispose()
-    rememberLevel('full')
+    resetQuality()
     hosts.forEach((element) => element.remove())
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
@@ -118,7 +131,7 @@ describe('escenario', () => {
     expect(live).not.toHaveBeenCalled()
     tick(2)
     expect(page.contains(renderer.domElement)).toBe(true)
-    expect(live).toHaveBeenLastCalledWith(true)
+    expect(live).toHaveBeenLastCalledWith('live')
   })
 
   it('al cerrar el diálogo, la pantalla de debajo recupera a Floki', () => {
@@ -130,11 +143,11 @@ describe('escenario', () => {
     const seat = stage.sit(dialog, shot({ clip: other }), vi.fn())
     tick(2)
     expect(dialog.contains(renderer.domElement)).toBe(true)
-    expect(pageLive).toHaveBeenLastCalledWith(false)
+    expect(pageLive).toHaveBeenLastCalledWith('covered')
     seat.leave()
     tick(2)
     expect(page.contains(renderer.domElement)).toBe(true)
-    expect(pageLive).toHaveBeenLastCalledWith(true)
+    expect(pageLive).toHaveBeenLastCalledWith('live')
   })
 
   it('en pausa o en segundo plano no gasta fotogramas', () => {
@@ -224,10 +237,10 @@ describe('escenario', () => {
     tick(150, 1000 / 30)
     expect(stage.inspect().level).toBe('light')
     expect(renderer.shadowMap.enabled).toBe(false)
-    expect(live).toHaveBeenLastCalledWith(true)
+    expect(live).toHaveBeenLastCalledWith('live')
     tick(60, 1000 / 10)
     expect(stage.inspect().level).toBe('off')
-    expect(live).toHaveBeenLastCalledWith(false)
+    expect(live).toHaveBeenLastCalledWith('off')
   })
 
   it('un nivel fijado no cambia aunque vaya lento, ni se recuerda', () => {
@@ -252,7 +265,7 @@ describe('escenario', () => {
     stage.force('light')
     tick(3, 1000 / 30)
     expect(page.contains(renderer.domElement)).toBe(true)
-    expect(live).toHaveBeenLastCalledWith(true)
+    expect(live).toHaveBeenLastCalledWith('live')
   })
 
   it('un aviso de tamaño sin cambios no borra el lienzo; uno real repinta', () => {
@@ -313,6 +326,89 @@ describe('escenario', () => {
     seat.leave()
   })
 
+  it('al pausar, la cola se queda donde estaba', () => {
+    const seat = stage.sit(host(), shot({ clip: other }), vi.fn())
+    // Un cuarto del vaivén: el punto más alejado del centro.
+    tick(49)
+    const moving = tailNow()
+    seat.update(shot({ clip: other, paused: true }))
+    tick(1)
+    expect(degrees(moving, tailNow())).toBeLessThan(0.5)
+  })
+
+  it('la cola va igual de deprisa a 30 que a 60', () => {
+    const swing = (ms: number) => {
+      const seat = stage.sit(host(), shot({ clip: other }), vi.fn())
+      now = 0
+      tick(2, ms)
+      tick(Math.round(600 / ms), ms)
+      const at = tailNow()
+      seat.leave()
+      return at
+    }
+    expect(degrees(swing(1000 / 60), swing(1000 / 30))).toBeLessThan(1.5)
+  })
+
+  it('al cambiar de ejercicio la cola aparece ya colocada', () => {
+    const seat = stage.sit(host(), shot({ paused: true }), vi.fn())
+    tick(2)
+    seat.update(shot({ clip: other, paused: true }))
+    tick(1)
+    const first = tailNow()
+    seat.resetView()
+    seat.update(shot({ clip: other, paused: true }))
+    tick(60)
+    expect(degrees(first, tailNow())).toBeLessThan(0.5)
+  })
+
+  it('una foto desde el otro lado no mueve la cola de la animación', () => {
+    stage.sit(host(), shot({ paused: true }), vi.fn())
+    tick(3)
+    const before = tailNow()
+    vi.spyOn(renderer.domElement, 'toDataURL').mockReturnValue('data:foto')
+    stage.snapshot(shot({ mirror: true, still: true }), 200)
+    expect(degrees(before, tailNow())).toBeLessThan(0.5)
+  })
+
+  it('levantar un segundo dedo no corta el giro del primero', () => {
+    const page = host()
+    stage.sit(page, shot({ paused: true }), vi.fn())
+    tick(3)
+    const send = (type: string, pointerId: number, clientX: number) =>
+      page.dispatchEvent(
+        new PointerEvent(type, { clientX, pointerId, bubbles: true }),
+      )
+    send('pointerdown', 1, 100)
+    send('pointerdown', 2, 300)
+    send('pointerup', 2, 300)
+    send('pointermove', 1, 160)
+    tick(3)
+    expect(azimuth()).toBeCloseTo(-88)
+  })
+
+  it('los anillos siguen el color del tema aunque cambie en marcha', async () => {
+    let accent = '#111111'
+    vi.spyOn(window, 'getComputedStyle').mockImplementation(
+      () => ({ getPropertyValue: () => accent }) as never,
+    )
+    stage.sit(host(), shot(), vi.fn())
+    tick(2)
+    const ring = () => {
+      let found: Sprite | undefined
+      scene.traverse((item) => {
+        if ((item as Sprite).isSprite) found ??= item as Sprite
+      })
+      return found!.material.map
+    }
+    const before = ring()
+    accent = '#eeeeee'
+    document.documentElement.dataset.theme = 'prueba'
+    await Promise.resolve()
+    tick(2)
+    expect(ring()).not.toBe(before)
+    delete document.documentElement.dataset.theme
+  })
+
   it('si el sistema retira la gráfica, vuelve el dibujo', () => {
     const live = vi.fn()
     stage.sit(host(), shot(), live)
@@ -320,9 +416,9 @@ describe('escenario', () => {
     renderer.domElement.dispatchEvent(
       new Event('webglcontextlost', { cancelable: true }),
     )
-    expect(live).toHaveBeenLastCalledWith(false)
+    expect(live).toHaveBeenLastCalledWith('off')
     const late = vi.fn()
     stage.sit(host(), shot(), late)
-    expect(late).toHaveBeenLastCalledWith(false)
+    expect(late).toHaveBeenLastCalledWith('off')
   })
 })

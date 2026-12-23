@@ -11,6 +11,13 @@ const GAP = 500
 
 /** Lo decidido desde que se abrió la app. */
 let session: Level | undefined
+/** Comprobar la gráfica crea un contexto: con una vez basta. */
+let probed: boolean | undefined
+
+/** Olvida lo aprendido en esta sesión. */
+export function resetQuality(): void {
+  session = probed = undefined
+}
 
 /**
  * Pinta un cuadro rojo y comprueba que llega a un lienzo normal. Hay gráficas
@@ -39,7 +46,8 @@ function reachesScreen(): boolean {
 /** Nivel con el que empezar: lo ya decidido, lo recordado o el completo. */
 export function initialLevel(): Level {
   if (session === 'light' || session === 'off') return session
-  if (!reachesScreen()) {
+  probed ??= reachesScreen()
+  if (!probed) {
     session = 'off'
     return session
   }

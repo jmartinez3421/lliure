@@ -11,7 +11,7 @@ import { TurnIcon } from '@/components/ui/icons'
 import type { WolfAnimationClip } from '@/domain/mascot/types'
 import { openStage } from './open-stage'
 import { initialLevel } from './quality'
-import type { Seat, Shot } from './stage'
+import type { Seat, SeatState, Shot } from './stage'
 
 type Floki3dProps = {
   /** Con parte 3D (`depth`). */
@@ -40,8 +40,8 @@ export function Floki3d({
   const [supported] = useState(
     () => openStage !== undefined && initialLevel() !== 'off',
   )
-  const [phase, setPhase] = useState<'loading' | 'live' | 'fallback'>(
-    supported ? 'loading' : 'fallback',
+  const [phase, setPhase] = useState<'loading' | SeatState>(
+    supported ? 'loading' : 'off',
   )
   const host = useRef<HTMLDivElement>(null)
   const seat = useRef<Seat | undefined>(undefined)
@@ -59,12 +59,12 @@ export function Floki3d({
       (stage) => {
         if (gone || !host.current || !shot.current) return
         // Lo último que se pidió, aunque cambiara durante la carga.
-        seat.current = stage.sit(host.current, shot.current, (live) => {
-          if (!gone) setPhase(live ? 'live' : 'fallback')
+        seat.current = stage.sit(host.current, shot.current, (state) => {
+          if (!gone) setPhase(state)
         })
       },
       () => {
-        if (!gone) setPhase('fallback')
+        if (!gone) setPhase('off')
       },
     )
     return () => {
@@ -79,9 +79,9 @@ export function Floki3d({
       <div
         ref={host}
         aria-hidden="true"
-        className={`absolute inset-0 touch-pan-y ${phase === 'fallback' ? 'invisible' : ''}`}
+        className={`absolute inset-0 touch-pan-y ${phase === 'off' ? 'invisible' : ''}`}
       />
-      {phase === 'fallback' ? fallback : null}
+      {phase === 'off' ? fallback : null}
       {phase === 'live' ? (
         <button
           type="button"

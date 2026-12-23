@@ -12,7 +12,7 @@ const pose = (id: string, at = 0) =>
     exerciseClips.find((clip) => clip.id === id)!,
     at,
   )!.pose
-const life = { sway: 0, tailSide: 1, snap: true } as const
+const life = { sway: 0, tailSide: 1 } as const
 
 let floki: FlokiModel
 beforeEach(() => {

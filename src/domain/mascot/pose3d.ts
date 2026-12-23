@@ -47,6 +47,8 @@ export type Solved3d = {
 }
 
 export const SIDES = ['L', 'R'] as const
+/** La cabeza es algo mayor que en el dibujo. */
+export const HEAD_SIZE = 1.1
 /** Signo de cada lado en el eje X. */
 export const OUT = { L: 1, R: -1 } as const
 /** Separación lateral de las articulaciones. */
