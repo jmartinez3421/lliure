@@ -49,8 +49,9 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
 - Esquema **v5** (`005_breathing`) añade respiración (ADR 0022), **v6**
   (`006_session_integrity`) marca los logs previos como `legacy-assumed` (ADR 0023) y
   **v7** (`007_restriction_strategy`) rellena la estrategia de las restricciones (ADR 0024),
-  **v13** (`013_custom_exercises`) añade los ejercicios propios (ADR 0038).
-- Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`, schema **v3**); incluye
+  **v13** (`013_custom_exercises`) añade los ejercicios propios (ADR 0038) y **v14**
+  (`014_gamification_and_wellness`) el juego y las prácticas de Calma (ADR 0042).
+- Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`, schema **v4**); incluye
   `customExercises`; la importación es destructiva y permite backup previo.
 - El contenido estático no se persiste: se sirve del bundle.
 - `localStorage` queda prohibido para sesiones y evaluaciones.
@@ -81,6 +82,8 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
   traducción vive en la UI.
 - La elección de idioma se persiste temporalmente en `localStorage` (`lliure.lang`) y
   migrará al `SettingsRepository`.
+- `es` va en el bundle inicial (es el fallback); `ca` y `en` se cargan bajo demanda.
+  `main.tsx` espera a `i18nReady` antes de pintar.
 
 ## Estructura implementada (Fases 1–2)
 
@@ -150,6 +153,15 @@ ejercicios **balísticos/de impacto** (saltos, aterrizajes, cambios de direcció
 golpeos) que tocan esas zonas, sin excluir la zona. `diffRecommendations`
 (`recommendation/diff.ts`, puro) describe los cambios respecto al cálculo anterior (visibles
 bajo demanda en Hoy).
+
+## Gamificación (ADR 0041 y 0042)
+
+- `src/domain/gamification` es puro; `gamificationSummary` deriva XP, nivel, racha,
+  misiones e insignias de sesiones y prácticas de Calma. El catálogo se inyecta
+  (`regionsOf`).
+- Solo se guardan decisiones (`GamificationEvent`) tras `GamificationRepository`.
+- `useGamification` (`src/hooks`) carga los datos y recoge misiones; Senda y Guarida
+  pintan con el kit de `src/components/gamification`.
 
 ## Check-in y restricciones (ADR 0024)
 
@@ -246,8 +258,9 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 
 - **Pantalla** `/data` (enlazada desde Perfil): exportar JSON/CSV, previsualizar e importar
   (reemplazar/fusionar), borrar por categoría, reset total, uso/versión.
-- **Export** incluye `reminders` y `customExercises`; `activeSessions`/`activeBreathing`/`meta`
-  excluidos. Schema de export **v3**; los backups antiguos normalizan `customExercises: []`.
+- **Export** incluye `reminders`, `customExercises`, `gamification` y `wellnessLogs`;
+  `activeSessions`/`activeBreathing`/`activeWellness`/`meta` excluidos. Schema de export
+  **v4**; los backups antiguos rellenan con `[]` lo que no tenían.
 - **Validación** (`validateImportBundle`) antes de escribir; import en **transacción**
   (`replace` limpia; `merge` es idempotente por id). Tras importar, la pantalla recarga para
   reconciliar recordatorios y sesión activa.

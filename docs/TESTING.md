@@ -33,6 +33,9 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/restrictions.test.ts` — vigencia/caducidad, estrategia por defecto y filtrado de restricciones activas.
 - `src/tests/restrictions-recommendation.test.ts` — el motor excluye regiones evitadas, limita métodos intensos en zonas «reduce», ignora restricciones caducadas y modera con energía/recuperación bajas.
 - `src/tests/theme-parity.test.ts` — la paleta de pruebas coincide con el CSS y los tokens de juego cumplen AA.
+- `src/tests/gamification-domain.test.ts` — XP, niveles, racha con escudos, misiones, armería e insignias.
+- `src/tests/gamification-persistence.test.ts` — Dexie v14, migración desde v13 y exportación v4.
+- `src/tests/today-gamification.test.tsx` — estadísticas, misiones y rango en Senda y Guarida.
 - `src/tests/gamification-kit.test.tsx` — kit de gamificación: háptica, valores accesibles, estados y axe.
 - `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).
 - `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.
