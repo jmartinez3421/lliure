@@ -17,6 +17,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import type { FlokiMesh } from '@/components/mascot3d/mesh-format'
 import { buildFloki } from './model'
 import { applyPose3d, type Exercise3d } from './motion'
 
@@ -42,6 +43,7 @@ function ring(color: string) {
 
 export function createStage(
   canvas: HTMLCanvasElement,
+  mesh: FlokiMesh,
   progressAt: () => number,
   options: { still: () => boolean; onStats: (stats: Stats) => void },
 ) {
@@ -86,7 +88,7 @@ export function createStage(
   ground.receiveShadow = true
   scene.add(ground)
 
-  const floki = buildFloki()
+  const floki = buildFloki(mesh)
   scene.add(floki.root)
 
   const texture = ring('#0a8f6b')
@@ -169,8 +171,12 @@ export function createStage(
     )
     renderer.render(scene, camera)
   }
-  renderer.setAnimationLoop((now: number) => {
-    if (!exercise) return
+  let capped = false
+  let last = 0
+  const onFrame = (now: number) => {
+    // Con margen: la pantalla no da el fotograma en el instante exacto.
+    if (!exercise || (capped && now - last < 1000 / 30 - 4)) return
+    last = now
     draw(now)
     if (!buildMs) buildMs = performance.now() - started
 
@@ -190,7 +196,8 @@ export function createStage(
       }
     }
     previous = now
-  })
+  }
+  renderer.setAnimationLoop(onFrame)
 
   return {
     show(next: Exercise3d) {
@@ -200,6 +207,19 @@ export function createStage(
     resetView: frame,
     setSpin: (on: boolean) => {
       controls.autoRotate = on
+    },
+    setLevel(level: 'full' | 'light') {
+      floki.setLevel(level)
+      renderer.shadowMap.enabled = level === 'full'
+      key.castShadow = level === 'full'
+      capped = level === 'light'
+    },
+    gpu(): string {
+      const gl = renderer.getContext()
+      const info = gl.getExtension('WEBGL_debug_renderer_info')
+      return String(
+        gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER),
+      )
     },
     setMarks: (on: boolean) => {
       marksOn = on

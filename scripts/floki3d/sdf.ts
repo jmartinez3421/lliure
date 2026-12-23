@@ -1,8 +1,13 @@
-// PRUEBA DESECHABLE: volúmenes suaves convertidos en malla.
-import { BufferAttribute, BufferGeometry } from 'three'
+/** Volúmenes suaves convertidos en malla (solo para generar `floki.mesh`). */
 
 export type V3 = readonly [number, number, number]
 export type Sdf = (x: number, y: number, z: number) => number
+export type RawMesh = {
+  position: number[]
+  normal: number[]
+  color: number[]
+  index: number[]
+}
 export type Paint = (x: number, y: number, z: number, n: V3) => V3
 
 export const ellipsoid =
@@ -69,7 +74,7 @@ export function mesh(
   max: V3,
   step: number,
   paint: Paint,
-): BufferGeometry {
+): RawMesh {
   const n = [0, 1, 2].map((i) => Math.ceil((max[i]! - min[i]!) / step) + 1)
   const [nx, ny, nz] = n as [number, number, number]
   const at = (i: number, j: number, k: number) => i + nx * (j + ny * k)
@@ -162,19 +167,5 @@ export function mesh(
           )
       }
 
-  const geometry = new BufferGeometry()
-  geometry.setAttribute(
-    'position',
-    new BufferAttribute(new Float32Array(position), 3),
-  )
-  geometry.setAttribute(
-    'normal',
-    new BufferAttribute(new Float32Array(normal), 3),
-  )
-  geometry.setAttribute(
-    'color',
-    new BufferAttribute(new Float32Array(color), 3),
-  )
-  geometry.setIndex(index)
-  return geometry
+  return { position, normal, color, index }
 }

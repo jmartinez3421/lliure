@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotionConfig } from 'framer-motion'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { loadMesh } from './load'
 import { EXERCISES } from './motion'
 import { createStage, type Stats } from './stage'
 
@@ -16,7 +17,9 @@ export function Floki3dPage() {
   const [stats, setStats] = useState<Stats>()
   const [error, setError] = useState<string>()
   const canvas = useRef<HTMLCanvasElement>(null)
-  const stage = useRef<Stage | null>(null)
+  const [stage, setStage] = useState<Stage>()
+  const [level, setLevel] = useState<'full' | 'light'>('full')
+  const onStats = useRef<((stats: Stats) => void) | undefined>(undefined)
   const reduced = useReducedMotionConfig() ?? false
 
   // Un único reloj para los dos Flokis.
@@ -37,31 +40,39 @@ export function Floki3dPage() {
   }, [reduced, scrub])
 
   useEffect(() => {
-    if (!canvas.current) return
-    try {
-      const created = createStage(canvas.current, progressAt, {
-        still: () => still.current,
-        onStats: setStats,
-      })
-      stage.current = created
-      if (import.meta.env.DEV)
+    const element = canvas.current
+    if (!element) return
+    let created: Stage | undefined
+    let gone = false
+    loadMesh()
+      .then((mesh) => {
+        if (gone) return
+        created = createStage(element, mesh, progressAt, {
+          still: () => still.current,
+          onStats: (next) => {
+            setStats(next)
+            onStats.current?.(next)
+          },
+        })
         Object.assign(window, { floki3d: created, floki3dExercises: EXERCISES })
-      return () => {
-        stage.current = null
-        created.dispose()
-      }
-    } catch (cause) {
-      setError(String(cause))
+        setStage(created)
+      })
+      .catch((cause: unknown) => setError(String(cause)))
+    return () => {
+      gone = true
+      setStage(undefined)
+      created?.dispose()
     }
   }, [progressAt])
 
   useEffect(() => {
     clock.current.from = performance.now()
     clock.current.ms = exercise.clip.cycleDurationMs
-    stage.current?.show(exercise)
-  }, [exercise])
-  useEffect(() => stage.current?.setSpin(spin), [spin])
-  useEffect(() => stage.current?.setMarks(marks), [marks])
+    stage?.show(exercise)
+  }, [stage, exercise])
+  useEffect(() => stage?.setSpin(spin), [stage, spin])
+  useEffect(() => stage?.setMarks(marks), [stage, marks])
+  useEffect(() => stage?.setLevel(level), [stage, level])
 
   const chip = (label: string, on: boolean, press: () => void) => (
     <button
@@ -115,9 +126,11 @@ export function Floki3dPage() {
       </div>
       <p className="text-sm">{exercise.origin}</p>
       <div className="flex flex-wrap gap-2">
+        {chip('Completo', level === 'full', () => setLevel('full'))}
+        {chip('Ligero', level === 'light', () => setLevel('light'))}
         {chip('Girar solo', spin, () => setSpin(!spin))}
         {chip('Zonas', marks, () => setMarks(!marks))}
-        {chip('Vista inicial', false, () => stage.current?.resetView())}
+        {chip('Vista inicial', false, () => stage?.resetView())}
       </div>
       <label className="flex flex-col gap-1 text-sm">
         Punto del movimiento
