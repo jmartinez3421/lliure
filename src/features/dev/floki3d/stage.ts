@@ -214,6 +214,19 @@ export function createStage(
       key.castShadow = level === 'full'
       capped = level === 'light'
     },
+    /** Milisegundos por imagen esperando a la gráfica, sin límite de pantalla. */
+    cost(): number {
+      const gl = renderer.getContext()
+      const pixel = new Uint8Array(4)
+      const once = (i: number) => {
+        draw(performance.now(), i / 40)
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
+      }
+      for (let i = 0; i < 5; i += 1) once(i)
+      const from = performance.now()
+      for (let i = 0; i < 40; i += 1) once(i)
+      return (performance.now() - from) / 40
+    },
     gpu(): string {
       const gl = renderer.getContext()
       const info = gl.getExtension('WEBGL_debug_renderer_info')

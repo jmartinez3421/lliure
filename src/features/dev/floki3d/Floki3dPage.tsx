@@ -16,6 +16,9 @@ type Row = {
   name: string
   mean: number
   low: number
+  cost: number
+  /** Hubo un parón largo: la página no estaba delante. */
+  hidden: boolean
   triangles: number
   buildMs: number
 }
@@ -115,6 +118,8 @@ export function Floki3dPage() {
           name: item.name,
           mean: valid.reduce((sum, { fps }) => sum + fps, 0) / valid.length,
           low: Math.min(...valid.map(({ fps }) => fps)),
+          cost: stage.cost(),
+          hidden: valid.some(({ worst }) => worst > 500),
           triangles: valid[0]!.triangles,
           buildMs: valid[0]!.buildMs,
         })
@@ -164,6 +169,7 @@ export function Floki3dPage() {
                 <th>Ejercicio</th>
                 <th>Media</th>
                 <th>Peor seg.</th>
+                <th>ms</th>
               </tr>
             </thead>
             <tbody>
@@ -173,10 +179,16 @@ export function Floki3dPage() {
                   <td>{row.name}</td>
                   <td>{row.mean.toFixed(0)}</td>
                   <td>{row.low.toFixed(0)}</td>
+                  <td>{row.cost.toFixed(1)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {report.rows.some((row) => row.hidden) ? (
+            <p className="font-semibold text-danger">
+              No vale: la página ha dejado de estar delante. Repite la medida.
+            </p>
+          ) : null}
           <p className="text-muted">
             Arranque {report.rows[0]!.buildMs.toFixed(0)} ms ·{' '}
             {(report.rows[0]!.triangles / 1000).toFixed(0)} y{' '}
