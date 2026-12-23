@@ -8,7 +8,7 @@ import { QuestRow } from '@/components/gamification/QuestRow'
 import { XPBar } from '@/components/gamification/XPBar'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { TundraScene } from '@/components/mascot/TundraScene'
-import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { Floki } from '@/components/mascot3d/Floki'
 import { CrystalIcon, FlameIcon } from '@/components/ui/icons'
 import { useFeedback } from '@/hooks/useFeedback'
 import { useGamification, type FreshPractice } from '@/hooks/useGamification'
@@ -87,7 +87,7 @@ export function Celebration({ practice }: { practice: FreshPractice }) {
         className={`${won ? (calm ? 'tone-aurora' : 'tone-amber') : 'tone-glacier'} block-tone relative flex flex-col items-center overflow-hidden px-4 pb-5`}
       >
         <TundraScene night={calm} />
-        <WolfAnimation
+        <Floki
           clip={won ? HOWL : REBEL}
           outfit={summary.equipped}
           className="relative w-full max-w-60"

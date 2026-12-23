@@ -13,7 +13,7 @@ type EmptyStateProps = {
 export function EmptyState({ message, action, mood }: EmptyStateProps) {
   return (
     <div className="panel flex items-center gap-2 p-3 pr-4">
-      <FlokiIdle mood={mood} className="w-24 shrink-0" />
+      <FlokiIdle photo mood={mood} className="w-24 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
         <p className="text-sm">{message}</p>
         {action}

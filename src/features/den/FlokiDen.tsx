@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { TactileButton } from '@/components/gamification/TactileButton'
 import { XPBar } from '@/components/gamification/XPBar'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
-import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { Floki } from '@/components/mascot3d/Floki'
 import { TundraScene } from '@/components/mascot/TundraScene'
 import { IconTile } from '@/components/ui/IconTile'
 import {
@@ -67,7 +67,8 @@ export function FlokiDen({ game, onBuy, onEquip }: FlokiDenProps) {
       <section className="block-tone relative overflow-hidden px-5 pb-5">
         <TundraScene />
         <div className="relative flex flex-col items-center gap-3">
-          <WolfAnimation
+          <Floki
+            turnable
             clip={IDLE}
             outfit={outfit}
             className="w-full max-w-64"
