@@ -4,10 +4,8 @@ import {
   BufferAttribute,
   BufferGeometry,
   DataTexture,
-  Euler,
   Group,
   MathUtils,
-  Matrix4,
   Mesh,
   MeshBasicMaterial,
   MeshToonMaterial,
@@ -16,10 +14,15 @@ import {
   RedFormat,
   Skeleton,
   SkinnedMesh,
-  Vector3,
   type Object3D,
 } from 'three'
-import type { Pose3d, Solved3d, Turn } from '@/domain/mascot/pose3d'
+import {
+  TAIL_BASE,
+  tailTurn,
+  type Pose3d,
+  type Solved3d,
+  type Turn,
+} from '@/domain/mascot/pose3d'
 import { BONE } from '@/domain/mascot/skeleton'
 import type { WolfExpression } from '@/domain/mascot/types'
 import { INK, createFace, type Lid } from './face'
@@ -40,8 +43,6 @@ export type FlokiModel = {
 
 const { degToRad: rad, smoothstep } = MathUtils
 const HEAD_SCALE = 1.1
-/** Más allá de esto está boca arriba y la cola estorba. */
-const SUPINE = -100
 
 /** Dos tonos con el corte limpio, como en un anime. */
 function ramp(): DataTexture {
@@ -177,7 +178,7 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
 
   const tail = new Group()
   tail.name = 'tail'
-  tail.position.set(0, 2, -18)
+  tail.position.set(...TAIL_BASE)
   tail.add(inked('tail'))
   pelvis.add(tail)
 
@@ -218,16 +219,7 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
         item.position.set(...bones[id].position)
         item.quaternion.set(...bones[id].rotation)
       }
-      if (pose.tail < SUPINE) {
-        // Tendida en el suelo, tras el cuerpo y hacia la cabeza.
-        const curl = new Vector3(-tailSide * 0.6, 0.8, 0)
-        const z = new Vector3(-tailSide * 0.8, -0.6, 0)
-        turned.setFromRotationMatrix(
-          new Matrix4().makeBasis(new Vector3().crossVectors(curl, z), curl, z),
-        )
-      } else {
-        turned.setFromEuler(new Euler(rad(pose.tail), 0, rad(sway * 7)))
-      }
+      turned.set(...tailTurn(pose.tail, tailSide, sway * 7))
       tail.quaternion.slerp(turned, snap ? 1 : 0.15)
       root.updateMatrixWorld(true)
     },

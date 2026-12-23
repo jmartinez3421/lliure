@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { exercises } from '@/content'
 import { exerciseClips } from '@/content/animations'
 import { validateAnimations } from '@/content/animations/validate'
-import type { Depth, Stance } from '@/domain/mascot/depth'
+import { sampleDepth, type Depth, type Stance } from '@/domain/mascot/depth'
+import { around } from '@/domain/mascot/pose3d'
 import type { WolfAnimationClip } from '@/domain/mascot/types'
-import { depthIssues } from '@/domain/mascot/validate3d'
+import { depthIssues, lowestPoint } from '@/domain/mascot/validate3d'
 
 const ninety = exerciseClips.find((clip) => clip.id === 'hip-90-90-switch')!
 const own = ninety.depth as Extract<Depth, { kind: 'own' }>
@@ -44,6 +45,25 @@ describe('validación del 3D', () => {
     expect(depthIssues(altered(() => ({ pelvis: [0, 5, -14] })))).toContain(
       'la figura atraviesa el suelo',
     )
+  })
+
+  it('avisa si la cola se hunde en el suelo', () => {
+    expect(depthIssues(altered(() => ({ tail: -28 })))).toContain(
+      'la figura atraviesa el suelo',
+    )
+  })
+
+  it('las puntas de los pies también cuentan como contacto', () => {
+    const { pose } = sampleDepth(ninety, 0.31)!
+    const pointing = (degrees: number) =>
+      lowestPoint({
+        ...pose,
+        legs: {
+          ...pose.legs,
+          L: { ...pose.legs.L, end: around([1, 0, 0], degrees) },
+        },
+      })
+    expect(pointing(60)).toBeLessThan(pointing(0) - 5)
   })
 
   it('avisa si una rodilla se dobla más de lo posible', () => {

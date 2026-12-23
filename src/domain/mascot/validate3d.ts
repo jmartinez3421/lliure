@@ -4,10 +4,14 @@ import {
   add,
   length,
   rotate,
+  multiply,
   solvePose3d,
   subtract,
+  tailTurn,
+  TAIL_BASE,
   type Bone3d,
-  type Solved3d,
+  type Pose3d,
+  type Quat,
   type Vec3,
 } from './pose3d'
 import { CONTACTS, JOINT_LIMITS } from './skeleton'
@@ -28,17 +32,40 @@ function bending(a: Vec3, joint: Vec3, b: Vec3): number {
   return (Math.acos(Math.min(1, Math.max(-1, cos))) * 180) / Math.PI
 }
 
-/** Altura del punto más bajo de la figura. */
-function lowest({ bones }: Solved3d): number {
+/** [x, y, z, radio] en la punta del pie y a lo largo de la cola enroscada. */
+type Contact = readonly [x: number, y: number, z: number, radius: number]
+const TOES: Contact = [0, -7, 22, 6]
+const TAIL: readonly Contact[] = [
+  [0, -9, -14, 10],
+  [1, -13, -33, 13],
+  [3, -5, -52, 15],
+  [5, 12, -60, 16],
+  [6, 29, -53, 14.5],
+  [6, 37, -37, 11],
+]
+
+/** Altura del punto más bajo de la figura; el suelo está en 0. */
+export function lowestPoint(pose: Pose3d): number {
+  const { bones } = solvePose3d(pose)
   let low = Infinity
+  const touch = (
+    { position, rotation }: { position: Vec3; rotation: Quat },
+    [x, y, z, radius]: Contact,
+  ) => {
+    low = Math.min(low, add(position, rotate([x, y, z], rotation))[1] - radius)
+  }
   // Los contactos del perfil: su X es nuestra Z y su Y va hacia abajo.
   for (const [id, x, y, radius] of CONTACTS.side) {
-    // Los dedos son parte del pie en 3D.
-    if (!(id in bones)) continue
-    const bone = bones[id as Bone3d]
-    const point = add(bone.position, rotate([0, -y, x], bone.rotation))
-    low = Math.min(low, point[1] - radius)
+    if (id in bones) touch(bones[id as Bone3d], [0, -y, x, radius])
   }
+  touch(bones.footL, TOES)
+  touch(bones.footR, TOES)
+  const { pelvis } = bones
+  const tail = {
+    position: add(pelvis.position, rotate(TAIL_BASE, pelvis.rotation)),
+    rotation: multiply(pelvis.rotation, tailTurn(pose.tail, 1)),
+  }
+  for (const contact of TAIL) touch(tail, contact)
   return low
 }
 
@@ -65,12 +92,12 @@ export function depthIssues(clip: WolfAnimationClip): string[] {
   const issues = new Set<string>()
   for (let step = 0; step <= SAMPLES; step += 1) {
     const { pose } = sampleDepth(clip, step / SAMPLES)!
-    const solved = solvePose3d(pose)
-    const { bones, misses } = solved
+    const { bones, misses } = solvePose3d(pose)
     for (const [limb, miss] of Object.entries(misses)) {
       if (!(miss <= REACH)) issues.add(`${limb} no llega a su apoyo`)
     }
-    if (!(lowest(solved) >= -SINK)) issues.add('la figura atraviesa el suelo')
+    if (!(lowestPoint(pose) >= -SINK))
+      issues.add('la figura atraviesa el suelo')
     for (const side of SIDES) {
       const joints = [
         ['knee', 'thigh', 'shin', 'foot'],

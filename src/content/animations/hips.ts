@@ -82,7 +82,7 @@ const DROPPED: Stance = {
   chest: [0, -8, 0],
   neck: [0, -12, 0],
   head: [2, -16, 0],
-  tail: -28,
+  tail: 18,
   arms: {
     L: { to: [42, 86, -4], bend: [0.28, -0.8, -0.53] },
     R: { to: [30, 86, 17], bend: [-0.28, -0.8, 0.53] },
@@ -101,7 +101,7 @@ const RISEN: Stance = {
   chest: [6, 0, 0],
   neck: [2, 0, 0],
   head: [2, 0, 0],
-  tail: -28,
+  tail: 34,
   breath: 1,
   arms: {
     L: { to: [12, 86, 22], bend: [0.6, -0.8, 0] },

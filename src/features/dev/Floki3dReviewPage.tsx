@@ -158,7 +158,7 @@ export function Floki3dReviewPage() {
         })
       }
     }
-    stage.force('full')
+    stage.force(undefined)
     setMeasuring(undefined)
     setRows(found)
   }

@@ -59,7 +59,8 @@ export type Stage = {
   snapshot(shot: Shot, size: number): string | undefined
   /** Para la página de revisión. */
   inspect(): { level: Level; frames: number; triangles: number }
-  force(level: 'full' | 'light'): void
+  /** Fija un nivel sin vigilarlo ni recordarlo; sin nivel, lo suelta. */
+  force(level: 'full' | 'light' | undefined): void
   dispose(): void
 }
 
@@ -192,6 +193,10 @@ export function createStage(
 
   let level: Level = start
   let monitor = createMonitor(start)
+  /** Nivel puesto a mano: la vigilancia no lo toca. */
+  let pinned = false
+  /** Último tamaño aplicado al lienzo. */
+  let fitted = ''
   let active: Guest | undefined
   const guests = new Set<Guest>()
   let props: Object3D[] = []
@@ -235,6 +240,7 @@ export function createStage(
   }
   const giveUp = () => {
     level = 'off'
+    pinned = false
     rememberLevel('off')
     cancelAnimationFrame(request)
     request = 0
@@ -245,10 +251,18 @@ export function createStage(
   function resize() {
     if (!active) return
     const { clientWidth, clientHeight } = active.host
+    // Cambiar el tamaño borra el lienzo: solo si hace falta, y repintando ya.
+    const next = `${clientWidth}x${clientHeight}@${level}`
+    if (next === fitted) return
+    fitted = next
     renderer.setSize(clientWidth, clientHeight, false)
     camera.aspect = clientWidth / Math.max(1, clientHeight) || 1
     camera.updateProjectionMatrix()
-    dirty = true
+    if (live) {
+      draw(active, performance.now())
+    } else {
+      dirty = true
+    }
     schedule()
   }
 
@@ -348,7 +362,7 @@ export function createStage(
     }
     draw(active, now)
     if (moving()) {
-      const next = monitor.frame(now)
+      const next = pinned ? undefined : monitor.frame(now)
       if (next === 'off') {
         giveUp()
         return
@@ -385,16 +399,11 @@ export function createStage(
           schedule()
         })
 
-  const seats = createSeats<Guest>((next) => {
-    const before = active
-    if (before) {
-      resizer?.unobserve(before.host)
-      watcher?.unobserve(before.host)
-      if (guests.has(before)) before.onLive(false)
-    }
-    active = next
+  /** Lleva el lienzo a la pantalla que tiene el turno. */
+  const enter = (next: Guest | undefined) => {
     live = false
     onScreen = true
+    fitted = ''
     rest()
     if (!next || level === 'off') {
       canvas.remove()
@@ -405,6 +414,16 @@ export function createStage(
     resizer?.observe(next.host)
     watcher?.observe(next.host)
     resize()
+  }
+  const seats = createSeats<Guest>((next) => {
+    const before = active
+    if (before) {
+      resizer?.unobserve(before.host)
+      watcher?.unobserve(before.host)
+      if (guests.has(before)) before.onLive(false)
+    }
+    active = next
+    enter(next)
   })
 
   const onVisibility = () => {
@@ -518,6 +537,7 @@ export function createStage(
         0,
       )
       const picture = canvas.toDataURL('image/webp')
+      fitted = ''
       // Devuelve el tamaño y repinta lo que hubiera en pantalla.
       resize()
       return picture
@@ -527,7 +547,16 @@ export function createStage(
       frames,
       triangles: renderer.info.render.triangles,
     }),
-    force: setLevel,
+    force(next) {
+      pinned = next !== undefined
+      if (!next) {
+        rest()
+        return
+      }
+      const wasOff = level === 'off'
+      setLevel(next)
+      if (wasOff) enter(active)
+    },
     dispose() {
       cancelAnimationFrame(request)
       document.removeEventListener('visibilitychange', onVisibility)

@@ -230,6 +230,62 @@ describe('escenario', () => {
     expect(live).toHaveBeenLastCalledWith(false)
   })
 
+  it('un nivel fijado no cambia aunque vaya lento, ni se recuerda', () => {
+    localStorage.clear()
+    stage.force('full')
+    stage.sit(host(), shot(), vi.fn())
+    tick(200, 1000 / 10)
+    expect(stage.inspect().level).toBe('full')
+    expect(localStorage.getItem('lliure.floki3d.level')).toBeNull()
+    // Al soltarlo, vuelve a vigilar.
+    stage.force(undefined)
+    tick(60, 1000 / 10)
+    expect(stage.inspect().level).toBe('light')
+  })
+
+  it('fijar un nivel recupera el 3D que se había apagado por lento', () => {
+    const live = vi.fn()
+    const page = host()
+    stage.sit(page, shot(), live)
+    tick(200, 1000 / 10)
+    expect(stage.inspect().level).toBe('off')
+    stage.force('light')
+    tick(3, 1000 / 30)
+    expect(page.contains(renderer.domElement)).toBe(true)
+    expect(live).toHaveBeenLastCalledWith(true)
+  })
+
+  it('un aviso de tamaño sin cambios no borra el lienzo; uno real repinta', () => {
+    let notify: () => void = () => undefined
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          notify = callback
+        }
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    )
+    stage.dispose()
+    stage = createStage(renderer, flokiMesh, 'full')
+    const page = host()
+    let width = 300
+    Object.defineProperty(page, 'clientWidth', { get: () => width })
+    Object.defineProperty(page, 'clientHeight', { get: () => 300 })
+    stage.sit(page, shot({ paused: true }), vi.fn())
+    tick(3)
+    const sizes = vi.mocked(renderer.setSize).mock.calls.length
+    const painted = views.length
+    notify()
+    expect(renderer.setSize).toHaveBeenCalledTimes(sizes)
+    width = 200
+    notify()
+    expect(renderer.setSize).toHaveBeenCalledTimes(sizes + 1)
+    expect(views).toHaveLength(painted + 1)
+  })
+
   it('en ligero no pasa de 30 imágenes por segundo', () => {
     stage.force('light')
     stage.sit(host(), shot(), vi.fn())
@@ -249,11 +305,9 @@ describe('escenario', () => {
     expect(stage.snapshot(shot({ clip: at, still: true }), 200)).toBe(
       'data:foto',
     )
-    expect(views).toHaveLength(before + 1)
     expect(page.contains(renderer.domElement)).toBe(true)
     expect(live).toHaveBeenCalledTimes(1)
-    // Y después vuelve a dibujar lo que había.
-    tick(3)
+    // En el mismo instante vuelve a pintar lo que había: sin parpadeo.
     expect(views).toHaveLength(before + 2)
     expect(azimuth()).toBeCloseTo(-58)
     seat.leave()

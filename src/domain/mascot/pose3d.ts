@@ -197,6 +197,22 @@ function footTurn(side: Side, knee: Vec3, ankle: Vec3, bend: Vec3): Quat {
   return between(following, around(Y, OUT[side] * TOE_OUT), t * t * (3 - 2 * t))
 }
 
+/** Más allá de esto está boca arriba y la cola estorba. */
+const SUPINE = -100
+/** Base de la cola en la pelvis. */
+export const TAIL_BASE: Vec3 = [0, 2, -18]
+
+/**
+ * Giro de la cola respecto a la pelvis. Boca arriba se tiende en el suelo, a un
+ * lado (`side`) y hacia la cabeza, para no tapar cadera ni piernas.
+ */
+export function tailTurn(tail: number, side: 1 | -1, sway = 0): Quat {
+  if (tail >= SUPINE) return fromTurn([tail, 0, sway])
+  const curl: Vec3 = [-side * 0.6, 0.8, 0]
+  const along: Vec3 = [-side * 0.8, -0.6, 0]
+  return fromAxes(cross(curl, along), curl, along)
+}
+
 /** Cinemática: de una postura a la posición y el giro de cada hueso. */
 export function solvePose3d(pose: Pose3d): Solved3d {
   const attach = (parent: BonePose, at: Vec3, turn: Turn): BonePose => ({
