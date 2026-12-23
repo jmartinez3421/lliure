@@ -144,10 +144,10 @@ const STRETCHED: Pose = {
 }
 /** Enhebrar la aguja: brazo por debajo, mano en el suelo y brazo al techo. */
 const THREADED: Extra = {
-  pelvis: [11, 0, 0],
+  pelvis: [14, 0, 0],
   spine: [0, 12, 0],
   chest: [0, 26, 0],
-  neck: [-23, 10, 0],
+  neck: [-26, 10, 0],
   hands: {
     R: { on: 'chest', to: [-8, 28, 61], bend: [-0.4, -1, 0], aligned: true },
   },
@@ -234,10 +234,10 @@ export const spineClips = [
     frames: [
       [
         0,
-        { ...QUAD, pelvisRot: 74, chestRot: 8, neckRot: -10 },
-        { hands: { R: [196, 344] }, face: 'focused' },
+        { ...QUAD, pelvisRot: 72, chestRot: 8, neckRot: -10 },
+        { hands: { R: [196, 336] }, face: 'focused' },
       ],
-      [0.25, QUAD, { hands: { R: [240, HAND] } }],
+      [0.25, QUAD, { hands: { R: [246, 342] } }],
       [
         0.5,
         {
@@ -260,7 +260,7 @@ export const spineClips = [
           elbowR: 4,
         },
       ],
-      [0.82, QUAD, { hands: { R: [240, HAND] } }],
+      [0.82, QUAD, { hands: { R: [246, 342] } }],
     ],
     still: 0.5,
     depth: onAllFours({
