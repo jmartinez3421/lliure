@@ -17,13 +17,10 @@ export async function initializePersistence(
 ): Promise<void> {
   await db.open()
 
-  const schemaEntry = await db.meta.get(SCHEMA_VERSION_KEY)
-  if (!schemaEntry) {
-    await db.meta.put({
-      key: SCHEMA_VERSION_KEY,
-      value: String(SCHEMA_VERSION),
-    })
-  }
+  await db.meta.put({
+    key: SCHEMA_VERSION_KEY,
+    value: String(SCHEMA_VERSION),
+  })
 
   const migrationsEntry = await db.meta.get(APPLIED_MIGRATIONS_KEY)
   const applied: string[] = migrationsEntry

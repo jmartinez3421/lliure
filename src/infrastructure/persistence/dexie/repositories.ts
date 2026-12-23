@@ -220,13 +220,8 @@ export function createActiveSessionStore(
     load: async (): Promise<PersistedPlayer | undefined> => {
       const record = await db.activeSessions.get('active')
       if (!record) return undefined
-      return {
-        plan: record.plan,
-        status: record.status,
-        stepIndex: record.stepIndex,
-        remainingMs: record.remainingMs,
-        savedAtMs: record.savedAtMs,
-      }
+      const { id: _id, ...snapshot } = record
+      return snapshot
     },
     save: async (snapshot) => {
       await db.activeSessions.put({ id: 'active', ...snapshot })

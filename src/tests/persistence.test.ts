@@ -7,6 +7,7 @@ import type { SessionLog } from '@/domain/session/types'
 import { createRepositories } from '@/infrastructure/persistence/createRepositories'
 import {
   LliureDatabase,
+  SCHEMA_VERSION,
   type StoredSettings,
 } from '@/infrastructure/persistence/dexie/db'
 import { initializePersistence } from '@/infrastructure/persistence/initialize'
@@ -307,5 +308,33 @@ describe('persistence', () => {
     const db = track(new LliureDatabase(name))
     await db.open()
     expect((await db.restrictions.get('rest-1'))?.strategy).toBe('avoid')
+  })
+
+  it('restaura la sesión activa con lo ya ejecutado', async () => {
+    const repositories = createRepositories(freshDb())
+    const snapshot = {
+      plan: { sessionId: 'p1', items: [], restSeconds: 5 } as never,
+      status: 'paused' as const,
+      stepIndex: 2,
+      remainingMs: 1_000,
+      savedAtMs: 1_000,
+      records: [
+        { stepIndex: 0, outcome: 'completed' as const, elapsedMs: 30_000 },
+      ],
+      substitutions: [{ itemIndex: 0, fromExerciseId: 'a', toExerciseId: 'b' }],
+      startedAt: '2026-12-01T10:00:00.000Z',
+    }
+    await repositories.activeSession.save(snapshot)
+    expect(await repositories.activeSession.load()).toEqual(snapshot)
+  })
+
+  it('actualiza la versión de esquema registrada al subir de versión', async () => {
+    const db = freshDb()
+    await db.open()
+    await db.meta.put({ key: 'schemaVersion', value: '5' })
+    await initializePersistence(db, '1.0.0')
+    expect((await db.meta.get('schemaVersion'))?.value).toBe(
+      String(SCHEMA_VERSION),
+    )
   })
 })
