@@ -89,7 +89,7 @@ export function RoutineDetailPage() {
     return (
       <div className="flex flex-col gap-2 p-4">
         <p className="text-sm text-muted">{t('routines.notFound')}</p>
-        <Link to="/routines" className="text-accent underline">
+        <Link to="/explore" className="text-accent underline">
           {t('pages.routines.title')}
         </Link>
       </div>
@@ -101,7 +101,7 @@ export function RoutineDetailPage() {
   async function remove() {
     if (!custom || !repositories) return
     await repositories.routines.deleteCustom(custom.id).catch(() => undefined)
-    void navigate('/routines')
+    void navigate('/explore')
   }
 
   function requestDelete() {

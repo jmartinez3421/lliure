@@ -9,12 +9,10 @@ export const ca: Translations = {
   },
   nav: {
     primary: 'Navegació principal',
-    today: 'Avui',
-    routines: 'Rutines',
-    exercises: 'Exercicis',
-    breathing: 'Respirar',
-    progress: 'Progrés',
-    profile: 'Perfil',
+    path: 'Senda',
+    calm: 'Calma',
+    explore: 'Explora',
+    den: 'Cau',
     back: 'Tornar',
   },
   actions: {
@@ -112,7 +110,7 @@ export const ca: Translations = {
   },
   pages: {
     today: {
-      title: 'Avui',
+      title: 'Senda',
       subtitle: 'Check-in, recomanació i pla.',
     },
     routines: {
@@ -131,9 +129,17 @@ export const ca: Translations = {
       title: 'Respiració guiada',
       subtitle: 'Box, 4-7-8, relaxació i els teus propis patrons.',
     },
-    profile: {
-      title: 'Perfil',
-      subtitle: 'Esports, pla, equip, recordatoris i dades.',
+    explore: {
+      title: 'Explora',
+    },
+    den: {
+      title: 'Cau',
+      subtitle:
+        'La teva setmana, el teu progrés i els teus ajustos. Sense discursos.',
+    },
+    settings: {
+      title: 'Perfil i ajustos',
+      subtitle: 'Perfil, zones a cuidar, tema i recordatoris.',
     },
     programs: {
       title: 'Programes',
@@ -151,6 +157,10 @@ export const ca: Translations = {
       title: 'Pàgina no trobada',
       subtitle: 'La ruta que busques no existeix.',
     },
+  },
+  explore: {
+    create: 'Crea',
+    tabs: 'Què explorar',
   },
   today: {
     session: {

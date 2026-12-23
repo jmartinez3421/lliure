@@ -48,7 +48,7 @@ export function BreathingSessionPage() {
 
   function goBack() {
     player.reset()
-    void navigate('/breathe')
+    void navigate('/wellness')
   }
 
   return (

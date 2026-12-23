@@ -256,7 +256,7 @@ export function OnboardingPage() {
     })
 
     setSaving(false)
-    void navigate('/today')
+    void navigate('/')
   }
 
   function renderStep() {

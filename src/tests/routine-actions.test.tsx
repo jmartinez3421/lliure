@@ -105,7 +105,7 @@ describe('routine detail actions', () => {
       within(dialog).getByRole('button', { name: 'Eliminar' }),
     )
 
-    await screen.findByRole('heading', { level: 1, name: 'Rutinas' })
+    await screen.findByRole('searchbox', { name: 'Buscar rutina' })
     expect(await repositories.routines.listCustom()).toEqual([])
   })
 

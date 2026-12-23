@@ -27,10 +27,6 @@ function page(loader: () => Promise<{ default: ComponentType }>): ReactNode {
 
 const loadToday = () =>
   import('@/features/today/TodayPage').then((m) => ({ default: m.TodayPage }))
-const loadRoutines = () =>
-  import('@/features/routines/RoutinesPage').then((m) => ({
-    default: m.RoutinesPage,
-  }))
 const loadRoutineBuilder = () =>
   import('@/features/routines/RoutineBuilderPage').then((m) => ({
     default: m.RoutineBuilderPage,
@@ -38,10 +34,6 @@ const loadRoutineBuilder = () =>
 const loadRoutineDetail = () =>
   import('@/features/routines/RoutineDetailPage').then((m) => ({
     default: m.RoutineDetailPage,
-  }))
-const loadExercises = () =>
-  import('@/features/exercises/ExercisesPage').then((m) => ({
-    default: m.ExercisesPage,
   }))
 const loadExerciseDetail = () =>
   import('@/features/exercises/ExerciseDetailPage').then((m) => ({
@@ -63,14 +55,16 @@ const loadProgress = () =>
   import('@/features/progress/ProgressPage').then((m) => ({
     default: m.ProgressPage,
   }))
-const loadProfile = () =>
-  import('@/features/profile/ProfilePage').then((m) => ({
-    default: m.ProfilePage,
+const loadSettings = () =>
+  import('@/features/profile/SettingsPage').then((m) => ({
+    default: m.SettingsPage,
   }))
-const loadPrograms = () =>
-  import('@/features/programs/ProgramsPage').then((m) => ({
-    default: m.ProgramsPage,
+const loadExplore = () =>
+  import('@/features/explore/ExplorePage').then((m) => ({
+    default: m.ExplorePage,
   }))
+const loadDen = () =>
+  import('@/features/den/DenPage').then((m) => ({ default: m.DenPage }))
 const loadData = () =>
   import('@/features/data/DataPage').then((m) => ({ default: m.DataPage }))
 const loadOnboarding = () =>
@@ -82,30 +76,39 @@ const loadPlayer = () =>
     default: m.PlayerPage,
   }))
 
+/** Rutas de la 1.x que siguen funcionando como redirección. */
+const legacyRedirects: RouteObject[] = [
+  ['today', '/'],
+  ['breathe', '/wellness'],
+  ['profile', '/settings'],
+  ['routines', '/explore'],
+  ['programs', '/explore?tab=programs'],
+  ['exercises', '/explore?tab=exercises'],
+].map(([path, to]) => ({ path, element: <Navigate to={to!} replace /> }))
+
 export const routes: RouteObject[] = [
   {
     path: '/',
     element: <AppShell />,
     errorElement: <RouteErrorPage />,
     children: [
-      { index: true, element: <Navigate to="/today" replace /> },
-      { path: 'today', element: page(loadToday) },
-      { path: 'routines', element: page(loadRoutines) },
-      { path: 'programs', element: page(loadPrograms) },
+      { index: true, element: page(loadToday) },
+      { path: 'wellness', element: page(loadBreathing) },
+      { path: 'explore', element: page(loadExplore) },
+      { path: 'den', element: page(loadDen) },
+      { path: 'settings', element: page(loadSettings) },
       { path: 'routines/new', element: page(loadRoutineBuilder) },
       { path: 'routines/:id', element: page(loadRoutineDetail) },
       { path: 'routines/:id/edit', element: page(loadRoutineBuilder) },
-      { path: 'exercises', element: page(loadExercises) },
       { path: 'exercises/new', element: page(loadCustomExerciseEditor) },
       {
         path: 'exercises/:slug/edit',
         element: page(loadCustomExerciseEditor),
       },
       { path: 'exercises/:slug', element: page(loadExerciseDetail) },
-      { path: 'breathe', element: page(loadBreathing) },
       { path: 'progress', element: page(loadProgress) },
-      { path: 'profile', element: page(loadProfile) },
       { path: 'data', element: page(loadData) },
+      ...legacyRedirects,
     ],
   },
   {

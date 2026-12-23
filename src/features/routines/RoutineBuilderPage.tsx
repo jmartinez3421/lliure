@@ -239,7 +239,7 @@ export function RoutineBuilderPage() {
     <section className="flex flex-col gap-4">
       <PageHeader
         title={editing ? t('builder.editTitle') : t('builder.title')}
-        backTo="/routines"
+        backTo="/explore"
       />
 
       <label className="flex flex-col gap-1 text-sm" htmlFor="routine-name">
@@ -503,7 +503,7 @@ export function RoutineBuilderPage() {
         <Button variant="primary" onPress={() => void save()}>
           {t('builder.save')}
         </Button>
-        <Button variant="tertiary" onPress={() => void navigate('/routines')}>
+        <Button variant="tertiary" onPress={() => void navigate('/explore')}>
           {t('builder.cancel')}
         </Button>
       </div>

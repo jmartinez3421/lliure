@@ -283,7 +283,7 @@ describe('today program access', () => {
     const link = await screen.findByRole('link', {
       name: 'Tobillo y sentadilla',
     })
-    expect(link).toHaveAttribute('href', '/programs')
+    expect(link).toHaveAttribute('href', '/explore?tab=programs')
     expect(screen.getByText(/En pausa/)).toBeInTheDocument()
   })
 

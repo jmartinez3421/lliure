@@ -21,12 +21,12 @@ describe('app shell', () => {
     renderAt('/today')
 
     expect(
-      await screen.findByRole('heading', { name: 'Hoy' }),
+      await screen.findByRole('heading', { name: 'Senda' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Rutinas/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Ejercicios/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Progreso/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Perfil/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Senda' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Calma' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Explorar' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Guarida' })).toBeInTheDocument()
   })
 
   it('renders labels in English after switching language', async () => {
@@ -34,9 +34,9 @@ describe('app shell', () => {
     renderAt('/routines')
 
     expect(
-      await screen.findByRole('heading', { name: 'Routines' }),
+      await screen.findByRole('heading', { name: 'Explore' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Today/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Path' })).toBeInTheDocument()
   })
 
   it('keeps the bottom navigation above page content', async () => {

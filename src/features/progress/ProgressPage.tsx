@@ -144,6 +144,7 @@ export function ProgressPage() {
       <ScreenHeader
         title={t('pages.progress.title')}
         description={t('pages.progress.subtitle')}
+        backTo="/den"
       />
 
       <Card>

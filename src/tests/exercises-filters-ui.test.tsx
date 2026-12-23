@@ -28,7 +28,7 @@ function resultRows() {
 describe('exercise library filters', () => {
   it('narrows the list while typing', async () => {
     renderExercises()
-    await screen.findByRole('heading', { level: 1, name: 'Ejercicios' })
+    await screen.findByRole('searchbox', { name: 'Buscar ejercicio' })
     const initial = resultRows().length
     await userEvent.type(screen.getByRole('searchbox'), 'cadera')
     expect(resultRows().length).toBeLessThan(initial)
@@ -36,7 +36,7 @@ describe('exercise library filters', () => {
 
   it('applies a region from the drawer and keeps it when closing', async () => {
     renderExercises()
-    await screen.findByRole('heading', { level: 1, name: 'Ejercicios' })
+    await screen.findByRole('searchbox', { name: 'Buscar ejercicio' })
 
     await userEvent.click(screen.getByRole('button', { name: /Filtros/ }))
     const dialog = await screen.findByRole('dialog')
@@ -54,7 +54,7 @@ describe('exercise library filters', () => {
 
   it('pluralizes the active filter count', async () => {
     renderExercises()
-    await screen.findByRole('heading', { level: 1, name: 'Ejercicios' })
+    await screen.findByRole('searchbox', { name: 'Buscar ejercicio' })
     await userEvent.click(screen.getByRole('button', { name: /Filtros/ }))
     const dialog = await screen.findByRole('dialog')
     await userEvent.click(
@@ -69,7 +69,7 @@ describe('exercise library filters', () => {
 
   it('clears filters without touching the query', async () => {
     renderExercises()
-    await screen.findByRole('heading', { level: 1, name: 'Ejercicios' })
+    await screen.findByRole('searchbox', { name: 'Buscar ejercicio' })
 
     await userEvent.type(screen.getByRole('searchbox'), 'cadera')
     await userEvent.click(screen.getByRole('button', { name: /Filtros/ }))

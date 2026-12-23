@@ -487,7 +487,7 @@ export function TodayPage() {
             </Button>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
               <Link
-                to="/programs"
+                to="/explore?tab=programs"
                 className="text-sm font-medium text-muted underline-offset-4 hover:underline"
               >
                 {t('today.program.manage')}
@@ -596,7 +596,7 @@ export function TodayPage() {
 
       {enrolledProgram && programState && !programIsPrimary ? (
         <ListRow
-          to="/programs"
+          to="/explore?tab=programs"
           title={localize(enrolledProgram.title, locale)}
           meta={`${t('programs.week', {
             current: programState.week,
@@ -610,7 +610,7 @@ export function TodayPage() {
       ) : null}
 
       <ListRow
-        onPress={() => void navigate('/breathe')}
+        onPress={() => void navigate('/wellness')}
         variant="card"
         icon={
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-secondary text-accent">

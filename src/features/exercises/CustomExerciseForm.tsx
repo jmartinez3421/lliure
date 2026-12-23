@@ -677,7 +677,7 @@ export function CustomExerciseEditorPage() {
     return (
       <div className="flex flex-col gap-2 p-4">
         <p className="text-sm text-muted">{t('customExercises.notFound')}</p>
-        <Link to="/exercises" className="text-accent underline">
+        <Link to="/explore?tab=exercises" className="text-accent underline">
           {t('pages.exercises.title')}
         </Link>
       </div>
@@ -690,7 +690,7 @@ export function CustomExerciseEditorPage() {
     return (
       <div className="flex flex-col gap-2 p-4">
         <p className="text-sm text-muted">{t('customExercises.notFound')}</p>
-        <Link to="/exercises" className="text-accent underline">
+        <Link to="/explore?tab=exercises" className="text-accent underline">
           {t('pages.exercises.title')}
         </Link>
       </div>
@@ -707,7 +707,7 @@ export function CustomExerciseEditorPage() {
     })
     await repositories?.exercises.saveCustom(exercise)
     await catalog.reload()
-    void navigate('/exercises')
+    void navigate('/explore?tab=exercises')
   }
 
   return (
@@ -718,12 +718,12 @@ export function CustomExerciseEditorPage() {
             ? t('customExercises.editTitle')
             : t('customExercises.newTitle')
         }
-        backTo="/exercises"
+        backTo="/explore?tab=exercises"
       />
       <CustomExerciseForm
         initial={initial}
         onSubmit={save}
-        onCancel={() => void navigate('/exercises')}
+        onCancel={() => void navigate('/explore?tab=exercises')}
       />
     </section>
   )

@@ -93,12 +93,12 @@ export function PlayerPage() {
     : ''
   function goToday() {
     player.reset()
-    void navigate('/today')
+    void navigate('/')
   }
 
   function confirmAbandon() {
     player.abandon()
-    void navigate('/today')
+    void navigate('/')
   }
 
   function handleSkip() {

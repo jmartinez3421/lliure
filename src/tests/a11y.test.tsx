@@ -38,13 +38,15 @@ async function renderAt(path: string) {
 }
 
 const PATHS = [
-  '/today',
-  '/exercises',
+  '/',
+  '/wellness',
+  '/explore',
+  '/explore?tab=programs',
+  '/explore?tab=exercises',
   '/exercises/new',
-  '/routines',
-  '/breathe',
+  '/den',
   '/progress',
-  '/profile',
+  '/settings',
 ]
 
 describe('accessibility', () => {

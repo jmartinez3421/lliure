@@ -1,31 +1,31 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { tapScale } from '@/components/motion/variants'
 import {
-  ExercisesIcon,
-  ProfileIcon,
-  ProgressIcon,
-  RoutinesIcon,
-  TodayIcon,
+  BreatheIcon,
+  DenIcon,
+  ExploreIcon,
+  PathIcon,
 } from '@/components/ui/icons'
+import { activeNavId } from './nav-items'
 
 const items = [
-  { to: '/today', labelKey: 'nav.today', Icon: TodayIcon },
-  { to: '/routines', labelKey: 'nav.routines', Icon: RoutinesIcon },
-  { to: '/exercises', labelKey: 'nav.exercises', Icon: ExercisesIcon },
-  { to: '/progress', labelKey: 'nav.progress', Icon: ProgressIcon },
-  { to: '/profile', labelKey: 'nav.profile', Icon: ProfileIcon },
+  { id: 'path', to: '/', labelKey: 'nav.path', Icon: PathIcon },
+  { id: 'calm', to: '/wellness', labelKey: 'nav.calm', Icon: BreatheIcon },
+  { id: 'explore', to: '/explore', labelKey: 'nav.explore', Icon: ExploreIcon },
+  { id: 'den', to: '/den', labelKey: 'nav.den', Icon: DenIcon },
 ] as const
 
 /**
- * Navegación inferior en cápsula flotante: cinco destinos con etiqueta siempre
+ * Navegación inferior en cápsula flotante: cuatro destinos con etiqueta siempre
  * visible. El activo se marca con un círculo de tinta (no con el color de
  * marca), para que el acento quede reservado a la acción primaria.
  */
 export function BottomNav() {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
+  const activeId = activeNavId(useLocation().pathname)
 
   return (
     <nav
@@ -34,58 +34,56 @@ export function BottomNav() {
       style={{ paddingBottom: 'max(14px, var(--app-safe-bottom))' }}
     >
       <div className="pointer-events-auto mx-auto flex h-16 w-fit items-center gap-1.5 rounded-full border border-border bg-surface/90 px-1 shadow-lg shadow-black/5 backdrop-blur-xl">
-        {items.map(({ to, labelKey, Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              [
-                'relative flex min-h-14 min-w-14 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10px] transition-colors',
+        {items.map(({ id, to, labelKey, Icon }) => {
+          const isActive = id === activeId
+          return (
+            <Link
+              key={to}
+              to={to}
+              aria-current={isActive ? 'page' : undefined}
+              className={[
+                'relative flex min-h-14 min-w-16 flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[10px] transition-colors',
                 isActive
                   ? 'text-nav-active-foreground'
                   : 'text-muted hover:text-foreground',
-              ].join(' ')
-            }
-          >
-            {({ isActive }) => (
-              <>
-                {isActive ? (
-                  reduceMotion ? (
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-0 top-1/2 h-14 -translate-y-1/2 rounded-full bg-nav-active"
-                    />
-                  ) : (
-                    <motion.span
-                      layoutId="nav-active"
-                      aria-hidden
-                      className="absolute inset-x-0 top-1/2 h-14 -translate-y-1/2 rounded-full bg-nav-active"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 420,
-                        damping: 34,
-                      }}
-                    />
-                  )
-                ) : null}
-                <motion.span
-                  className="relative flex"
-                  whileTap={reduceMotion ? undefined : tapScale}
-                >
-                  <Icon className="h-[22px] w-[22px]" />
-                </motion.span>
-                <span
-                  className={[
-                    'relative leading-none',
-                    isActive ? 'font-semibold' : 'font-medium',
-                  ].join(' ')}
-                >
-                  {t(labelKey)}
-                </span>
-              </>
-            )}
-          </NavLink>
-        ))}
+              ].join(' ')}
+            >
+              {isActive ? (
+                reduceMotion ? (
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-0 top-1/2 h-14 -translate-y-1/2 rounded-full bg-nav-active"
+                  />
+                ) : (
+                  <motion.span
+                    layoutId="nav-active"
+                    aria-hidden
+                    className="absolute inset-x-0 top-1/2 h-14 -translate-y-1/2 rounded-full bg-nav-active"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 420,
+                      damping: 34,
+                    }}
+                  />
+                )
+              ) : null}
+              <motion.span
+                className="relative flex"
+                whileTap={reduceMotion ? undefined : tapScale}
+              >
+                <Icon className="h-[22px] w-[22px]" />
+              </motion.span>
+              <span
+                className={[
+                  'relative leading-none',
+                  isActive ? 'font-semibold' : 'font-medium',
+                ].join(' ')}
+              >
+                {t(labelKey)}
+              </span>
+            </Link>
+          )
+        })}
       </div>
     </nav>
   )

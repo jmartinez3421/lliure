@@ -7,12 +7,10 @@ export const en = {
   },
   nav: {
     primary: 'Main navigation',
-    today: 'Today',
-    routines: 'Routines',
-    exercises: 'Exercises',
-    breathing: 'Breathe',
-    progress: 'Progress',
-    profile: 'Profile',
+    path: 'Path',
+    calm: 'Calm',
+    explore: 'Explore',
+    den: 'Den',
     back: 'Back',
   },
   actions: {
@@ -110,7 +108,7 @@ export const en = {
   },
   pages: {
     today: {
-      title: 'Today',
+      title: 'Path',
       subtitle: 'Check-in, recommendation and plan.',
     },
     routines: {
@@ -129,9 +127,16 @@ export const en = {
       title: 'Guided breathing',
       subtitle: 'Box, 4-7-8, relaxation and your own patterns.',
     },
-    profile: {
-      title: 'Profile',
-      subtitle: 'Sports, plan, equipment, reminders and data.',
+    explore: {
+      title: 'Explore',
+    },
+    den: {
+      title: 'Den',
+      subtitle: 'Your week, your progress and your settings. No speeches.',
+    },
+    settings: {
+      title: 'Profile and settings',
+      subtitle: 'Profile, areas to look after, theme and reminders.',
     },
     programs: {
       title: 'Programs',
@@ -149,6 +154,10 @@ export const en = {
       title: 'Page not found',
       subtitle: 'The route you were looking for does not exist.',
     },
+  },
+  explore: {
+    create: 'Create',
+    tabs: 'What to explore',
   },
   today: {
     session: {

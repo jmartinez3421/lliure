@@ -2,7 +2,7 @@ type IconProps = {
   className?: string
 }
 
-export function TodayIcon({ className }: IconProps) {
+export function PathIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
@@ -14,13 +14,14 @@ export function TodayIcon({ className }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      <circle cx="6" cy="19" r="2" />
+      <circle cx="18" cy="5" r="2" />
+      <path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16" />
     </svg>
   )
 }
 
-export function RoutinesIcon({ className }: IconProps) {
+export function ExploreIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
@@ -32,12 +33,13 @@ export function RoutinesIcon({ className }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+      <circle cx="12" cy="12" r="9" />
+      <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
     </svg>
   )
 }
 
-export function ExercisesIcon({ className }: IconProps) {
+export function DenIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
@@ -49,45 +51,8 @@ export function ExercisesIcon({ className }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
-    </svg>
-  )
-}
-
-export function ProgressIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 19V5M4 19h16M8 16l3-4 3 3 4-6" />
-    </svg>
-  )
-}
-
-export function ProfileIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" />
+      <path d="M3 20v-6a9 9 0 0 1 18 0v6Z" />
+      <path d="M9 20v-4a3 3 0 0 1 6 0v4" />
     </svg>
   )
 }

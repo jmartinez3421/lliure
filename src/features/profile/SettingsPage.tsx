@@ -386,7 +386,7 @@ function SetRestSection() {
   )
 }
 
-export function ProfilePage() {
+export function SettingsPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { profile, loaded } = useProfile()
@@ -394,8 +394,9 @@ export function ProfilePage() {
   return (
     <section className="flex flex-col gap-6">
       <ScreenHeader
-        title={t('pages.profile.title')}
-        description={t('pages.profile.subtitle')}
+        title={t('pages.settings.title')}
+        description={t('pages.settings.subtitle')}
+        backTo="/den"
       />
 
       {!loaded ? (

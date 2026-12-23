@@ -69,7 +69,7 @@ export function ExerciseDetailPage() {
     return (
       <div className="flex flex-col gap-2 p-4">
         <p className="text-sm text-muted">{t('exercises.detail.notFound')}</p>
-        <Link to="/exercises" className="text-accent underline">
+        <Link to="/explore?tab=exercises" className="text-accent underline">
           {t('pages.exercises.title')}
         </Link>
       </div>
@@ -86,7 +86,7 @@ export function ExerciseDetailPage() {
       .deleteCustom(exercise.id)
       .catch(() => undefined)
     await catalog.reload()
-    void navigate('/exercises')
+    void navigate('/explore?tab=exercises')
   }
 
   return (

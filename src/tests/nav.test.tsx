@@ -7,7 +7,7 @@ import i18n from '@/app/i18n'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
 
-const LABELS = ['Hoy', 'Rutinas', 'Ejercicios', 'Progreso', 'Perfil']
+const LABELS = ['Senda', 'Calma', 'Explorar', 'Guarida']
 
 beforeEach(async () => {
   await i18n.changeLanguage('es')
@@ -24,7 +24,7 @@ async function renderAt(path: string) {
 }
 
 describe('bottom navigation', () => {
-  it('offers the five destinations with visible labels', async () => {
+  it('offers the four destinations with visible labels', async () => {
     const nav = await renderAt('/routines')
     const links = within(nav).getAllByRole('link')
     expect(links).toHaveLength(LABELS.length)
@@ -35,17 +35,17 @@ describe('bottom navigation', () => {
 
   it('marks the current destination', async () => {
     const nav = await renderAt('/routines')
-    expect(within(nav).getByRole('link', { name: 'Rutinas' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'Explorar' })).toHaveAttribute(
       'aria-current',
       'page',
     )
-    expect(within(nav).getByRole('link', { name: 'Hoy' })).not.toHaveAttribute(
-      'aria-current',
-    )
+    expect(
+      within(nav).getByRole('link', { name: 'Senda' }),
+    ).not.toHaveAttribute('aria-current')
   })
 
   it('has no separate orb action', async () => {
-    const nav = await renderAt('/today')
+    const nav = await renderAt('/')
     expect(within(nav).queryAllByRole('button')).toHaveLength(0)
   })
 })

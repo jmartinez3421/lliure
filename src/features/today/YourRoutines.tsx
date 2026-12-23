@@ -68,7 +68,7 @@ export function YourRoutines() {
     <section className="flex flex-col gap-2">
       <div className="flex items-end justify-between gap-2">
         <h2 className="text-[15px] font-semibold">{t('today.yours.title')}</h2>
-        <Link to="/routines" className="text-xs font-medium text-muted">
+        <Link to="/explore" className="text-xs font-medium text-muted">
           {t('today.yours.all')}
         </Link>
       </div>

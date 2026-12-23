@@ -5,7 +5,6 @@ import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { StaggerItem, StaggerList } from '@/components/motion/Stagger'
 import { FiltersIcon } from '@/components/ui/icons'
 import { SearchField } from '@/components/ui/SearchField'
-import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { Tag } from '@/components/ui/Tag'
 import { useFavorites } from '@/hooks/useFavorites'
 import { useProfile } from '@/hooks/useProfile'
@@ -43,7 +42,7 @@ const METHODS: Method[] = [
  * Biblioteca de ejercicios: una línea de búsqueda y un único botón de filtros.
  * Todo lo demás vive en el drawer para no cargar la pantalla.
  */
-export function ExercisesPage() {
+export function ExercisesPanel() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const { isFavorite, toggle } = useFavorites()
@@ -112,19 +111,7 @@ export function ExercisesPage() {
   }
 
   return (
-    <section className="flex flex-col gap-3">
-      <ScreenHeader
-        title={t('pages.exercises.title')}
-        action={
-          <Link
-            to="/exercises/new"
-            className="flex min-h-11 items-center text-sm font-medium text-accent"
-          >
-            {t('customExercises.new')}
-          </Link>
-        }
-      />
-
+    <div className="flex flex-col gap-3">
       <SearchField
         value={filters.query}
         onChange={(query) => setFilters((current) => ({ ...current, query }))}
@@ -254,6 +241,6 @@ export function ExercisesPage() {
         actionOptions={actionOptions}
         phaseOptions={phaseOptions}
       />
-    </section>
+    </div>
   )
 }

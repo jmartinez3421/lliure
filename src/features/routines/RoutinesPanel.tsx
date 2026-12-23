@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
 import { ListRow } from '@/components/ui/ListRow'
 import { SearchField } from '@/components/ui/SearchField'
-import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { routines } from '@/content'
 import type { CustomRoutine } from '@/domain/profile/types'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
@@ -14,7 +12,7 @@ import { useFavorites } from '@/hooks/useFavorites'
 
 type Section = 'all' | 'mine' | 'templates'
 
-export function RoutinesPage() {
+export function RoutinesPanel() {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
   const repositories = useRepositoriesOrNull()
@@ -74,27 +72,7 @@ export function RoutinesPage() {
   }
 
   return (
-    <section className="flex flex-col gap-4">
-      <ScreenHeader
-        title={t('pages.routines.title')}
-        action={
-          <div className="flex items-center gap-3">
-            <Link
-              to="/programs"
-              className="flex min-h-11 items-center text-sm font-medium text-muted"
-            >
-              {t('programs.title')}
-            </Link>
-            <Link
-              to="/routines/new"
-              className="flex min-h-11 items-center text-sm font-medium text-accent"
-            >
-              {t('routines.new')}
-            </Link>
-          </div>
-        }
-      />
-
+    <div className="flex flex-col gap-4">
       <SearchField
         value={query}
         onChange={setQuery}
@@ -181,6 +159,6 @@ export function RoutinesPage() {
           )}
         </section>
       ) : null}
-    </section>
+    </div>
   )
 }

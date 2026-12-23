@@ -9,12 +9,10 @@ export const es: Translations = {
   },
   nav: {
     primary: 'Navegación principal',
-    today: 'Hoy',
-    routines: 'Rutinas',
-    exercises: 'Ejercicios',
-    breathing: 'Respirar',
-    progress: 'Progreso',
-    profile: 'Perfil',
+    path: 'Senda',
+    calm: 'Calma',
+    explore: 'Explorar',
+    den: 'Guarida',
     back: 'Volver',
   },
   actions: {
@@ -112,7 +110,7 @@ export const es: Translations = {
   },
   pages: {
     today: {
-      title: 'Hoy',
+      title: 'Senda',
       subtitle: 'Check-in, recomendación y plan.',
     },
     routines: {
@@ -131,9 +129,16 @@ export const es: Translations = {
       title: 'Respiración guiada',
       subtitle: 'Box, 4-7-8, relajación y tus propios patrones.',
     },
-    profile: {
-      title: 'Perfil',
-      subtitle: 'Deportes, plan, equipo, recordatorios y datos.',
+    explore: {
+      title: 'Explorar',
+    },
+    den: {
+      title: 'Guarida',
+      subtitle: 'Tu semana, tu progreso y tus ajustes. Sin discursos.',
+    },
+    settings: {
+      title: 'Perfil y ajustes',
+      subtitle: 'Perfil, zonas a cuidar, tema y recordatorios.',
     },
     programs: {
       title: 'Programas',
@@ -151,6 +156,10 @@ export const es: Translations = {
       title: 'Página no encontrada',
       subtitle: 'La ruta que buscas no existe.',
     },
+  },
+  explore: {
+    create: 'Crear',
+    tabs: 'Qué explorar',
   },
   today: {
     session: {

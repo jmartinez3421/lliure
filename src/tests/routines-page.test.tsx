@@ -56,15 +56,13 @@ const custom: CustomRoutine = {
 }
 
 describe('routines page', () => {
-  it('keeps the header actions and the search field', async () => {
+  it('is reachable as a tab and keeps the search field', async () => {
     await renderRoutines()
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Rutinas' }),
+      await screen.findByRole('tab', { name: 'Rutinas', selected: true }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Programas' })).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: 'Nueva rutina' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Programas' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Crear' })).toBeInTheDocument()
     expect(screen.getByRole('searchbox')).toBeInTheDocument()
   })
 

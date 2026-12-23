@@ -8,8 +8,8 @@ export function NotFoundPage() {
     <div className="flex min-h-dvh flex-col items-center justify-center gap-2 bg-background p-6 text-center text-foreground">
       <h1 className="text-2xl font-semibold">{t('pages.notFound.title')}</h1>
       <p className="text-sm text-muted">{t('pages.notFound.subtitle')}</p>
-      <Link to="/today" className="text-accent underline">
-        {t('nav.today')}
+      <Link to="/" className="text-accent underline">
+        {t('nav.path')}
       </Link>
     </div>
   )
