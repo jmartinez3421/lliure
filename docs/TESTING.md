@@ -41,6 +41,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/wellness-domain.test.ts`, `wellness-content.test.ts` — línea temporal, reloj y protocolos de Calma.
 - `src/tests/wellness-audio.test.ts` — sonido sintetizado y voz, también donde no existen.
 - `src/tests/calm.test.tsx` — filtros, prácticas completas y parciales, y retomar una a medias.
+- `src/tests/floki-voice.test.ts` — qué dice Floki, Calma sugerida y recompensas.
+- `src/tests/game-loop.test.tsx` — Senda, celebraciones, armería e insignias.
 - `src/tests/wolf-rig.test.tsx` — esqueleto, interpolación, clips dentro del escenario y animación de Floki.
 - `src/tests/gamification-kit.test.tsx` — kit de gamificación: háptica, valores accesibles, estados y axe.
 - `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).

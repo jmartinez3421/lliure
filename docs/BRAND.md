@@ -126,9 +126,9 @@ radio queda concéntrico con el de la cápsula.
   ofrece `variant="card"` para esas listas y mantiene `row` (separador + chevron) para
   accesos secundarios de Hoy.
 - **Etiquetas**: `Tag` (`neutral`, `accent`, `secondary`) para regiones, método y estado.
-- **Hoy**: una sola tarjeta con una sola acción primaria; el detalle (motivos,
-  ejercicios, alternativas, cambios) se abre en una hoja inferior. El check-in son
-  cuatro chips encima de la tarjeta; el formulario completo se abre en su propia hoja.
+- **Senda**: Floki con su comentario, los cuatro chips del check-in y dos tarjetas
+  (movimiento y Calma). Solo la de movimiento lleva la acción primaria. El detalle
+  (motivos, ejercicios, alternativas) se abre en una hoja inferior.
 
 ## Tipografía y forma
 

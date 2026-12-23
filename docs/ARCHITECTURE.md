@@ -161,8 +161,9 @@ bajo demanda en Hoy).
   misiones e insignias de sesiones y prácticas de Calma. El catálogo se inyecta
   (`regionsOf`).
 - Solo se guardan decisiones (`GamificationEvent`) tras `GamificationRepository`.
-- `useGamification` (`src/hooks`) carga los datos y recoge misiones; Senda y Guarida
-  pintan con el kit de `src/components/gamification`.
+- `useGamification` (`src/hooks`) carga los datos y guarda las decisiones (recoger, comprar,
+  equipar); Senda, la Guarida y `Celebration` pintan con el kit de
+  `src/components/gamification` (ADR 0046).
 
 ## Check-in y restricciones (ADR 0024)
 
