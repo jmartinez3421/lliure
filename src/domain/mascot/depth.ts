@@ -6,6 +6,8 @@ import {
   X,
   Y,
   Z,
+  across,
+  cross,
   add,
   around,
   fromAxes,
@@ -111,6 +113,10 @@ export type Extra = {
   readonly shift?: Vec3
   /** Escápulas: hacia delante (separarlas) y hacia las orejas. */
   readonly shoulders?: Pose3d['shoulders']
+  /** Giro de la mano sobre el antebrazo: a 180 se ve la otra cara. */
+  readonly roll?: PerSide<number>
+  /** Hacia dónde mira la palma, girando solo sobre el antebrazo. */
+  readonly palms?: PerSide<{ readonly to: Vec3; readonly on?: Placed['on'] }>
   readonly hands?: PerSide<Placed>
   readonly feet?: PerSide<Placed>
   /** Grados de más: flexión, giro lateral e inclinación. */
@@ -175,9 +181,35 @@ const TOE_OUT = 24
 const inverse = ([x, y, z, w]: Quat): Quat => [0 - x, 0 - y, 0 - z, w]
 
 /** Lleva manos y pies a donde diga el ejercicio, ya con el tronco colocado. */
-function placed({ hands, feet, straight }: Extra, start: Pose3d): Pose3d {
-  const pose = limbsPlaced({ hands, feet }, start)
-  return straight ? stretched(pose, straight) : pose
+function placed(extra: Extra, start: Pose3d): Pose3d {
+  const { palms, roll, straight } = extra
+  const pose = limbsPlaced(extra, start)
+  const reached = straight ? stretched(pose, straight) : pose
+  return palms || roll ? handsTurned(reached, extra) : reached
+}
+
+/** Gira las manos sobre el antebrazo: hacia un sitio o unos grados. */
+function handsTurned(pose: Pose3d, { palms, roll }: Extra): Pose3d {
+  const { bones } = solvePose3d(pose)
+  const turn = (side: Side): LimbPose => {
+    let { rotation } = bones[`paw${side}`]
+    const palm = palms?.[side]
+    if (palm) {
+      const way = palm.on ? rotate(palm.to, bones[palm.on].rotation) : palm.to
+      const wrist = rotate(Y, rotation)
+      const back = across(way, wrist)
+      // Si apunta justo a lo largo de la mano, no hay giro que valga.
+      if (back) {
+        const z: Vec3 = [0 - back[0], 0 - back[1], 0 - back[2]]
+        rotation = fromAxes(cross(wrist, z), wrist, z)
+      }
+    }
+    return {
+      ...pose.arms[side],
+      end: multiply(rotation, around(Y, OUT[side] * (roll?.[side] ?? 0))),
+    }
+  }
+  return { ...pose, arms: { L: turn('L'), R: turn('R') } }
 }
 
 /** Un brazo estirado mide esto; del todo recto parecería un palo. */

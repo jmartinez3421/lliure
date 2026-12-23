@@ -1,5 +1,5 @@
 import type { SceneProp } from '../../domain/mascot/types'
-import { standing } from './depth-presets'
+import { ON_HIPS, standing } from './depth-presets'
 import { FOOT, both, clip, hold, rep, type Pose } from './build'
 
 /** Escalón de 28 unidades: el pie de apoyo (R) queda encima. */
@@ -110,7 +110,11 @@ export const kneeClips = [
       { hipR: 0, kneeR: 0 },
       { hold: 0.4, to: { face: 'effort' } },
     ),
-    depth: standing({ camera: { azimuth: -88 }, toeOut: 2 }),
+    depth: standing({
+      extra: () => ({ palms: ON_HIPS }),
+      camera: { azimuth: -88 },
+      toeOut: 2,
+    }),
   }),
   clip('step-down-slow', {
     view: 'side',

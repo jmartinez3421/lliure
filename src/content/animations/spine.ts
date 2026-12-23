@@ -5,6 +5,7 @@ import {
   lowered,
   lying,
   onAllFours,
+  palmsTo,
   seated,
   standing,
 } from './depth-presets'
@@ -194,6 +195,7 @@ const REACH_TO: Extra = {
 }
 /** Manos tras la nuca con los codos abiertos: siguen a la cabeza. */
 const NAPE_HANDS: Extra = {
+  palms: palmsTo([0, 0, 1], 'head'),
   hands: {
     L: { on: 'head', to: [16, 28, -38], bend: [1, 0.2, 0.25] },
     R: { on: 'head', to: [-16, 28, -38], bend: [-1, 0.2, 0.25] },
@@ -299,6 +301,7 @@ export const spineClips = [
         const open = 18 - 38 * (1 - Math.cos(2 * Math.PI * at))
         return {
           pelvis: [12, 0, 0],
+          palms: { R: { on: 'head', to: [0, 0, 1] } },
           spine: [0, open * 0.25, 0],
           chest: [0, open * 0.75, 0],
           neck: [-12, open * 0.2, 0],

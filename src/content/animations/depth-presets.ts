@@ -1,4 +1,5 @@
 import type { Camera3d, Depth, Extra } from '../../domain/mascot/depth'
+import type { Vec3 } from '../../domain/mascot/pose3d'
 
 type Profile = Extract<Depth, { kind: 'profile' }>
 type Front = Extract<Depth, { kind: 'front' }>
@@ -68,8 +69,21 @@ export const lowered = (degrees: number): Extra => ({
   neck: [-degrees, 0, 0],
 })
 
+type Palms = NonNullable<Extra['palms']>
+/** Las dos palmas hacia el mismo sitio; `x` es hacia dentro. */
+export const palmsTo = (
+  [x, y, z]: Vec3,
+  on?: NonNullable<Palms['L']>['on'],
+): Palms => ({
+  L: { to: [-x, y, z], ...(on && { on }) },
+  R: { to: [x, y, z], ...(on && { on }) },
+})
+/** Manos apoyadas a los lados de la cadera. */
+export const ON_HIPS = palmsTo([1, 0, 0], 'pelvis')
+
 /** Manos sobre el abdomen. */
 export const BELLY_HANDS: Extra = {
+  palms: palmsTo([0, 0, -1], 'spine'),
   hands: {
     L: { on: 'spine', to: [11, 22, 24], bend: [1, -0.3, -0.4] },
     R: { on: 'spine', to: [-11, 22, 24], bend: [-1, -0.3, -0.4] },

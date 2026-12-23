@@ -1,6 +1,6 @@
 import type { Depth, Stance } from '../../domain/mascot/depth'
 import type { SceneProp } from '../../domain/mascot/types'
-import { facing, lying, standing } from './depth-presets'
+import { ON_HIPS, facing, lying, standing } from './depth-presets'
 import {
   FOOT,
   HAND,
@@ -364,7 +364,11 @@ export const hipClips = [
       { pelvisRot: -6, hipR: -22, kneeR: 74, ankleR: -62 },
       { hold: 0.4 },
     ),
-    depth: standing({ camera: { focus: 135, size: 350 }, toeOut: 2 }),
+    depth: standing({
+      camera: { focus: 135, size: 350 },
+      toeOut: 2,
+      extra: () => ({ palms: ON_HIPS }),
+    }),
   }),
   clip('hip-airplane', {
     view: 'side',
@@ -404,6 +408,7 @@ export const hipClips = [
         const open = 12 - 34 * Math.cos(2 * Math.PI * at)
         return {
           pivot: 'R',
+          palms: ON_HIPS,
           pelvis: [0, open, 0],
           chest: [0, -open * 0.4, 0],
           neck: [0, -open * 0.3, 0],
@@ -537,7 +542,11 @@ export const hipClips = [
       },
     },
     frames: hold({ pelvisRot: 4 }, { face: 'effort' }),
-    depth: standing({ toeOut: 2, camera: { focus: 140, size: 360 } }),
+    depth: standing({
+      extra: () => ({ palms: ON_HIPS }),
+      toeOut: 2,
+      camera: { focus: 140, size: 360 },
+    }),
   }),
   clip('glute-bridge-march', {
     view: 'side',

@@ -1,6 +1,6 @@
 import type { Extra } from '../../domain/mascot/depth'
 import type { SceneProp } from '../../domain/mascot/types'
-import { facing, lowered, onAllFours, standing } from './depth-presets'
+import { facing, lowered, onAllFours, palmsTo, standing } from './depth-presets'
 import {
   HAND,
   both,
@@ -196,7 +196,7 @@ export const shoulderClips = [
     depth: facing({
       camera: { azimuth: -24, focus: 172, size: 410 },
       forward: { elbow: -33, wrist: -31 },
-      extra: () => ({ shift: [0, 0, -5] }),
+      extra: () => ({ shift: [0, 0, -5], palms: palmsTo([0, 0, 1]) }),
     }),
   }),
   clip('wall-angel', {
@@ -213,7 +213,7 @@ export const shoulderClips = [
     depth: facing({
       camera: { azimuth: -24, focus: 172, size: 410 },
       forward: { elbow: -33, wrist: -27 },
-      extra: () => ({ shift: [0, 1, -6] }),
+      extra: () => ({ shift: [0, 1, -6], palms: palmsTo([0, 0, 1]) }),
     }),
   }),
   clip('band-external-rotation', {
@@ -390,6 +390,7 @@ export const shoulderClips = [
       extra: (at) => ({
         shift: [0, 12 - 2 * swell(at), 0],
         straight: 'up',
+        palms: palmsTo([0, 0, 1]),
         hands: {
           L: { to: [66, 320, 0] },
           R: { to: [-66, 320, 0] },

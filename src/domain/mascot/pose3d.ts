@@ -82,7 +82,7 @@ export const add = (a: Vec3, b: Vec3, scale = 1): Vec3 => [
 ]
 export const subtract = (a: Vec3, b: Vec3): Vec3 => add(a, b, -1)
 const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-const cross = (a: Vec3, b: Vec3): Vec3 => [
+export const cross = (a: Vec3, b: Vec3): Vec3 => [
   a[1] * b[2] - a[2] * b[1],
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
@@ -95,7 +95,7 @@ export function unit(a: Vec3): Vec3 | undefined {
   return size > 1e-6 ? [a[0] / size, a[1] / size, a[2] / size] : undefined
 }
 /** Parte de `a` perpendicular a una dirección unitaria. */
-const across = (a: Vec3, direction: Vec3) =>
+export const across = (a: Vec3, direction: Vec3) =>
   unit(add(a, direction, -dot(a, direction)))
 
 export const multiply = (a: Quat, b: Quat): Quat => [

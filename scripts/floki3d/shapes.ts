@@ -213,11 +213,25 @@ const footSdf: Sdf = (x, y, z) => Math.max(footBase(x, y, z), -13 - y)
 const toeBase = cone([0, 0, 0], [0, -0.2, 9], 5, 4.7)
 const toeSdf: Sdf = (x, y, z) => Math.max(toeBase(x, y, z), -5 - y)
 
+/** Almohadillas: solo en la palma, que mira a -Z. */
+const PAD = rgb('#5a5563')
+const padAt =
+  (cx: number, cy: number, rx: number, ry: number) => (x: number, y: number) =>
+    1 - step(0.92, 1.08, Math.hypot((x - cx) / rx, (y - cy) / ry))
+const palmPad = padAt(0, -5, 6, 4.4)
+const pawPaint: Paint = (x, y, z) =>
+  mix(SNOW, PAD, palmPad(x, y) * step(-2, -3, z))
+const fingerPads = [-6.8, 0, 6.8].map((x) => padAt(x, -4.4, 2.5, 3))
+
 /** Rayas entre los dedos. */
 const DIGIT = rgb(INK)
-const fingersPaint: Paint = (x, y) =>
+const fingersPaint: Paint = (x, y, z) =>
   mix(
-    SNOW,
+    mix(
+      SNOW,
+      PAD,
+      Math.max(...fingerPads.map((pad) => pad(x, y))) * step(-1, -2, z),
+    ),
     DIGIT,
     (1 - step(0.4, 0.9, Math.abs(Math.abs(x) - 3.4))) * step(-3, -4, y),
   )
@@ -231,7 +245,7 @@ export const SHAPES: Record<MeshPart, () => RawMesh> = {
   shin: () => limb(12.5, 9, BONE.shin, true),
   upperArm: () => limb(13.5, 10.5, BONE.upperArm),
   forearm: () => limb(10.5, 8.5, BONE.forearm, true),
-  paw: () => mesh(pawSdf, [-13, -17, -11], [13, 7, 11], 1, plain),
+  paw: () => mesh(pawSdf, [-13, -17, -11], [13, 7, 11], 0.8, pawPaint),
   fingers: () =>
     mesh(fingersSdf, [-14, -13, -6], [14, 6, 8], 0.8, fingersPaint),
   foot: () => mesh(footSdf, [-15, -16, -14], [15, 8, 25], 1, plain),

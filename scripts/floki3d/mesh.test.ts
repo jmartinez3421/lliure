@@ -29,6 +29,26 @@ describe('malla de Floki', () => {
     expect(again.face.z).toEqual(once.face.z)
   })
 
+  it.each(['paw', 'fingers'] as const)(
+    '%s: la palma tiene almohadillas y el dorso no',
+    (name) => {
+      const { position, color } = decodeMesh(bytes)[name].full
+      // Lo que asoma por cada cara: claro es pelo; oscuro, almohadilla.
+      const darkest = (side: 1 | -1) => {
+        let dark = 1
+        for (let i = 0; i < position.length; i += 3) {
+          const [x, y, z] = [position[i]!, position[i + 1]!, position[i + 2]!]
+          // Las rayas entre dedos no cuentan.
+          if (name === 'fingers' && Math.abs(x) > 1.6) continue
+          if (z * side > 2.5 && y < 0) dark = Math.min(dark, color[i]!)
+        }
+        return dark
+      }
+      expect(darkest(-1)).toBeLessThan(0.45)
+      expect(darkest(1)).toBeGreaterThan(0.85)
+    },
+  )
+
   it('rechaza un archivo que no es una malla', () => {
     expect(() => decodeMesh(new Uint8Array(64))).toThrow('floki.mesh')
   })

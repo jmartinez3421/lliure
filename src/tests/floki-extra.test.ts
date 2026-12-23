@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { exerciseClips } from '@/content/animations'
 import { sampleDepth, type Extra } from '@/domain/mascot/depth'
 import { eyeOf, inFrame } from '@/domain/mascot/framing'
-import { rotate, solvePose3d } from '@/domain/mascot/pose3d'
+import { rotate, solvePose3d, type Vec3 } from '@/domain/mascot/pose3d'
 
 const at = (id: string, progress: number) => {
   const clip = exerciseClips.find((item) => item.id === id)!
@@ -89,6 +89,24 @@ describe('manos y pies respecto al cuerpo', () => {
       }
       expect(misses.armR).toBeLessThan(1)
     }
+  })
+  it('`roll` le da la vuelta a la mano sin mover el brazo', () => {
+    const plain = withExtra({}).bones
+    const rolled = withExtra({ roll: { L: 180, R: 180 } }).bones
+    for (const paw of ['pawL', 'pawR'] as const) {
+      const palm = rotate([0, 0, -1], plain[paw].rotation)
+      const turned = rotate([0, 0, -1], rolled[paw].rotation)
+      palm.forEach((n, axis) => expect(turned[axis]).toBeCloseTo(0 - n, 3))
+      expect(rolled[paw].position).toEqual(plain[paw].position)
+    }
+  })
+  it('en espejo, el mismo `roll` gira cada mano hacia su lado', () => {
+    const { bones } = withExtra({ roll: { L: 90, R: 90 } })
+    const [left, right] = (['pawL', 'pawR'] as const).map((paw) =>
+      rotate([0, 0, -1], bones[paw].rotation),
+    )
+    expect(left![0]).toBeCloseTo(0 - right![0], 1)
+    expect(Math.abs(left![0])).toBeGreaterThan(0.9)
   })
   it('la pelvis gira sobre su eje', () => {
     const { bones } = withExtra({ pelvis: [0, 90, 0] })
@@ -251,6 +269,13 @@ describe('muñeca, cuello y cargas', () => {
       }
     },
   )
+  it('los flexores se estiran con la palma arriba y los extensores, abajo', () => {
+    // Con los dedos hacia el suelo: palma al frente o hacia el cuerpo.
+    const palm = (id: string) =>
+      rotate([0, 0, -1], at(id, 0.5).bones.pawR.rotation)[2]
+    expect(palm('wrist-flexor-stretch')).toBeGreaterThan(0.7)
+    expect(palm('wrist-extensor-stretch')).toBeLessThan(-0.7)
+  })
   it('los isométricos de cuello van a la frente, un lado, la nuca y el otro', () => {
     const spot = (step: number, hand: 'pawL' | 'pawR') => {
       const { bones } = at('neck-isometric-four-way', step)
@@ -302,6 +327,56 @@ describe('dinámicos', () => {
       )
     expect(height(0.5, 1)).toBeGreaterThan(height(0, 0.5) + 20)
   })
+})
+
+describe('la palma mira a donde toca', () => {
+  const palm = (id: string, step: number, paw: 'pawL' | 'pawR') => {
+    const { bones } = at(id, step)
+    const facing = rotate([0, 0, -1], bones[paw].rotation)
+    /** Cuánto apunta a un sentido de ese hueso, de -1 a 1. */
+    return (bone: 'pelvis' | 'spine' | 'head', way: Vec3) => {
+      const to = rotate(way, bones[bone].rotation)
+      return facing[0] * to[0] + facing[1] * to[1] + facing[2] * to[2]
+    }
+  }
+  it('en los isométricos de cuello empuja la palma', () => {
+    const id = 'neck-isometric-four-way'
+    expect(palm(id, 0.1, 'pawR')('head', [0, 0, -1])).toBeGreaterThan(0.6)
+    expect(palm(id, 0.36, 'pawR')('head', [1, 0, 0])).toBeGreaterThan(0.6)
+    expect(palm(id, 0.6, 'pawR')('head', [0, 0, 1])).toBeGreaterThan(0.6)
+    expect(palm(id, 0.86, 'pawL')('head', [-1, 0, 0])).toBeGreaterThan(0.6)
+  })
+  it.each([
+    'half-kneeling-hip-flexor-glute-squeeze',
+    'split-squat-isometric',
+    'terminal-knee-extension',
+    'hip-airplane',
+  ])('%s: las manos se apoyan en la cadera', (id) => {
+    for (const step of steps) {
+      expect(palm(id, step, 'pawL')('pelvis', [-1, 0, 0])).toBeGreaterThan(0.5)
+      expect(palm(id, step, 'pawR')('pelvis', [1, 0, 0])).toBeGreaterThan(0.5)
+    }
+  })
+  it.each(['90-90-breathing', 'deep-neck-flexor-hold'])(
+    '%s: las palmas descansan en el abdomen',
+    (id) => {
+      for (const paw of ['pawL', 'pawR'] as const) {
+        expect(palm(id, 0.5, paw)('spine', [0, 0, -1])).toBeGreaterThan(0.6)
+      }
+    },
+  )
+  it('la mano de la nuca la toca con la palma', () => {
+    const id = 'quadruped-thoracic-rotation'
+    expect(palm(id, 0.5, 'pawR')('head', [0, 0, 1])).toBeGreaterThan(0.5)
+  })
+  it.each(['wall-slide', 'wall-angel', 'scapular-pull-up'])(
+    '%s: las palmas miran al frente',
+    (id) => {
+      for (const paw of ['pawL', 'pawR'] as const) {
+        expect(palm(id, 0.5, paw)('pelvis', [0, 0, 1])).toBeGreaterThan(0.6)
+      }
+    },
+  )
 })
 
 describe('encuadre', () => {

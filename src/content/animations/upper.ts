@@ -1,4 +1,5 @@
 import type { Extra } from '../../domain/mascot/depth'
+import type { Vec3 } from '../../domain/mascot/pose3d'
 import type { SceneProp, Side } from '../../domain/mascot/types'
 import {
   BELLY_HANDS,
@@ -6,6 +7,7 @@ import {
   lowered,
   lying,
   onAllFours,
+  palmsTo,
   seated,
   standing,
 } from './depth-presets'
@@ -96,12 +98,14 @@ const QUAD = (tilt: number): Pose => ({
 
 /**
  * El brazo se estira hacia el centro y la otra mano lleva los dedos hacia el
- * suelo: `from` y `to` son los grados que ya ha doblado la muñeca.
+ * suelo: `from` y `to` son los grados que ya ha doblado la muñeca. Con `roll` a
+ * 180 el brazo va con la palma hacia arriba.
  */
-const pulled = (from: number, to: number) =>
+const pulled = (from: number, to: number, roll = 0) =>
   standing({
     camera: { azimuth: -64, polar: 76, focus: 196, size: 170, ahead: 46 },
     extra: (at) => ({
+      roll: { R: roll },
       hands: {
         R: {
           on: 'chest',
@@ -123,25 +127,33 @@ const ASIDE = {
   L: { on: 'head', to: [42, -96, 4], bend: [1, 0, -0.6], tilt: 0 },
   R: { on: 'head', to: [-42, -96, 4], bend: [-1, 0, -0.6], tilt: 0 },
 } as const
+const palmsOnHead = (to: Vec3) => ({
+  ...palmsTo([1, 0, 0], 'head'),
+  R: { on: 'head', to } as const,
+})
 const FOREHEAD: Extra = {
+  palms: palmsOnHead([0, 0, -1]),
   hands: {
     L: ASIDE.L,
     R: { on: 'head', to: [-14, 46, 44], bend: [-1, -0.4, 0.5], tilt: -180 },
   },
 }
 const RIGHT_SIDE: Extra = {
+  palms: palmsOnHead([1, 0, 0]),
   hands: {
     L: ASIDE.L,
     R: { on: 'head', to: [-52, 34, 6], bend: [-1, -0.2, 0.3], tilt: -180 },
   },
 }
 const NAPE: Extra = {
+  palms: palmsOnHead([0, 0, 1]),
   hands: {
     L: ASIDE.L,
     R: { on: 'head', to: [-12, 30, -42], bend: [-1, 0.1, 0], tilt: -180 },
   },
 }
 const LEFT_SIDE: Extra = {
+  palms: palmsOnHead([1, 0, 0]),
   hands: {
     R: ASIDE.R,
     L: { on: 'head', to: [52, 34, 6], bend: [1, -0.2, 0.3], tilt: -180 },
@@ -150,12 +162,14 @@ const LEFT_SIDE: Extra = {
 
 /** De un sitio a otro sin cruzar la cabeza. */
 const AROUND_FRONT: Extra = {
+  palms: palmsOnHead([1, 0, -1]),
   hands: {
     L: ASIDE.L,
     R: { on: 'head', to: [-48, 40, 40], bend: [-1, -0.3, 0.4], tilt: -180 },
   },
 }
 const AROUND_BACK: Extra = {
+  palms: palmsOnHead([1, 0, 1]),
   hands: {
     L: ASIDE.L,
     R: { on: 'head', to: [-50, 32, -36], bend: [-1, 0, 0.1], tilt: -180 },
@@ -163,6 +177,7 @@ const AROUND_BACK: Extra = {
 }
 /** De camino, la mano rodea el hombro por fuera. */
 const BETWEEN: Extra = {
+  palms: palmsOnHead([1, 0, 0]),
   hands: {
     L: { on: 'head', to: [92, -10, -6], bend: [0, -1, -0.3], tilt: -90 },
     R: { on: 'head', to: [-92, -10, -6], bend: [0, -1, -0.3], tilt: -90 },
@@ -192,7 +207,7 @@ export const upperClips = [
     rig: pullRig,
     camera: [246, 152, 190],
     frames: wristPull(72, -0.9),
-    depth: pulled(50, 72),
+    depth: pulled(50, 72, 180),
   }),
   clip('wrist-extensor-stretch', {
     view: 'side',
