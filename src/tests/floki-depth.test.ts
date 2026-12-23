@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { exerciseClips } from '@/content/animations'
-import { sampleDepth } from '@/domain/mascot/depth'
+import { sampleDepth, type Depth, type Stance } from '@/domain/mascot/depth'
 import { sampleClip } from '@/domain/mascot/interpolate'
+import { rotate } from '@/domain/mascot/pose3d'
 import { GROUND_Y, solveSkeleton } from '@/domain/mascot/skeleton'
 
 const find = (id: string) => exerciseClips.find((clip) => clip.id === id)!
@@ -62,13 +63,21 @@ describe('del clip a la postura 3D', () => {
     )
   })
 
-  it('las manos giran por el camino corto', () => {
-    const step = 0.01
-    for (let at = 0; at < 1; at += step) {
-      const a = sampleDepth(ninety, at)!.pose.arms.L.end!
-      const b = sampleDepth(ninety, at + step)!.pose.arms.L.end!
-      const cos = Math.abs(a.reduce((sum, v, i) => sum + v * b[i]!, 0))
-      expect(cos).toBeGreaterThan(0.99)
+  it('una palma en el suelo gira por el camino corto', () => {
+    const own = ninety.depth as Extract<Depth, { kind: 'own' }>
+    const palms = (at: number, yaw: number): Stance => {
+      const base = own.stances[0]!
+      const hand = { ...base.arms.L, end: 'palm' as const, yaw }
+      return { ...base, at, arms: { L: hand, R: hand } }
     }
+    // De 170° a -170° hay 20°, no 340°.
+    const clip = {
+      ...ninety,
+      depth: { ...own, stances: [palms(0, 170), palms(0.5, -170)] },
+    }
+    const fingers = (at: number) =>
+      rotate([0, -1, 0], sampleDepth(clip, at)!.pose.arms.L.end!)
+    expect(fingers(0.25)[2]).toBeCloseTo(-1)
+    expect(fingers(0)[1]).toBeCloseTo(0)
   })
 })

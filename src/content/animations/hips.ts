@@ -70,39 +70,42 @@ const NINETY_SWITCH: Frame[] = [
   [0.62, swap(NINETY)],
   [0.8, KNEES_UP],
 ]
-/** En 3D los pies quedan plantados y las rodillas caen a un lado y a otro. */
+/**
+ * En 3D los pies quedan plantados y las rodillas caen a un lado y a otro. Sin
+ * manos y con el tronco alto, como piden las instrucciones.
+ */
 const DROPPED: Stance = {
   at: 0,
   pelvis: [0, 25, -14],
-  turn: [4, 62, 0],
-  spine: [2, -9, 0],
-  chest: [2, -12, 0],
-  neck: [0, -10, 0],
-  head: [4, -14, 0],
+  turn: [3, 62, 0],
+  spine: [2, -6, 0],
+  chest: [0, -8, 0],
+  neck: [0, -12, 0],
+  head: [2, -16, 0],
   tail: -28,
   arms: {
-    L: { to: [-2, 9, -79], bend: [-0.65, 0.45, -0.62], end: 'palm', yaw: 207 },
-    R: { to: [-65, 9, -12], bend: [-0.65, 0.45, -0.62], end: 'palm', yaw: 246 },
+    L: { to: [42, 86, -4], bend: [0.28, -0.8, -0.53] },
+    R: { to: [30, 86, 17], bend: [-0.28, -0.8, 0.53] },
   },
   legs: {
     L: { to: [55, 11, 40], bend: [1, -0.03, 0] },
-    R: { to: [-55, 11, 40], bend: [1, -0.03, 0] },
+    R: { to: [-55, 11, 40], bend: [1, 0.08, 0] },
   },
   expression: 'focused',
 }
 const RISEN: Stance = {
   at: 0.31,
   pelvis: [0, 25, -14],
-  turn: [-26, 0, 0],
-  spine: [8, 0, 0],
-  chest: [8, 0, 0],
-  neck: [8, 0, 0],
-  head: [4, 0, 0],
+  turn: [-16, 0, 0],
+  spine: [6, 0, 0],
+  chest: [6, 0, 0],
+  neck: [2, 0, 0],
+  head: [2, 0, 0],
   tail: -28,
   breath: 1,
   arms: {
-    L: { to: [46, 9, -60], bend: [0, 0.45, -0.9], end: 'palm', yaw: 161 },
-    R: { to: [-46, 9, -60], bend: [0, 0.45, -0.9], end: 'palm', yaw: -161 },
+    L: { to: [12, 86, 22], bend: [0.6, -0.8, 0] },
+    R: { to: [-12, 86, 22], bend: [-0.6, -0.8, 0] },
   },
   legs: {
     L: { to: [55, 13, 40], bend: [0, 1, 0] },
