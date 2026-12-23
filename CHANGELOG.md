@@ -16,6 +16,8 @@ Proyecto «Floki» (ADR 0040–0050).
   generado en el dispositivo. Sustituye a la respiración guiada y conserva su historial.
 - **Nuevo aspecto**: un color por destino y tipo de contenido, botones y tarjetas con relieve,
   titulares redondos y Floki en escena. Senda es un camino; Calma y Explorar, carruseles.
+- **Icono nuevo**: flor y cumbre, con versión monocroma para los iconos temáticos de Android y
+  pantalla de arranque en claro y oscuro.
 - **Entrenos que no se repiten**: un núcleo de tu objetivo se mantiene y el resto cambia cada
   día. Pedir 10 o 20 minutos da esos minutos, y «Ajustar» manda sobre tu duración habitual.
 - **50 rutinas** con duración, orden y material reales; cinco nuevas: pie y tobillo, rodilla,

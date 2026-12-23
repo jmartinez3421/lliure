@@ -182,8 +182,10 @@ seis tonos. Si cambian los hex del CSS, deben actualizarse en el test.
 
 ## Assets
 
-Marca: **figura en movimiento dentro de un arco abierto**, menta y lavanda sobre fondo
-petróleo con degradado radial.
+Marca: **flor y cumbre**, cinco pétalos blancos que se abren sobre una montaña ámbar con
+nieve, en fondo menta `#0A8F6B`. Los pétalos son la calma y el gesto de abrirse; la montaña,
+la senda. Sin degradados, para que aguante en pequeño y en un solo tono. Floki vive dentro
+de la app, no en el icono.
 
 - `public/lliure-icon.svg` — icono de app 1024×1024. Es el **favicon** (`index.html`).
 - `public/lliure-icon-square.svg` — el mismo icono **a sangre**, fuente rasterizable.
@@ -192,12 +194,11 @@ petróleo con degradado radial.
 - `assets/icon-foreground.svg` / `assets/icon-background.svg` — capas del icono adaptativo.
 - `assets/logo.svg` + `assets/logo-dark.svg` — símbolo para los splashes.
 
-**Limitación conocida:** los assets de splash e icono siguen en petróleo aunque el tema
-por defecto sea claro; se regenerarán cuando se revise la identidad del icono.
+El arranque usa el símbolo sobre menta (claro) o menta oscura `#00533E` (oscuro).
 
 ### Android adaptativo y tonos del sistema
 
-El icono adaptativo combina capas PNG (degradados) con una capa monocroma vectorial:
+El icono adaptativo combina capas PNG con una capa monocroma vectorial:
 
 - `mipmap-anydpi-v26/ic_launcher.xml` y `ic_launcher_round.xml` apuntan a
   `@mipmap/ic_launcher_background`, `@mipmap/ic_launcher_foreground` y
@@ -214,6 +215,5 @@ bun run assets:generate
 bun run icons:layers
 ```
 
-El comando de assets **sobrescribe** los XML adaptativos: tras ejecutarlo hay que
-restaurar `ic_launcher.xml` e `ic_launcher_round.xml` con las referencias `@mipmap/...` y
-la línea `<monochrome android:drawable="@drawable/ic_launcher_monochrome" />`.
+Ejecuta siempre los dos, en ese orden: el primero **sobrescribe** los XML adaptativos sin la
+capa `<monochrome>` y el segundo los restaura. También genera los iconos de `public/icons`.

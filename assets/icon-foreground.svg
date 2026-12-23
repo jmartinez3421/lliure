@@ -1,42 +1,7 @@
-<svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="108"
-        height="108"
-        viewBox="0 0 108 108"
-        role="img"
-        aria-labelledby="title desc"
->
-    <title id="title">Lliure</title>
-    <desc id="desc">
-        Capa frontal del icono adaptativo: figura en movimiento dentro de un arco abierto.
-    </desc>
-    <defs>
-        <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8BF5DF"/>
-            <stop offset="1" stop-color="#4CC9B3"/>
-        </linearGradient>
-        <linearGradient id="lav" x1="0" y1="0" x2=".8" y2="1">
-            <stop offset="0" stop-color="#D5CDFF"/>
-            <stop offset="1" stop-color="#A795F5"/>
-        </linearGradient>
-    </defs>
-
-    <g transform="translate(9.234973 9.585246) scale(0.174863)">
-        <path
-                d="M353.5 114.7 A170 170 0 1 1 91.8 210"
-                fill="none"
-                stroke="url(#lav)"
-                stroke-width="26"
-                stroke-linecap="round"/>
-
-        <g fill="none" stroke="url(#mint)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M274 190 C 271 222 268 260 266 296"/>
-            <path d="M270 204 C 246 190 220 176 198 166"/>
-            <path d="M272 204 C 298 214 322 226 340 242"/>
-            <path d="M266 296 C 246 314 228 338 212 374"/>
-            <path d="M266 296 C 290 312 314 324 338 336"/>
-        </g>
-
-        <circle cx="280" cy="152" r="29" fill="url(#mint)"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-labelledby="title desc">
+  <title id="title">Lliure</title>
+  <desc id="desc">Flor de cinco pétalos que se abre sobre una montaña nevada. Capa frontal del icono adaptativo.</desc>
+  <path fill="#FFFFFF" d="M40.56 60.63C41.5 57.74 39.43 54.75 36.1 53.67C32.2 52.4 28.03 53.44 25.08 54.64Q23.79 55.18 24.52 56.38C26.2 59.08 28.96 62.38 32.86 63.64C36.19 64.72 39.62 63.52 40.56 60.63ZM45.69 53.56C48.15 51.77 48.24 48.14 46.18 45.31C43.77 41.99 39.78 40.38 36.69 39.62Q35.33 39.3 35.21 40.69C34.98 43.87 35.28 48.16 37.7 51.48C39.75 54.31 43.23 55.35 45.69 53.56ZM54 50.86C57.04 50.86 59.24 47.97 59.24 44.48C59.24 40.37 56.96 36.73 54.91 34.29Q54 33.23 53.09 34.29C51.04 36.73 48.76 40.37 48.76 44.48C48.76 47.97 50.96 50.86 54 50.86ZM62.31 53.56C64.77 55.35 68.25 54.31 70.3 51.48C72.72 48.16 73.02 43.87 72.79 40.69Q72.67 39.3 71.31 39.62C68.22 40.38 64.23 41.99 61.82 45.31C59.76 48.14 59.85 51.77 62.31 53.56ZM67.44 60.63C68.38 63.52 71.81 64.72 75.14 63.64C79.04 62.38 81.8 59.08 83.48 56.38Q84.21 55.18 82.92 54.64C79.97 53.44 75.8 52.4 71.9 53.67C68.57 54.75 66.5 57.74 67.44 60.63Z" />
+  <path fill="#FFC233" d="M51.87 55.27Q54 52.53 56.13 55.27L68.9 70.62Q71.48 74.5 66.92 74.5L41.08 74.5Q36.52 74.5 39.1 70.62Z" />
+  <path fill="#FFFFFF" d="M51.87 55.27Q54 52.53 56.13 55.27L61.3 61.5L57.65 64.54L54 61.2L50.35 64.54L46.7 61.5Z" />
 </svg>

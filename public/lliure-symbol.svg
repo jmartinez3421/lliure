@@ -1,41 +1,7 @@
-<svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="1024"
-        height="1024"
-        viewBox="60 74 392 392"
-        role="img"
-        aria-labelledby="title desc"
->
-    <title id="title">Lliure</title>
-    <desc id="desc">
-        Figura humana en movimiento dentro de un arco abierto,
-        en menta y lavanda.
-    </desc>
-    <defs>
-        <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8BF5DF"/>
-            <stop offset="1" stop-color="#4CC9B3"/>
-        </linearGradient>
-        <linearGradient id="lav" x1="0" y1="0" x2=".8" y2="1">
-            <stop offset="0" stop-color="#D5CDFF"/>
-            <stop offset="1" stop-color="#A795F5"/>
-        </linearGradient>
-    </defs>
-
-    <path
-            d="M353.5 114.7 A170 170 0 1 1 91.8 210"
-            fill="none"
-            stroke="url(#lav)"
-            stroke-width="26"
-            stroke-linecap="round"/>
-
-    <g fill="none" stroke="url(#mint)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M274 190 C 271 222 268 260 266 296"/>
-        <path d="M270 204 C 246 190 220 176 198 166"/>
-        <path d="M272 204 C 298 214 322 226 340 242"/>
-        <path d="M266 296 C 246 314 228 338 212 374"/>
-        <path d="M266 296 C 290 312 314 324 338 336"/>
-    </g>
-
-    <circle cx="280" cy="152" r="29" fill="url(#mint)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="20 19 68 68" role="img" aria-labelledby="title desc">
+  <title id="title">Lliure</title>
+  <desc id="desc">Flor de cinco pétalos que se abre sobre una montaña nevada.</desc>
+  <path fill="#FFFFFF" d="M38.96 61.41C40.01 58.18 37.7 54.84 33.99 53.63C29.62 52.21 24.95 53.38 21.66 54.72Q20.21 55.32 21.03 56.66C22.9 59.68 26 63.37 30.36 64.79C34.08 65.99 37.91 64.65 38.96 61.41ZM44.71 53.51C47.46 51.51 47.55 47.45 45.26 44.29C42.56 40.57 38.1 38.77 34.64 37.92Q33.12 37.56 32.99 39.12C32.73 42.67 33.07 47.47 35.77 51.18C38.06 54.34 41.96 55.51 44.71 53.51ZM54 50.49C57.4 50.49 59.86 47.26 59.86 43.35C59.86 38.76 57.31 34.68 55.02 31.96Q54 30.77 52.98 31.96C50.69 34.68 48.14 38.76 48.14 43.35C48.14 47.26 50.6 50.49 54 50.49ZM63.29 53.51C66.04 55.51 69.94 54.34 72.23 51.18C74.93 47.47 75.27 42.67 75.01 39.12Q74.88 37.56 73.36 37.92C69.9 38.77 65.44 40.57 62.74 44.29C60.45 47.45 60.54 51.51 63.29 53.51ZM69.04 61.41C70.09 64.65 73.92 65.99 77.64 64.79C82 63.37 85.1 59.68 86.97 56.66Q87.79 55.32 86.34 54.72C83.05 53.38 78.38 52.21 74.01 53.63C70.3 54.84 67.99 58.18 69.04 61.41Z" />
+  <path fill="#FFC233" d="M51.62 55.42Q54 52.36 56.38 55.42L70.66 72.59Q73.55 76.92 68.45 76.92L39.55 76.92Q34.45 76.92 37.34 72.59Z" />
+  <path fill="#FFFFFF" d="M51.62 55.42Q54 52.36 56.38 55.42L62.16 62.39L58.08 65.79L54 62.05L49.92 65.79L45.84 62.39Z" />
 </svg>

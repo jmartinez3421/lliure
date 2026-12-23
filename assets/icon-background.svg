@@ -1,19 +1,5 @@
-<svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="108"
-        height="108"
-        viewBox="0 0 108 108"
-        role="img"
-        aria-labelledby="title desc"
->
-    <title id="title">Lliure</title>
-    <desc id="desc">Fondo del icono adaptativo con el degradado petróleo de Lliure.</desc>
-    <defs>
-        <radialGradient id="bg" cx="50%" cy="30%" r="80%">
-            <stop offset="0" stop-color="#182B30"/>
-            <stop offset=".62" stop-color="#0F1D21"/>
-            <stop offset="1" stop-color="#081114"/>
-        </radialGradient>
-    </defs>
-    <rect width="108" height="108" fill="url(#bg)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-labelledby="title desc">
+  <title id="title">Lliure</title>
+  <desc id="desc">Fondo menta del icono adaptativo.</desc>
+  <rect width="108" height="108" fill="#0A8F6B" />
 </svg>

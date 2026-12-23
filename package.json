@@ -19,7 +19,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "baseline": "bun run typecheck && bun run lint && bun run format:check && bun run content:validate && bun run test:coverage && bun run build",
-    "assets:generate": "bunx capacitor-assets generate --android --iconBackgroundColor '#0B1416' --iconBackgroundColorDark '#0B1416' --splashBackgroundColor '#0B1416' --splashBackgroundColorDark '#0B1416'",
+    "assets:generate": "bunx capacitor-assets generate --android --iconBackgroundColor '#0A8F6B' --iconBackgroundColorDark '#0A8F6B' --splashBackgroundColor '#0A8F6B' --splashBackgroundColorDark '#00533E'",
     "icons:layers": "tsx scripts/generate-icon-layers.ts",
     "cap:sync": "bun run build && bunx cap sync",
     "cap:copy": "bunx cap copy",
