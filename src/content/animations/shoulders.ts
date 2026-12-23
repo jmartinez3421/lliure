@@ -1,4 +1,5 @@
 import type { Extra } from '../../domain/mascot/depth'
+import type { Vec3 } from '../../domain/mascot/pose3d'
 import type { SceneProp } from '../../domain/mascot/types'
 import {
   facing,
@@ -9,6 +10,7 @@ import {
   plateau,
   swell,
 } from './depth-presets'
+import { onSide, sideLyingStance } from './stances'
 import {
   HAND,
   both,
@@ -129,6 +131,55 @@ const shoulderCircle = (reach: number) =>
       }
     },
   })
+
+/** El antebrazo de abajo baja hacia los pies; el codo no se mueve. */
+const sleeper = (at: number, degrees: number, breath = 0) => {
+  const angle = (degrees * Math.PI) / 180
+  const hand = [
+    -30 + 44 * Math.cos(angle),
+    31 - 44 * Math.sin(angle),
+    46,
+  ] as const
+  return sideLyingStance({
+    at,
+    breath,
+    palms: { L: { on: 'chest', to: [-0.6, -1, 0] } },
+    arms: {
+      R: { on: 'chest', to: hand, bend: [0, 0, 1] },
+      L: {
+        on: 'chest',
+        to: [hand[0] + 9, hand[1] + 11, 48],
+        bend: [1, 0.2, 0.4],
+      },
+    },
+    expression: 'focused',
+  })
+}
+
+/** Brazos en Y, T y W, un poco despegados del suelo. */
+const lifted = (
+  [x, y]: readonly [number, number],
+  bend: Vec3,
+  palm: Vec3,
+  lift = -10,
+): Extra => ({
+  palms: palmsTo(palm, 'chest'),
+  hands: {
+    L: { on: 'chest', to: [x, y, lift], bend },
+    R: {
+      on: 'chest',
+      to: [0 - x, y, lift],
+      bend: [0 - bend[0], bend[1], bend[2]],
+    },
+  },
+})
+const LETTER_Y = [
+  [84, 96],
+  [0.7, -0.7, 0],
+  [1, 0, 0],
+] as const
+const LETTER_T = lifted([117, 31], [0, -1, 0], [0, 1, 0])
+const LETTER_W = lifted([74, 60], [0.2, -1, 0], [0.6, 1, 0])
 
 const plankRig = {
   anchor: { bone: 'footR', x: 84 },
@@ -641,6 +692,18 @@ export const shoulderClips = [
         },
       ],
     ],
+    depth: onAllFours({
+      camera: { azimuth: -20, polar: 44, focus: 34, size: 390 },
+      extra: keys([
+        [0, lifted(...LETTER_Y, 10)],
+        [0.14, lifted(...LETTER_Y)],
+        [0.24, lifted(...LETTER_Y)],
+        [0.42, LETTER_T],
+        [0.52, LETTER_T],
+        [0.68, LETTER_W],
+        [0.8, LETTER_W],
+      ]),
+    }),
   }),
   clip('prone-external-rotation', {
     view: 'side',
@@ -655,6 +718,22 @@ export const shoulderClips = [
       { ...PRONE, shoulderR: 78, upperArmLenR: 0.45, elbowR: 0 },
       { ...PRONE, shoulderR: 78, upperArmLenR: 0.45, elbowR: 92 },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -58, polar: 66, focus: 84, size: 390 },
+      extra: (at) => {
+        const angle = (86 * plateau(at) * Math.PI) / 180
+        return {
+          hands: {
+            L: { to: [40, 83, 28], bend: [1, 0.4, 0] },
+            R: {
+              on: 'chest',
+              to: [-76, 31 + 44 * Math.sin(angle), 44 * Math.cos(angle)],
+              bend: [-1, 0, 0],
+            },
+          },
+        }
+      },
+    }),
   }),
   clip('sleeper-stretch', {
     view: 'front',
@@ -704,6 +783,7 @@ export const shoulderClips = [
         },
       ],
     ],
+    depth: onSide([sleeper(0, 28), sleeper(0.4, 58, 0.7), sleeper(0.75, 62)]),
   }),
   clip('cross-body-posterior-shoulder-stretch', {
     view: 'front',

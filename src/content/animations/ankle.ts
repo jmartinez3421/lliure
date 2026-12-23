@@ -1,5 +1,6 @@
 import type { SceneProp } from '../../domain/mascot/types'
 import { seated, standing } from './depth-presets'
+import { chairStance, inChair } from './stances'
 import { FOOT, TIPTOE, both, clip, hold, keys, rep, type Pose } from './build'
 
 const wall = (x: number): SceneProp => ({ kind: 'wall', x, facing: 'left' })
@@ -226,6 +227,19 @@ export const ankleClips = [
       both({ hip: 14, knee: 14, thighLen: 0.3, shinLen: 0.8 }),
       { face: 'effort' },
       { ankleR: 10 },
+    ),
+    depth: inChair(
+      // Empuja contra la goma sin que el pie llegue a girar.
+      ([0, 0.45] as const).map((at) => {
+        const { legs, arms } = chairStance()
+        return chairStance({
+          at,
+          arms,
+          legs: { ...legs, R: { ...legs.R, yaw: at ? -14 : -9 } },
+          expression: 'effort',
+        })
+      }),
+      { azimuth: -34, polar: 62, focus: 34, size: 200, ahead: 44 },
     ),
   }),
   clip('ankle-circle', {

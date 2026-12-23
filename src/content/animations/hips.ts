@@ -5,9 +5,11 @@ import {
   ON_HIPS,
   facing,
   lying,
+  palmsTo,
   standing,
+  swell,
 } from './depth-presets'
-import { ninetyStance } from './stances'
+import { chairStance, inChair, ninetyStance } from './stances'
 import {
   FOOT,
   HAND,
@@ -154,6 +156,27 @@ const SIDE_PLANK: Pose = {
   neckRot: 4,
 }
 const sidePlankRig = { anchor: { bone: 'forearmR', x: 122, y: 352 } } as const
+
+/** Sentado, con las rodillas a `apart` del centro apretando la pelota. */
+const squeezed = (at: number, apart: number) =>
+  chairStance({
+    at,
+    legs: {
+      L: {
+        to: [24, 13, 56],
+        bend: [(apart - 19) / 12, 1, 0.8],
+        end: 'flat',
+        yaw: 6,
+      },
+      R: {
+        to: [-24, 13, 56],
+        bend: [(19 - apart) / 12, 1, 0.8],
+        end: 'flat',
+        yaw: -6,
+      },
+    },
+    expression: apart < 32 ? 'effort' : 'focused',
+  })
 
 export const hipClips = [
   clip('hip-90-90-switch', {
@@ -449,6 +472,30 @@ export const hipClips = [
       {},
       { hipL: 108 },
     ),
+    depth: lying({
+      camera: { azimuth: -24, polar: 48, focus: 44, size: 340 },
+      neckLift: 8,
+      // Un 4: el tobillo derecho sobre el muslo izquierdo y la rodilla fuera.
+      extra: (at) => ({
+        feet: {
+          L: {
+            on: 'pelvis',
+            to: [17, -29 + 7 * swell(at), 61 - 4 * swell(at)],
+            bend: [0, 1, 0.6],
+          },
+          R: {
+            on: 'pelvis',
+            to: [10, 31 + 3 * swell(at), 36],
+            bend: [-1, 0, 0],
+          },
+        },
+        palms: palmsTo([0, 1, 0], 'pelvis'),
+        hands: {
+          L: { on: 'pelvis', to: [28, 2, 38], bend: [1, 0, 0] },
+          R: { on: 'pelvis', to: [3, 9, 32], bend: [-1, 0, 0] },
+        },
+      }),
+    }),
   }),
   clip('hamstring-hinge-stretch', {
     view: 'side',
@@ -665,6 +712,9 @@ export const hipClips = [
       both({ hip: 26, knee: 26, thighLen: 0.32, shinLen: 0.8 }),
       { to: { face: 'effort' }, hold: 0.4 },
     ),
+    depth: inChair([squeezed(0, 34), squeezed(0.3, 29), squeezed(0.7, 29)], {
+      polar: 68,
+    }),
   }),
   clip('lateral-band-walk', {
     view: 'front',

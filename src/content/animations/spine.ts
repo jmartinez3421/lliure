@@ -1,4 +1,5 @@
 import type { Extra } from '../../domain/mascot/depth'
+import type { Vec3 } from '../../domain/mascot/pose3d'
 import {
   BELLY_HANDS,
   facing,
@@ -10,7 +11,13 @@ import {
   standing,
   plateau,
 } from './depth-presets'
-import { halfKneelingStance } from './stances'
+import {
+  chairStance,
+  halfKneelingStance,
+  inChair,
+  onSide,
+  sideLyingStance,
+} from './stances'
 import {
   FOOT,
   HAND,
@@ -199,6 +206,64 @@ const turnedChest = (at: number, degrees: number) =>
     expression: 'focused',
   })
 
+/** Sentado, manos en la nuca: gira el pecho y crece. */
+const chairTurn = (at: number, amount: number) =>
+  chairStance({
+    at,
+    spine: [0, -10 * amount, 0],
+    chest: [0, -36 * amount, 0],
+    neck: [0, -6 * amount, 0],
+    breath: amount,
+    palms: palmsTo([0, 0, 1], 'head'),
+    arms: {
+      L: { on: 'head', to: [16, 28, -38], bend: [1, 0.2, 0.25] },
+      R: { on: 'head', to: [-16, 28, -38], bend: [-1, 0.2, 0.25] },
+    },
+    expression: 'focused',
+  })
+/** Sentado al fondo, con la espalda en el respaldo. */
+const leaning = (at: number, breath: number) => {
+  const { arms, legs } = chairStance()
+  const back = <T extends { readonly to: Vec3 }>(limb: T) => ({
+    ...limb,
+    to: [limb.to[0], limb.to[1], limb.to[2] - 16] as const,
+  })
+  return chairStance({
+    at,
+    breath,
+    pelvis: [0, 78, -16],
+    arms: { L: back(arms.L), R: back(arms.R) },
+    legs: { L: back(legs.L), R: back(legs.R) },
+    expression: 'zen-closed',
+  })
+}
+
+/**
+ * Tumbado de lado, el brazo de arriba se abre y el pecho mira al techo. En
+ * coordenadas del pecho, +X es el lado de arriba.
+ */
+const opened = (at: number, amount: number, hand: Vec3) =>
+  sideLyingStance({
+    at,
+    spine: [0, 16 * amount, 0],
+    chest: [0, 56 * amount, 0],
+    neck: [0, 8 * amount, -14 + 6 * amount],
+    head: [0, 12 * amount, -4],
+    breath: amount,
+    arms: {
+      L: { on: 'chest', to: hand, bend: [0.2, -1, -0.2] },
+      R: { to: [-48, 10, 66], bend: [0.6, 0, 0.3] },
+    },
+    expression: 'focused',
+  })
+const OPEN_BOOK = onSide([
+  opened(0, 0, [6, 31, 84]),
+  opened(0.25, 0.4, [98, 31, 52]),
+  opened(0.48, 1, [112, 31, -32]),
+  opened(0.6, 1, [112, 31, -32]),
+  opened(0.8, 0.4, [98, 31, 52]),
+])
+
 const REACH_FROM: Extra = {
   ...lowered(12),
   hands: {
@@ -337,6 +402,7 @@ export const spineClips = [
     rig: lyingRig,
     frames: openArm(128),
     still: 0.5,
+    depth: OPEN_BOOK,
   }),
   clip('open-book-rotation', {
     view: 'front',
@@ -345,6 +411,7 @@ export const spineClips = [
     rig: lyingRig,
     frames: openArm(122),
     still: 0.5,
+    depth: OPEN_BOOK,
   }),
   clip('thoracic-windmill', {
     view: 'front',
@@ -359,6 +426,15 @@ export const spineClips = [
       [0.8, { ...LYING, shoulderL: 20, torsoTurn: 0.2, headTurn: 0.2 }],
     ],
     still: 0.45,
+    depth: onSide([
+      opened(0, 0, [6, 31, 84]),
+      opened(0.2, 0.15, [44, 100, 48]),
+      opened(0.36, 0.7, [84, 92, -8]),
+      opened(0.48, 1, [112, 31, -32]),
+      opened(0.6, 1, [112, 31, -32]),
+      opened(0.72, 0.7, [84, 92, -8]),
+      opened(0.87, 0.15, [44, 100, 48]),
+    ]),
   }),
   clip('bench-thoracic-extension', {
     view: 'side',
@@ -494,6 +570,7 @@ export const spineClips = [
       headTurn: 1,
       chestRot: 3,
     }),
+    depth: inChair([chairTurn(0, 0), chairTurn(0.42, 1), chairTurn(0.58, 1)]),
   }),
   clip('wall-thoracic-extension', {
     view: 'side',
@@ -761,6 +838,12 @@ export const spineClips = [
       ],
       [0.75, both({ hip: 30, knee: 30, thighLen: 0.32, shinLen: 0.8 })],
     ],
+    depth: inChair([
+      leaning(0, 0),
+      leaning(0.25, 1),
+      leaning(0.5, 1),
+      leaning(0.75, 0),
+    ]),
   }),
   clip('crocodile-breathing', {
     view: 'side',
@@ -789,6 +872,17 @@ export const spineClips = [
       },
       { face: 'zen-closed' },
     ),
+    depth: onAllFours({
+      camera: { azimuth: -52, polar: 64, focus: 32, size: 370 },
+      extra: () => ({
+        shift: [0, 1.5, 0],
+        palms: palmsTo([0, -1, 0]),
+        hands: {
+          L: { to: [7, 10, 104], bend: [1, 0.35, -0.2] },
+          R: { to: [-7, 15, 100], bend: [-1, 0.35, -0.2] },
+        },
+      }),
+    }),
   }),
   clip('90-90-breathing', {
     view: 'side',
@@ -822,6 +916,20 @@ export const spineClips = [
     frames: hold(
       { ...LYING, shoulderR: 168, upperArmLenR: 1, forearmLenR: 1, elbowR: 0 },
       { face: 'zen-closed' },
+    ),
+    depth: onSide(
+      ([0, 0.42] as const).map((at) =>
+        sideLyingStance({
+          at,
+          breath: at ? 1 : 0,
+          palms: { L: { on: 'chest', to: [-1, 0, -0.4] } },
+          arms: {
+            L: { on: 'chest', to: [38, 6, 16], bend: [1, -0.4, -0.6] },
+            R: { on: 'chest', to: [-28, 104, 34], bend: [-0.2, -0.2, 1] },
+          },
+          expression: 'zen-closed',
+        }),
+      ),
     ),
   }),
 ]

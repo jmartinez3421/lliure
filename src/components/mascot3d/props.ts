@@ -243,11 +243,17 @@ function bar({ y }: Kind<'bar'>): Prop3d {
   ])
 }
 
-function ball({ x, y, r }: Kind<'ball'>, { view, mirror }: Setting): Prop3d {
+function ball({ x, y, r }: Kind<'ball'>, { view }: Setting): Prop3d {
   const up = height(y)
   if (view === 'front') {
-    const across = ahead(x) * (mirror ? -1 : 1)
-    return finish('ball', [sphere(r, [across, up, 10], RUBBER)])
+    // De frente, la pelota es la que se aprieta entre las rodillas.
+    const held = sphere(r, [0, 0, 0], RUBBER)
+    return finish('ball', [held], ({ solved }) => {
+      const { shinL, shinR } = solved.bones
+      held.position
+        .set(...add(shinL.position, shinR.position))
+        .multiplyScalar(0.5)
+    })
   }
   // Apoyado en el suelo es un rulo; contra la pared, una pelota.
   return finish('ball', [

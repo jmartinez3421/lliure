@@ -1,4 +1,4 @@
-import type { Stance } from '../../domain/mascot/depth'
+import type { Camera3d, Depth, Stance } from '../../domain/mascot/depth'
 
 /** Una postura de partida; cada ejercicio cambia solo lo suyo. */
 const base =
@@ -62,18 +62,18 @@ export const halfKneelingStance = base({
 /** Tumbado sobre su derecha, de cara a la cámara y con la cabeza a la izquierda. */
 export const sideLyingStance = base({
   at: 0,
-  pelvis: [10, 40, -14],
+  pelvis: [28, 40, -14],
   turn: [0, 0, 90],
   neck: [0, 0, -14],
   head: [0, 0, -4],
   tail: 20,
   arms: {
-    L: { to: [-66, 40, 62], bend: [0.6, 0.6, 0] },
-    R: { to: [-66, 10, 62], bend: [0.6, 0, 0.3] },
+    L: { to: [-48, 40, 62], bend: [0.6, 0.6, 0] },
+    R: { to: [-48, 10, 62], bend: [0.6, 0, 0.3] },
   },
   legs: {
-    L: { to: [66, 38, 40], bend: [-0.6, 0, 1] },
-    R: { to: [66, 12, 40], bend: [-0.6, 0, 1] },
+    L: { to: [84, 38, 40], bend: [-0.6, 0, 1] },
+    R: { to: [84, 12, 40], bend: [-0.6, 0, 1] },
   },
 })
 
@@ -100,3 +100,40 @@ export const ninetyStance = base({
   },
   expression: 'focused',
 })
+
+/** Movimiento escrito en 3D, con el encuadre de su postura. */
+const scene =
+  (camera: Camera3d) =>
+  (stances: readonly Stance[], change: Partial<Camera3d> = {}): Depth => ({
+    kind: 'own',
+    camera: { ...camera, ...change },
+    stances,
+  })
+export const inChair = scene({ azimuth: -26, polar: 76, focus: 138, size: 330 })
+/** Cabeza y hombros, sentado. */
+export const headShot = scene({
+  azimuth: -14,
+  polar: 80,
+  focus: 196,
+  size: 235,
+})
+export const onSide = scene({ azimuth: -6, polar: 52, focus: 42, size: 400 })
+
+/** Cabeza al centro, a un lado, al centro y al otro. */
+export const headTurns = (stance: (change: Partial<Stance>) => Stance) => {
+  const turned = (at: number, degrees: number) =>
+    stance({
+      at,
+      neck: [0, degrees * 0.36, 0],
+      head: [0, degrees * 0.64, 0],
+      expression: 'focused',
+    })
+  return [
+    turned(0, 0),
+    turned(0.2, -58),
+    turned(0.3, -58),
+    turned(0.5, 0),
+    turned(0.7, 58),
+    turned(0.8, 58),
+  ]
+}

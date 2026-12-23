@@ -157,4 +157,15 @@ describe('objetos en 3D', () => {
       }
     },
   )
+
+  it('la pelota que se aprieta va entre las rodillas', () => {
+    const clip = find('adductor-squeeze-isometric')
+    for (const at of [0, 0.5]) {
+      const { box, solved } = setUp(clip, { at, index: 1 })
+      const { shinL, shinR } = solved.bones
+      const middle = shinL.position.map((n, i) => (n + shinR.position[i]!) / 2)
+      const center = box.getCenter(new Vector3())
+      expect(center.distanceTo(new Vector3(...middle))).toBeLessThan(3)
+    }
+  })
 })

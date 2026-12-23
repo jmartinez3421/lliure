@@ -47,7 +47,7 @@ const knee = (id: string, step: number, side: 'L' | 'R') => {
 }
 
 const SAMPLES = 200
-const done = REVIEW_BATCHES.slice(0, 7)
+const done = REVIEW_BATCHES.slice(0, 9)
 const slow = done
   .filter(({ name }) => !name.startsWith('Dinámicos'))
   .flatMap(({ ids }) => ids)
@@ -187,24 +187,23 @@ describe('técnica', () => {
   })
 })
 
-describe('brazo y tronco', () => {
-  const track = <T>(read: (step: number) => T) =>
-    steps.map((step) => read(step))
-  const spread = (points: readonly Vec3[]) =>
-    Math.max(
-      ...([0, 1, 2] as const).map((axis) => {
-        const values = points.map((point) => point[axis])
-        return Math.max(...values) - Math.min(...values)
-      }),
-    )
-  const bone = (id: string, name: 'forearmR' | 'pawR' | 'chest' | 'pelvis') =>
-    track((step) => at(id, step).bones[name].position)
-  /** Hacia dónde mira un hueso, en grados a su izquierda. */
-  const yaw = (id: string, step: number, name: 'chest' | 'pelvis' | 'head') => {
-    const [x, , z] = rotate([0, 0, 1], at(id, step).bones[name].rotation)
-    return (Math.atan2(x, z) * 180) / Math.PI
-  }
+const track = <T>(read: (step: number) => T) => steps.map((step) => read(step))
+const spread = (points: readonly Vec3[]) =>
+  Math.max(
+    ...([0, 1, 2] as const).map((axis) => {
+      const values = points.map((point) => point[axis])
+      return Math.max(...values) - Math.min(...values)
+    }),
+  )
+const bone = (id: string, name: 'forearmR' | 'pawR' | 'chest' | 'pelvis') =>
+  track((step) => at(id, step).bones[name].position)
+/** Hacia dónde mira un hueso, en grados a su izquierda. */
+const yaw = (id: string, step: number, name: 'chest' | 'pelvis' | 'head') => {
+  const [x, , z] = rotate([0, 0, 1], at(id, step).bones[name].rotation)
+  return (Math.atan2(x, z) * 180) / Math.PI
+}
 
+describe('brazo y tronco', () => {
   it.each(['forearm-pronation-supination', 'band-external-rotation'])(
     '%s: el codo no se mueve del costado',
     (id) => {
@@ -289,6 +288,132 @@ describe('brazo y tronco', () => {
     expect(Math.min(...chest)).toBeLessThan(-35)
     for (const step of steps) {
       expect(Math.abs(yaw(id, step, 'pelvis'))).toBeLessThan(5)
+    }
+  })
+})
+
+describe('sentado y cuello', () => {
+  const neck = [
+    'cervical-rotation',
+    'neck-controlled-rotation',
+    'upper-trap-stretch',
+    'levator-scapulae-stretch',
+  ]
+  it.each(neck)('%s: hombros y tronco quietos', (id) => {
+    for (const name of ['upperArmL', 'upperArmR', 'chest'] as const) {
+      expect(
+        spread(track((step) => at(id, step).bones[name].position)),
+      ).toBeLessThan(2)
+    }
+  })
+  it.each(neck.slice(0, 2))('%s: gira la cabeza a los dos lados', (id) => {
+    const turn = track((step) => yaw(id, step, 'head'))
+    expect(Math.max(...turn)).toBeGreaterThan(50)
+    expect(Math.min(...turn)).toBeLessThan(-50)
+  })
+  it('el trapecio inclina la oreja al hombro contrario sin tirar', () => {
+    const { bones } = at('upper-trap-stretch', 0.5)
+    const up = rotate([0, 1, 0], bones.head.rotation)
+    expect(up[0]).toBeGreaterThan(0.5)
+    for (const paw of ['pawL', 'pawR'] as const) {
+      const gap = subtract(bones[paw].position, bones.head.position)
+      expect(length(gap)).toBeGreaterThan(70)
+    }
+  })
+  it('el elevador mira hacia abajo y a la axila contraria', () => {
+    const { bones } = at('levator-scapulae-stretch', 0.5)
+    const face = rotate([0, 0, 1], bones.head.rotation)
+    expect(face[1]).toBeLessThan(-0.45)
+    expect(face[0]).toBeGreaterThan(0.35)
+  })
+  it('sentado, gira el pecho sin mover pelvis ni piernas', () => {
+    const id = 'seated-thoracic-rotation'
+    expect(Math.abs(yaw(id, 0.5, 'chest'))).toBeGreaterThan(35)
+    for (const name of ['pelvis', 'shinL', 'footR'] as const) {
+      expect(
+        spread(track((step) => at(id, step).bones[name].position)),
+      ).toBeLessThan(1)
+    }
+  })
+  it('la respiración cuadrada tiene cuatro partes iguales', () => {
+    const breath = (step: number) => at('box-breathing', step).pose.breath
+    expect(breath(0)).toBeLessThan(0.05)
+    expect(breath(0.27)).toBeGreaterThan(0.95)
+    expect(breath(0.48)).toBeGreaterThan(0.95)
+    expect(breath(0.77)).toBeLessThan(0.05)
+    expect(breath(0.98)).toBeLessThan(0.05)
+  })
+  it('apretar la pelota acerca las rodillas', () => {
+    const gap = (step: number) => {
+      const { shinL, shinR } = at('adductor-squeeze-isometric', step).bones
+      return shinL.position[0] - shinR.position[0]
+    }
+    expect(gap(0) - gap(0.5)).toBeGreaterThan(6)
+    expect(gap(0.5)).toBeGreaterThan(50)
+  })
+})
+
+describe('en el suelo', () => {
+  const lying = ['open-book', 'open-book-rotation', 'thoracic-windmill']
+  it.each(lying)('%s: abre el pecho con rodillas y pelvis quietas', (id) => {
+    for (const step of steps) {
+      const { shinL, shinR } = at(id, step).bones
+      expect(length(subtract(shinL.position, shinR.position))).toBeLessThan(34)
+    }
+    for (const name of ['pelvis', 'shinL', 'shinR'] as const) {
+      expect(
+        spread(track((step) => at(id, step).bones[name].position)),
+      ).toBeLessThan(1)
+    }
+    // De mirar al frente a mirar al techo, con el brazo al otro lado.
+    const { chest, pawL } = at(id, 0.5).bones
+    expect(rotate([0, 0, 1], chest.rotation)[1]).toBeGreaterThan(0.8)
+    expect(pawL.position[2]).toBeLessThan(-70)
+    expect(pawL.position[1]).toBeLessThan(45)
+  })
+  it('el windmill pasa la mano por encima de la cabeza', () => {
+    const reach = (id: string) =>
+      Math.min(...track((step) => at(id, step).bones.pawL.position[0]))
+    expect(reach('thoracic-windmill')).toBeLessThan(reach('open-book') - 40)
+  })
+  it('en el dormilón el codo no se despega y el antebrazo baja', () => {
+    const id = 'sleeper-stretch'
+    expect(spread(bone(id, 'forearmR'))).toBeLessThan(2)
+    const height = bone(id, 'pawR').map(([, y]) => y)
+    expect(Math.max(...height) - Math.min(...height)).toBeGreaterThan(12)
+    for (const step of steps) {
+      const { pawL, pawR } = at(id, step).bones
+      expect(length(subtract(pawL.position, pawR.position))).toBeLessThan(24)
+    }
+  })
+  it('boca abajo pasa por Y, T y W', () => {
+    const shape = (step: number) => {
+      const { pawL, upperArmL } = at('prone-y-t-w', step).bones
+      const [x, , z] = subtract(pawL.position, upperArmL.position)
+      return { x, z }
+    }
+    const [y, t] = [shape(0.2), shape(0.47)]
+    expect(y.z).toBeGreaterThan(50)
+    expect(y.x).toBeGreaterThan(40)
+    expect(Math.abs(t.z)).toBeLessThan(15)
+    expect(t.x).toBeGreaterThan(80)
+    expect(elbow('prone-y-t-w', 0.74, 'L')).toBeGreaterThan(70)
+  })
+  it('la rotación en prono deja el codo quieto y sube la mano', () => {
+    const id = 'prone-external-rotation'
+    expect(spread(bone(id, 'forearmR'))).toBeLessThan(3)
+    const height = bone(id, 'pawR').map(([, y]) => y)
+    expect(Math.max(...height) - Math.min(...height)).toBeGreaterThan(35)
+  })
+  it('el piriforme cruza el tobillo sobre la otra rodilla y abre la cadera', () => {
+    for (const step of steps) {
+      const { footR, shinL, shinR, thighL } = at(
+        'piriformis-stretch',
+        step,
+      ).bones
+      expect(length(subtract(footR.position, shinL.position))).toBeLessThan(32)
+      expect(shinR.position[0]).toBeLessThan(-38)
+      expect(thighL.position[1]).toBeLessThan(40)
     }
   })
 })

@@ -12,6 +12,7 @@ import {
   standing,
   plateau,
 } from './depth-presets'
+import { chairStance, headShot, headTurns, uprightStance } from './stances'
 import {
   HAND,
   both,
@@ -184,6 +185,35 @@ const BETWEEN: Extra = {
     R: { on: 'head', to: [-92, -10, -6], bend: [0, -1, -0.3], tilt: -90 },
   },
 }
+
+/** Una mano agarra el asiento para que ese hombro no suba. */
+const HOLDING_SEAT = {
+  to: [-40, 72, -6],
+  bend: [-0.5, 0, -1],
+} as const
+/** La oreja va hacia el hombro izquierdo; nadie tira de la cabeza. */
+const earToShoulder = (at: number, degrees: number) =>
+  chairStance({
+    at,
+    neck: [0, 0, -degrees * 0.48],
+    head: [0, 0, -degrees * 0.52],
+    arms: { ...chairStance().arms, R: HOLDING_SEAT },
+    breath: at,
+  })
+/** Mira a la axila izquierda con la barbilla baja, la mano en la nuca. */
+const chinToArmpit = (at: number, amount: number) =>
+  chairStance({
+    at,
+    neck: [18 * amount, 18 * amount, 0],
+    head: [22 * amount, 20 * amount, 0],
+    palms: { L: { on: 'head', to: [0, 0, 1] } },
+    arms: {
+      L: { on: 'head', to: [16, 34, -40], bend: [1, 0.3, 0.2] },
+      R: HOLDING_SEAT,
+    },
+    breath: at,
+    expression: 'zen-closed',
+  })
 
 export const upperClips = [
   clip('wrist-car', {
@@ -427,6 +457,7 @@ export const upperClips = [
       [0.65, { ...SEATED, headTurn: 1 }],
     ],
     still: 0.5,
+    depth: headShot(headTurns(chairStance)),
   }),
   clip('neck-controlled-rotation', {
     view: 'front',
@@ -441,6 +472,7 @@ export const upperClips = [
       [0.65, { ...STANCE, headTurn: 1 }],
     ],
     still: 0.5,
+    depth: headShot(headTurns(uprightStance), { focus: 246 }),
   }),
   clip('upper-trap-stretch', {
     view: 'front',
@@ -459,6 +491,9 @@ export const upperClips = [
       {},
       { neckRot: 18, headRot: 20 },
     ),
+    depth: headShot([earToShoulder(0, 30), earToShoulder(0.45, 38)], {
+      size: 255,
+    }),
   }),
   clip('levator-scapulae-stretch', {
     view: 'front',
@@ -484,6 +519,10 @@ export const upperClips = [
       { face: 'zen-closed' },
       { neckRot: 16, headRot: 18 },
     ),
+    depth: headShot([chinToArmpit(0, 0.85), chinToArmpit(0.45, 1)], {
+      azimuth: 18,
+      size: 255,
+    }),
   }),
   clip('neck-isometric-four-way', {
     view: 'front',
