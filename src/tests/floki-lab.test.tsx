@@ -127,13 +127,11 @@ describe('revisión del 3D', () => {
     expect(screen.getByText(exercise.commonMistakes.es[0]!)).toBeInTheDocument()
   })
 
-  it('dice cuántos faltan y cuáles', async () => {
+  it('ya no falta ningún ejercicio por pasar a 3D', async () => {
     open3d()
-    const missing = exerciseClips.filter((clip) => !clip.depth)
-    const summary = await screen.findByText(
-      `Sin parte 3D: ${missing.length} de ${exerciseClips.length}`,
-    )
-    expect(summary).toBeInTheDocument()
-    expect(screen.getByText(missing[0]!.id)).toBeInTheDocument()
+    expect(exerciseClips.filter((clip) => !clip.depth)).toEqual([])
+    expect(
+      await screen.findByText(`Sin parte 3D: 0 de ${exerciseClips.length}`),
+    ).toBeInTheDocument()
   })
 })

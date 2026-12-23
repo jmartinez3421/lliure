@@ -7,6 +7,7 @@ import i18n from '@/app/i18n'
 import { ExerciseDemo } from '@/components/mascot/ExerciseDemo'
 import type { Seat, SeatState, Shot, Stage } from '@/components/mascot3d/stage'
 import { exercisesById } from '@/content'
+import { exerciseClips } from '@/content/animations'
 
 const fake = vi.hoisted(() => ({
   level: 'full' as 'full' | 'off',
@@ -77,9 +78,17 @@ describe('Floki 3D en un ejercicio', () => {
   })
 
   it('un ejercicio sin parte 3D sale en dibujo', async () => {
-    render(<ExerciseDemo exercise={flat} />)
-    await waitFor(() => expect(drawing()).toBeInTheDocument())
-    expect(sat).toHaveLength(0)
+    // Todos la tienen: a este se le quita mientras dura la prueba.
+    const clip = exerciseClips.find(({ id }) => id === flat.id)!
+    const { depth } = clip
+    Object.assign(clip, { depth: undefined })
+    try {
+      render(<ExerciseDemo exercise={flat} />)
+      await waitFor(() => expect(drawing()).toBeInTheDocument())
+      expect(sat).toHaveLength(0)
+    } finally {
+      Object.assign(clip, { depth })
+    }
   })
 
   it('si la carga falla sale el dibujo, sin error a la vista', async () => {
