@@ -209,14 +209,9 @@ const footBase = blend(
   ellipsoid([0, -7, 9], [12, 8.5, 13]),
 )
 const footSdf: Sdf = (x, y, z) => Math.max(footBase(x, y, z), -13 - y)
-/** Dedos del pie, con el origen donde se doblan ([0, -8, 13] del pie). */
-const toesBase = blend(
-  2.4,
-  ...[-8.4, -2.9, 2.9, 8.4].map((x) =>
-    cone([x, 0, 0], [x * 1.12, -0.2, Math.abs(x) > 5 ? 7 : 10], 5, 4.7),
-  ),
-)
-const toesSdf: Sdf = (x, y, z) => Math.max(toesBase(x, y, z), -5 - y)
+/** Un dedo del pie, con el origen donde se dobla. */
+const toeBase = cone([0, 0, 0], [0, -0.2, 9], 5, 4.7)
+const toeSdf: Sdf = (x, y, z) => Math.max(toeBase(x, y, z), -5 - y)
 
 /** Rayas entre los dedos. */
 const DIGIT = rgb(INK)
@@ -226,15 +221,6 @@ const fingersPaint: Paint = (x, y) =>
     DIGIT,
     (1 - step(0.4, 0.9, Math.abs(Math.abs(x) - 3.4))) * step(-3, -4, y),
   )
-const toesPaint: Paint = (x, y, z) =>
-  mix(
-    SNOW,
-    DIGIT,
-    (1 - step(0.4, 0.9, Math.min(Math.abs(x), Math.abs(Math.abs(x) - 6.2)))) *
-      step(4, 5, z) *
-      step(-4.5, -4, y),
-  )
-
 export const SHAPES: Record<MeshPart, () => RawMesh> = {
   torso: () => mesh(torso, [-42, -32, -36], [42, 134, 40], 1.7, torsoPaint),
   ruff: () => mesh(ruffSdf, [-46, -2, -42], [46, 66, 48], 1.6, plain),
@@ -249,5 +235,5 @@ export const SHAPES: Record<MeshPart, () => RawMesh> = {
   fingers: () =>
     mesh(fingersSdf, [-14, -13, -6], [14, 6, 8], 0.8, fingersPaint),
   foot: () => mesh(footSdf, [-15, -16, -14], [15, 8, 25], 1, plain),
-  toes: () => mesh(toesSdf, [-17, -8, -8], [17, 7, 18], 0.8, toesPaint),
+  toe: () => mesh(toeSdf, [-8, -8, -8], [8, 7, 16], 0.8, plain),
 }

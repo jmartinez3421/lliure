@@ -1,8 +1,11 @@
 import { framesAt, sampleClip } from './interpolate'
 import {
+  HIP,
   OUT,
+  SHOULDER,
   X,
   Y,
+  Z,
   around,
   fromAxes,
   fromTurn,
@@ -56,6 +59,31 @@ export type Stance = {
   readonly expression?: WolfExpression
 }
 
+type PerSide<T> = { readonly L?: T; readonly R?: T }
+/** Lo que se sale del plano del dibujo en un punto del ciclo. */
+export type Extra = {
+  /** Unidades de más hacia fuera. */
+  readonly knee?: PerSide<number>
+  readonly ankle?: PerSide<number>
+  readonly elbow?: PerSide<number>
+  readonly wrist?: PerSide<number>
+  /** Grados: punta arriba, canto hacia fuera y punta hacia fuera. */
+  readonly foot?: PerSide<{
+    readonly flex?: number
+    readonly roll?: number
+    readonly yaw?: number
+  }>
+  readonly toes?: PerSide<number>
+  readonly bigToes?: PerSide<number>
+  /** Manos en otro sitio: dónde y con qué giro (0 cuelga, 180 dedos arriba). */
+  readonly hands?: PerSide<{ readonly to: Vec3; readonly tilt: number }>
+  /** Grados de más: flexión, giro lateral e inclinación. */
+  readonly spine?: Turn
+  readonly chest?: Turn
+  readonly neck?: Turn
+  readonly head?: Turn
+}
+
 export type Depth =
   | {
       /** El clip de perfil vale tal cual; se añade la separación lateral. */
@@ -64,6 +92,8 @@ export type Depth =
       readonly toeOut: number
       /** Flexión extra del cuello: boca arriba, la cabeza en 3D abulta más. */
       readonly neckLift?: number
+      /** Lo que el perfil no puede contar, según el punto del ciclo. */
+      readonly extra?: (progress: number) => Extra
       readonly width: {
         readonly knee: number
         readonly ankle: number
@@ -101,56 +131,79 @@ const TOE_OUT = 24
 
 function profilePose(
   clip: WolfAnimationClip,
-  { width, toeOut, neckLift = 0 }: Profile,
+  { width, toeOut, neckLift = 0, extra: extraAt }: Profile,
   progress: number,
 ): { pose: Pose3d; expression: WolfExpression } {
   const { joints, expression } = sampleClip(clip, progress)
   const { bones } = solveSkeleton(joints, 'side')
+  const extra = extraAt?.(progress - Math.floor(progress)) ?? {}
   const point = (id: BoneId, x: number): Vec3 => [
     x,
     GROUND_Y - bones[id].y,
     bones[id].x - STAGE / 2,
   ]
-  const tilt = (id: BoneId) => around(X, bones[id].rot)
-  const limb = (
-    side: Side,
-    [root, middle, end]: readonly [BoneId, BoneId, BoneId],
-    middleOut: number,
-    endOut: number,
-    yaw: number,
-  ): LimbPose => ({
-    target: point(end, OUT[side] * endOut),
-    bend: subtract(point(middle, OUT[side] * middleOut), point(root, 0)),
-    end: multiply(around(Y, OUT[side] * yaw), tilt(end)),
-  })
-  const arm = (side: Side) =>
-    limb(
-      side,
-      [`upperArm${side}`, `forearm${side}`, `paw${side}`],
-      width.elbow,
-      width.wrist,
-      0,
-    )
-  const leg = (side: Side) =>
-    limb(
-      side,
-      [`thigh${side}`, `shin${side}`, `foot${side}`],
-      width.knee,
-      width.ankle,
-      toeOut,
-    )
+  const tilt = (degrees: number) => around(X, degrees)
+  /** Separación de una articulación: la del ejercicio más la del momento. */
+  const out = (name: keyof typeof width, side: Side) =>
+    OUT[side] * (width[name] + (extra[name]?.[side] ?? 0))
+  const arm = (side: Side): LimbPose => {
+    const hand = extra.hands?.[side]
+    return {
+      target: hand?.to ?? point(`paw${side}`, out('wrist', side)),
+      bend: subtract(
+        point(`forearm${side}`, out('elbow', side)),
+        point(`upperArm${side}`, OUT[side] * SHOULDER),
+      ),
+      end: tilt(hand?.tilt ?? bones[`paw${side}`].rot),
+    }
+  }
+  const leg = (side: Side): LimbPose => {
+    const { flex, roll = 0, yaw = 0 } = extra.foot?.[side] ?? {}
+    const rot =
+      flex === undefined
+        ? bones[`foot${side}`].rot
+        : bones[`shin${side}`].rot - flex
+    return {
+      target: point(`foot${side}`, out('ankle', side)),
+      bend: subtract(
+        point(`shin${side}`, out('knee', side)),
+        point(`thigh${side}`, OUT[side] * HIP),
+      ),
+      end: multiply(
+        multiply(around(Y, OUT[side] * (toeOut + yaw)), tilt(rot)),
+        around(Z, 0 - OUT[side] * roll),
+      ),
+    }
+  }
+  const turned = (
+    name: 'spine' | 'chest' | 'neck' | 'head',
+    flex: number,
+  ): Turn => {
+    const [more, twist, lean] = extra[name] ?? LEVEL
+    return [flex + more, twist, lean]
+  }
+  const toes = {
+    L: extra.toes?.L ?? joints.toeL,
+    R: extra.toes?.R ?? joints.toeR,
+  }
   return {
     pose: {
       pelvis: point('pelvis', 0),
-      turn: tilt('pelvis'),
-      spine: [joints.spineRot, 0, 0],
-      chest: [joints.chestRot, 0, 0],
-      neck: [joints.neckRot + neckLift, 0, 0],
-      head: [joints.headRot, 0, 0],
+      turn: tilt(bones.pelvis.rot),
+      spine: turned('spine', joints.spineRot),
+      chest: turned('chest', joints.chestRot),
+      neck: turned('neck', joints.neckRot + neckLift),
+      head: turned('head', joints.headRot),
       tail: joints.tailRot,
       breath: joints.breath,
       ears: [joints.earLRot, joints.earRRot],
-      toes: { L: joints.toeL, R: joints.toeR },
+      toes,
+      ...(extra.bigToes && {
+        bigToes: {
+          L: extra.bigToes.L ?? toes.L,
+          R: extra.bigToes.R ?? toes.R,
+        },
+      }),
       grip: { L: joints.gripL, R: joints.gripR },
       arms: { L: arm('L'), R: arm('R') },
       legs: { L: leg('L'), R: leg('R') },

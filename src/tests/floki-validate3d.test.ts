@@ -3,9 +3,11 @@ import { exercises } from '@/content'
 import { exerciseClips } from '@/content/animations'
 import { validateAnimations } from '@/content/animations/validate'
 import { sampleDepth, type Depth, type Stance } from '@/domain/mascot/depth'
-import { around } from '@/domain/mascot/pose3d'
+import { inFrame } from '@/domain/mascot/framing'
+import { around, solvePose3d } from '@/domain/mascot/pose3d'
 import type { WolfAnimationClip } from '@/domain/mascot/types'
 import { depthIssues, lowestPoint } from '@/domain/mascot/validate3d'
+import { REVIEW_BATCHES } from '@/features/dev/review-batches'
 
 const ninety = exerciseClips.find((clip) => clip.id === 'hip-90-90-switch')!
 const own = ninety.depth as Extract<Depth, { kind: 'own' }>
@@ -91,6 +93,31 @@ describe('validación del 3D', () => {
     expect(depthIssues({ ...ninety, depth: { ...own, stances: [] } })).toEqual([
       'no tiene posturas',
     ])
+  })
+
+  it('avisa si la cabeza atraviesa una pared', () => {
+    const rock = exerciseClips.find(
+      ({ id }) => id === 'ankle-dorsiflexion-rock',
+    )!
+    const profile = rock.depth as Extract<Depth, { kind: 'profile' }>
+    const leaning = { ...rock, depth: { ...profile, extra: undefined } }
+    expect(depthIssues(leaning)).toContain('la cabeza atraviesa la pared')
+    expect(depthIssues(rock)).toEqual([])
+  })
+
+  const converted = REVIEW_BATCHES.slice(0, 1).flatMap(({ ids }) => ids)
+  it.each(converted)('%s: en 3D, posible y con su zona a la vista', (id) => {
+    const clip = exerciseClips.find((item) => item.id === id)!
+    expect(clip.depth).toBeDefined()
+    expect(depthIssues(clip)).toEqual([])
+    const { camera } = clip.depth!
+    for (const at of [0, 0.25, 0.5, 0.75]) {
+      const { marks } = solvePose3d(sampleDepth(clip, at)!.pose)
+      const seen = clip.highlightJoints.flatMap((joint) =>
+        marks[joint].filter((point) => inFrame(point, camera)),
+      )
+      expect(seen.length).toBeGreaterThan(0)
+    }
   })
 
   it('un 3D imposible hace fallar la validación del contenido', () => {

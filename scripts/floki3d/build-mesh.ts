@@ -24,7 +24,7 @@ const TARGETS: Record<MeshPart, readonly [full: number, ink: number]> = {
   paw: [1_500, 500],
   fingers: [1_500, 500],
   foot: [2_200, 600],
-  toes: [1_800, 600],
+  toe: [420, 140],
 }
 const LIGHT = 0.47
 
@@ -51,7 +51,8 @@ function reduce(raw: RawMesh, [full, ink]: readonly [number, number]) {
       6,
       [colorWeight, colorWeight, colorWeight, 0.3, 0.3, 0.3],
       null,
-      triangles * 3,
+      // Triángulos enteros, y nunca más de los que hay.
+      Math.min(from.length, Math.floor(triangles) * 3),
       1,
     )[0]
   const fine = simplify(Uint32Array.from(raw.index), full, 1.5)

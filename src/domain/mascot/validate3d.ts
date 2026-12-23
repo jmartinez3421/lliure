@@ -13,11 +13,12 @@ import {
   tailTurn,
   TAIL_BASE,
   type Bone3d,
+  type BonePose,
   type Pose3d,
   type Quat,
   type Vec3,
 } from './pose3d'
-import { CONTACTS, JOINT_LIMITS } from './skeleton'
+import { CONTACTS, JOINT_LIMITS, STAGE } from './skeleton'
 import type { WolfAnimationClip } from './types'
 
 const SAMPLES = 40
@@ -52,6 +53,29 @@ const TAIL: readonly Contact[] = [
   [6, 29, -53, 14.5],
   [6, 37, -37, 11],
 ]
+
+/** Un hocico que roza la pared no molesta; uno que la cruza, sí. */
+const BRUSH = 3
+
+/** Cuánto se mete la cabeza en una pared del ejercicio. */
+function throughWall(
+  { scene = [], view }: WolfAnimationClip,
+  { position, rotation }: BonePose,
+): number {
+  if (view !== 'side') return 0
+  let deepest = 0
+  for (const prop of scene) {
+    if (prop.kind !== 'wall') continue
+    const face = prop.x - STAGE / 2
+    const side = prop.facing === 'left' ? 1 : -1
+    for (const [x, y, z, radius] of HEAD) {
+      const local: Vec3 = [x * HEAD_SIZE, y * HEAD_SIZE, z * HEAD_SIZE]
+      const at = add(position, rotate(local, rotation))
+      deepest = Math.max(deepest, (at[2] - face) * side + radius * HEAD_SIZE)
+    }
+  }
+  return deepest
+}
 
 /** Altura del punto más bajo de la figura; el suelo está en 0. */
 export function lowestPoint(pose: Pose3d): number {
@@ -103,7 +127,8 @@ export function lowestPoint(pose: Pose3d): number {
  */
 export function depthIssues(clip: WolfAnimationClip): string[] {
   const { depth } = clip
-  if (!depth) return []
+  // Sin fotogramas no hay nada que calcular: ya lo avisa `clipIssues`.
+  if (!depth || clip.keyframes.length === 0) return []
   if (depth.kind === 'own') {
     const times = depth.stances.map((stance) => stance.at)
     if (times.length === 0) return ['no tiene posturas']
@@ -126,6 +151,9 @@ export function depthIssues(clip: WolfAnimationClip): string[] {
     }
     if (!(lowestPoint(pose) >= -SINK))
       issues.add('la figura atraviesa el suelo')
+    if (throughWall(clip, bones.head) > BRUSH) {
+      issues.add('la cabeza atraviesa la pared')
+    }
     for (const side of SIDES) {
       const joints = [
         ['knee', 'thigh', 'shin', 'foot'],

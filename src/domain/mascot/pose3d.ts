@@ -33,6 +33,8 @@ export type Pose3d = {
   readonly ears?: readonly [L: number, R: number]
   /** Dedos de los pies en grados: positivo, hacia arriba. */
   readonly toes?: Readonly<Record<Side, number>>
+  /** El gordo, si va por su cuenta. */
+  readonly bigToes?: Readonly<Record<Side, number>>
   /** Manos: -1 abierta, 0 relajada, 1 puño. */
   readonly grip?: Readonly<Record<Side, number>>
   readonly arms: Readonly<Record<Side, LimbPose>>
@@ -58,8 +60,8 @@ export const HEAD_SIZE = 1.1
 /** Signo de cada lado en el eje X. */
 export const OUT = { L: 1, R: -1 } as const
 /** Separación lateral de las articulaciones. */
-const HIP = 14
-const SHOULDER = 30
+export const HIP = 14
+export const SHOULDER = 30
 /** Lo que suben los hombros con el pecho lleno. */
 const SHRUG = 1.5
 /** Apertura natural de un pie apoyado y caída del que cuelga. */
@@ -69,7 +71,7 @@ const FOOT_DROP = 14
 const DOWN: Vec3 = [0, -1, 0]
 export const X: Vec3 = [1, 0, 0]
 export const Y: Vec3 = [0, 1, 0]
-const Z: Vec3 = [0, 0, 1]
+export const Z: Vec3 = [0, 0, 1]
 
 export const add = (a: Vec3, b: Vec3, scale = 1): Vec3 => [
   a[0] + b[0] * scale,
@@ -334,6 +336,9 @@ export function mirrorPose3d(pose: Pose3d): Pose3d {
     head: turn(pose.head),
     ...(pose.ears && { ears: [pose.ears[1], pose.ears[0]] as const }),
     ...(pose.toes && { toes: { L: pose.toes.R, R: pose.toes.L } }),
+    ...(pose.bigToes && {
+      bigToes: { L: pose.bigToes.R, R: pose.bigToes.L },
+    }),
     ...(pose.grip && { grip: { L: pose.grip.R, R: pose.grip.L } }),
     arms: { L: limb(pose.arms.R), R: limb(pose.arms.L) },
     legs: { L: limb(pose.legs.R), R: limb(pose.legs.L) },

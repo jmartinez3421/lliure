@@ -15,7 +15,7 @@ export const MESH_PARTS = [
   'paw',
   'fingers',
   'foot',
-  'toes',
+  'toe',
 ] as const
 
 export type MeshPart = (typeof MESH_PARTS)[number]
@@ -44,13 +44,19 @@ export type FlokiMesh = Readonly<
   Record<MeshPart, Readonly<Record<MeshDetail, PartMesh>>>
 > & { readonly face: FaceRelief }
 
-const MAGIC = 0x464c4b32
+const MAGIC = 0x464c4b33
 const DETAILS = ['full', 'light', 'ink'] as const
 const RELIEF_SCALE = 256
 /** Pasos por eje: menos de 0,03 unidades en la pieza más grande. */
 const GRID = 8191
-/** Piezas que Floki tiene por duplicado. */
-const SINGLE = new Set<MeshPart>(['torso', 'ruff', 'head', 'tail'])
+/** Cuántas veces sale cada pieza; las que no están, dos. */
+const COPIES: Partial<Record<MeshPart, number>> = {
+  torso: 1,
+  ruff: 1,
+  head: 1,
+  tail: 1,
+  toe: 8,
+}
 
 const toByte = (linear: number) =>
   Math.round(
@@ -73,7 +79,7 @@ export function drawnTriangles(
   for (const part of MESH_PARTS) {
     const ink = mesh[part].ink.index.length * (level === 'full' ? 2 : 1)
     const once = (mesh[part][level].index.length + ink) / 3
-    total += SINGLE.has(part) ? once : once * 2
+    total += once * (COPIES[part] ?? 2)
   }
   return total
 }

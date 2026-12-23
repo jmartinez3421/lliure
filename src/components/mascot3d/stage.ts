@@ -16,6 +16,7 @@ import {
   type Camera,
 } from 'three'
 import { sampleDepth } from '@/domain/mascot/depth'
+import { FIELD, eyeOf } from '@/domain/mascot/framing'
 import { mirrorPose3d, solvePose3d } from '@/domain/mascot/pose3d'
 import type { WolfAnimationClip, WolfOutfit } from '@/domain/mascot/types'
 import meshUrl from './floki.mesh?url'
@@ -114,7 +115,6 @@ export function createSeats<T>(onChange: (active: T | undefined) => void): {
 }
 
 const { degToRad: rad } = MathUtils
-const FOV = 26
 const DRAG = 0.5
 const LIGHT_FRAME = 1000 / 30
 /** La pantalla no da el fotograma en el instante exacto. */
@@ -183,7 +183,7 @@ export function createStage(
   const canvas = renderer.domElement
   canvas.style.cssText = 'display:block;width:100%;height:100%'
   const scene = new Scene()
-  const camera = new PerspectiveCamera(FOV, 1, 50, 2500)
+  const camera = new PerspectiveCamera(FIELD, 1, 50, 2500)
 
   scene.add(new HemisphereLight('#ffffff', '#cdd3ee', 1.85))
   const sun = new DirectionalLight('#fffdf2', 1.6)
@@ -348,21 +348,16 @@ export function createStage(
     ground.material.opacity = shot.floor === 'shade' && !golden ? 0.18 : 1
 
     // El halo pasa por encima de la cabeza: hace falta más sitio.
-    const halo = shot.outfit?.aura ? HALO_ROOM : 0
-    const focus = view.focus + halo * 0.45
-    const ahead = view.ahead ?? 0
-    const distance = ((view.size + halo) * 0.53) / Math.tan(rad(FOV / 2))
-    const flat = Math.sin(rad(view.polar)) * distance
+    const { eye, target } = eyeOf(view, {
+      turned: guest.azimuth,
+      room: shot.outfit?.aura ? HALO_ROOM : 0,
+    })
+    camera.position.set(...eye)
+    camera.lookAt(...target)
     const [sin, cos] = [
       Math.sin(rad(guest.azimuth)),
       Math.cos(rad(guest.azimuth)),
     ]
-    camera.position.set(
-      sin * flat,
-      focus + Math.cos(rad(view.polar)) * distance,
-      cos * flat + ahead,
-    )
-    camera.lookAt(0, focus, ahead)
     // La luz acompaña a la cámara: la cara nunca queda en sombra.
     sun.position.set(sin * 330 - cos * 210, 430, cos * 330 + sin * 210)
     // Con margen, para que la cola no dude con la cámara justo en medio.

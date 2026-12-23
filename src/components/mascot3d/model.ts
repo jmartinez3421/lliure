@@ -224,20 +224,30 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
     worn.delete(slot)
   }
   const digits = (['L', 'R'] as const).map((side) => {
-    const hang = (part: 'toes' | 'fingers', at: Vec3) => {
-      const item = inked(part)
-      item.name = `${part}${side}`
+    const hang = (name: string, limb: string, at: Vec3) => {
+      const item = new Group()
+      item.name = `${name}${side}`
       item.position.set(...at)
-      root
-        .getObjectByName(part === 'toes' ? `foot${side}` : `paw${side}`)!
-        .add(item)
+      root.getObjectByName(`${limb}${side}`)!.add(item)
       return item
     }
-    return {
-      side,
-      toes: hang('toes', TOE_JOINT),
-      fingers: hang('fingers', FINGER_JOINT),
+    const toes = hang('toes', 'foot', TOE_JOINT)
+    const bigToe = hang('bigToe', 'foot', TOE_JOINT)
+    // El gordo queda por dentro: al lado contrario del pie.
+    const inner = side === 'L' ? -1 : 1
+    for (const x of [-8.4, -2.9, 2.9, 8.4]) {
+      const toe = inked('toe')
+      const outer = Math.abs(x) > 5
+      toe.position.x = x
+      toe.rotation.y = x * 0.012
+      toe.scale.z = outer ? 0.78 : 1
+      const big = outer && Math.sign(x) === inner
+      if (big) toe.scale.set(1.12, 1.08, 0.95)
+      ;(big ? bigToe : toes).add(toe)
     }
+    const fingers = hang('fingers', 'paw', FINGER_JOINT)
+    fingers.add(inked('fingers'))
+    return { side, toes, bigToe, fingers }
   })
 
   const turned = new Quaternion()
@@ -269,8 +279,10 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
         item.position.set(...bones[id].position)
         item.quaternion.set(...bones[id].rotation)
       }
-      for (const { side, toes, fingers } of digits) {
-        toes.rotation.x = -rad(pose.toes?.[side] ?? 0)
+      for (const { side, toes, bigToe, fingers } of digits) {
+        const lift = pose.toes?.[side] ?? 0
+        toes.rotation.x = -rad(lift)
+        bigToe.rotation.x = -rad(pose.bigToes?.[side] ?? lift)
         // Al cerrar el puño los dedos se encogen; al abrir la mano, se estiran.
         const grip = pose.grip?.[side] ?? 0
         const shut = Math.max(0, grip)

@@ -301,6 +301,7 @@ export function Floki3dReviewPage() {
             {status}
           </figcaption>
         </figure>
+        <ReviewVerdict key={id} id={id} onNext={next} />
         <figure className="flex flex-col gap-1">
           <div className="aspect-square overflow-hidden rounded-3xl bg-surface">
             {measuring ? null : (
@@ -321,8 +322,6 @@ export function Floki3dReviewPage() {
           </figcaption>
         </figure>
       </div>
-
-      <ReviewVerdict key={id} id={id} onNext={next} />
 
       <label className="flex flex-col gap-1 text-sm">
         Punto del movimiento

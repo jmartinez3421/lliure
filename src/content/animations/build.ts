@@ -1,4 +1,5 @@
-import type { Depth, LimbKey, Stance } from '../../domain/mascot/depth'
+import type { Depth, Extra, LimbKey, Stance } from '../../domain/mascot/depth'
+import { framesAt } from '../../domain/mascot/interpolate'
 import { ZERO_POSE, resolveRig } from '../../domain/mascot/skeleton'
 import type {
   HighlightJoint,
@@ -160,5 +161,30 @@ export function swapStance(stance: Stance, at: number): Stance {
     head: stance.head && turn(stance.head),
     arms: { L: limb(stance.arms.R), R: limb(stance.arms.L) },
     legs: { L: limb(stance.legs.R), R: limb(stance.legs.L) },
+  }
+}
+
+/**
+ * Lo que se sale del plano, por momentos: entre uno y otro se pasa con la misma
+ * curva que el resto del movimiento. Cada número que aparezca en un momento
+ * debe aparecer en todos o valdrá 0 donde falte.
+ */
+export function keys(
+  frames: readonly (readonly [at: number, extra: Extra])[],
+): (progress: number) => Extra {
+  type Tree = { readonly [name: string]: Tree | number | undefined }
+  const mix = (a: Tree = {}, b: Tree = {}, t: number): Tree =>
+    Object.fromEntries(
+      [...new Set([...Object.keys(a), ...Object.keys(b)])].map((name) => {
+        const [from, to] = [a[name], b[name]]
+        return typeof from === 'object' || typeof to === 'object'
+          ? [name, mix(from as Tree, to as Tree, t)]
+          : [name, (from ?? 0) + ((to ?? 0) - (from ?? 0)) * t]
+      }),
+    )
+  const timed = frames.map(([at, extra]) => ({ at, extra }))
+  return (progress) => {
+    const { from, to, t } = framesAt(timed, progress)
+    return mix(from.extra as Tree, to.extra as Tree, t) as Extra
   }
 }
