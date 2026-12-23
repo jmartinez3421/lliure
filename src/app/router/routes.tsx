@@ -92,6 +92,15 @@ const devRoutes: RouteObject[] = import.meta.env.DEV
         ),
         errorElement: <RouteErrorPage />,
       },
+      {
+        path: '/dev/floki-3d',
+        element: page(() =>
+          import('@/features/dev/floki3d/Floki3dPage').then((m) => ({
+            default: m.Floki3dPage,
+          })),
+        ),
+        errorElement: <RouteErrorPage />,
+      },
     ]
   : []
 

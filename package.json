@@ -50,7 +50,8 @@
     "react-i18next": "^17.0.16",
     "react-router": "^8.4.0",
     "tailwind-merge": "^3.7.0",
-    "tailwind-variants": "^3.3.1"
+    "tailwind-variants": "^3.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@capacitor/android": "^8",
@@ -63,6 +64,7 @@
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.1.2",
     "@vitest/coverage-v8": "^5.0.3",
     "axe-core": "^4.14.0",
