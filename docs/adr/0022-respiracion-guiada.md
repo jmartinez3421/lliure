@@ -1,6 +1,6 @@
 # ADR 0022 — Respiración guiada
 
-- **Estado:** aceptado
+- **Estado:** sustituido por ADR 0045
 - **Fecha:** 2026-10-09
 
 ## Contexto

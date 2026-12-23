@@ -1,6 +1,6 @@
 # ADR 0031 — Respiración integrada
 
-- **Estado:** aceptado
+- **Estado:** sustituido por ADR 0045
 - **Fecha:** 2026-10-10
 
 ## Contexto

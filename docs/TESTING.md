@@ -38,6 +38,9 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/today-gamification.test.tsx` — estadísticas, misiones y rango en Senda y Guarida.
 - `src/tests/mascot-support.test.ts` — apoyos fijos, saltos y validación de clips.
 - `src/tests/exercise-animations.test.tsx` — un clip válido por ejercicio, alternativa para los propios y Floki en reproductor y ficha.
+- `src/tests/wellness-domain.test.ts`, `wellness-content.test.ts` — línea temporal, reloj y protocolos de Calma.
+- `src/tests/wellness-audio.test.ts` — sonido sintetizado y voz, también donde no existen.
+- `src/tests/calm.test.tsx` — filtros, prácticas completas y parciales, y retomar una a medias.
 - `src/tests/wolf-rig.test.tsx` — esqueleto, interpolación, clips dentro del escenario y animación de Floki.
 - `src/tests/gamification-kit.test.tsx` — kit de gamificación: háptica, valores accesibles, estados y axe.
 - `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).

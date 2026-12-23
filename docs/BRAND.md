@@ -63,7 +63,7 @@ extremidades lejanas más oscuras. Expresiones: `smirk-rebel`, `focused`, `zen-c
 
 ### Tono de respiración guiada
 
-La pantalla del player de respiración tiñe el orbe, el progreso y el halo según
+El reproductor de Calma tiñe la fase, el progreso y el halo de Floki según
 la fase, para seguir el ritmo sin leer. Son tres tonos derivados de la paleta de
 marca (no son tokens de estado):
 
@@ -79,7 +79,7 @@ de la fase (`Inhala`/`Mantén`/`Exhala`) siempre acompaña al color.
 ## Reglas
 
 - **Sin degradados** en superficies, CTA ni navegación. Los degradados de marca viven
-  solo en el icono de app y en el orbe de respiración.
+  solo en el icono de app.
 - Sin halo de fondo, sin sombras coloreadas, sin animación infinita.
 - **85–90 % superficies neutras.** El acento se reserva a la acción primaria y al foco.
 - Estados de seguridad con **texto + icono**, nunca solo color (`SafetyBanner`), y

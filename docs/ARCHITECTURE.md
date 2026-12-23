@@ -50,7 +50,8 @@ componentes nunca acceden a Capacitor ni al almacenamiento de forma directa.
   (`006_session_integrity`) marca los logs previos como `legacy-assumed` (ADR 0023) y
   **v7** (`007_restriction_strategy`) rellena la estrategia de las restricciones (ADR 0024),
   **v13** (`013_custom_exercises`) añade los ejercicios propios (ADR 0038) y **v14**
-  (`014_gamification_and_wellness`) el juego y las prácticas de Calma (ADR 0042).
+  (`014_gamification_and_wellness`) el juego y las prácticas de Calma (ADR 0042). **v15**
+  (`015_unified_wellness`) retira la respiración activa (ADR 0045).
 - Export/import JSON (`schemaVersion`, `contentVersion`, `exportedAt`, schema **v4**); incluye
   `customExercises`; la importación es destructiva y permite backup previo.
 - El contenido estático no se persiste: se sirve del bundle.
@@ -259,20 +260,20 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - **Pantalla** `/data` (enlazada desde Perfil): exportar JSON/CSV, previsualizar e importar
   (reemplazar/fusionar), borrar por categoría, reset total, uso/versión.
 - **Export** incluye `reminders`, `customExercises`, `gamification` y `wellnessLogs`;
-  `activeSessions`/`activeBreathing`/`activeWellness`/`meta` excluidos. Schema de export
+  `activeSessions`/`activeWellness`/`meta` excluidos. Schema de export
   **v4**; los backups antiguos rellenan con `[]` lo que no tenían.
 - **Validación** (`validateImportBundle`) antes de escribir; import en **transacción**
   (`replace` limpia; `merge` es idempotente por id). Tras importar, la pantalla recarga para
   reconciliar recordatorios y sesión activa.
 
-## Respiración integrada (ADR 0031)
+## Calma (ADR 0045)
 
-- **Sesión restaurable**: `PersistedBreathing` + `ActiveBreathingStore` + tabla
-  `activeBreathing` (esquema Dexie **v10**). `useBreathingPlayer` persiste en cambios y en
-  `visibilitychange`, restaura al montar y limpia al completar/abandonar. `restore` del
-  player acepta un snapshot estructural (sirve para sesión y respiración).
-- **Aviso de parada** durante la sesión; **animación opcional** (el orbe respeta reduced
-  motion y no es necesario para seguir la práctica).
+- `src/domain/wellness`: `timeline.ts` crea los tramos, `player.ts` lleva el reloj por
+  marcas de tiempo, `breath.ts` da el aire en el pecho y `logs.ts` une el historial.
+- Protocolos y textos en `src/content/wellness`; se cargan con la pantalla.
+- `useWellnessPlayer` (`src/features/wellness`) dispara sonido, voz y vibración al entrar en
+  cada tramo y guarda el avance tras `ActiveWellnessStore`.
+- `src/infrastructure/audio` sintetiza campana y brisa; la voz depende del dispositivo.
 
 ## Adherencia y recordatorios (ADR 0030)
 
@@ -359,23 +360,6 @@ reciente usan el volumen realmente completado; un salto no cuenta. Migración De
 - La UI (`src/features/progress`) carga/registra/borra evaluaciones, borra sesiones y
   guarda `followUp24h` en el `SessionLog`. `nowIso()` (`src/lib/time.ts`) evita llamar a
   `Date` en render.
-
-## Respiración guiada (ADR 0022)
-
-- Dominio propio en `src/domain/breathing`: presets fijos (con claves i18n),
-  motor de secuencias por fases (`buildBreathingSteps`) y agregación diaria pura
-  (`breathingMinutesByDay`, `breathingSeries`, `breathingWindow`).
-- **Reutiliza el reproductor** (`session/player.ts`, tiempos por timestamps): las
-  fases son `BreathingStep`, compatible con `PlayerStep`. La UI reutiliza
-  `PlayerTimer`, `PlayerControls`, `useKeepAwake`, háptica/sonido y añade
-  `BreathingOrb` (reduced motion).
-- Persistencia en el esquema **v5** (`005_breathing`: `breathingPresets`,
-  `breathingSessions`) tras el puerto `BreathingRepository`; export **v2**
-  compatible con `normalizeImportBundle` (arrays nuevos con defaults).
-- Personalizada con límites conservadores (fases 1–60 s, retenciones 0–60 s,
-  ciclo ≤ 120 s, ciclos 1–120) y presets guardables.
-- La gráfica (`DailyBars`) permite rangos 7/30/90/histórico y navegación por
-  ventanas hacia atrás y hacia delante; empty state por ventana.
 
 ## Recordatorios
 
