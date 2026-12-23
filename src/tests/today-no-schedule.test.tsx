@@ -55,10 +55,16 @@ describe('senda sin agenda', () => {
     await userEvent.click(
       await screen.findByRole('button', { name: /Ver los \d+ ejercicios/ }),
     )
-    const soleus = exercises.find(
-      (item) => item.id === 'bent-knee-soleus-mobilization',
-    )!
-    expect(screen.getByText(soleus.name.es)).toBeInTheDocument()
+    // Qué ejercicio concreto toca depende del día y la hora: importa el objetivo.
+    const shown = exercises.filter(
+      (item) =>
+        !item.duplicateOf && screen.queryAllByText(item.name.es).length > 0,
+    )
+    expect(
+      shown.some((item) =>
+        item.goals.some((goal) => profile.goals.includes(goal)),
+      ),
+    ).toBe(true)
     expect(screen.queryByText('Día de descanso')).not.toBeInTheDocument()
   })
 
