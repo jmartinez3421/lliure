@@ -90,7 +90,8 @@ de la fase (`Inhala`/`Mantén`/`Exhala`) siempre acompaña al color.
 - Gráficas: combinar color con etiquetas cuando haya varias series.
 
 - **Relieve**: solo en la acción principal (`TactileButton`), con un canto sólido de 3 px
-  que se hunde al pulsar. Vibra si la háptica está activada en Ajustes.
+  que se hunde al pulsar. Vibra y suena según Ajustes.
+  Suenan las acciones principales y las recompensas, nunca la navegación (ADR 0048).
 
 ## Navegación inferior
 

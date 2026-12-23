@@ -5,7 +5,7 @@ import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { FLOKI_TAP_KEYS, type FlokiLine } from '@/domain/gamification'
 import type { WolfOutfit } from '@/domain/mascot/types'
-import { useHapticTap } from '@/hooks/useHapticTap'
+import { useFeedback } from '@/hooks/useFeedback'
 
 const clip = (id: string) => WOLF_CLIPS.find((item) => item.id === id)!
 const REBEL = clip('floki-idle-rebel')
@@ -20,7 +20,7 @@ type FlokiStageProps = {
 /** Floki en Senda: comenta el día y responde cuando lo tocas. */
 export function FlokiStage({ line, outfit }: FlokiStageProps) {
   const { t } = useTranslation()
-  const tap = useHapticTap()
+  const feedback = useFeedback()
   const [taps, setTaps] = useState(0)
   const [winking, setWinking] = useState(false)
   const [answering, setAnswering] = useState<string | undefined>(undefined)
@@ -37,7 +37,7 @@ export function FlokiStage({ line, outfit }: FlokiStageProps) {
         type="button"
         aria-label={t('floki.greet')}
         onClick={() => {
-          tap()
+          feedback({ sound: 'boop', haptic: true })
           setTaps(taps + 1)
           setAnswering(line.key)
           setWinking(true)

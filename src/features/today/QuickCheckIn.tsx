@@ -9,6 +9,7 @@ import {
   type QuickMood,
 } from '@/domain/session/quick-checkin'
 import type { DailyCheckIn } from '@/domain/session/types'
+import { useFeedback } from '@/hooks/useFeedback'
 import { newId } from '@/lib/id'
 import { nowIso } from '@/lib/time'
 import { CheckInSheet, type CheckInSheetMode } from './CheckInSheet'
@@ -39,6 +40,7 @@ export function QuickCheckIn({
   onSubmit,
 }: QuickCheckInProps) {
   const { t } = useTranslation()
+  const feedback = useFeedback()
   const [sheetOpen, setSheetOpen] = useState(false)
   const [sheetMode, setSheetMode] = useState<CheckInSheetMode>('detail')
   const detailed = needsDetailedReview(checkIn)
@@ -61,6 +63,7 @@ export function QuickCheckIn({
       createdAt: checkIn?.createdAt ?? nowIso(),
       availableMinutes: checkIn?.availableMinutes ?? availableMinutesDefault,
     })
+    feedback({ sound: 'pop', haptic: true })
     onSubmit(
       quickCheckIn(mood, { ...base, nextActivity: checkIn?.nextActivity }),
     )

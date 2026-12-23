@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
-import type { AppSettings } from '@/domain/profile/types'
 import { sessionMinutes } from '@/domain/progress/metrics'
 import { estimateRoutineMinutes } from '@/domain/routine/duration'
 import type { RoutineItem } from '@/domain/routine/types'
@@ -30,9 +29,9 @@ import type {
   SkippedReasonEntry,
   SubstitutionRecord,
 } from '@/domain/session/types'
-import { vibrate } from '@/infrastructure/haptics'
-import { beep } from '@/infrastructure/media/beep'
 import { useAnalytics } from '@/hooks/useAnalytics'
+import { useFeedback } from '@/hooks/useFeedback'
+import { countdownSecond } from './countdown'
 import { useKeepAwake } from './useKeepAwake'
 
 const TICK_MS = 200
@@ -90,8 +89,9 @@ export function usePlayer(): PlayerController {
   const planRef = useRef(plan)
   const stateRef = useRef(state)
   const stepsRef = useRef(steps)
-  const settingsRef = useRef<AppSettings | undefined>(undefined)
   const feedbackStepRef = useRef(-1)
+  const countdownRef = useRef('')
+  const feedback = useFeedback()
   const startedAtRef = useRef<string>('')
   const substitutionsRef = useRef<SubstitutionRecord[]>([])
   const skippedReasonsRef = useRef<SkippedReasonEntry[]>([])
@@ -111,16 +111,6 @@ export function usePlayer(): PlayerController {
     () => (typeof performance === 'undefined' ? Date.now() : performance.now()),
     [],
   )
-
-  useEffect(() => {
-    if (!repositories) return
-    void repositories.settings
-      .get()
-      .then((settings) => {
-        settingsRef.current = settings
-      })
-      .catch(() => undefined)
-  }, [repositories])
 
   // Tick de render mientras corre.
   useEffect(() => {
@@ -149,11 +139,23 @@ export function usePlayer(): PlayerController {
     if (state.status !== 'running') return
     if (state.stepIndex === feedbackStepRef.current) return
     feedbackStepRef.current = state.stepIndex
-    const settings = settingsRef.current
-    // Sin ajustes guardados, el feedback va activado por defecto.
-    if (settings?.haptics ?? true) vibrate(20)
-    if (settings?.sound ?? true) beep()
-  }, [state])
+    const step = stepsRef.current[state.stepIndex]
+    feedback({ sound: step?.isRest ? 'rest' : 'step', haptic: 20 })
+  }, [state, feedback])
+
+  // Tres, dos, uno: para cambiar de postura sin mirar la pantalla.
+  useEffect(() => {
+    if (state.status !== 'running') return
+    const second = countdownSecond(
+      remainingMs(state, stepsRef.current, now),
+      stepsRef.current[state.stepIndex]?.durationMs ?? 0,
+    )
+    if (second === undefined) return
+    const key = `${state.stepIndex}:${second}`
+    if (countdownRef.current === key) return
+    countdownRef.current = key
+    feedback({ sound: 'countdown' })
+  }, [state, now, feedback])
 
   const persist = useCallback(async () => {
     const current = stateRef.current

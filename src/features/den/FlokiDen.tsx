@@ -13,6 +13,7 @@ import {
   type CosmeticSlot,
   type GamificationSummary,
 } from '@/domain/gamification'
+import { useFeedback } from '@/hooks/useFeedback'
 
 const IDLE = WOLF_CLIPS.find((clip) => clip.id === 'floki-idle-rebel')!
 
@@ -25,6 +26,7 @@ type FlokiDenProps = {
 /** Rango de Floki y armería, con prueba en vivo antes de gastar nada. */
 export function FlokiDen({ game, onBuy, onEquip }: FlokiDenProps) {
   const { t } = useTranslation()
+  const feedback = useFeedback()
   const [selectedId, setSelectedId] = useState<string | undefined>(undefined)
   const selected = ARMORY.find((item) => item.id === selectedId)
   const owned = selected ? game.owned.includes(selected.id) : false
@@ -124,9 +126,10 @@ export function FlokiDen({ game, onBuy, onEquip }: FlokiDenProps) {
               {owned && selected.slot ? (
                 <Button
                   variant="secondary"
-                  onPress={() =>
+                  onPress={() => {
+                    feedback({ sound: 'pop', haptic: true })
                     onEquip(selected.slot!, worn ? undefined : selected.id)
-                  }
+                  }}
                 >
                   {worn ? t('floki.armory.remove') : t('floki.armory.equip')}
                 </Button>
@@ -139,7 +142,10 @@ export function FlokiDen({ game, onBuy, onEquip }: FlokiDenProps) {
                   {t('floki.armory.missing', { count: missing })}
                 </p>
               ) : (
-                <TactileButton onPress={() => onBuy(selected.id)}>
+                <TactileButton
+                  sound="purchase"
+                  onPress={() => onBuy(selected.id)}
+                >
                   {t('floki.armory.buy', { count: selected.cost })}
                   <CrystalIcon className="h-4 w-4" />
                 </TactileButton>

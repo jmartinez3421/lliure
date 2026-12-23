@@ -1,5 +1,5 @@
 import { useReducedMotionConfig } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BadgeCard } from '@/components/gamification/BadgeCard'
 import { FlokiBubble } from '@/components/gamification/FlokiBubble'
@@ -8,6 +8,7 @@ import { XPBar } from '@/components/gamification/XPBar'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { CrystalIcon, FlameIcon } from '@/components/ui/icons'
+import { useFeedback } from '@/hooks/useFeedback'
 import { useGamification, type FreshPractice } from '@/hooks/useGamification'
 
 const clip = (id: string) => WOLF_CLIPS.find((item) => item.id === id)!
@@ -16,12 +17,16 @@ const REBEL = clip('floki-idle-rebel')
 
 /** Cuánto se ve la barra de partida antes de llenarse. */
 const REVEAL_MS = 500
+/** Pausa para que se apague la campana de Calma. */
+const AFTER_BELL_MS = 2_000
 
 /** Cierre de una práctica: lo que ha sumado, y nada que no sea verdad. */
 export function Celebration({ practice }: { practice: FreshPractice }) {
   const { t } = useTranslation()
   const { summary, rewards, claim } = useGamification(practice)
   const reduced = useReducedMotionConfig() ?? false
+  const feedback = useFeedback()
+  const celebratedRef = useRef(false)
   const [revealed, setRevealed] = useState(false)
   const loaded = rewards !== undefined
 
@@ -30,6 +35,29 @@ export function Celebration({ practice }: { practice: FreshPractice }) {
     const timer = window.setTimeout(() => setRevealed(true), REVEAL_MS)
     return () => window.clearTimeout(timer)
   }, [loaded])
+
+  // Una sola vez, aunque la valoración posterior cambie los datos.
+  const effect = !rewards?.xp
+    ? undefined
+    : rewards.leveledUp
+      ? 'levelUp'
+      : rewards.unlocked.length > 0
+        ? 'badge'
+        : 'finish'
+  const calm = practice.kind === 'calm'
+  useEffect(() => {
+    if (!effect || celebratedRef.current) return
+    // Tras Calma ya suena la campana: se le deja sitio y se evita el ruido.
+    if (calm && effect === 'finish') return
+    const timer = window.setTimeout(
+      () => {
+        celebratedRef.current = true
+        feedback({ sound: effect, haptic: 30 })
+      },
+      calm ? AFTER_BELL_MS : 0,
+    )
+    return () => window.clearTimeout(timer)
+  }, [effect, calm, feedback])
 
   // Hueco reservado: nada salta al llegar los datos.
   if (!summary || !rewards) return <div className="min-h-96" aria-hidden />

@@ -42,6 +42,7 @@ export function QuestRow({
       </div>
       {status === 'claimable' ? (
         <TactileButton
+          sound="crystal"
           size="sm"
           aria-label={t('gamification.claim', { reward: rewardLabel, title })}
           onPress={onClaim}

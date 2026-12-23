@@ -4,7 +4,7 @@ Todas las versiones relevantes de Lliure.
 
 ## 2.0.0 — sin publicar
 
-Proyecto «Floki» (ADR 0040–0047).
+Proyecto «Floki» (ADR 0040–0048).
 
 - **Floki**: un lobo dibujado y animado que te recibe, hace los 118 ejercicios en el
   reproductor y las fichas, y celebra contigo. Con movimiento reducido se queda quieto.
@@ -14,6 +14,8 @@ Proyecto «Floki» (ADR 0040–0047).
   armería con cristales. Saltar por dolor no penaliza.
 - **Calma**: cinco respiraciones, siete meditaciones guiadas y temporizador, con sonido
   generado en el dispositivo. Sustituye a la respiración guiada y conserva su historial.
+- **Sonidos de juego**: ejercicios, descansos, cuenta atrás, misiones, compras, insignias y
+  niveles. Se apagan con «Sonido» en Ajustes.
 - **Recordatorios** con la voz de Floki.
 - **Datos**: Dexie v15 y exportación v4 (se siguen importando copias anteriores).
 - **Correcciones**: los ajustes de objetivo semanal, silencio y movimiento reducido se
