@@ -37,4 +37,20 @@ describe('i18n key coverage', () => {
 
     expect([...missing.entries()]).toEqual([])
   })
+
+  it('every i18n key returned by the domain exists in the locale', () => {
+    const known = new Set(flatten(en))
+    const roots = Object.keys(en).join('|')
+    const literal = new RegExp(`'((?:${roots})(?:\\.[\\w-]+){1,})'`, 'g')
+    const missing = new Map<string, string>()
+
+    for (const [file, source] of Object.entries(sources)) {
+      if (!file.includes('/domain/')) continue
+      for (const [, key] of source.matchAll(literal)) {
+        if (key && !known.has(key)) missing.set(key, file)
+      }
+    }
+
+    expect([...missing.entries()]).toEqual([])
+  })
 })

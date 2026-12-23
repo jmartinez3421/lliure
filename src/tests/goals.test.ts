@@ -104,7 +104,7 @@ describe('weekly summary', () => {
       kind: 'sessions',
       target: 3,
     })
-    expect(summary.actionKey).toBe('progress.weekly.action.close')
+    expect(summary.actionKey).toBe('progress.goal.action.close')
     expect(summary.params?.remaining).toBe(1)
   })
 })

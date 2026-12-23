@@ -455,14 +455,6 @@ export function TodayPage() {
         ) : null}
       </header>
 
-      {recommendation &&
-      (recommendation.status !== 'ready' || recommendation.safetyMessageKey) ? (
-        <SafetyBanner
-          status={recommendation.status}
-          messageKey={recommendation.safetyMessageKey}
-        />
-      ) : null}
-
       <QuickCheckIn
         checkIn={todayCheckIn}
         history={checkIns}
@@ -471,6 +463,14 @@ export function TodayPage() {
           void handleSubmit(checkIn)
         }}
       />
+
+      {recommendation &&
+      (recommendation.status !== 'ready' || recommendation.safetyMessageKey) ? (
+        <SafetyBanner
+          status={recommendation.status}
+          messageKey={recommendation.safetyMessageKey}
+        />
+      ) : null}
 
       {programIsPrimary && programRoutine && enrolledProgram && programState ? (
         <Card>

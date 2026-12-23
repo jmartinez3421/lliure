@@ -9,7 +9,9 @@ import { CheckInSummary } from './CheckInSummary'
 export type CheckInSheetMode = 'detail' | 'pain'
 
 type CheckInSheetProps = {
-  mode: CheckInSheetMode | null
+  isOpen: boolean
+  /** Se conserva al cerrar para no cambiar el contenido mientras se anima. */
+  mode: CheckInSheetMode
   onClose: () => void
   checkIn?: DailyCheckIn
   history?: DailyCheckIn[]
@@ -19,6 +21,7 @@ type CheckInSheetProps = {
 
 /** Hoja con el check-in completo o con el resumen del día y su edición. */
 export function CheckInSheet({
+  isOpen,
   mode,
   onClose,
   checkIn,
@@ -35,7 +38,7 @@ export function CheckInSheet({
   }
 
   const state = useOverlayState({
-    isOpen: mode !== null,
+    isOpen,
     onOpenChange: (open) => {
       if (!open) close()
     },

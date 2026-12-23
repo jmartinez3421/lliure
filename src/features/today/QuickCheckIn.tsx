@@ -39,15 +39,21 @@ export function QuickCheckIn({
   onSubmit,
 }: QuickCheckInProps) {
   const { t } = useTranslation()
-  const [sheet, setSheet] = useState<CheckInSheetMode | null>(null)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const [sheetMode, setSheetMode] = useState<CheckInSheetMode>('detail')
   const detailed = needsDetailedReview(checkIn)
   const selected = checkIn ? moodOf(checkIn) : undefined
   const inPain =
     (checkIn?.pain ?? 0) > 0 || (checkIn?.painRegions.length ?? 0) > 0
 
+  function openSheet(mode: CheckInSheetMode) {
+    setSheetMode(mode)
+    setSheetOpen(true)
+  }
+
   function choose(mood: QuickMood) {
     if (detailed) {
-      setSheet('pain')
+      openSheet('pain')
       return
     }
     const base = baselineCheckIn({
@@ -85,7 +91,7 @@ export function QuickCheckIn({
           type="button"
           aria-haspopup="dialog"
           aria-pressed={inPain}
-          onClick={() => setSheet('pain')}
+          onClick={() => openSheet('pain')}
           className={chipClass(inPain)}
         >
           {t('today.checkIn.mood.pain')}
@@ -93,15 +99,16 @@ export function QuickCheckIn({
       </div>
       <button
         type="button"
-        onClick={() => setSheet('detail')}
+        onClick={() => openSheet('detail')}
         className="min-h-11 self-start text-sm text-muted underline-offset-4 hover:underline"
       >
         {checkIn ? t('today.checkIn.done') : t('today.checkIn.detail')}
       </button>
 
       <CheckInSheet
-        mode={sheet}
-        onClose={() => setSheet(null)}
+        isOpen={sheetOpen}
+        mode={sheetMode}
+        onClose={() => setSheetOpen(false)}
         checkIn={checkIn}
         history={history}
         availableMinutesDefault={availableMinutesDefault}

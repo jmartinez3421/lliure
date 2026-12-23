@@ -126,4 +126,14 @@ describe('check-in de un toque', () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
   })
+
+  it('el aviso de sesión modificada no desplaza los chips', async () => {
+    await renderToday()
+    await userEvent.click(await chip('Fundido'))
+    const banner = await screen.findByText('Sesión modificada')
+    expect(
+      (await chip('Fundido')).compareDocumentPosition(banner) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
 })

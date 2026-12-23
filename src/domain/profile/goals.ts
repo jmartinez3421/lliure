@@ -101,14 +101,14 @@ export function weeklySummary(
     return {
       sessions: count,
       minutes,
-      actionKey: 'progress.weekly.action.start',
+      actionKey: 'progress.goal.action.start',
     }
   }
   if (!progress.met && progress.remaining <= 1) {
     return {
       sessions: count,
       minutes,
-      actionKey: 'progress.weekly.action.close',
+      actionKey: 'progress.goal.action.close',
       params: { remaining: progress.remaining },
     }
   }
@@ -116,11 +116,11 @@ export function weeklySummary(
     return {
       sessions: count,
       minutes,
-      actionKey: 'progress.weekly.action.keep',
+      actionKey: 'progress.goal.action.keep',
       params: { remaining: progress.remaining },
     }
   }
-  return { sessions: count, minutes, actionKey: 'progress.weekly.action.met' }
+  return { sessions: count, minutes, actionKey: 'progress.goal.action.met' }
 }
 
 export type DurationAdjustment = {
