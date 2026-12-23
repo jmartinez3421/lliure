@@ -10,6 +10,7 @@ import { PageSkeleton } from '@/components/ui/Skeleton'
 import type { AssessmentResult } from '@/domain/assessment/types'
 import type { BreathingSessionLog } from '@/domain/breathing/types'
 import {
+  DEFAULT_WEEKLY_GOAL,
   activityStreak,
   suggestDurationAdjustment,
   weeklyGoalProgress,
@@ -102,7 +103,7 @@ export function ProgressPage() {
   )
 
   const goal = useMemo(
-    () => settings?.weeklyGoal ?? { kind: 'sessions' as const, target: 3 },
+    () => settings?.weeklyGoal ?? DEFAULT_WEEKLY_GOAL,
     [settings],
   )
   const goalProgress = useMemo(
@@ -128,7 +129,7 @@ export function ProgressPage() {
   )
 
   const thisWeek = weeks[weeks.length - 1]
-  const planned = profile?.trainingDays.length ?? 0
+  const planned = profile?.trainingDays.length || DEFAULT_WEEKLY_GOAL.target
   const weekSessions = thisWeek?.sessions ?? 0
 
   async function removeSession(id: string) {

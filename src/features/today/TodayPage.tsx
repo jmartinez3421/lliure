@@ -18,7 +18,8 @@ import {
 } from '@/domain/program'
 import type { ProgramEnrollment } from '@/domain/program/types'
 import { weeklyAdherence } from '@/domain/progress/metrics'
-import { weeklyGoalProgress } from '@/domain/profile/goals'
+import { DEFAULT_WEEKLY_GOAL, weeklyGoalProgress } from '@/domain/profile/goals'
+import { hasTrainingSchedule } from '@/domain/profile/schedule'
 import type {
   AppSettings,
   Restriction,
@@ -204,16 +205,16 @@ export function TodayPage() {
   const week = now ? weeklyAdherence(sessions, now, 1)[0] : undefined
   const weekSessions = week?.sessions ?? 0
   const weekMinutes = week?.minutes ?? 0
-  const planned = profile?.trainingDays.length ?? 0
+  const planned = profile?.trainingDays.length || DEFAULT_WEEKLY_GOAL.target
   const weeklyGoal = settings?.weeklyGoal ?? {
     kind: 'sessions' as const,
-    target: Math.max(planned, 1),
+    target: planned,
   }
   const goalProgress = now
     ? weeklyGoalProgress(sessions, now, weeklyGoal)
     : undefined
   const ringDone = goalProgress?.done ?? weekSessions
-  const ringTarget = goalProgress?.target ?? Math.max(planned, 1)
+  const ringTarget = goalProgress?.target ?? planned
 
   const weekday = now ? WEEKDAY_BY_INDEX[now.getDay()] : undefined
   const todayPlan = weeklyPlan?.days.find((day) => day.day === weekday)
@@ -235,9 +236,12 @@ export function TodayPage() {
         )
       : undefined
 
-  // En descanso priorizamos recuperación; el resto de parámetros se mantienen.
+  const hasSchedule = profile ? hasTrainingSchedule(profile) : false
+
+  // En un día libre de la agenda priorizamos recuperación; sin agenda manda el
+  // objetivo elegido. El resto de parámetros se mantienen.
   const effectiveProfile =
-    profile && !effectiveCheckIn?.nextActivity
+    profile && hasSchedule && !effectiveCheckIn?.nextActivity
       ? {
           ...profile,
           goals: [
@@ -445,9 +449,9 @@ export function TodayPage() {
               </Tag>
             ))}
           </div>
-        ) : (
+        ) : hasSchedule ? (
           <p className="text-sm text-muted">{t('today.plan.rest')}</p>
-        )}
+        ) : null}
       </header>
 
       {recommendation &&

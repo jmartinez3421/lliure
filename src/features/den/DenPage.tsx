@@ -7,6 +7,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { PageSkeleton } from '@/components/ui/Skeleton'
 import {
+  DEFAULT_WEEKLY_GOAL,
   activityStreak,
   weeklyGoalProgress,
   weeklySummary,
@@ -39,10 +40,7 @@ export function DenPage() {
   if (!data) return <PageSkeleton />
 
   const now = new Date(data.nowMs)
-  const goal = data.settings?.weeklyGoal ?? {
-    kind: 'sessions' as const,
-    target: 3,
-  }
+  const goal = data.settings?.weeklyGoal ?? DEFAULT_WEEKLY_GOAL
   const progress = weeklyGoalProgress(data.sessions, now, goal)
   const summary = weeklySummary(data.sessions, now, goal)
   const streak = activityStreak(data.sessions, now)

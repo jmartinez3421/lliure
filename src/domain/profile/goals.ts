@@ -3,6 +3,9 @@ import { dayKey } from '../session/checkin'
 import type { SessionLog } from '../session/types'
 import type { WeeklyGoal } from './types'
 
+/** Objetivo semanal cuando el usuario no ha elegido ninguno ni tiene agenda. */
+export const DEFAULT_WEEKLY_GOAL: WeeklyGoal = { kind: 'sessions', target: 3 }
+
 /** Progreso del objetivo semanal (flexible: sesiones o minutos). */
 export type WeeklyGoalProgress = {
   kind: WeeklyGoal['kind']
