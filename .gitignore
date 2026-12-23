@@ -33,3 +33,6 @@ android/keystore.properties
 *.keystore
 # Superpowers workspace (local ledger/reviews)
 .superpowers/
+
+# Grafo local de Graphify (regenerable con `graphify extract . --code-only`)
+graphify-out/

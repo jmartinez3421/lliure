@@ -6,15 +6,6 @@
   ],
   "mcp": {
     "servers": {
-      "codegraph": {
-        "type": "local",
-        "command": [
-          "codegraph",
-          "serve",
-          "--mcp"
-        ],
-        "disabled": false
-      },
       "ripgrep": {
         "type": "local",
         "command": [

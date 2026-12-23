@@ -4,7 +4,8 @@ coverage
 android
 ios
 .idea
-.codegraph
+graphify-out
 bun.lock
 *.md
 opencode.jsonc
+.opencode/plugins/graphify.js
