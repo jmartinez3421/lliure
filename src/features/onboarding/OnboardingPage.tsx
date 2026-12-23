@@ -203,16 +203,6 @@ function QuickOnboarding() {
                 />
               ))}
             </div>
-            <label className="flex min-h-12 items-center gap-3 text-sm">
-              <input
-                type="checkbox"
-                checked={draft.purposeAccepted}
-                onChange={(event) =>
-                  setDraft({ ...draft, purposeAccepted: event.target.checked })
-                }
-              />
-              {t('onboarding.welcome.accept')}
-            </label>
             <p className="text-xs text-muted">{t('app.disclaimer')}</p>
           </>
         ) : step === 'minutes' ? (
@@ -278,25 +268,40 @@ function QuickOnboarding() {
         </p>
       ) : null}
 
-      <footer className="sticky bottom-0 -mx-4 bg-background px-4 py-3 flex items-center justify-between gap-2">
-        <Button
-          variant="ghost"
-          isDisabled={stepIndex === 0}
-          onPress={() => setStepIndex((index) => index - 1)}
-        >
-          {t('onboarding.back')}
-        </Button>
-        <TactileButton
-          variant="primary"
-          className="flex-1"
-          isDisabled={!canContinue || saving}
-          onPress={() => {
-            if (isLast) void finish()
-            else setStepIndex((index) => index + 1)
-          }}
-        >
-          {isLast ? t('onboarding.quick.start') : t('onboarding.next')}
-        </TactileButton>
+      <footer className="sticky bottom-0 -mx-4 flex flex-col gap-2 bg-background px-4 py-3">
+        {/* Siempre a la vista: sin aceptarlo no se puede seguir. */}
+        {step === 'goal' ? (
+          <label className="flex min-h-12 items-center gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={draft.purposeAccepted}
+              onChange={(event) =>
+                setDraft({ ...draft, purposeAccepted: event.target.checked })
+              }
+            />
+            {t('onboarding.welcome.accept')}
+          </label>
+        ) : null}
+        <div className="flex items-center justify-between gap-2">
+          <Button
+            variant="ghost"
+            isDisabled={stepIndex === 0}
+            onPress={() => setStepIndex((index) => index - 1)}
+          >
+            {t('onboarding.back')}
+          </Button>
+          <TactileButton
+            variant="primary"
+            className="flex-1"
+            isDisabled={!canContinue || saving}
+            onPress={() => {
+              if (isLast) void finish()
+              else setStepIndex((index) => index + 1)
+            }}
+          >
+            {isLast ? t('onboarding.quick.start') : t('onboarding.next')}
+          </TactileButton>
+        </div>
       </footer>
     </div>
   )

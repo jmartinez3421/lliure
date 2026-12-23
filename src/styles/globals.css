@@ -351,6 +351,16 @@ body {
     color: var(--tone-text, var(--accent));
   }
 
+  /* Los diálogos no pisan la barra de estado ni la de gestos. */
+  .modal__container {
+    padding-top: calc(var(--app-safe-top) + 0.75rem);
+    padding-bottom: calc(var(--app-safe-bottom) + 0.75rem);
+  }
+
+  .modal__dialog {
+    border-radius: 1.75rem;
+  }
+
   .drawer__dialog {
     border-top-left-radius: 1.75rem;
     border-top-right-radius: 1.75rem;
@@ -379,6 +389,16 @@ body {
   input[type='range'] {
     height: 2.75rem;
   }
+}
+
+/* El contenido no se cruza con la hora y la batería al deslizar. */
+body::before {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: var(--app-safe-top);
+  background-color: var(--background);
+  content: '';
 }
 
 /* Carrusel: se desliza con el dedo y encaja en cada tarjeta. */

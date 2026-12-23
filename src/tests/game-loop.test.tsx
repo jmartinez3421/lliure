@@ -147,6 +147,30 @@ describe('celebración', () => {
     expect(screen.getByText('Primer Aullido')).toBeInTheDocument()
   })
 
+  it('lanza confeti, salvo si algo se dejó por molestias', async () => {
+    const { container, unmount } = show(session(10), await setup())
+    await screen.findByText('+110 XP')
+    expect(container.querySelector('.confetti-piece')).not.toBeNull()
+    unmount()
+
+    const log = session(10, 's2')
+    const hurt = {
+      ...log.completedItems[0]!,
+      completedSets: 0,
+      completedSeconds: 0,
+      skipped: true,
+      status: 'skipped' as const,
+      skippedReason: 'pain' as const,
+    }
+    const second = show(
+      { ...log, completedItems: [...log.completedItems, hurt] },
+      await setup(),
+    )
+    // Saltar por dolor no resta: la XP es la misma.
+    await screen.findByText('+110 XP')
+    expect(second.container.querySelector('.confetti-piece')).toBeNull()
+  })
+
   it('no cuenta dos veces una sesión ya guardada', async () => {
     const log = session(5)
     show(log, await setup({ sessions: [log] }))

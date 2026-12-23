@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import i18n from '@/app/i18n'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
@@ -47,5 +48,14 @@ describe('app shell', () => {
     // tarjeta; la barra inferior necesita una capa superior para no quedar
     // debajo de ellas al hacer scroll.
     expect(await screen.findByRole('navigation')).toHaveClass('z-40')
+  })
+
+  it('empieza cada pantalla por arriba', async () => {
+    await i18n.changeLanguage('es')
+    renderAt('/wellness')
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockReturnValue(undefined)
+    await userEvent.click(await screen.findByRole('link', { name: 'Explorar' }))
+    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    scrollTo.mockRestore()
   })
 })

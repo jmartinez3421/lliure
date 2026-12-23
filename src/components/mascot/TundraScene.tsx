@@ -12,6 +12,7 @@ export function TundraScene({ night = false }: { night?: boolean }) {
         <g fill={ink}>
           <path
             fillOpacity="0.85"
+            transform="translate(-78 8)"
             d="M318 46a21 21 0 0 1-27-27 21 21 0 1 0 27 27Z"
           />
           <g fillOpacity="0.6">
@@ -22,7 +23,7 @@ export function TundraScene({ night = false }: { night?: boolean }) {
           </g>
         </g>
       ) : (
-        <circle cx="306" cy="34" r="20" fill="var(--tone-amber)" />
+        <circle cx="292" cy="34" r="20" fill="var(--tone-amber)" />
       )}
       <path
         fill={ink}

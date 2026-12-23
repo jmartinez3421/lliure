@@ -100,4 +100,30 @@ describe('routines page', () => {
     // El favorito se marca cuando termina de guardarse.
     await waitFor(() => expect(star).toHaveAttribute('aria-pressed', 'true'))
   })
+
+  it('agrupa las plantillas en colecciones que se abren enteras', async () => {
+    await renderRoutines()
+    const heading = await screen.findByRole('heading', { name: 'Zona a zona' })
+    const collection = heading.closest('section')!
+    const shown = within(collection).getAllByRole('listitem').length
+    const all = within(collection).getByRole('button', {
+      name: /^Ver las \d+$/,
+    })
+    const total = Number(all.textContent!.match(/\d+/)![0])
+    expect(total).toBeGreaterThan(shown)
+
+    await userEvent.click(all)
+    const opened = screen
+      .getByRole('heading', { name: 'Zona a zona' })
+      .closest('section')!
+    expect(within(opened).getAllByRole('link')).toHaveLength(total)
+    expect(screen.queryByRole('heading', { name: 'De sol a luna' })).toBeNull()
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Todas las colecciones' }),
+    )
+    expect(
+      screen.getByRole('heading', { name: 'De sol a luna' }),
+    ).toBeInTheDocument()
+  })
 })

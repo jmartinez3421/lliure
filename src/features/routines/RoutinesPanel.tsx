@@ -26,6 +26,9 @@ import { useFavorites } from '@/hooks/useFavorites'
 
 type Section = 'all' | 'mine' | 'templates'
 
+/** Tarjetas por carrusel; el resto, en «Ver las N». */
+const PREVIEW = 8
+
 const COLLECTIONS = ['before', 'focus', 'day', 'recover'] as const
 type Collection = (typeof COLLECTIONS)[number]
 
@@ -250,7 +253,7 @@ export function RoutinesPanel() {
               ) : null
             }
           >
-            {collection.routines.map(asCard)}
+            {collection.routines.slice(0, PREVIEW).map(asCard)}
           </Carousel>
         ))
       )}

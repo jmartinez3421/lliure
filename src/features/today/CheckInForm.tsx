@@ -262,7 +262,7 @@ export function CheckInForm({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-3xl border-2 border-border p-4">
+    <div className="flex flex-col gap-3">
       <div>
         <h2 className="text-lg font-medium">{t('checkIn.title')}</h2>
         <p className="text-xs text-muted">{t('checkIn.help')}</p>

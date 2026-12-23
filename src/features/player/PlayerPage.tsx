@@ -183,7 +183,7 @@ export function PlayerPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="flex flex-1 flex-col items-center justify-center gap-5 text-center"
+            className="flex flex-1 flex-col items-center justify-center gap-3 text-center"
           >
             {currentStep?.isRest ? (
               <div className="tone-glacier block-tone flex w-full flex-col items-center gap-4 p-5">
@@ -215,19 +215,18 @@ export function PlayerPage() {
               </div>
             ) : (
               <>
-                {currentStep?.side ? (
-                  <span className="tone-amber rounded-xl bg-tone px-4 py-1.5 font-display text-lg text-tone-ink">
-                    {t(`player.side.${currentStep.side}`)}
-                  </span>
-                ) : null}
-
                 <h1 className="text-3xl leading-[1.1] tracking-tight text-balance">
                   {itemName(currentItem)}
                 </h1>
 
                 {currentItem.kind === 'exercise' ? (
                   <span className="flex flex-wrap items-center justify-center gap-2">
-                    <span className="rounded-xl bg-accent-soft px-3.5 py-1.5 font-display text-xl text-accent tabular-nums">
+                    {currentStep?.side ? (
+                      <span className="tone-amber rounded-xl bg-tone px-3.5 py-1.5 font-display text-base text-tone-ink">
+                        {t(`player.side.${currentStep.side}`)}
+                      </span>
+                    ) : null}
+                    <span className="rounded-xl bg-accent-soft px-3.5 py-1.5 font-display text-lg text-accent tabular-nums">
                       {formatPrescription(currentItem.prescription, t)}
                     </span>
                     {typeof currentStep?.setIndex === 'number' ? (
@@ -293,7 +292,7 @@ export function PlayerPage() {
                     <button
                       type="button"
                       aria-expanded={showAllInstructions}
-                      className="min-h-11 font-display text-base text-accent"
+                      className="min-h-11 w-full font-display text-base text-accent"
                       onClick={() =>
                         setExpandedId(
                           showAllInstructions
