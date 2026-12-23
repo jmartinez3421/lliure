@@ -5,7 +5,10 @@ import { RouterProvider } from 'react-router/dom'
 import { describe, expect, it } from 'vitest'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
+import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { exerciseClips } from '@/content/animations'
+import { ARMORY } from '@/domain/gamification'
+import { WOLF_EXPRESSIONS } from '@/domain/mascot/types'
 
 const figure = () =>
   document.querySelector('[data-testid="stage"] [data-bone="thighR"]')!
@@ -52,10 +55,31 @@ describe('revisión del 3D', () => {
     open3d()
     const picker = await screen.findByRole('combobox', { name: 'Ejercicio' })
     const done = exerciseClips.filter((clip) => clip.depth)
-    expect(within(picker).getAllByRole('option')).toHaveLength(done.length)
+    expect(within(picker).getAllByRole('option')).toHaveLength(
+      done.length + WOLF_CLIPS.length,
+    )
     expect(document.querySelector('[data-bone="head"]')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^Medir/ })).toBeInTheDocument()
     expect(screen.getByRole('slider', { name: /Punto/ })).toBeInTheDocument()
+  })
+
+  it('deja elegir cualquier expresión y accesorio', async () => {
+    open3d()
+    const faces = await screen.findByRole('combobox', { name: 'Expresión' })
+    // La del propio movimiento y las siete.
+    expect(within(faces).getAllByRole('option')).toHaveLength(
+      WOLF_EXPRESSIONS.length + 1,
+    )
+    for (const { id, slot } of ARMORY) {
+      if (!slot) continue
+      const toggle = screen.getByRole('button', { name: id })
+      await userEvent.click(toggle)
+      expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    }
+    // La cinta y las gafas comparten sitio.
+    expect(
+      screen.getByRole('button', { name: 'rebel-headband' }),
+    ).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('dice cuántos faltan y cuáles', async () => {

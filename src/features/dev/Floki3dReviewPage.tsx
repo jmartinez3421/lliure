@@ -7,11 +7,18 @@ import type { Seat, Shot, Stage } from '@/components/mascot3d/stage'
 import { Select } from '@/components/ui/Select'
 import { exercisesById } from '@/content'
 import { exerciseClips } from '@/content/animations'
-import type { WolfAnimationClip } from '@/domain/mascot/types'
+import { ARMORY } from '@/domain/gamification'
+import {
+  WOLF_EXPRESSIONS,
+  type WolfAnimationClip,
+  type WolfExpression,
+  type WolfOutfit,
+} from '@/domain/mascot/types'
 
 // Herramienta interna: solo existe en desarrollo y no se traduce.
 
-const READY = exerciseClips.filter((clip) => clip.depth)
+const EXERCISES = exerciseClips.filter((clip) => clip.depth)
+const READY = [...EXERCISES, ...WOLF_CLIPS]
 const MISSING = exerciseClips.filter((clip) => !clip.depth)
 const MOMENTS = [0, 0.25, 0.5, 0.75] as const
 /** Giros respecto a la vista del ejercicio. */
@@ -32,6 +39,25 @@ const shotOf = (clip: WolfAnimationClip, change: Partial<Shot>): Shot => ({
   floor: 'disc',
   ...change,
 })
+
+/** El clip entero con una sola cara. */
+function withFace(
+  clip: WolfAnimationClip,
+  expression: WolfExpression | undefined,
+): WolfAnimationClip {
+  if (!expression) return clip
+  const { depth } = clip
+  return {
+    ...clip,
+    keyframes: clip.keyframes.map((frame) => ({ ...frame, expression })),
+    ...(depth?.kind === 'own' && {
+      depth: {
+        ...depth,
+        stances: depth.stances.map((stance) => ({ ...stance, expression })),
+      },
+    }),
+  }
+}
 
 /** El clip parado en un momento y visto desde otro ángulo. */
 function frozen(clip: WolfAnimationClip, at: number, turn = 0) {
@@ -78,7 +104,17 @@ function Action({
 
 export function Floki3dReviewPage() {
   const [id, setId] = useState(READY[0]!.id)
-  const clip = READY.find((item) => item.id === id)!
+  const [expression, setExpression] = useState<WolfExpression>()
+  const [outfit, setOutfit] = useState<WolfOutfit>({})
+  const clip = useMemo(
+    () =>
+      withFace(
+        READY.find((item) => item.id === id)!,
+        expression,
+      ),
+    [id, expression],
+  )
+  const own = WOLF_CLIPS.some((item) => item.id === id)
   const [mirror, setMirror] = useState(false)
   const [scrub, setScrub] = useState<number>()
   const [stage, setStage] = useState<Stage>()
@@ -93,9 +129,11 @@ export function Floki3dReviewPage() {
     () =>
       shotOf(scrub === undefined ? clip : frozen(clip, scrub), {
         mirror,
+        outfit,
+        floor: own ? 'mat' : 'disc',
         still: scrub !== undefined,
       }),
-    [clip, mirror, scrub],
+    [clip, mirror, outfit, own, scrub],
   )
 
   useEffect(() => {
@@ -137,7 +175,7 @@ export function Floki3dReviewPage() {
       ANGLES.flatMap((turn) =>
         MOMENTS.map((at) =>
           stage?.snapshot(
-            shotOf(frozen(clip, at, turn), { mirror, still: true }),
+            shotOf(frozen(clip, at, turn), { mirror, outfit, still: true }),
             PHOTO,
           ),
         ),
@@ -174,7 +212,7 @@ export function Floki3dReviewPage() {
     const found: Row[] = []
     for (const level of ['full', 'light'] as const) {
       const label = level === 'full' ? 'Completo' : 'Ligero'
-      for (const item of READY.slice(0, 4)) {
+      for (const item of [EXERCISES[0]!, WOLF_CLIPS[0]!, WOLF_CLIPS[3]!]) {
         setMeasuring(`${label} · ${nameOf(item.id)}`)
         stage.force(level)
         setId(item.id)
@@ -212,6 +250,49 @@ export function Floki3dReviewPage() {
         </Select>
       </label>
 
+      <label className="flex flex-col gap-1 text-sm">
+        Expresión
+        <Select
+          value={expression ?? ''}
+          onChange={(event) =>
+            setExpression(
+              WOLF_EXPRESSIONS.find((item) => item === event.target.value),
+            )
+          }
+        >
+          <option value="">La del movimiento</option>
+          {WOLF_EXPRESSIONS.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </Select>
+      </label>
+      <div className="flex flex-wrap gap-2">
+        {ARMORY.map(({ id: item, slot }) =>
+          slot ? (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={outfit[slot] === item}
+              onClick={() =>
+                setOutfit({
+                  ...outfit,
+                  [slot]: outfit[slot] === item ? undefined : item,
+                })
+              }
+              className={`min-h-11 rounded-full px-4 text-sm ${
+                outfit[slot] === item
+                  ? 'bg-accent text-accent-foreground'
+                  : 'bg-surface-secondary'
+              }`}
+            >
+              {item}
+            </button>
+          ) : null,
+        )}
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <figure className="flex flex-col gap-1">
           <div
@@ -229,6 +310,7 @@ export function Floki3dReviewPage() {
                 key={clip.id}
                 clip={clip}
                 mirror={mirror}
+                outfit={outfit}
                 progress={scrub}
                 progressAt={() => seat.current?.progress() ?? 0}
                 showHighlights

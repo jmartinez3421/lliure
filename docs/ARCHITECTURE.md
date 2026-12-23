@@ -388,4 +388,11 @@ Diseño en `docs/superpowers/specs/2026-12-23-floki-3d-design.md`. Solo existe e
 - **Escenario** (`src/components/mascot3d/stage.ts`): uno solo para toda la app. Se muda a la
   última pantalla que lo pide y vuelve a la anterior al cerrarla.
 - **Niveles** (`quality.ts`): completo, ligero y sin 3D (sale el dibujo). Baja solo si va lento.
-- **Revisión:** `/dev/floki-3d`.
+- **En las pantallas** se usa `Floki` (`src/components/mascot3d/Floki.tsx`): en vivo si se puede y,
+  si no, una foto del modelo. `ExerciseDemo` usa `Floki3d`, cuyo respaldo es el dibujo animado.
+- **Fotos** (`photos/`): una por animación propia, sin accesorios. Se rehacen con «Generar fotos de
+  fábrica» en `/dev/floki-3d`; un test falla si cambian la malla o las animaciones. Si cambias la
+  cara, rehazlas a mano. Con accesorios, cada aparato guarda la suya en `localStorage`.
+- **Accesorios** (`accessories.ts`): cuelgan del cuello o la cabeza; el aura va detrás de Floki y la
+  esterilla es cosa del escenario. En los ejercicios no lleva ninguno.
+- **Revisión:** `/dev/floki-3d`, con animaciones, expresiones, accesorios y medida.

@@ -20,7 +20,7 @@ function pose(
 /** De pie y de frente, visto un poco de lado para que se note el volumen. */
 const STANDING: Depth = {
   kind: 'front',
-  camera: { azimuth: -18, polar: 82, focus: 165, size: 372 },
+  camera: { azimuth: -18, polar: 82, focus: 164, size: 348 },
   toeOut: 14,
   forward: { knee: 4, ankle: 0, elbow: -10, wrist: 6 },
 }

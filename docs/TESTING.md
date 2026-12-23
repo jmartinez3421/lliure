@@ -43,6 +43,7 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/calm.test.tsx` — filtros, prácticas completas y parciales, y retomar una a medias.
 - `scripts/floki3d/mesh.test.ts` — malla de Floki en presupuesto y al día.
 - `src/tests/floki-{pose3d,depth,validate3d,model3d,quality,stage}.test.ts` — Floki 3D: cinemática, conversión, validación, modelo, niveles y escenario (sin WebGL real).
+- `src/tests/floki-{own-clips,accessories3d,component,photos,screens}.test.*` — sus animaciones, accesorios, fotos y pantallas.
 - `src/tests/floki-3d-demo.test.tsx` — Floki 3D en un ejercicio y sus respaldos.
 - `src/tests/floki-voice.test.ts` — qué dice Floki, Calma sugerida y recompensas.
 - `src/tests/game-loop.test.tsx` — Senda, celebraciones, armería e insignias.

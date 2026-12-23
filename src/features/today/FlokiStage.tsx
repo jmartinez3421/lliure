@@ -53,7 +53,7 @@ export function FlokiStage({
         <h1 className="text-3xl leading-tight tracking-tight">{title}</h1>
         {children}
       </header>
-      <div className="relative -mt-3 flex items-center gap-1 pr-4 pb-1">
+      <div className="relative mt-1 flex items-center gap-1 pr-4 pb-1">
         <button
           type="button"
           aria-label={t('floki.greet')}
