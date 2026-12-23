@@ -120,6 +120,28 @@ describe('Floki en three', () => {
     expect(tip(-1)).toBeLessThan(-25)
   })
 
+  it('levanta los dedos del pie sin mover el talón y cierra el puño', () => {
+    const base = pose('assisted-deep-squat-hold')
+    const tip = () => named('toesL').localToWorld(new Vector3(0, 0, 9))
+    const heel = () => named('footL').localToWorld(new Vector3(0, -8, -6))
+    const fingers = () => named('fingersR').scale.y
+    const wear = (toes: number, grip: number) => {
+      const next = {
+        ...base,
+        toes: { L: toes, R: 0 },
+        grip: { L: 0, R: grip },
+      }
+      floki.apply(solvePose3d(next), next, life)
+      return { tip: tip(), heel: heel(), fingers: fingers() }
+    }
+    const flat = wear(0, 0)
+    const up = wear(60, 1)
+    expect(up.tip.y - flat.tip.y).toBeGreaterThan(6)
+    expect(up.heel.distanceTo(flat.heel)).toBeLessThan(0.01)
+    expect(up.fingers).toBeLessThan(flat.fingers * 0.7)
+    expect(wear(0, -1).fingers).toBeGreaterThan(flat.fingers)
+  })
+
   it('al terminar libera todas las geometrías', () => {
     const geometries = new Set(
       meshes().map((mesh) => mesh.geometry as BufferGeometry),

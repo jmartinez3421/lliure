@@ -348,6 +348,7 @@ export function createStage(
     // El halo pasa por encima de la cabeza: hace falta más sitio.
     const halo = shot.outfit?.aura ? HALO_ROOM : 0
     const focus = view.focus + halo * 0.45
+    const ahead = view.ahead ?? 0
     const distance = ((view.size + halo) * 0.53) / Math.tan(rad(FOV / 2))
     const flat = Math.sin(rad(view.polar)) * distance
     const [sin, cos] = [
@@ -357,9 +358,9 @@ export function createStage(
     camera.position.set(
       sin * flat,
       focus + Math.cos(rad(view.polar)) * distance,
-      cos * flat,
+      cos * flat + ahead,
     )
-    camera.lookAt(0, focus, 0)
+    camera.lookAt(0, focus, ahead)
     // La luz acompaña a la cámara: la cara nunca queda en sombra.
     sun.position.set(sin * 330 - cos * 210, 430, cos * 330 + sin * 210)
     // Con margen, para que la cola no dude con la cámara justo en medio.

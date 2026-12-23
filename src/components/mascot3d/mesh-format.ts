@@ -13,7 +13,9 @@ export const MESH_PARTS = [
   'upperArm',
   'forearm',
   'paw',
+  'fingers',
   'foot',
+  'toes',
 ] as const
 
 export type MeshPart = (typeof MESH_PARTS)[number]
@@ -42,7 +44,7 @@ export type FlokiMesh = Readonly<
   Record<MeshPart, Readonly<Record<MeshDetail, PartMesh>>>
 > & { readonly face: FaceRelief }
 
-const MAGIC = 0x464c4b31
+const MAGIC = 0x464c4b32
 const DETAILS = ['full', 'light', 'ink'] as const
 const RELIEF_SCALE = 256
 /** Pasos por eje: menos de 0,03 unidades en la pieza más grande. */

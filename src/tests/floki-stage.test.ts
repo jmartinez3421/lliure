@@ -422,6 +422,27 @@ describe('escenario', () => {
     expect(far() / plain).toBeLessThan(1.25)
   })
 
+  it('un primer plano girado sigue mirando a su zona', () => {
+    const { depth } = clip
+    const close = {
+      ...clip,
+      depth: {
+        ...depth!,
+        camera: { azimuth: -90, polar: 80, focus: 20, size: 120, ahead: 60 },
+      },
+    }
+    const seat = stage.sit(host(), shot({ clip: close, paused: true }), vi.fn())
+    tick(3)
+    const offset = () => {
+      const { x, z } = views.at(-1)!
+      return Math.hypot(x, z - 60)
+    }
+    const before = offset()
+    seat.turn()
+    tick(200)
+    expect(offset()).toBeCloseTo(before, 0)
+  })
+
   it('al pausar, la cola se queda donde estaba', () => {
     const seat = stage.sit(host(), shot({ clip: other }), vi.fn())
     // Un cuarto del vaivén: el punto más alejado del centro.

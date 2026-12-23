@@ -2,7 +2,9 @@ import { sampleDepth } from './depth'
 import {
   HEAD_SIZE,
   SIDES,
+  TOE_JOINT,
   add,
+  around,
   length,
   rotate,
   multiply,
@@ -40,7 +42,8 @@ const HEAD: readonly Contact[] = [
   [0, 41, 0, 35.5],
   [0, 28, 48, 10],
 ]
-const TOES: Contact = [0, -7, 22, 6]
+/** Punta de los dedos, desde donde se doblan. */
+const TOES: Contact = [0, 1, 9, 6]
 const TAIL: readonly Contact[] = [
   [0, -9, -14, 10],
   [1, -13, -33, 13],
@@ -74,8 +77,17 @@ export function lowestPoint(pose: Pose3d): number {
       radius * HEAD_SIZE,
     ])
   }
-  touch(bones.footL, TOES)
-  touch(bones.footR, TOES)
+  for (const side of SIDES) {
+    const foot = bones[`foot${side}`]
+    const bent = around([1, 0, 0], 0 - (pose.toes?.[side] ?? 0))
+    touch(
+      {
+        position: add(foot.position, rotate(TOE_JOINT, foot.rotation)),
+        rotation: multiply(foot.rotation, bent),
+      },
+      TOES,
+    )
+  }
   const { pelvis } = bones
   const tail = {
     position: add(pelvis.position, rotate(TAIL_BASE, pelvis.rotation)),

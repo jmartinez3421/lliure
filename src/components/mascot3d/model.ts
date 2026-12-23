@@ -18,12 +18,15 @@ import {
   type Object3D,
 } from 'three'
 import {
+  FINGER_JOINT,
   HEAD_SIZE,
   TAIL_BASE,
+  TOE_JOINT,
   tailTurn,
   type Pose3d,
   type Solved3d,
   type Turn,
+  type Vec3,
 } from '@/domain/mascot/pose3d'
 import { BONE } from '@/domain/mascot/skeleton'
 import type { WolfExpression, WolfOutfit } from '@/domain/mascot/types'
@@ -220,6 +223,23 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
     disposeAccessory(item)
     worn.delete(slot)
   }
+  const digits = (['L', 'R'] as const).map((side) => {
+    const hang = (part: 'toes' | 'fingers', at: Vec3) => {
+      const item = inked(part)
+      item.name = `${part}${side}`
+      item.position.set(...at)
+      root
+        .getObjectByName(part === 'toes' ? `foot${side}` : `paw${side}`)!
+        .add(item)
+      return item
+    }
+    return {
+      side,
+      toes: hang('toes', TOE_JOINT),
+      fingers: hang('fingers', FINGER_JOINT),
+    }
+  })
+
   const turned = new Quaternion()
   const setTurn = (item: Object3D, [flex, twist, lean]: Turn) =>
     item.rotation.set(rad(flex), rad(twist), rad(lean), 'YXZ')
@@ -248,6 +268,18 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
       for (const { id, item } of limbs) {
         item.position.set(...bones[id].position)
         item.quaternion.set(...bones[id].rotation)
+      }
+      for (const { side, toes, fingers } of digits) {
+        toes.rotation.x = -rad(pose.toes?.[side] ?? 0)
+        // Al cerrar el puño los dedos se encogen; al abrir la mano, se estiran.
+        const grip = pose.grip?.[side] ?? 0
+        const shut = Math.max(0, grip)
+        const open = Math.max(0, -grip)
+        fingers.scale.set(
+          1 + open * 0.2,
+          1 - shut * 0.5 + open * 0.35,
+          1 + shut * 0.45,
+        )
       }
       turned.set(...tailTurn(pose.tail, tailSide, sway * 7))
       tail.quaternion.slerp(

@@ -197,39 +197,42 @@ const limb = (from: number, to: number, length: number, tuft = false) => {
     plain,
   )
 }
-const pawSdf = blend(
+const pawSdf = ellipsoid([0, -5, 0], [10, 9, 8])
+/** Dedos de la mano, con el origen donde se doblan (y = -8 de la mano). */
+const fingersSdf = blend(
   2.2,
-  ellipsoid([0, -5, 0], [10, 9, 8]),
-  ...[-6.4, 0, 6.4].map((x) => cone([x, -9, 1], [x * 1.1, -14, 1.5], 4.4, 4)),
+  ...[-6.4, 0, 6.4].map((x) => cone([x, -1, 1], [x * 1.1, -6, 1.5], 4.4, 4)),
 )
 const footBase = blend(
-  2.4,
-  blend(
-    8,
-    ellipsoid([0, -5, -1], [9.5, 9.5, 9.5]),
-    ellipsoid([0, -7, 9], [12, 8.5, 13]),
-  ),
-  ...[-8.4, -2.9, 2.9, 8.4].map((x) =>
-    cone([x, -8, 14], [x * 1.12, -8.2, Math.abs(x) > 5 ? 20 : 23], 5, 4.7),
-  ),
+  8,
+  ellipsoid([0, -5, -1], [9.5, 9.5, 9.5]),
+  ellipsoid([0, -7, 9], [12, 8.5, 13]),
 )
 const footSdf: Sdf = (x, y, z) => Math.max(footBase(x, y, z), -13 - y)
+/** Dedos del pie, con el origen donde se doblan ([0, -8, 13] del pie). */
+const toesBase = blend(
+  2.4,
+  ...[-8.4, -2.9, 2.9, 8.4].map((x) =>
+    cone([x, 0, 0], [x * 1.12, -0.2, Math.abs(x) > 5 ? 7 : 10], 5, 4.7),
+  ),
+)
+const toesSdf: Sdf = (x, y, z) => Math.max(toesBase(x, y, z), -5 - y)
 
 /** Rayas entre los dedos. */
 const DIGIT = rgb(INK)
-const pawPaint: Paint = (x, y) =>
+const fingersPaint: Paint = (x, y) =>
   mix(
     SNOW,
     DIGIT,
-    (1 - step(0.4, 0.9, Math.abs(Math.abs(x) - 3.4))) * step(-11, -12, y),
+    (1 - step(0.4, 0.9, Math.abs(Math.abs(x) - 3.4))) * step(-3, -4, y),
   )
-const footPaint: Paint = (x, y, z) =>
+const toesPaint: Paint = (x, y, z) =>
   mix(
     SNOW,
     DIGIT,
     (1 - step(0.4, 0.9, Math.min(Math.abs(x), Math.abs(Math.abs(x) - 6.2)))) *
-      step(17, 18, z) *
-      step(-12.5, -12, y),
+      step(4, 5, z) *
+      step(-4.5, -4, y),
   )
 
 export const SHAPES: Record<MeshPart, () => RawMesh> = {
@@ -242,6 +245,9 @@ export const SHAPES: Record<MeshPart, () => RawMesh> = {
   shin: () => limb(12.5, 9, BONE.shin, true),
   upperArm: () => limb(13.5, 10.5, BONE.upperArm),
   forearm: () => limb(10.5, 8.5, BONE.forearm, true),
-  paw: () => mesh(pawSdf, [-15, -22, -12], [15, 8, 12], 0.9, pawPaint),
-  foot: () => mesh(footSdf, [-18, -16, -14], [18, 8, 31], 0.9, footPaint),
+  paw: () => mesh(pawSdf, [-13, -17, -11], [13, 7, 11], 1, plain),
+  fingers: () =>
+    mesh(fingersSdf, [-14, -13, -6], [14, 6, 8], 0.8, fingersPaint),
+  foot: () => mesh(footSdf, [-15, -16, -14], [15, 8, 25], 1, plain),
+  toes: () => mesh(toesSdf, [-17, -8, -8], [17, 7, 18], 0.8, toesPaint),
 }

@@ -24,6 +24,8 @@ export type Camera3d = {
   readonly polar: number
   readonly focus: number
   readonly size: number
+  /** Hacia dónde mira en Z: en un primer plano, donde está la zona. */
+  readonly ahead?: number
 }
 
 export type LimbKey = {
@@ -47,6 +49,8 @@ export type Stance = {
   readonly tail?: number
   readonly breath?: number
   readonly ears?: readonly [L: number, R: number]
+  readonly toes?: Readonly<Record<Side, number>>
+  readonly grip?: Readonly<Record<Side, number>>
   readonly arms: Readonly<Record<Side, LimbKey>>
   readonly legs: Readonly<Record<Side, LimbKey>>
   readonly expression?: WolfExpression
@@ -146,6 +150,8 @@ function profilePose(
       tail: joints.tailRot,
       breath: joints.breath,
       ears: [joints.earLRot, joints.earRRot],
+      toes: { L: joints.toeL, R: joints.toeR },
+      grip: { L: joints.gripL, R: joints.gripR },
       arms: { L: arm('L'), R: arm('R') },
       legs: { L: leg('L'), R: leg('R') },
     },
@@ -197,6 +203,8 @@ function frontPose(
       tail: joints.tailRot,
       breath: joints.breath,
       ears: [joints.earLRot, joints.earRRot],
+      toes: { L: joints.toeL, R: joints.toeR },
+      grip: { L: joints.gripL, R: joints.gripR },
       arms: { L: arm('L'), R: arm('R') },
       legs: { L: leg('L'), R: leg('R') },
     },
@@ -254,6 +262,10 @@ function ownPose({
     L: limb('L', from[name].L, to[name].L),
     R: limb('R', from[name].R, to[name].R),
   })
+  const sides = (name: 'toes' | 'grip') => ({
+    L: mix(from[name]?.L ?? 0, to[name]?.L ?? 0, t),
+    R: mix(from[name]?.R ?? 0, to[name]?.R ?? 0, t),
+  })
   return {
     pelvis: mix3(from.pelvis, to.pelvis, t),
     turn: fromTurn(mix3(from.turn, to.turn, t)),
@@ -267,6 +279,8 @@ function ownPose({
       mix(from.ears?.[0] ?? 0, to.ears?.[0] ?? 0, t),
       mix(from.ears?.[1] ?? 0, to.ears?.[1] ?? 0, t),
     ],
+    toes: sides('toes'),
+    grip: sides('grip'),
     arms: limbs('arms'),
     legs: limbs('legs'),
   }

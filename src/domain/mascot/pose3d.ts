@@ -31,6 +31,10 @@ export type Pose3d = {
   readonly breath: number
   /** Orejas en grados: positivo, caídas hacia fuera. */
   readonly ears?: readonly [L: number, R: number]
+  /** Dedos de los pies en grados: positivo, hacia arriba. */
+  readonly toes?: Readonly<Record<Side, number>>
+  /** Manos: -1 abierta, 0 relajada, 1 puño. */
+  readonly grip?: Readonly<Record<Side, number>>
   readonly arms: Readonly<Record<Side, LimbPose>>
   readonly legs: Readonly<Record<Side, LimbPose>>
 }
@@ -205,6 +209,9 @@ function footTurn(side: Side, knee: Vec3, ankle: Vec3, bend: Vec3): Quat {
 
 /** Más allá de esto está boca arriba y la cola estorba. */
 const SUPINE = -100
+/** Dónde se doblan los dedos, en el pie y en la mano. */
+export const TOE_JOINT: Vec3 = [0, -8, 13]
+export const FINGER_JOINT: Vec3 = [0, -8, 0]
 /** Base de la cola en la pelvis. */
 export const TAIL_BASE: Vec3 = [0, 2, -18]
 
@@ -326,6 +333,8 @@ export function mirrorPose3d(pose: Pose3d): Pose3d {
     neck: turn(pose.neck),
     head: turn(pose.head),
     ...(pose.ears && { ears: [pose.ears[1], pose.ears[0]] as const }),
+    ...(pose.toes && { toes: { L: pose.toes.R, R: pose.toes.L } }),
+    ...(pose.grip && { grip: { L: pose.grip.R, R: pose.grip.L } }),
     arms: { L: limb(pose.arms.R), R: limb(pose.arms.L) },
     legs: { L: limb(pose.legs.R), R: limb(pose.legs.L) },
   }

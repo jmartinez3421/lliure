@@ -21,8 +21,10 @@ const TARGETS: Record<MeshPart, readonly [full: number, ink: number]> = {
   shin: [2_500, 1_000],
   upperArm: [1_400, 500],
   forearm: [2_400, 1_000],
-  paw: [3_000, 1_000],
-  foot: [4_000, 1_200],
+  paw: [1_500, 500],
+  fingers: [1_500, 500],
+  foot: [2_200, 600],
+  toes: [1_800, 600],
 }
 const LIGHT = 0.47
 
