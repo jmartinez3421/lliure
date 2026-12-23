@@ -301,7 +301,7 @@ export const hipClips = [
       kind: 'profile',
       camera: { azimuth: -52, polar: 78, focus: 120, size: 385 },
       toeOut: 16,
-      width: { knee: 34, ankle: 25, elbow: 36, wrist: 24 },
+      width: { knee: 34, ankle: 25, elbow: 34, wrist: 17 },
     },
   }),
   clip('couch-stretch', {

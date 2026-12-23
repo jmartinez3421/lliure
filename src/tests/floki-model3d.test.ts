@@ -109,6 +109,8 @@ describe('objetos', () => {
     expect(box.min.y).toBeCloseTo(0)
     expect(box.max.y).toBeCloseTo(232)
     expect(box.min.z).toBeCloseTo(78)
+    // Un poste no tapa a Floki; un banco es más ancho.
+    expect(box.max.x - box.min.x).toBeLessThan(40)
   })
 
   it('lo que aún no se sabe dibujar no se inventa', () => {

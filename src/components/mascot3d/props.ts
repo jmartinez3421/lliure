@@ -11,8 +11,8 @@ import { GROUND_Y, STAGE } from '@/domain/mascot/skeleton'
 import type { SceneProp } from '@/domain/mascot/types'
 import { INK } from './face'
 
-/** Ancho de un apoyo: lo justo para las dos manos. */
-const BOX_WIDTH = 76
+/** Un banco es ancho; un poste, lo justo para agarrarlo sin tapar a Floki. */
+const widthOf = ({ w, h }: { w: number; h: number }) => (h > w * 3 ? 36 : 76)
 const LINE = 1.5
 
 /**
@@ -21,15 +21,16 @@ const LINE = 1.5
  */
 export function createProp(prop: SceneProp): Object3D | undefined {
   if (prop.kind !== 'box') return undefined
+  const width = widthOf(prop)
   const group = new Group()
   const box = new Mesh(
-    new BoxGeometry(BOX_WIDTH, prop.h, prop.w),
+    new BoxGeometry(width, prop.h, prop.w),
     new MeshToonMaterial({ color: '#c9a77c' }),
   )
   box.name = 'box'
   box.castShadow = true
   const outline = new Mesh(
-    new BoxGeometry(BOX_WIDTH + LINE * 2, prop.h + LINE * 2, prop.w + LINE * 2),
+    new BoxGeometry(width + LINE * 2, prop.h + LINE * 2, prop.w + LINE * 2),
     new MeshBasicMaterial({ color: INK, side: BackSide }),
   )
   group.add(box, outline)
