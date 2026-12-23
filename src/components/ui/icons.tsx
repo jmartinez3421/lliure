@@ -670,3 +670,22 @@ export function MatIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+/** Girar: una flecha que da la vuelta. */
+export function TurnIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M20 12c0 2.8-3.6 5-8 5s-8-2.2-8-5 3.6-5 8-5c2.3 0 4.4.6 5.9 1.6" />
+      <path d="M18.5 4v5h-5" />
+    </svg>
+  )
+}

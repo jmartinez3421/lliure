@@ -39,7 +39,10 @@ function reachesScreen(): boolean {
 /** Nivel con el que empezar: lo ya decidido, lo recordado o el completo. */
 export function initialLevel(): Level {
   if (session === 'light' || session === 'off') return session
-  if (!reachesScreen()) return 'off'
+  if (!reachesScreen()) {
+    session = 'off'
+    return session
+  }
   try {
     return localStorage.getItem(KEY) === 'light' ? 'light' : 'full'
   } catch {

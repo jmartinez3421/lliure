@@ -255,7 +255,10 @@ export const en = {
     },
     calmWeek: 'Calm this week: {{count}} min',
   },
-  mascot: { generic: 'Approximate movement: follow your own instructions.' },
+  mascot: {
+    generic: 'Approximate movement: follow your own instructions.',
+    rotate: 'Turn Floki',
+  },
   gamification: {
     floki: 'Floki',
     stats: 'Your progress',

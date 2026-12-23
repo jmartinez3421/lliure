@@ -261,7 +261,10 @@ export const es: Translations = {
     },
     calmWeek: 'Calma esta semana: {{count}} min',
   },
-  mascot: { generic: 'Movimiento orientativo: sigue tus instrucciones.' },
+  mascot: {
+    generic: 'Movimiento orientativo: sigue tus instrucciones.',
+    rotate: 'Girar a Floki',
+  },
   gamification: {
     floki: 'Floki',
     stats: 'Tu progreso',
