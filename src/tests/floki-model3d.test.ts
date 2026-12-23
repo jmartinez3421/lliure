@@ -7,7 +7,6 @@ import {
 } from 'three'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createFloki, type FlokiModel } from '@/components/mascot3d/model'
-import { createProp } from '@/components/mascot3d/props'
 import { exerciseClips } from '@/content/animations'
 import { sampleDepth } from '@/domain/mascot/depth'
 import { solvePose3d } from '@/domain/mascot/pose3d'
@@ -151,26 +150,5 @@ describe('Floki en three', () => {
       geometry.addEventListener('dispose', () => (freed += 1))
     floki.dispose()
     expect(freed).toBe(geometries.size)
-  })
-})
-
-describe('objetos', () => {
-  it('un apoyo se levanta desde el suelo, donde lo pone el dibujo', () => {
-    const post = createProp({ kind: 'box', x: 278, y: 130, w: 18, h: 232 })!
-    post.updateMatrixWorld(true)
-    const mesh = post.getObjectByName('box') as Mesh
-    mesh.geometry.computeBoundingBox()
-    const box = mesh.geometry
-      .boundingBox!.clone()
-      .applyMatrix4(mesh.matrixWorld)
-    expect(box.min.y).toBeCloseTo(0)
-    expect(box.max.y).toBeCloseTo(232)
-    expect(box.min.z).toBeCloseTo(78)
-    // Un poste no tapa a Floki; un banco es más ancho.
-    expect(box.max.x - box.min.x).toBeLessThan(40)
-  })
-
-  it('lo que aún no se sabe dibujar no se inventa', () => {
-    expect(createProp({ kind: 'bar', y: 40 })).toBeUndefined()
   })
 })

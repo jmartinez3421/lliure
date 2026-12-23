@@ -1,0 +1,137 @@
+import { Box3, Mesh, Vector3, type BufferGeometry, type Object3D } from 'three'
+import { describe, expect, it, vi } from 'vitest'
+import { drawnTriangles } from '@/components/mascot3d/mesh-format'
+import { createProp, type Prop3d } from '@/components/mascot3d/props'
+import { exerciseClips } from '@/content/animations'
+import { standing } from '@/content/animations/depth-presets'
+import { sampleDepth } from '@/domain/mascot/depth'
+import { mirrorPose3d, solvePose3d } from '@/domain/mascot/pose3d'
+import type { SceneProp, WolfAnimationClip } from '@/domain/mascot/types'
+import { flokiMesh } from './floki-mesh'
+
+const eye = new Vector3(-700, 200, 0)
+const find = (id: string) => exerciseClips.find((clip) => clip.id === id)!
+/** El objeto `index` de un ejercicio, colocado en un momento del ciclo. */
+function setUp(
+  clip: WolfAnimationClip,
+  { at = 0, mirror = false, index = 0, from = eye } = {},
+) {
+  const sample = sampleDepth({ ...clip, depth: clip.depth ?? standing() }, at)!
+  const pose = mirror ? mirrorPose3d(sample.pose) : sample.pose
+  const solved = solvePose3d(pose)
+  const prop = createProp(clip.scene![index]!, { view: clip.view, mirror })
+  prop.update({ solved, pose, eye: from })
+  prop.object.updateMatrixWorld(true)
+  return { prop, solved, box: new Box3().setFromObject(prop.object) }
+}
+const meshes = (item: Object3D) => {
+  const found: Mesh[] = []
+  item.traverse((part) => {
+    if (part instanceof Mesh) found.push(part)
+  })
+  return found
+}
+const triangles = ({ object }: Prop3d) =>
+  meshes(object).reduce(
+    (sum, { geometry }) => sum + (geometry as BufferGeometry).index!.count / 3,
+    0,
+  )
+
+describe('objetos en 3D', () => {
+  it('todos los del catálogo tienen modelo', () => {
+    const kinds = new Set<SceneProp['kind']>()
+    for (const clip of exerciseClips)
+      clip.scene?.forEach((item) => {
+        kinds.add(item.kind)
+        const prop = createProp(item, { view: clip.view, mirror: false })
+        expect(meshes(prop.object).length).toBeGreaterThan(0)
+      })
+    expect(kinds.size).toBe(8)
+  })
+
+  it.each([
+    ['step-down-slow', 28],
+    ['chin-tuck', 138],
+    ['couch-stretch', 200],
+  ])('%s: apoya en el suelo y tiene su altura', (id, height) => {
+    const { box } = setUp(find(id))
+    expect(box.min.y).toBeGreaterThan(-3)
+    expect(box.min.y).toBeLessThan(2)
+    expect(box.max.y).toBeGreaterThanOrEqual(height - 4)
+  })
+
+  it('la pared está donde la pone el dibujo, a cada lado', () => {
+    // De frente a Floki: empieza en x = 290.
+    expect(setUp(find('knee-to-wall')).box.min.z).toBeCloseTo(90, -1)
+    // A su espalda: acaba en x = 112.
+    expect(setUp(find('couch-stretch')).box.max.z).toBeCloseTo(-88, -1)
+  })
+
+  it('la pared se vuelve cristal con la cámara detrás', () => {
+    const wall = find('knee-to-wall')
+    const opacity = (z: number) => {
+      const { prop } = setUp(wall, { from: new Vector3(-300, 200, z) })
+      const { material } = prop.object.getObjectByName('wall') as Mesh
+      return (material as { opacity: number }).opacity
+    }
+    expect(opacity(0)).toBe(1)
+    expect(opacity(600)).toBeLessThan(0.3)
+  })
+
+  it('el peso va en su mano y en espejo cambia a la otra', () => {
+    const carry = find('bottoms-up-carry')
+    for (const at of [0, 0.4]) {
+      const { box, solved } = setUp(carry, { at })
+      const hand = new Vector3(...solved.bones.pawR.position)
+      expect(box.distanceToPoint(hand)).toBeLessThan(12)
+      const other = setUp(carry, { at, mirror: true })
+      const left = new Vector3(...other.solved.bones.pawL.position)
+      expect(other.box.distanceToPoint(left)).toBeLessThan(12)
+      expect(other.box.min.x).toBeGreaterThan(0)
+    }
+  })
+
+  it('la banda no se despega de sus dos extremos', () => {
+    const knee = find('terminal-knee-extension')
+    for (const at of [0, 0.2, 0.4, 0.6, 0.8]) {
+      const { box, solved } = setUp(knee, { at, index: 1 })
+      // Anclada a la pared (x = 330) y a la espinilla.
+      expect(box.max.z).toBeCloseTo(130, -1)
+      const shin = solved.bones.shinR.position
+      expect(box.min.z).toBeLessThan(shin[2] + 2)
+      expect(box.distanceToPoint(new Vector3(...shin))).toBeLessThan(12)
+    }
+  })
+
+  it('la goma de los dedos se estira al abrir la mano', () => {
+    const fingers = find('finger-extension-band')
+    const widths = [0, 0.25, 0.5, 0.75].map((at) => {
+      const { box } = setUp(fingers, { at })
+      return box.getSize(new Vector3()).length()
+    })
+    expect(Math.max(...widths) / Math.min(...widths)).toBeGreaterThan(1.15)
+  })
+
+  it('libera sus geometrías', () => {
+    const { prop } = setUp(find('chin-tuck'))
+    const freed = vi.fn()
+    const all = meshes(prop.object)
+    const geometries = new Set(all.map(({ geometry }) => geometry))
+    for (const geometry of geometries)
+      (geometry as BufferGeometry).addEventListener('dispose', freed)
+    prop.dispose()
+    expect(freed).toHaveBeenCalledTimes(geometries.size)
+  })
+
+  it('ningún ejercicio pasa del presupuesto con sus objetos', () => {
+    const base = drawnTriangles(flokiMesh, 'full')
+    for (const clip of exerciseClips) {
+      const extra = (clip.scene ?? []).reduce(
+        (sum, item) =>
+          sum + triangles(createProp(item, { view: clip.view, mirror: false })),
+        0,
+      )
+      expect(base + extra).toBeLessThan(147_000)
+    }
+  })
+})

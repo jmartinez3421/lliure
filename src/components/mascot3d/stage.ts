@@ -14,7 +14,6 @@ import {
   SpriteMaterial,
   WebGLRenderer,
   type Camera,
-  type Object3D,
 } from 'three'
 import { sampleDepth } from '@/domain/mascot/depth'
 import { mirrorPose3d, solvePose3d } from '@/domain/mascot/pose3d'
@@ -23,7 +22,7 @@ import meshUrl from './floki.mesh?url'
 import type { Lid } from './face'
 import { decodeMesh, type FlokiMesh } from './mesh-format'
 import { createFloki } from './model'
-import { createProp, disposeProp } from './props'
+import { createProp, type Prop3d } from './props'
 import {
   createMonitor,
   initialLevel,
@@ -239,8 +238,8 @@ export function createStage(
   let fitted = ''
   let active: Guest | undefined
   const guests = new Set<Guest>()
-  let props: Object3D[] = []
-  let propsOf: WolfAnimationClip | undefined
+  let props: Prop3d[] = []
+  let propsOf: string | undefined
   let request = 0
   let previous: number | undefined
   let drawn = -Infinity
@@ -314,15 +313,18 @@ export function createStage(
     schedule()
   }
 
-  const dress = (clip: WolfAnimationClip) => {
-    if (propsOf === clip) return
-    propsOf = clip
+  const dress = ({ clip, mirror }: Shot) => {
+    const wanted = `${clip.id}/${mirror}`
+    if (propsOf === wanted) return
+    propsOf = wanted
     for (const prop of props) {
-      scene.remove(prop)
-      disposeProp(prop)
+      scene.remove(prop.object)
+      prop.dispose()
     }
-    props = (clip.scene ?? []).flatMap((prop) => createProp(prop) ?? [])
-    if (props.length > 0) scene.add(...props)
+    props = (clip.scene ?? []).map((prop) =>
+      createProp(prop, { view: clip.view, mirror }),
+    )
+    for (const { object } of props) scene.add(object)
   }
 
   const paintShot = (
@@ -335,7 +337,7 @@ export function createStage(
     const sample = sampleDepth(shot.clip, progressOf(guest))
     const view = shot.clip.depth?.camera
     if (!sample || !view) return false
-    dress(shot.clip)
+    dress(shot)
 
     floki.wear(shot.outfit ?? BARE)
     const golden = shot.floor !== 'disc' && shot.outfit?.mat === 'golden-mat'
@@ -370,6 +372,8 @@ export function createStage(
 
     const pose = shot.mirror ? mirrorPose3d(sample.pose) : sample.pose
     const solved = solvePose3d(pose)
+    for (const prop of props)
+      prop.update({ solved, pose, eye: camera.position })
     const alive = guest === active && moving()
     if (alive) sway = Math.sin(now / 520)
     const beat = now % BLINK_EVERY
@@ -676,7 +680,7 @@ export function createStage(
       resizer?.disconnect()
       watcher?.disconnect()
       canvas.remove()
-      for (const prop of props) disposeProp(prop)
+      for (const prop of props) prop.dispose()
       floki.dispose()
       ringMap.dispose()
       for (const { material } of rings) material.dispose()

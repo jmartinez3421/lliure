@@ -443,6 +443,18 @@ describe('escenario', () => {
     expect(offset()).toBeCloseTo(before, 0)
   })
 
+  it('al pasar a un ejercicio sin objetos no queda ninguno', () => {
+    const squat = exerciseClips.find(
+      ({ id }) => id === 'assisted-deep-squat-hold',
+    )!
+    const seat = stage.sit(host(), shot({ clip: squat }), vi.fn())
+    tick(2)
+    expect(scene.getObjectByName('prop-box')).toBeDefined()
+    seat.update(shot())
+    tick(2)
+    expect(scene.getObjectByName('prop-box')).toBeUndefined()
+  })
+
   it('al pausar, la cola se queda donde estaba', () => {
     const seat = stage.sit(host(), shot({ clip: other }), vi.fn())
     // Un cuarto del vaivén: el punto más alejado del centro.
