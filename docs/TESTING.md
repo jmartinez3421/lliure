@@ -41,6 +41,9 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/wellness-domain.test.ts`, `wellness-content.test.ts` — línea temporal, reloj y protocolos de Calma.
 - `src/tests/wellness-audio.test.ts` — sonido sintetizado y voz, también donde no existen.
 - `src/tests/calm.test.tsx` — filtros, prácticas completas y parciales, y retomar una a medias.
+- `scripts/floki3d/mesh.test.ts` — malla de Floki en presupuesto y al día.
+- `src/tests/floki-{pose3d,depth,validate3d,model3d,quality,stage}.test.ts` — Floki 3D: cinemática, conversión, validación, modelo, niveles y escenario (sin WebGL real).
+- `src/tests/floki-3d-demo.test.tsx` — Floki 3D en un ejercicio y sus respaldos.
 - `src/tests/floki-voice.test.ts` — qué dice Floki, Calma sugerida y recompensas.
 - `src/tests/game-loop.test.tsx` — Senda, celebraciones, armería e insignias.
 - `src/tests/wolf-rig.test.tsx` — esqueleto, interpolación, clips dentro del escenario y animación de Floki.

@@ -55,6 +55,8 @@ export type Seat = {
 export type Stage = {
   /** `onLive`: si Floki se ve ahí o hay que enseñar otra cosa. */
   sit(host: HTMLElement, shot: Shot, onLive: (live: boolean) => void): Seat
+  /** Una foto cuadrada, sin quitarle el turno a nadie. */
+  snapshot(shot: Shot, size: number): string | undefined
   /** Para la página de revisión. */
   inspect(): { level: Level; frames: number; triangles: number }
   force(level: 'full' | 'light'): void
@@ -261,11 +263,11 @@ export function createStage(
     if (props.length > 0) scene.add(...props)
   }
 
-  const draw = (guest: Guest, now: number) => {
+  const paintShot = (guest: Guest, now: number): boolean => {
     const { shot } = guest
     const sample = sampleDepth(shot.clip, progressOf(guest))
     const view = shot.clip.depth?.camera
-    if (!sample || !view) return
+    if (!sample || !view) return false
     dress(shot.clip)
 
     const distance = (view.size * 0.53) / Math.tan(rad(FOV / 2))
@@ -289,7 +291,7 @@ export function createStage(
 
     const pose = shot.mirror ? mirrorPose3d(sample.pose) : sample.pose
     const solved = solvePose3d(pose)
-    const alive = moving()
+    const alive = guest === active && moving()
     const beat = now % BLINK_EVERY
     const closed =
       alive && beat < BLINK ? Math.sin((beat / BLINK) * Math.PI) : 0
@@ -315,6 +317,11 @@ export function createStage(
     })
 
     renderer.render(scene, camera)
+    return true
+  }
+
+  const draw = (guest: Guest, now: number) => {
+    if (!paintShot(guest, now)) return
     frames += 1
     dirty = false
     if (!live) {
@@ -492,6 +499,28 @@ export function createStage(
           release()
         },
       }
+    },
+    snapshot(shot, size) {
+      if (level === 'off') return undefined
+      const azimuth = startOf(shot)
+      renderer.setSize(size, size, false)
+      camera.aspect = 1
+      camera.updateProjectionMatrix()
+      paintShot(
+        {
+          host: canvas,
+          onLive: () => undefined,
+          shot,
+          elapsed: 0,
+          azimuth,
+          goal: azimuth,
+        },
+        0,
+      )
+      const picture = canvas.toDataURL('image/webp')
+      // Devuelve el tamaño y repinta lo que hubiera en pantalla.
+      resize()
+      return picture
     },
     inspect: () => ({
       level,

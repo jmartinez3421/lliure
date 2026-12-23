@@ -1,0 +1,302 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { openStage } from '@/components/mascot3d/open-stage'
+import type { Seat, Shot, Stage } from '@/components/mascot3d/stage'
+import { Select } from '@/components/ui/Select'
+import { exercisesById } from '@/content'
+import { exerciseClips } from '@/content/animations'
+import type { WolfAnimationClip } from '@/domain/mascot/types'
+
+// Herramienta interna: solo existe en desarrollo y no se traduce.
+
+const READY = exerciseClips.filter((clip) => clip.depth)
+const MISSING = exerciseClips.filter((clip) => !clip.depth)
+const MOMENTS = [0, 0.25, 0.5, 0.75] as const
+/** Giros respecto a la vista del ejercicio. */
+const ANGLES = [0, 60, 120] as const
+const PHOTO = 360
+/** Segundos por ejercicio y nivel que cuentan en la medida. */
+const SECONDS = 6
+
+const nameOf = (id: string) => exercisesById.get(id)?.name.es ?? id
+
+const shotOf = (clip: WolfAnimationClip, change: Partial<Shot>): Shot => ({
+  clip,
+  mirror: false,
+  paused: false,
+  still: false,
+  marks: true,
+  turnable: true,
+  ...change,
+})
+
+/** El clip parado en un momento y visto desde otro ángulo. */
+function frozen(clip: WolfAnimationClip, at: number, turn = 0) {
+  const { depth } = clip
+  if (!depth) return clip
+  const camera = { ...depth.camera, azimuth: depth.camera.azimuth + turn }
+  return { ...clip, stillAt: at, depth: { ...depth, camera } }
+}
+
+type Row = { level: string; name: string; mean: number; low: number }
+
+/** Imágenes dibujadas en cada segundo; el primero no cuenta. */
+async function sample(stage: Stage): Promise<number[]> {
+  const rates: number[] = []
+  for (let second = 0; second <= SECONDS; second += 1) {
+    const from = { at: performance.now(), frames: stage.inspect().frames }
+    await new Promise((done) => setTimeout(done, 1000))
+    const passed = (performance.now() - from.at) / 1000
+    rates.push((stage.inspect().frames - from.frames) / passed)
+  }
+  return rates.slice(1)
+}
+
+function Action({
+  onPress,
+  disabled = false,
+  children,
+}: {
+  onPress: () => void
+  disabled?: boolean
+  children: string
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onPress}
+      disabled={disabled}
+      className="min-h-11 rounded-full bg-surface-secondary px-4 text-sm font-semibold disabled:opacity-50"
+    >
+      {children}
+    </button>
+  )
+}
+
+export function Floki3dReviewPage() {
+  const [id, setId] = useState(READY[0]!.id)
+  const clip = READY.find((item) => item.id === id)!
+  const [mirror, setMirror] = useState(false)
+  const [scrub, setScrub] = useState<number>()
+  const [stage, setStage] = useState<Stage>()
+  const [status, setStatus] = useState('Cargando el 3D…')
+  const [photos, setPhotos] = useState<readonly (string | undefined)[]>([])
+  const [measuring, setMeasuring] = useState<string>()
+  const [rows, setRows] = useState<readonly Row[]>([])
+  const host = useRef<HTMLDivElement>(null)
+  const seat = useRef<Seat | undefined>(undefined)
+
+  const shot = useMemo(
+    () =>
+      shotOf(scrub === undefined ? clip : frozen(clip, scrub), {
+        mirror,
+        still: scrub !== undefined,
+      }),
+    [clip, mirror, scrub],
+  )
+
+  useEffect(() => {
+    let gone = false
+    openStage?.().then(
+      (opened) => {
+        if (!gone) setStage(opened)
+      },
+      (error: unknown) => {
+        if (!gone) setStatus(`Sin 3D: ${String(error)}`)
+      },
+    )
+    return () => {
+      gone = true
+    }
+  }, [])
+
+  const latest = useRef(shot)
+  useEffect(() => {
+    latest.current = shot
+    seat.current?.update(shot)
+  }, [shot])
+
+  useEffect(() => {
+    if (!stage || !host.current) return
+    seat.current = stage.sit(host.current, latest.current, (live) =>
+      setStatus(live ? 'Arrastra para girar' : 'Sin 3D en este aparato'),
+    )
+    return () => {
+      seat.current?.leave()
+      seat.current = undefined
+    }
+  }, [stage])
+
+  const shoot = () =>
+    setPhotos(
+      ANGLES.flatMap((turn) =>
+        MOMENTS.map((at) =>
+          stage?.snapshot(
+            shotOf(frozen(clip, at, turn), { mirror, still: true }),
+            PHOTO,
+          ),
+        ),
+      ),
+    )
+
+  const measure = async () => {
+    if (!stage) return
+    setScrub(undefined)
+    const found: Row[] = []
+    for (const level of ['full', 'light'] as const) {
+      const label = level === 'full' ? 'Completo' : 'Ligero'
+      for (const item of READY.slice(0, 4)) {
+        setMeasuring(`${label} · ${nameOf(item.id)}`)
+        stage.force(level)
+        setId(item.id)
+        const rates = await sample(stage)
+        found.push({
+          level: label,
+          name: nameOf(item.id),
+          mean: rates.reduce((sum, rate) => sum + rate, 0) / rates.length,
+          low: Math.min(...rates),
+        })
+      }
+    }
+    stage.force('full')
+    setMeasuring(undefined)
+    setRows(found)
+  }
+
+  return (
+    <main className="mx-auto flex max-w-4xl flex-col gap-4 p-4">
+      <h1 className="font-display text-2xl">Revisión de Floki en 3D</h1>
+      <label className="flex flex-col gap-1 text-sm">
+        Ejercicio
+        <Select
+          value={id}
+          onChange={(event) => {
+            setId(event.target.value)
+            setPhotos([])
+          }}
+        >
+          {READY.map((item) => (
+            <option key={item.id} value={item.id}>
+              {nameOf(item.id)}
+            </option>
+          ))}
+        </Select>
+      </label>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <figure className="flex flex-col gap-1">
+          <div
+            ref={host}
+            className="aspect-square touch-pan-y overflow-hidden rounded-3xl bg-surface"
+          />
+          <figcaption className="text-center text-sm text-muted">
+            {status}
+          </figcaption>
+        </figure>
+        <figure className="flex flex-col gap-1">
+          <div className="aspect-square overflow-hidden rounded-3xl bg-surface">
+            {measuring ? null : (
+              <WolfAnimation
+                key={clip.id}
+                clip={clip}
+                mirror={mirror}
+                progress={scrub}
+                progressAt={() => seat.current?.progress() ?? 0}
+                showHighlights
+                className="h-full w-full"
+              />
+            )}
+          </div>
+          <figcaption className="text-center text-sm text-muted">
+            Dibujo actual
+          </figcaption>
+        </figure>
+      </div>
+
+      <label className="flex flex-col gap-1 text-sm">
+        Punto del movimiento
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value={scrub ?? 0}
+          onChange={(event) => setScrub(Number(event.target.value))}
+        />
+      </label>
+      <div className="flex flex-wrap gap-2">
+        <Action
+          onPress={() => setScrub(undefined)}
+          disabled={scrub === undefined}
+        >
+          Reproducir
+        </Action>
+        <Action onPress={() => setMirror(!mirror)}>
+          {mirror ? 'Lado derecho' : 'Lado izquierdo'}
+        </Action>
+        <Action onPress={() => seat.current?.turn()} disabled={!stage}>
+          Girar
+        </Action>
+        <Action onPress={() => seat.current?.resetView()} disabled={!stage}>
+          Vista inicial
+        </Action>
+        <Action onPress={shoot} disabled={!stage}>
+          Fotos: 4 momentos, 3 ángulos
+        </Action>
+        <Action
+          onPress={() => void measure()}
+          disabled={!stage || measuring !== undefined}
+        >
+          {measuring ? `Midiendo: ${measuring}` : 'Medir (un minuto)'}
+        </Action>
+      </div>
+
+      {photos.length > 0 ? (
+        <div className="grid grid-cols-4 gap-1" data-testid="photos">
+          {photos.map((photo, index) => (
+            <img
+              key={index}
+              src={photo}
+              alt={`Momento ${MOMENTS[index % MOMENTS.length]}, ángulo ${ANGLES[Math.floor(index / MOMENTS.length)]}°`}
+              className="w-full rounded-xl bg-surface"
+            />
+          ))}
+        </div>
+      ) : null}
+
+      {rows.length > 0 ? (
+        <table className="text-left text-sm tabular-nums" data-testid="report">
+          <thead>
+            <tr>
+              <th>Nivel</th>
+              <th>Ejercicio</th>
+              <th>Media</th>
+              <th>Peor segundo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={`${row.level}/${row.name}`}>
+                <td>{row.level}</td>
+                <td>{row.name}</td>
+                <td>{row.mean.toFixed(0)}</td>
+                <td>{row.low.toFixed(0)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
+
+      <details className="text-sm">
+        <summary className="min-h-11 content-center font-semibold">
+          {`Sin parte 3D: ${MISSING.length} de ${exerciseClips.length}`}
+        </summary>
+        <ul className="columns-2 gap-4 text-muted">
+          {MISSING.map((item) => (
+            <li key={item.id}>{item.id}</li>
+          ))}
+        </ul>
+      </details>
+    </main>
+  )
+}

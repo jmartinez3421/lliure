@@ -238,6 +238,27 @@ describe('escenario', () => {
     expect(views.length).toBeLessThan(65)
   })
 
+  it('una foto no le quita el sitio a nadie', () => {
+    const live = vi.fn()
+    const page = host()
+    const seat = stage.sit(page, shot({ paused: true }), live)
+    tick(3)
+    const before = views.length
+    vi.spyOn(renderer.domElement, 'toDataURL').mockReturnValue('data:foto')
+    const at = { ...other, stillAt: 0.31 }
+    expect(stage.snapshot(shot({ clip: at, still: true }), 200)).toBe(
+      'data:foto',
+    )
+    expect(views).toHaveLength(before + 1)
+    expect(page.contains(renderer.domElement)).toBe(true)
+    expect(live).toHaveBeenCalledTimes(1)
+    // Y después vuelve a dibujar lo que había.
+    tick(3)
+    expect(views).toHaveLength(before + 2)
+    expect(azimuth()).toBeCloseTo(-58)
+    seat.leave()
+  })
+
   it('si el sistema retira la gráfica, vuelve el dibujo', () => {
     const live = vi.fn()
     stage.sit(host(), shot(), live)

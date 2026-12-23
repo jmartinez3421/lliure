@@ -156,3 +156,6 @@ Cada ejercicio del catálogo necesita un clip con su mismo `id` en
    Lo que apunta a quien mira se dibuja con escorzo (`thighLenL: 0.35`).
 4. Trabaja con el lado derecho: el izquierdo sale en espejo.
 5. Míralo en `/dev/floki-lab` y pasa `bun run content:validate`.
+6. Opcional por ahora: `depth` lo lleva al 3D. `kind: 'profile'` si el perfil basta (separación
+   lateral, puntas de los pies y cámara) o `kind: 'own'` con posturas propias si hay giros o
+   profundidad. Las instrucciones mandan sobre el dibujo. Revísalo en `/dev/floki-3d`.

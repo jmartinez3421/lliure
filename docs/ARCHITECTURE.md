@@ -25,7 +25,7 @@ src/
   infrastructure/{persistence,notifications,haptics,keep-awake,media,audio,analytics}/
   features/{onboarding,today,explore,routines,exercises,programs,player,wellness,
             gamification,den,progress,profile,data,dev}/
-  components/{ui,feedback,charts,motion,gamification,mascot}/
+  components/{ui,feedback,charts,motion,gamification,mascot,mascot3d}/
   content/{exercises,routines,assessments,programs,sources,animations,wellness}/
   hooks/  lib/  styles/  tests/
 ```
@@ -375,3 +375,17 @@ Reglas del contenido:
 - El validador comprueba ids/slugs, referencias, prescripciones, duración, textos en `es`
   y fuentes. El contenido inválido rompe el build.
 - Guía para editar contenido: `docs/CONTENT_GUIDE.md`.
+
+## Floki en 3D (en desarrollo)
+
+Diseño en `docs/superpowers/specs/2026-12-23-floki-3d-design.md`. Solo existe en desarrollo:
+`open-stage.ts` decide si se carga y el build de producción no incluye `three`.
+
+- **Malla:** las formas viven en `scripts/floki3d`. `bun run floki:mesh` genera
+  `src/components/mascot3d/floki.mesh`; un test falla si se queda antigua o pasa de 600 kB.
+- **Postura** (`src/domain/mascot`, puro): `depth.ts` pasa del clip a la postura 3D, `pose3d.ts`
+  coloca los huesos y `validate3d.ts` avisa si algo es imposible.
+- **Escenario** (`src/components/mascot3d/stage.ts`): uno solo para toda la app. Se muda a la
+  última pantalla que lo pide y vuelve a la anterior al cerrarla.
+- **Niveles** (`quality.ts`): completo, ligero y sin 3D (sale el dibujo). Baja solo si va lento.
+- **Revisión:** `/dev/floki-3d`.
