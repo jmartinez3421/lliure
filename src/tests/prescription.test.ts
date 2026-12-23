@@ -6,6 +6,8 @@ import {
   prescriptionMatchesMode,
 } from '@/domain/exercise/prescription'
 import type { Prescription } from '@/domain/exercise/types'
+import { estimateRoutineSeconds } from '@/domain/routine/duration'
+import { buildSteps } from '@/domain/session/player'
 
 const base: Prescription = {
   mode: 'reps',
@@ -18,8 +20,9 @@ const base: Prescription = {
 
 describe('prescription', () => {
   it('estimates duration including sides and rest', () => {
-    // 2 sets * 2 sides * (10 reps * 3 s + 15 s rest) = 180 s
-    expect(estimatePrescriptionSeconds(base)).toBe(180)
+    // El reproductor descansa una vez por serie, no por lado (ADR 0049):
+    // 2 sets * (2 sides * 10 reps * 3 s + 15 s rest) = 150 s
+    expect(estimatePrescriptionSeconds(base)).toBe(150)
   })
 
   it('does not double the work when the exercise is not per side', () => {
@@ -27,9 +30,26 @@ describe('prescription', () => {
   })
 
   it('falls back to the profile rest when the prescription has none', () => {
-    // 2 sets * 2 sides * (10 reps * 3 s + 5 s) = 140 s
+    // 2 sets * (2 sides * 10 reps * 3 s + 5 s) = 130 s
     const withoutRest = { ...base, restSeconds: undefined }
-    expect(estimatePrescriptionSeconds(withoutRest, 5)).toBe(140)
+    expect(estimatePrescriptionSeconds(withoutRest, 5)).toBe(130)
+  })
+
+  it('matches the time the player really takes', () => {
+    const items = [
+      { kind: 'exercise' as const, exerciseId: 'a', prescription: base },
+      {
+        kind: 'exercise' as const,
+        exerciseId: 'b',
+        prescription: { ...base, perSide: false },
+      },
+    ]
+    const played = buildSteps(items, 0, 'routine').reduce(
+      (total, step) => total + step.durationMs / 1000,
+      0,
+    )
+    // El último ejercicio no tiene descanso detrás.
+    expect(estimateRoutineSeconds(items)).toBe(played + 15)
   })
 
   it('matches mode with its unit', () => {

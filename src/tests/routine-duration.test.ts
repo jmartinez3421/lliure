@@ -23,8 +23,8 @@ const items: RoutineItem[] = [
 
 describe('routine duration', () => {
   it('sums prescribed seconds and ignores labels without dose', () => {
-    // 2 sets * 2 sides * (10 reps * 3 s + 15 s rest) = 180 s
-    expect(estimateRoutineSeconds(items)).toBe(180)
+    // 2 sets * (2 sides * 10 reps * 3 s + 15 s rest) = 150 s
+    expect(estimateRoutineSeconds(items)).toBe(150)
     expect(estimateRoutineMinutes(items)).toBe(3)
   })
 
