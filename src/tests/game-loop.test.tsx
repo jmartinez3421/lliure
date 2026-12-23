@@ -10,6 +10,7 @@ import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
 import { exercises } from '@/content'
 import { crystalBalance, type GamificationEvent } from '@/domain/gamification'
+import { baselineCheckIn } from '@/domain/session/checkin'
 import type { SessionLog } from '@/domain/session/types'
 import { Celebration } from '@/features/gamification/Celebration'
 import { buildProfile, createQuickDraft } from '@/features/onboarding/model'
@@ -119,6 +120,28 @@ describe('Senda', () => {
     expect(
       screen.getByText('Para bajar revoluciones después de moverte.'),
     ).toBeInTheDocument()
+  })
+
+  it('con molestias, aunque sean leves, la sesión no va en color de empuje', async () => {
+    const repositories = await setup()
+    const card = async () =>
+      (await screen.findByRole('button', { name: 'Iniciar rutina' })).closest(
+        '.block-tone',
+      )
+    const first = open('/', repositories)
+    expect(await card()).toHaveClass('tone-ember')
+    first.unmount()
+
+    await repositories.checkIns.save({
+      ...baselineCheckIn({
+        id: 'c1',
+        createdAt: new Date().toISOString(),
+        availableMinutes: 10,
+      }),
+      painRegions: ['knee'],
+    })
+    open('/', repositories)
+    expect(await card()).toHaveClass('tone-glacier')
   })
 
   it('se adapta a tu energía en cuanto la marcas', async () => {

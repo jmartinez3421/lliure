@@ -436,13 +436,17 @@ export function TodayPage() {
   }
 
   const mood = todayCheckIn && moodOf(todayCheckIn)
+  const hurting =
+    recommendation?.status === 'stop' ||
+    (todayCheckIn !== undefined &&
+      (todayCheckIn.pain > 0 || todayCheckIn.painRegions.length > 0))
+  // Con molestias no se empuja: el color también baja el tono.
+  const sessionTone =
+    hurting || recommendation?.status !== 'ready' ? 'glacier' : 'ember'
   const line = flokiLine({
     date: game.date,
     hour,
-    hurting:
-      recommendation?.status === 'stop' ||
-      (todayCheckIn !== undefined &&
-        (todayCheckIn.pain > 0 || todayCheckIn.painRegions.length > 0)),
+    hurting,
     mood,
     movedToday: game.today.movement,
     calmToday: game.today.calm,
@@ -518,7 +522,7 @@ export function TodayPage() {
       <div className="flex flex-col">
         <TrailStep
           first
-          tone={recommendation?.status === 'ready' ? 'ember' : 'glacier'}
+          tone={sessionTone}
           icon={<BoltIcon />}
           done={game.today.movement}
         >
@@ -527,7 +531,7 @@ export function TodayPage() {
           enrolledProgram &&
           programState ? (
             <SessionCard
-              tone={recommendation?.status === 'ready' ? 'ember' : 'glacier'}
+              tone={sessionTone}
               kicker={localize(enrolledProgram.title, locale)}
               title={localize(programRoutine.name, locale)}
               meta={[
@@ -576,6 +580,7 @@ export function TodayPage() {
             <div className="flex flex-col gap-3">
               <RecommendationView
                 recommendation={recommendation}
+                tone={sessionTone}
                 onStart={startSession}
                 checkIn={recommendationCheckIn}
                 onOpenWhy={() => setSheetMode('why')}

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { TactileButton } from '@/components/gamification/TactileButton'
 import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
 import { CaretDownIcon, PlayIcon } from '@/components/ui/icons'
+import type { Tone } from '@/components/ui/tones'
 import { estimatedXp } from '@/domain/gamification'
 import type {
   GeneratedRoutine,
@@ -17,6 +18,8 @@ import { SessionCard } from './SessionCard'
 
 type RecommendationViewProps = {
   recommendation: Recommendation
+  /** Color de la tarjeta; Senda lo baja con molestias. */
+  tone?: Tone
   onStart?: (routine: GeneratedRoutine) => void
   checkIn?: DailyCheckIn
   /** Abre la hoja con motivos, cambios y exclusiones. */
@@ -36,6 +39,7 @@ type RecommendationViewProps = {
  */
 export function RecommendationView({
   recommendation,
+  tone = 'ember',
   onStart,
   checkIn,
   onOpenWhy,
@@ -76,8 +80,7 @@ export function RecommendationView({
   return (
     <>
       <SessionCard
-        // Con molestias no se empuja: el color también baja el tono.
-        tone={recommendation.status === 'ready' ? 'ember' : 'glacier'}
+        tone={tone}
         kicker={t('recommendation.primary')}
         title={title}
         meta={[
