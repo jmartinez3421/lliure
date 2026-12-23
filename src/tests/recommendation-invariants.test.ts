@@ -17,7 +17,8 @@ const catalog = {
 const byId = new Map(
   catalog.exercises.map((exercise) => [exercise.id, exercise]),
 )
-const NOW = new Date('2026-10-09T09:00:00.000Z')
+// Hora local: el motor distingue mañana, tarde y noche con el reloj del usuario.
+const NOW = new Date(2026, 9, 9, 11)
 
 function profile(over: Partial<UserProfile> = {}): UserProfile {
   return {
