@@ -1,6 +1,7 @@
-import { Button, Card } from '@heroui/react'
+import { Card } from '@heroui/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { TactileButton } from '@/components/gamification/TactileButton'
 import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
 import { CaretDownIcon } from '@/components/ui/icons'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -109,16 +110,16 @@ export function RecommendationView({
           ) : null}
 
           {onStart ? (
-            <Button
+            <TactileButton
               variant={startVariant}
-              className="min-h-12 w-full rounded-2xl"
+              className="w-full"
               onPress={() => {
                 setShowExercises(false)
                 onStart(primary)
               }}
             >
               {t('recommendation.start')}
-            </Button>
+            </TactileButton>
           ) : null}
 
           {exerciseItems.length > 0 ? (

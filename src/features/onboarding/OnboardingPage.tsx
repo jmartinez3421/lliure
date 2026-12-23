@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate } from 'react-router'
 import { useRepositoriesOrNull } from '@/app/providers/persistence'
+import { TactileButton } from '@/components/gamification/TactileButton'
 import { pageVariants } from '@/components/motion/variants'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
 import { SearchField } from '@/components/ui/SearchField'
@@ -264,7 +265,7 @@ function QuickOnboarding() {
         >
           {t('onboarding.back')}
         </Button>
-        <Button
+        <TactileButton
           variant="primary"
           isDisabled={!canContinue || saving}
           onPress={() => {
@@ -273,7 +274,7 @@ function QuickOnboarding() {
           }}
         >
           {isLast ? t('onboarding.quick.start') : t('onboarding.next')}
-        </Button>
+        </TactileButton>
       </footer>
     </div>
   )

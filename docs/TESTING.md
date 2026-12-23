@@ -32,6 +32,8 @@ bun run test:coverage # cobertura de dominio/aplicación (V8)
 - `src/tests/session-log.test.ts` — ejecución real: completado/parcial/saltado/sustituido, series y lados completados, segundos y motivo de salto, `completedItemSeconds` y propiedad «un estado por item».
 - `src/tests/restrictions.test.ts` — vigencia/caducidad, estrategia por defecto y filtrado de restricciones activas.
 - `src/tests/restrictions-recommendation.test.ts` — el motor excluye regiones evitadas, limita métodos intensos en zonas «reduce», ignora restricciones caducadas y modera con energía/recuperación bajas.
+- `src/tests/theme-parity.test.ts` — la paleta de pruebas coincide con el CSS y los tokens de juego cumplen AA.
+- `src/tests/gamification-kit.test.tsx` — kit de gamificación: háptica, valores accesibles, estados y axe.
 - `src/tests/theme-contrast.test.ts` — contraste WCAG AA de los tokens dark y light (texto, muted, acento y semánticos).
 - `src/tests/player-machine.test.ts` — además: registros por paso (completado/saltado), terminar antes, retroceder descarta el registro y restauración de `records`.
 - `src/tests/onboarding-model.test.ts` — validación por paso, frecuencia por defecto, plan inicial determinista y semana ISO.

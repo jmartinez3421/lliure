@@ -46,6 +46,25 @@ body {
   transform: scale(0.97);
 }
 
+/* Acción con relieve (`TactileButton`): un canto sólido que se hunde al pulsar. */
+.tactile {
+  --tactile-edge: color-mix(in oklab, var(--default), var(--foreground) 24%);
+  box-shadow: 0 3px 0 0 var(--tactile-edge);
+  transition:
+    transform var(--motion-fast) ease-out,
+    box-shadow var(--motion-fast) ease-out;
+}
+
+.tactile.button--primary {
+  --tactile-edge: color-mix(in oklab, var(--accent), black 35%);
+}
+
+.tactile:active,
+.tactile[data-pressed='true'] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 0 var(--tactile-edge);
+}
+
 /* Pulso del temporizador cuando queda poco tiempo. */
 @keyframes lliure-timer-pulse {
   0%,

@@ -171,6 +171,22 @@ export const es: Translations = {
     create: 'Crear',
     tabs: 'Qué explorar',
   },
+  gamification: {
+    floki: 'Floki',
+    stats: 'Tu progreso',
+    streak: 'Racha: {{count}} días',
+    streak_one: 'Racha: {{count}} día',
+    shields: 'Escudos de Escarcha: {{value}}',
+    crystals: 'Cristales de Escarcha: {{value}}',
+    level: 'Nivel {{level}}',
+    xp: '{{current}}/{{target}} XP',
+    reward: '{{count}} cristales',
+    reward_one: '{{count}} cristal',
+    claim: 'Recoger {{reward}}: {{title}}',
+    claimed: 'Recogido',
+    unlocked: 'Conseguido',
+    locked: 'Por conseguir',
+  },
   today: {
     session: {
       why: '¿Por qué esta sesión?',

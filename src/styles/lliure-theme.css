@@ -44,6 +44,12 @@
   /* Navegación: el ítem activo es tinta, no color de marca. */
   --nav-active: #050a0b;
   --nav-active-foreground: #ffffff;
+
+  /* Juego: XP y nivel, racha, cristales y Calma. Siempre con icono o texto. */
+  --xp-amber: #f2b84b;
+  --streak-ember: #ff9166;
+  --frost-crystal: #8ccbf2;
+  --wellness-aurora: #d3a9f5;
 }
 
 /* Tema claro de Lliure. Mismos tokens semánticos, contraste AA verificado por
@@ -86,6 +92,12 @@
   /* Navegación: el ítem activo es tinta, no color de marca. */
   --nav-active: #0d1416;
   --nav-active-foreground: #ffffff;
+
+  /* Juego: XP y nivel, racha, cristales y Calma. Siempre con icono o texto. */
+  --xp-amber: #7d5000;
+  --streak-ember: #a63c0f;
+  --frost-crystal: #1d5f8c;
+  --wellness-aurora: #7a3f9e;
 }
 
 @theme inline {
@@ -95,6 +107,10 @@
   --color-success: var(--success);
   --color-nav-active: var(--nav-active);
   --color-nav-active-foreground: var(--nav-active-foreground);
+  --color-xp-amber: var(--xp-amber);
+  --color-streak-ember: var(--streak-ember);
+  --color-frost-crystal: var(--frost-crystal);
+  --color-wellness-aurora: var(--wellness-aurora);
 }
 
 body {

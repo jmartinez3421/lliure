@@ -42,6 +42,18 @@ HeroUI a partir de los base, por lo que **no** se redefinen.
 `brand-secondary` y `nav-active` se exponen como utilidades con `@theme inline`
 (`bg-brand-secondary`, `bg-nav-active`, `text-nav-active-foreground`…).
 
+### Juego (ADR 0041)
+
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `xp-amber` | `#7D5000` | `#F2B84B` | XP, nivel, insignias conseguidas |
+| `streak-ember` | `#A63C0F` | `#FF9166` | Racha |
+| `frost-crystal` | `#1D5F8C` | `#8CCBF2` | Cristales y escudos |
+| `wellness-aurora` | `#7A3F9E` | `#D3A9F5` | Sección Calma |
+
+Tiñen iconos, texto corto y rellenos de progreso, siempre con número o texto al lado.
+Nunca sustituyen al acento en la acción primaria.
+
 ### Tono de respiración guiada
 
 La pantalla del player de respiración tiñe el orbe, el progreso y el halo según
@@ -68,14 +80,17 @@ de la fase (`Inhala`/`Mantén`/`Exhala`) siempre acompaña al color.
 - `border` es separador decorativo; para el límite de un control se usa `field-border`.
 - Gráficas: combinar color con etiquetas cuando haya varias series.
 
+- **Relieve**: solo en la acción principal (`TactileButton`), con un canto sólido de 3 px
+  que se hunde al pulsar. Vibra si la háptica está activada en Ajustes.
+
 ## Navegación inferior
 
-Cápsula flotante **centrada, con el ancho justo de los cinco botones** (mínimo 56 px
+Cápsula flotante **centrada, con el ancho justo de los cuatro botones** (mínimo 56 px
 por ítem), **64 px** de alto, radio completo, `bg-surface/90` + `backdrop-blur` y borde
 hairline. El indicador activo ocupa el ancho del ítem, de modo que en los extremos su
 radio queda concéntrico con el de la cápsula.
 
-- Cinco destinos con **etiqueta siempre visible** (icono 22 px + texto 10 px).
+- Cuatro destinos con **etiqueta siempre visible** (icono 22 px + texto 10 px).
 - Activo: círculo de tinta (`nav-active`) de 56 px con icono y texto blancos. El
   acento no se usa aquí, para no competir con el CTA.
 - Sin orbe ni botón flotante adicional.

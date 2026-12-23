@@ -169,6 +169,22 @@ export const en = {
     create: 'Create',
     tabs: 'What to explore',
   },
+  gamification: {
+    floki: 'Floki',
+    stats: 'Your progress',
+    streak: 'Streak: {{count}} days',
+    streak_one: 'Streak: {{count}} day',
+    shields: 'Frost Shields: {{value}}',
+    crystals: 'Frost Crystals: {{value}}',
+    level: 'Level {{level}}',
+    xp: '{{current}}/{{target}} XP',
+    reward: '{{count}} crystals',
+    reward_one: '{{count}} crystal',
+    claim: 'Collect {{reward}}: {{title}}',
+    claimed: 'Collected',
+    unlocked: 'Earned',
+    locked: 'Not earned yet',
+  },
   today: {
     session: {
       why: 'Why this session?',

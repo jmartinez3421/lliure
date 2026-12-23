@@ -172,6 +172,22 @@ export const ca: Translations = {
     create: 'Crea',
     tabs: 'Què explorar',
   },
+  gamification: {
+    floki: 'Floki',
+    stats: 'El teu progrés',
+    streak: 'Ratxa: {{count}} dies',
+    streak_one: 'Ratxa: {{count}} dia',
+    shields: 'Escuts de Gebre: {{value}}',
+    crystals: 'Cristalls de Gebre: {{value}}',
+    level: 'Nivell {{level}}',
+    xp: '{{current}}/{{target}} XP',
+    reward: '{{count}} cristalls',
+    reward_one: '{{count}} cristall',
+    claim: 'Recull {{reward}}: {{title}}',
+    claimed: 'Recollit',
+    unlocked: 'Aconseguit',
+    locked: 'Per aconseguir',
+  },
   today: {
     session: {
       why: 'Per què aquesta sessió?',

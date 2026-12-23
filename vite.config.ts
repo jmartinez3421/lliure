@@ -31,7 +31,8 @@ export default defineConfig({
     environment: 'happy-dom',
     setupFiles: ['./src/tests/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
-    css: false,
+    // Sin procesar CSS, salvo el tema: `theme-parity.test.ts` lee su texto.
+    css: { include: [/lliure-theme\.css\?raw/] },
     coverage: {
       provider: 'v8',
       reporter: ['text-summary'],

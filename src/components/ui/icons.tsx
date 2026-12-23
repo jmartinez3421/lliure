@@ -214,3 +214,56 @@ export function ChevronRightIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+export function ShieldIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z" />
+    </svg>
+  )
+}
+
+export function CrystalIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 2.5 6 9l6 12.5L18 9l-6-6.5Z" />
+      <path d="M6 9h12M12 2.5V21" />
+    </svg>
+  )
+}
+
+export function MedalIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="15" r="6" />
+      <path d="M8.5 10 6 3h12l-2.5 7M12 12.5v5" />
+    </svg>
+  )
+}
