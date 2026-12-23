@@ -30,6 +30,7 @@ type Patch = {
 /** Zonas de la cara donde se dibuja, en unidades de la cabeza. */
 const EYE: Patch = { x: 18.5, y: 44, w: 32, h: 40 }
 const TEETH: Patch = { x: 0, y: 18, w: 24, h: 14 }
+const HOWL: Patch = { x: 0, y: 17, w: 26, h: 14 }
 /** Píxeles por unidad. */
 const SCALE = 10
 
@@ -158,14 +159,15 @@ export function createFace(
     textures.set(key, made)
     return made
   }
-  const eyes = ([-1, 1] as const).map((side) => ({
-    side,
-    ...sticker(
+  const eyes = ([-1, 1] as const).map((side) => {
+    const eye = sticker(
       { ...EYE, x: EYE.x * side },
       0.5,
       eyeTexture('smirk-rebel', 0, side),
-    ),
-  }))
+    )
+    eye.item.name = `eye${side}`
+    return { side, ...eye }
+  })
 
   const stroke = (points: readonly (readonly [number, number])[]) => {
     const curve = new CatmullRomCurve3(
@@ -201,14 +203,34 @@ export function createFace(
   teeth.name = 'teeth'
   teeth.visible = false
 
+  const howl = sticker(HOWL, 0.7, keep(canvasTexture(HOWL, drawHowl))).item
+  howl.name = 'howl'
+  howl.visible = false
+  // La lengua sobresale de verdad: es lo que se ve de perfil.
+  const tongue = new Group()
+  tongue.name = 'tongue'
+  tongue.position.set(0, 14.5, surface(0, 14.5) + 0.4)
+  tongue.rotation.x = 0.5
+  const flesh = new Mesh(ball, solid('#e0808f'))
+  flesh.scale.set(4.6, 7.4, 2.2)
+  flesh.position.y = -5
+  const rim = new Mesh(ball, line)
+  rim.scale.set(5.9, 8.7, 1.9)
+  rim.position.set(0, -5, -0.8)
+  const crease = new Mesh(ball, solid('#b85f70'))
+  crease.scale.set(0.5, 4.6, 0.6)
+  crease.position.set(0, -4, 2)
+  tongue.add(rim, flesh, crease)
+  howl.add(tongue)
+
   return {
     root,
     set(expression, lid) {
       for (const { material, side } of eyes)
         material.map = eyeTexture(expression, lid, side)
-      const effort = expression === 'effort'
-      teeth.visible = effort
-      smirk.visible = !effort
+      teeth.visible = expression === 'effort'
+      howl.visible = expression === 'howl-happy'
+      smirk.visible = !teeth.visible && !howl.visible
     },
   }
 }
@@ -227,6 +249,20 @@ function drawTeeth(pen: CanvasRenderingContext2D) {
       'M-9.4 0Q0 0.8 9.4 0M-5.4 -4V3.4M-1.8 -4.2V4M1.8 -4.2V4M5.4 -4V3.4',
     ),
   )
+  pen.lineWidth = 1.7
+  pen.stroke(mouth)
+}
+
+/** Boca abierta de par en par, con los dos colmillos. */
+function drawHowl(pen: CanvasRenderingContext2D) {
+  const mouth = new Path2D(
+    'M-10 -4.6Q0 -2.6 10 -4.6Q9 5.6 0 5.8Q-9 5.6 -10 -4.6Z',
+  )
+  pen.fillStyle = INK
+  pen.fill(mouth)
+  pen.fillStyle = '#ffffff'
+  pen.fill(new Path2D('M-7.4 -4.4L-4.4 -3.8L-6 0ZM7.4 -4.4L4.4 -3.8L6 0Z'))
+  pen.strokeStyle = INK
   pen.lineWidth = 1.7
   pen.stroke(mouth)
 }

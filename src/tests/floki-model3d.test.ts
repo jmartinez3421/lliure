@@ -1,10 +1,17 @@
-import { Mesh, Vector3, type BufferGeometry, type Object3D } from 'three'
+import {
+  Mesh,
+  Vector3,
+  type BufferGeometry,
+  type MeshBasicMaterial,
+  type Object3D,
+} from 'three'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createFloki, type FlokiModel } from '@/components/mascot3d/model'
 import { createProp } from '@/components/mascot3d/props'
 import { exerciseClips } from '@/content/animations'
 import { sampleDepth } from '@/domain/mascot/depth'
 import { solvePose3d } from '@/domain/mascot/pose3d'
+import { WOLF_EXPRESSIONS } from '@/domain/mascot/types'
 import { fakeCanvas2d, flokiMesh } from './floki-mesh'
 
 const pose = (id: string, at = 0) =>
@@ -73,6 +80,34 @@ describe('Floki en three', () => {
       false,
       true,
     ])
+  })
+
+  it('solo aúlla con la lengua fuera', () => {
+    const shown = () =>
+      ['howl', 'tongue', 'smirk', 'teeth'].filter((name) => {
+        let item: Object3D | null = named(name)
+        while (item && item !== floki.root) {
+          if (!item.visible) return false
+          item = item.parent
+        }
+        return true
+      })
+    floki.setFace('howl-happy', 0)
+    expect(shown()).toEqual(['howl', 'tongue'])
+    for (const expression of WOLF_EXPRESSIONS) {
+      if (expression === 'howl-happy') continue
+      floki.setFace(expression, 0)
+      expect(shown()).toEqual([expression === 'effort' ? 'teeth' : 'smirk'])
+    }
+  })
+
+  it('cada expresión tiene su mirada', () => {
+    const looks = WOLF_EXPRESSIONS.map((expression) => {
+      floki.setFace(expression, 0)
+      return (named('eye-1') as Mesh<BufferGeometry, MeshBasicMaterial>)
+        .material.map
+    })
+    expect(new Set(looks).size).toBe(WOLF_EXPRESSIONS.length)
   })
 
   it('boca arriba aparta la cola al lado que se le pide', () => {

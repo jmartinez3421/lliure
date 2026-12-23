@@ -20,7 +20,7 @@ function pose(
 /** De pie y de frente, visto un poco de lado para que se note el volumen. */
 const STANDING: Depth = {
   kind: 'front',
-  camera: { azimuth: -18, polar: 82, focus: 165, size: 400 },
+  camera: { azimuth: -18, polar: 82, focus: 165, size: 372 },
   toeOut: 14,
   forward: { knee: 4, ankle: 0, elbow: -10, wrist: 6 },
 }
@@ -185,7 +185,7 @@ const celebrateHowl: WolfAnimationClip = {
   id: 'floki-celebrate-howl',
   depth: {
     kind: 'profile',
-    camera: { azimuth: -48, polar: 80, focus: 175, size: 430 },
+    camera: { azimuth: -30, polar: 82, focus: 178, size: 420 },
     toeOut: 10,
     width: { knee: 22, ankle: 18, elbow: 44, wrist: 46 },
   },
@@ -267,7 +267,7 @@ const FILLED: Stance = {
   breath: 1,
   ears: [-6, -6],
 }
-const SEATED_VIEW = { azimuth: 0, polar: 76, focus: 88, size: 300 } as const
+const SEATED_VIEW = { azimuth: 0, polar: 68, focus: 84, size: 292 } as const
 
 const meditateLotus: WolfAnimationClip = {
   id: 'floki-meditate-lotus',
@@ -334,7 +334,7 @@ const restSupine: WolfAnimationClip = {
   id: 'floki-rest-supine',
   depth: {
     kind: 'profile',
-    camera: { azimuth: -58, polar: 70, focus: 50, size: 330 },
+    camera: { azimuth: -58, polar: 70, focus: 46, size: 372 },
     toeOut: 8,
     neckLift: 4,
     width: { knee: 18, ankle: 17, elbow: 44, wrist: 40 },
