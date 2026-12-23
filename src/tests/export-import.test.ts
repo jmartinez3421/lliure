@@ -36,6 +36,8 @@ function emptyData(): ExportData {
     breathingSessions: [],
     programEnrollments: [],
     reminders: [],
+    gamification: [],
+    wellnessLogs: [],
   }
 }
 

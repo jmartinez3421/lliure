@@ -178,6 +178,112 @@ export const es: Translations = {
     claimed: 'Recogido',
     unlocked: 'Conseguido',
     locked: 'Por conseguir',
+    questsTitle: 'Misiones de hoy',
+    rank: 'Tu rango',
+    levels: {
+      'stray-pup': 'Cachorro Callejero',
+      'agile-tracker': 'Rastreador Ágil',
+      'blizzard-wolf': 'Lobo de Ventisca',
+      'tundra-alpha': 'Alfa de la Tundra',
+      'lliure-spirit': 'Espíritu Lliure',
+    },
+    quests: {
+      'move-5': 'Muévete 5 minutos',
+      'move-8': 'Muévete 8 minutos',
+      'no-skips': 'Termina una sesión sin saltos',
+      'calm-once': 'Haz una pausa en Calma',
+      'calm-3': 'Pasa 3 minutos en Calma',
+      'calm-5': 'Pasa 5 minutos en Calma',
+      balance: 'Muévete y pasa por Calma',
+      'variety-4': 'Haz 4 ejercicios distintos',
+      'rate-session': 'Valora una sesión al acabar',
+    },
+    armory: {
+      items: {
+        'frost-shield': 'Escudo de Escarcha',
+        'red-bandana': 'Pañuelo Rojo Montaña',
+        'rebel-headband': 'Cinta Rebelde',
+        'blizzard-goggles': 'Gafas Ventisca',
+        'golden-mat': 'Esterilla Dorada',
+        'aurora-aura': 'Aura Boreal',
+      },
+      error: {
+        unknown: 'No está en la armería.',
+        owned: 'Ya lo tienes.',
+        shieldsFull: 'Ya llevas dos escudos.',
+        crystals: 'Te faltan cristales.',
+      },
+    },
+    achievements: {
+      'first-howl': {
+        title: 'Primer Aullido',
+        description: 'Tu primera sesión.',
+      },
+      'pack-10': { title: 'Diez Huellas', description: '10 sesiones.' },
+      'pack-50': { title: 'Paso Firme', description: '50 sesiones.' },
+      'pack-100': {
+        title: 'Leyenda de la Manada',
+        description: '100 sesiones.',
+      },
+      'minutes-600': {
+        title: 'Kilómetros de Movilidad',
+        description: '600 minutos en movimiento.',
+      },
+      'streak-3': { title: 'Rastro Fresco', description: '3 días seguidos.' },
+      'streak-7': {
+        title: '7 Días Sin Excusas',
+        description: '7 días seguidos.',
+      },
+      'streak-30': { title: 'Luna Entera', description: '30 días seguidos.' },
+      'no-skips-5': {
+        title: 'De Principio a Fin',
+        description: '5 sesiones sin saltos.',
+      },
+      'explorer-25': {
+        title: 'Olfato Curioso',
+        description: '25 ejercicios distintos.',
+      },
+      'explorer-60': {
+        title: 'Territorio Explorado',
+        description: '60 ejercicios distintos.',
+      },
+      'free-hips': {
+        title: 'Caderas Libres',
+        description: '30 ejercicios de cadera.',
+      },
+      'steady-ankles': {
+        title: 'Patas Firmes',
+        description: '30 ejercicios de tobillo.',
+      },
+      'loose-shoulders': {
+        title: 'Hombros Sueltos',
+        description: '30 ejercicios de hombro.',
+      },
+      'early-wolf': {
+        title: 'Lobo Madrugador',
+        description: '5 sesiones antes de las 9.',
+      },
+      'first-calm': {
+        title: 'Primera Tregua',
+        description: 'Tu primera pausa en Calma.',
+      },
+      'sigh-master': {
+        title: 'Maestro del Suspiro',
+        description: '10 respiraciones guiadas.',
+      },
+      'ice-mind': {
+        title: 'Mente de Hielo',
+        description: '60 minutos de Calma.',
+      },
+      'deep-tundra': {
+        title: 'Silencio en la Tundra',
+        description: '300 minutos de Calma.',
+      },
+      'total-balance': {
+        title: 'Equilibrio Total',
+        description: '10 días con movimiento y Calma.',
+      },
+    },
   },
   today: {
     session: {
@@ -1279,7 +1385,8 @@ export const es: Translations = {
       sessions: 'Sesiones',
       checkIns: 'Check-ins',
       assessments: 'Evaluaciones',
-      breathing: 'Respiración',
+      breathing: 'Calma',
+      gamification: 'Cristales y accesorios',
       favorites: 'Favoritos',
       customExercises: 'Ejercicios propios',
     },
@@ -1307,6 +1414,8 @@ export const es: Translations = {
       breathingSessions: 'Sesiones de respiración',
       programEnrollments: 'Programas',
       reminders: 'Recordatorios',
+      gamification: 'Juego: recogidas y compras',
+      wellnessLogs: 'Sesiones de Calma',
     },
   },
   import: {

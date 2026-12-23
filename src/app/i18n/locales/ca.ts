@@ -179,6 +179,109 @@ export const ca: Translations = {
     claimed: 'Recollit',
     unlocked: 'Aconseguit',
     locked: 'Per aconseguir',
+    questsTitle: 'Missions d’avui',
+    rank: 'El teu rang',
+    levels: {
+      'stray-pup': 'Cadell de Carrer',
+      'agile-tracker': 'Rastrejador Àgil',
+      'blizzard-wolf': 'Llop de Torb',
+      'tundra-alpha': 'Alfa de la Tundra',
+      'lliure-spirit': 'Esperit Lliure',
+    },
+    quests: {
+      'move-5': 'Mou-te 5 minuts',
+      'move-8': 'Mou-te 8 minuts',
+      'no-skips': 'Acaba una sessió sense salts',
+      'calm-once': 'Fes una pausa a Calma',
+      'calm-3': 'Passa 3 minuts a Calma',
+      'calm-5': 'Passa 5 minuts a Calma',
+      balance: 'Mou-te i passa per Calma',
+      'variety-4': 'Fes 4 exercicis diferents',
+      'rate-session': 'Valora una sessió en acabar',
+    },
+    armory: {
+      items: {
+        'frost-shield': 'Escut de Gebre',
+        'red-bandana': 'Mocador Vermell Muntanya',
+        'rebel-headband': 'Cinta Rebel',
+        'blizzard-goggles': 'Ulleres de Torb',
+        'golden-mat': 'Estora Daurada',
+        'aurora-aura': 'Aura Boreal',
+      },
+      error: {
+        unknown: 'No és a l’armeria.',
+        owned: 'Ja el tens.',
+        shieldsFull: 'Ja portes dos escuts.',
+        crystals: 'Et falten cristalls.',
+      },
+    },
+    achievements: {
+      'first-howl': {
+        title: 'Primer Udol',
+        description: 'La teva primera sessió.',
+      },
+      'pack-10': { title: 'Deu Petjades', description: '10 sessions.' },
+      'pack-50': { title: 'Pas Ferm', description: '50 sessions.' },
+      'pack-100': {
+        title: 'Llegenda de la Llopada',
+        description: '100 sessions.',
+      },
+      'minutes-600': {
+        title: 'Quilòmetres de Mobilitat',
+        description: '600 minuts en moviment.',
+      },
+      'streak-3': { title: 'Rastre Fresc', description: '3 dies seguits.' },
+      'streak-7': {
+        title: '7 Dies Sense Excuses',
+        description: '7 dies seguits.',
+      },
+      'streak-30': { title: 'Lluna Sencera', description: '30 dies seguits.' },
+      'no-skips-5': {
+        title: 'De Principi a Fi',
+        description: '5 sessions sense salts.',
+      },
+      'explorer-25': {
+        title: 'Olfacte Curiós',
+        description: '25 exercicis diferents.',
+      },
+      'explorer-60': {
+        title: 'Territori Explorat',
+        description: '60 exercicis diferents.',
+      },
+      'free-hips': {
+        title: 'Malucs Lliures',
+        description: '30 exercicis de maluc.',
+      },
+      'steady-ankles': {
+        title: 'Potes Fermes',
+        description: '30 exercicis de turmell.',
+      },
+      'loose-shoulders': {
+        title: 'Espatlles Lleugeres',
+        description: '30 exercicis d’espatlla.',
+      },
+      'early-wolf': {
+        title: 'Llop Matiner',
+        description: '5 sessions abans de les 9.',
+      },
+      'first-calm': {
+        title: 'Primera Treva',
+        description: 'La teva primera pausa a Calma.',
+      },
+      'sigh-master': {
+        title: 'Mestre del Sospir',
+        description: '10 respiracions guiades.',
+      },
+      'ice-mind': { title: 'Ment de Gel', description: '60 minuts de Calma.' },
+      'deep-tundra': {
+        title: 'Silenci a la Tundra',
+        description: '300 minuts de Calma.',
+      },
+      'total-balance': {
+        title: 'Equilibri Total',
+        description: '10 dies amb moviment i Calma.',
+      },
+    },
   },
   today: {
     session: {
@@ -1278,7 +1381,8 @@ export const ca: Translations = {
       sessions: 'Sessions',
       checkIns: 'Check-ins',
       assessments: 'Avaluacions',
-      breathing: 'Respiració',
+      breathing: 'Calma',
+      gamification: 'Cristalls i accessoris',
       favorites: 'Preferits',
       customExercises: 'Exercicis propis',
     },
@@ -1306,6 +1410,8 @@ export const ca: Translations = {
       breathingSessions: 'Sessions de respiració',
       programEnrollments: 'Programes',
       reminders: 'Recordatoris',
+      gamification: 'Joc: recollides i compres',
+      wellnessLogs: 'Sessions de Calma',
     },
   },
   import: {

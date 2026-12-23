@@ -16,6 +16,11 @@ import type {
   ActiveBreathingStore,
   BreathingRepository,
 } from '@/application/ports/breathing'
+import type { GamificationRepository } from '@/application/ports/gamification'
+import type {
+  ActiveWellnessStore,
+  WellnessRepository,
+} from '@/application/ports/wellness'
 import type { ReminderRepository } from '@/application/ports/reminders'
 import type { PersistedPlayer } from '@/domain/session/player'
 import type { CustomExercise } from '@/domain/exercise/custom'
@@ -318,6 +323,54 @@ export function createBreathingRepository(
     },
     clearSessions: async () => {
       await db.breathingSessions.clear()
+    },
+  }
+}
+
+export function createGamificationRepository(
+  db: LliureDatabase,
+): GamificationRepository {
+  return {
+    list: () => db.gamificationState.toArray(),
+    save: async (event) => {
+      await db.gamificationState.put(event)
+    },
+    clear: async () => {
+      await db.gamificationState.clear()
+    },
+  }
+}
+
+export function createWellnessRepository(
+  db: LliureDatabase,
+): WellnessRepository {
+  return {
+    listSessions: () =>
+      db.wellnessLogs.orderBy('startedAt').reverse().toArray(),
+    saveSession: async (session) => {
+      await db.wellnessLogs.put(session)
+    },
+    clearSessions: async () => {
+      await db.wellnessLogs.clear()
+    },
+  }
+}
+
+export function createActiveWellnessStore(
+  db: LliureDatabase,
+): ActiveWellnessStore {
+  return {
+    load: async () => {
+      const record = await db.activeWellness.get('active-wellness')
+      if (!record) return undefined
+      const { id: _id, ...snapshot } = record
+      return snapshot
+    },
+    save: async (snapshot) => {
+      await db.activeWellness.put({ id: 'active-wellness', ...snapshot })
+    },
+    clear: async () => {
+      await db.activeWellness.delete('active-wellness')
     },
   }
 }

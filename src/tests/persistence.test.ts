@@ -183,6 +183,7 @@ describe('persistence', () => {
       '011_analytics',
       '012_reduced_motion',
       '013_custom_exercises',
+      '014_gamification_and_wellness',
     ])
 
     const content = await db.meta.get('contentVersion')

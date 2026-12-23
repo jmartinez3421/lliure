@@ -30,6 +30,7 @@ type Category =
   | 'checkIns'
   | 'assessments'
   | 'breathing'
+  | 'gamification'
   | 'favorites'
   | 'customExercises'
 
@@ -41,6 +42,7 @@ const CATEGORIES: Category[] = [
   'checkIns',
   'assessments',
   'breathing',
+  'gamification',
   'favorites',
   'customExercises',
 ]
@@ -187,7 +189,11 @@ export function DataPage() {
     if (category === 'sessions') await repositories.sessions.clear()
     if (category === 'checkIns') await repositories.checkIns.clear()
     if (category === 'assessments') await repositories.assessments.clear()
-    if (category === 'breathing') await repositories.breathing.clearSessions()
+    if (category === 'breathing') {
+      await repositories.breathing.clearSessions()
+      await repositories.wellness.clearSessions()
+    }
+    if (category === 'gamification') await repositories.gamification.clear()
     if (category === 'favorites') await repositories.favorites.clear()
     if (category === 'customExercises') {
       await repositories.exercises.clearCustom()

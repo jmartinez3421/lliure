@@ -14,9 +14,11 @@ import type {
   UserProfile,
   WeeklyPlan,
 } from '@/domain/profile/types'
+import type { GamificationEvent } from '@/domain/gamification'
+import type { WellnessSessionLog } from '@/domain/wellness/types'
 import type { DailyCheckIn, SessionLog } from '@/domain/session/types'
 
-export const EXPORT_SCHEMA_VERSION = 3
+export const EXPORT_SCHEMA_VERSION = 4
 
 export type ExportData = {
   sessions: SessionLog[]
@@ -33,6 +35,9 @@ export type ExportData = {
   breathingSessions: BreathingSessionLog[]
   programEnrollments: ProgramEnrollment[]
   reminders: Reminder[]
+  /** Recogidas, compras y accesorios; el resto del juego se deriva. */
+  gamification: GamificationEvent[]
+  wellnessLogs: WellnessSessionLog[]
 }
 
 /**

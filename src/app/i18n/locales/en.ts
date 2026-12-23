@@ -176,6 +176,100 @@ export const en = {
     claimed: 'Collected',
     unlocked: 'Earned',
     locked: 'Not earned yet',
+    questsTitle: "Today's quests",
+    rank: 'Your rank',
+    levels: {
+      'stray-pup': 'Stray Pup',
+      'agile-tracker': 'Agile Tracker',
+      'blizzard-wolf': 'Blizzard Wolf',
+      'tundra-alpha': 'Tundra Alpha',
+      'lliure-spirit': 'Lliure Spirit',
+    },
+    quests: {
+      'move-5': 'Move for 5 minutes',
+      'move-8': 'Move for 8 minutes',
+      'no-skips': 'Finish a session without skipping',
+      'calm-once': 'Take a break in Calm',
+      'calm-3': 'Spend 3 minutes in Calm',
+      'calm-5': 'Spend 5 minutes in Calm',
+      balance: 'Move and drop by Calm',
+      'variety-4': 'Do 4 different exercises',
+      'rate-session': 'Rate a session when you finish',
+    },
+    armory: {
+      items: {
+        'frost-shield': 'Frost Shield',
+        'red-bandana': 'Red Mountain Bandana',
+        'rebel-headband': 'Rebel Headband',
+        'blizzard-goggles': 'Blizzard Goggles',
+        'golden-mat': 'Golden Mat',
+        'aurora-aura': 'Aurora Aura',
+      },
+      error: {
+        unknown: 'Not in the armory.',
+        owned: 'You already have it.',
+        shieldsFull: 'You already carry two shields.',
+        crystals: 'Not enough crystals.',
+      },
+    },
+    achievements: {
+      'first-howl': { title: 'First Howl', description: 'Your first session.' },
+      'pack-10': { title: 'Ten Tracks', description: '10 sessions.' },
+      'pack-50': { title: 'Steady Pace', description: '50 sessions.' },
+      'pack-100': { title: 'Pack Legend', description: '100 sessions.' },
+      'minutes-600': {
+        title: 'Miles of Mobility',
+        description: '600 minutes moving.',
+      },
+      'streak-3': { title: 'Fresh Trail', description: '3 days in a row.' },
+      'streak-7': {
+        title: '7 Days, No Excuses',
+        description: '7 days in a row.',
+      },
+      'streak-30': { title: 'Full Moon', description: '30 days in a row.' },
+      'no-skips-5': {
+        title: 'Start to Finish',
+        description: '5 sessions without skipping.',
+      },
+      'explorer-25': {
+        title: 'Curious Nose',
+        description: '25 different exercises.',
+      },
+      'explorer-60': {
+        title: 'Charted Territory',
+        description: '60 different exercises.',
+      },
+      'free-hips': { title: 'Free Hips', description: '30 hip exercises.' },
+      'steady-ankles': {
+        title: 'Steady Paws',
+        description: '30 ankle exercises.',
+      },
+      'loose-shoulders': {
+        title: 'Loose Shoulders',
+        description: '30 shoulder exercises.',
+      },
+      'early-wolf': {
+        title: 'Early Wolf',
+        description: '5 sessions before 9 am.',
+      },
+      'first-calm': {
+        title: 'First Truce',
+        description: 'Your first break in Calm.',
+      },
+      'sigh-master': {
+        title: 'Sigh Master',
+        description: '10 guided breathing sessions.',
+      },
+      'ice-mind': { title: 'Ice Mind', description: '60 minutes of Calm.' },
+      'deep-tundra': {
+        title: 'Tundra Silence',
+        description: '300 minutes of Calm.',
+      },
+      'total-balance': {
+        title: 'Total Balance',
+        description: '10 days with movement and Calm.',
+      },
+    },
   },
   today: {
     session: {
@@ -1266,7 +1360,8 @@ export const en = {
       sessions: 'Sessions',
       checkIns: 'Check-ins',
       assessments: 'Assessments',
-      breathing: 'Breathing',
+      breathing: 'Calm',
+      gamification: 'Crystals and accessories',
       favorites: 'Favorites',
       customExercises: 'Custom exercises',
     },
@@ -1294,6 +1389,8 @@ export const en = {
       breathingSessions: 'Breathing sessions',
       programEnrollments: 'Programs',
       reminders: 'Reminders',
+      gamification: 'Game: rewards and purchases',
+      wellnessLogs: 'Calm sessions',
     },
   },
   import: {

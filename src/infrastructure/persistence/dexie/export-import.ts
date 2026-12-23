@@ -35,6 +35,8 @@ export function createExportImportService(
     breathingSessions: await db.breathingSessions.toArray(),
     programEnrollments: await db.programs.toArray(),
     reminders: await db.reminders.toArray(),
+    gamification: await db.gamificationState.toArray(),
+    wellnessLogs: await db.wellnessLogs.toArray(),
   })
 
   const buildBundle = async (): Promise<ExportBundle> => {
@@ -66,8 +68,11 @@ export function createExportImportService(
         db.breathingSessions,
         db.programs,
         db.reminders,
+        db.gamificationState,
+        db.wellnessLogs,
         db.activeSessions,
         db.activeBreathing,
+        db.activeWellness,
       ],
       async () => {
         await Promise.all([
@@ -85,8 +90,11 @@ export function createExportImportService(
           db.breathingSessions.clear(),
           db.programs.clear(),
           db.reminders.clear(),
+          db.gamificationState.clear(),
+          db.wellnessLogs.clear(),
           db.activeSessions.clear(),
           db.activeBreathing.clear(),
+          db.activeWellness.clear(),
         ])
       },
     )
@@ -126,6 +134,8 @@ export function createExportImportService(
           db.breathingSessions,
           db.programs,
           db.reminders,
+          db.gamificationState,
+          db.wellnessLogs,
         ],
         async () => {
           // `merge` no borra: `bulkPut` es idempotente por id (importar dos
@@ -146,6 +156,8 @@ export function createExportImportService(
               db.breathingSessions.clear(),
               db.programs.clear(),
               db.reminders.clear(),
+              db.gamificationState.clear(),
+              db.wellnessLogs.clear(),
             ])
           }
 
@@ -162,6 +174,8 @@ export function createExportImportService(
           await db.breathingSessions.bulkPut(normalized.data.breathingSessions)
           await db.programs.bulkPut(normalized.data.programEnrollments)
           await db.reminders.bulkPut(normalized.data.reminders)
+          await db.gamificationState.bulkPut(normalized.data.gamification)
+          await db.wellnessLogs.bulkPut(normalized.data.wellnessLogs)
           const storedSettings: StoredSettings[] = normalized.data.settings.map(
             (settings) => ({ id: 'app', ...settings }),
           )

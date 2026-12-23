@@ -19,9 +19,14 @@ import type {
   CustomBreathingPreset,
   PersistedBreathing,
 } from '@/domain/breathing/types'
+import type { GamificationEvent } from '@/domain/gamification'
+import type {
+  PersistedWellness,
+  WellnessSessionLog,
+} from '@/domain/wellness/types'
 import { migrateProfileToMultisport } from '@/domain/sports'
 
-export const SCHEMA_VERSION = 13
+export const SCHEMA_VERSION = 14
 export const SCHEMA_VERSION_KEY = 'schemaVersion'
 export const APPLIED_MIGRATIONS_KEY = 'appliedMigrations'
 export const CONTENT_VERSION_KEY = 'contentVersion'
@@ -41,6 +46,7 @@ export const MIGRATIONS = [
   '011_analytics',
   '012_reduced_motion',
   '013_custom_exercises',
+  '014_gamification_and_wellness',
 ] as const
 
 export type SyncMeta = {
@@ -53,6 +59,8 @@ export type StoredSettings = AppSettings & { id: string }
 export type ActiveSessionRecord = PersistedPlayer & { id: string }
 
 export type ActiveBreathingRecord = PersistedBreathing & { id: string }
+
+export type ActiveWellnessRecord = PersistedWellness & { id: string }
 
 export class LliureDatabase extends Dexie {
   sessions!: Table<SessionLog, string>
@@ -72,6 +80,9 @@ export class LliureDatabase extends Dexie {
   activeBreathing!: Table<ActiveBreathingRecord, string>
   programs!: Table<ProgramEnrollment, string>
   analyticsEvents!: Table<StoredAnalyticsEvent, string>
+  gamificationState!: Table<GamificationEvent, string>
+  wellnessLogs!: Table<WellnessSessionLog, string>
+  activeWellness!: Table<ActiveWellnessRecord, string>
   meta!: Table<SyncMeta, string>
 
   constructor(name = 'lliure') {
@@ -194,6 +205,14 @@ export class LliureDatabase extends Dexie {
     // 013_custom_exercises: ejercicios creados por el usuario.
     this.version(13).stores({
       customExercises: 'id, updatedAt',
+    })
+
+    // 014_gamification_and_wellness: decisiones del juego (recogidas, compras,
+    // accesorios) y prácticas de Calma. Una fila por evento, con id estable.
+    this.version(14).stores({
+      gamificationState: 'id',
+      wellnessLogs: 'id, startedAt',
+      activeWellness: 'id',
     })
   }
 }
