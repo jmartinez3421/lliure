@@ -8,6 +8,18 @@ import { createStage, type Stats } from './stage'
 
 type Stage = ReturnType<typeof createStage>
 
+/** Segundos que cuentan por ejercicio y nivel. */
+const SECONDS = 8
+
+type Row = {
+  level: string
+  name: string
+  mean: number
+  low: number
+  triangles: number
+  buildMs: number
+}
+
 export function Floki3dPage() {
   const [id, setId] = useState(EXERCISES[0]!.id)
   const exercise = EXERCISES.find((item) => item.id === id)!
@@ -21,6 +33,8 @@ export function Floki3dPage() {
   const [level, setLevel] = useState<'full' | 'light'>('full')
   const onStats = useRef<((stats: Stats) => void) | undefined>(undefined)
   const reduced = useReducedMotionConfig() ?? false
+  const [running, setRunning] = useState<string>()
+  const [report, setReport] = useState<{ rows: Row[]; gpu: string }>()
 
   // Un único reloj para los dos Flokis.
   const clock = useRef({
@@ -74,6 +88,43 @@ export function Floki3dPage() {
   useEffect(() => stage?.setMarks(marks), [stage, marks])
   useEffect(() => stage?.setLevel(level), [stage, level])
 
+  /** Pasa por los tres ejercicios en los dos niveles, sin el dibujo al lado. */
+  const measure = async () => {
+    if (!stage) return
+    setScrub(undefined)
+    setSpin(false)
+    const rows: Row[] = []
+    for (const nextLevel of ['full', 'light'] as const)
+      for (const item of EXERCISES) {
+        setRunning(
+          `${nextLevel === 'full' ? 'Completo' : 'Ligero'} · ${item.name}`,
+        )
+        setLevel(nextLevel)
+        setId(item.id)
+        const samples: Stats[] = []
+        await new Promise<void>((done) => {
+          onStats.current = (next) => {
+            samples.push(next)
+            if (samples.length > SECONDS) done()
+          }
+        })
+        // El primer segundo incluye el cambio de ejercicio.
+        const valid = samples.slice(1)
+        rows.push({
+          level: nextLevel === 'full' ? 'Completo' : 'Ligero',
+          name: item.name,
+          mean: valid.reduce((sum, { fps }) => sum + fps, 0) / valid.length,
+          low: Math.min(...valid.map(({ fps }) => fps)),
+          triangles: valid[0]!.triangles,
+          buildMs: valid[0]!.buildMs,
+        })
+      }
+    onStats.current = undefined
+    setRunning(undefined)
+    setLevel('full')
+    setReport({ rows, gpu: stage.gpu() })
+  }
+
   const chip = (label: string, on: boolean, press: () => void) => (
     <button
       key={label}
@@ -96,16 +147,56 @@ export function Floki3dPage() {
           chip(item.name, item.id === id, () => setId(item.id)),
         )}
       </div>
+      <button
+        type="button"
+        disabled={!stage || running !== undefined}
+        onClick={() => void measure()}
+        className="min-h-12 rounded-2xl bg-accent px-4 font-semibold text-accent-foreground disabled:opacity-60"
+      >
+        {running ? `Midiendo: ${running}` : 'Medir (un minuto)'}
+      </button>
+      {report ? (
+        <section className="flex flex-col gap-2 text-sm" data-testid="report">
+          <table className="w-full text-left tabular-nums">
+            <thead>
+              <tr>
+                <th>Nivel</th>
+                <th>Ejercicio</th>
+                <th>Media</th>
+                <th>Peor seg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              {report.rows.map((row) => (
+                <tr key={`${row.level}/${row.name}`}>
+                  <td>{row.level}</td>
+                  <td>{row.name}</td>
+                  <td>{row.mean.toFixed(0)}</td>
+                  <td>{row.low.toFixed(0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-muted">
+            Arranque {report.rows[0]!.buildMs.toFixed(0)} ms ·{' '}
+            {(report.rows[0]!.triangles / 1000).toFixed(0)} y{' '}
+            {(report.rows.at(-1)!.triangles / 1000).toFixed(0)} mil triángulos ·{' '}
+            {report.gpu} · densidad {window.devicePixelRatio}
+          </p>
+        </section>
+      ) : null}
       <div className="grid gap-4 md:grid-cols-2">
         <figure className="order-2 flex flex-col gap-2 md:order-1">
           <div className="aspect-square overflow-hidden rounded-3xl bg-surface">
-            <WolfAnimation
-              key={exercise.id}
-              clip={exercise.clip}
-              progressAt={progressAt}
-              showHighlights={marks}
-              className="h-full w-full"
-            />
+            {running ? null : (
+              <WolfAnimation
+                key={exercise.id}
+                clip={exercise.clip}
+                progressAt={progressAt}
+                showHighlights={marks}
+                className="h-full w-full"
+              />
+            )}
           </div>
           <figcaption className="text-center text-sm text-muted">
             Ahora
