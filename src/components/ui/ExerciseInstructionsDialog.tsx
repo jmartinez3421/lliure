@@ -1,6 +1,7 @@
 import { Modal, useOverlayState } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
+import { ExerciseDemo } from '@/components/mascot/ExerciseDemo'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
@@ -46,6 +47,7 @@ export function ExerciseInstructionsDialog({
                   />
                 </Modal.Header>
                 <Modal.Body className="flex flex-col gap-4">
+                  <ExerciseDemo exercise={exercise} className="h-52" />
                   <p className="text-sm text-muted">
                     {localize(exercise.summary, locale)}
                   </p>

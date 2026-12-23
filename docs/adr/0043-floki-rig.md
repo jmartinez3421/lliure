@@ -23,6 +23,8 @@
 7. **Laboratorio** en `/dev/floki-lab`, solo en desarrollo. Sus textos no se traducen
    porque no llega a producción.
 
+> La parte pura se movió a `src/domain/mascot` en el ADR 0044.
+
 ## Consecuencias
 
 - Floki aún no aparece en la app: entra con el reproductor (Fase 5) y Senda (Fase 7).

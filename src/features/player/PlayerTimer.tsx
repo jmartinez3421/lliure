@@ -3,12 +3,18 @@ import { motion } from 'framer-motion'
 type PlayerTimerProps = {
   remainingMs: number
   durationMs: number
+  /** Lado en píxeles. */
+  size?: number
 }
 
 const RADIUS = 54
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
-export function PlayerTimer({ remainingMs, durationMs }: PlayerTimerProps) {
+export function PlayerTimer({
+  remainingMs,
+  durationMs,
+  size = 140,
+}: PlayerTimerProps) {
   const total = Math.max(durationMs, 1)
   const ratio = Math.max(0, Math.min(1, remainingMs / total))
   const offset = CIRCUMFERENCE * (1 - ratio)
@@ -18,13 +24,13 @@ export function PlayerTimer({ remainingMs, durationMs }: PlayerTimerProps) {
   return (
     <div
       className={[
-        'relative flex items-center justify-center',
+        'relative flex shrink-0 items-center justify-center',
         urgent ? 'animate-timer-pulse' : '',
       ].join(' ')}
     >
       <svg
-        width="140"
-        height="140"
+        width={size}
+        height={size}
         viewBox="0 0 140 140"
         aria-hidden="true"
         className="-rotate-90"

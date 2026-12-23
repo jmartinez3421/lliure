@@ -1,5 +1,6 @@
 import { Button, Card } from '@heroui/react'
 import { useState } from 'react'
+import { ExerciseDemo } from '@/components/mascot/ExerciseDemo'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { ExerciseInstructions } from '@/components/ui/ExerciseInstructions'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -107,6 +108,8 @@ export function ExerciseDetailPage() {
           {favorite ? '★' : '☆'}
         </button>
       </PageHeader>
+
+      <ExerciseDemo exercise={exercise} className="h-64" />
 
       <div className="flex flex-wrap gap-1">
         {custom ? (

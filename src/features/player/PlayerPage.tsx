@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
+import { FlokiBubble } from '@/components/gamification/FlokiBubble'
+import { ExerciseDemo } from '@/components/mascot/ExerciseDemo'
 import { pageVariants } from '@/components/motion/variants'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { useExerciseCatalog } from '@/app/providers/exerciseCatalog'
@@ -61,9 +63,10 @@ export function PlayerPage() {
   const showAllInstructions = currentExercise
     ? expandedId === currentExercise.id
     : false
-  const visibleInstructions = showAllInstructions
-    ? instructions
-    : instructions.slice(0, 2)
+  // Una sola pista a la vista; el resto, a un toque.
+  const cue = currentExercise
+    ? (localizeList(currentExercise.cues, locale)[0] ?? instructions[0])
+    : undefined
   const itemDescription = currentExercise
     ? localize(currentExercise.summary, locale)
     : currentItem && currentItem.kind === 'label' && currentItem.note
@@ -88,6 +91,9 @@ export function PlayerPage() {
     state.status === 'running' || state.status === 'paused'
       ? player.steps[state.stepIndex + 1]
       : undefined
+  const nextItem = nextStep ? player.plan?.items[nextStep.itemIndex] : undefined
+  const nextExercise =
+    nextItem?.kind === 'exercise' ? byId.get(nextItem.exerciseId) : undefined
   const nextName = nextStep
     ? itemName(player.plan?.items[nextStep.itemIndex])
     : ''
@@ -181,6 +187,15 @@ export function PlayerPage() {
                   durationMs={player.currentDurationMs}
                 />
 
+                {nextExercise ? (
+                  <ExerciseDemo
+                    exercise={nextExercise}
+                    side={nextStep?.side}
+                    paused={isPaused}
+                    className="h-44"
+                  />
+                ) : null}
+
                 {nextName ? (
                   <p className="text-sm text-muted">
                     {t('player.nextUp', { name: nextName })}
@@ -203,7 +218,7 @@ export function PlayerPage() {
                   </span>
                 ) : null}
 
-                <h1 className="text-3xl font-semibold tracking-tight">
+                <h1 className="text-2xl font-semibold tracking-tight">
                   {itemName(currentItem)}
                 </h1>
 
@@ -223,12 +238,29 @@ export function PlayerPage() {
                   </span>
                 ) : null}
 
-                <PlayerTimer
-                  remainingMs={player.currentRemainingMs}
-                  durationMs={player.currentDurationMs}
-                />
+                {currentExercise ? (
+                  <ExerciseDemo
+                    exercise={currentExercise}
+                    side={currentStep?.side}
+                    paused={isPaused}
+                    className="h-64"
+                  />
+                ) : null}
 
-                {itemDescription ? (
+                <div className="flex w-full max-w-sm items-center justify-center gap-3 text-left">
+                  <PlayerTimer
+                    remainingMs={player.currentRemainingMs}
+                    durationMs={player.currentDurationMs}
+                    size={104}
+                  />
+                  {cue ? (
+                    <div className="flex-1">
+                      <FlokiBubble>{cue}</FlokiBubble>
+                    </div>
+                  ) : null}
+                </div>
+
+                {itemDescription && !currentExercise ? (
                   <p className="max-w-sm text-sm text-muted">
                     {itemDescription}
                   </p>
@@ -236,35 +268,41 @@ export function PlayerPage() {
 
                 {instructions.length > 0 ? (
                   <div className="max-w-sm text-left">
-                    <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
-                      {visibleInstructions.map((step) => (
-                        <motion.li
-                          key={step}
-                          initial={{ opacity: 0, x: -4 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.18, ease: 'easeOut' }}
-                        >
-                          {step}
-                        </motion.li>
-                      ))}
-                    </ol>
-                    {instructions.length > 2 ? (
-                      <button
-                        type="button"
-                        className="mt-2 text-sm font-medium text-accent"
-                        onClick={() =>
-                          setExpandedId(
-                            showAllInstructions
-                              ? null
-                              : (currentExercise?.id ?? null),
-                          )
-                        }
-                      >
-                        {showAllInstructions
-                          ? t('player.showLess')
-                          : t('player.showMore')}
-                      </button>
+                    {showAllInstructions ? (
+                      <>
+                        <p className="mb-2 text-sm text-muted">
+                          {itemDescription}
+                        </p>
+                        <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
+                          {instructions.map((step) => (
+                            <motion.li
+                              key={step}
+                              initial={{ opacity: 0, x: -4 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ duration: 0.18, ease: 'easeOut' }}
+                            >
+                              {step}
+                            </motion.li>
+                          ))}
+                        </ol>
+                      </>
                     ) : null}
+                    <button
+                      type="button"
+                      aria-expanded={showAllInstructions}
+                      className="min-h-11 text-sm font-medium text-accent"
+                      onClick={() =>
+                        setExpandedId(
+                          showAllInstructions
+                            ? null
+                            : (currentExercise?.id ?? null),
+                        )
+                      }
+                    >
+                      {showAllInstructions
+                        ? t('player.showLess')
+                        : t('player.showMore')}
+                    </button>
                   </div>
                 ) : null}
               </>

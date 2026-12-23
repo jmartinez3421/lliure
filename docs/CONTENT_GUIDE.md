@@ -133,3 +133,18 @@ Además de `regions`/`methods`/`goals`, cada ejercicio debe declarar:
 
 `bun run content:report` muestra los huecos; el test de cobertura impide que vuelvan a
 crecer en `capacities`, `phases`, `complexity` e `impact`.
+
+## Animación de un ejercicio (ADR 0044)
+
+Cada ejercicio del catálogo necesita un clip con su mismo `id` en
+`src/content/animations`. Sin él, `content:validate` falla.
+
+1. Elige el archivo por patrón (`ankle`, `hips`, `knees`, `spine`, `shoulders`, `upper`,
+   `dynamic`) y la vista: `side` (mira a la derecha) o `front`.
+2. Describe la postura con ángulos (positivo = flexión) y fija los apoyos en `rig`:
+   `anchor` es el punto que no se mueve; `hands` y `feet`, los que tocan suelo, pared o
+   cuerpo.
+3. Usa `rep(inicio, final)` para repeticiones y `hold(postura)` para posturas mantenidas.
+   Lo que apunta a quien mira se dibuja con escorzo (`thighLenL: 0.35`).
+4. Trabaja con el lado derecho: el izquierdo sale en espejo.
+5. Míralo en `/dev/floki-lab` y pasa `bun run content:validate`.
