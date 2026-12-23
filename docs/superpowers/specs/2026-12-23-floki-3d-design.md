@@ -113,8 +113,10 @@ posible, no que la técnica sea buena; para eso mandan tu revisión y las instru
 ## Rendimiento
 
 Medido en la prueba, en un Mac con M5 Pro: 120 imágenes por segundo, unos 0,4 s de arranque,
-557 mil triángulos por imagen y 171 kB comprimidos de código. **No hay medida en ningún
-móvil**; es lo primero que falta, y por eso la fase 1 empieza ahí.
+557 mil triángulos por imagen y 171 kB comprimidos de código. Con la malla ya
+aligerada (147 mil triángulos), en el móvil del usuario (Adreno 750, con ahorro de batería):
+**60 imágenes por segundo constantes** en los cuatro ejercicios, 6-9 ms por imagen y 0,3 s de
+arranque. Es una gráfica de gama alta: **falta medir en un móvil modesto antes de activar**.
 
 - Objetivo: 45 imágenes por segundo o más en tu móvil, y como mucho 150 mil triángulos por
   imagen, contando contorno y sombra.
