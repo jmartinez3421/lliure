@@ -78,6 +78,7 @@ describe('nivel de partida', () => {
     resetQuality()
   })
   afterEach(() => {
+    vi.unstubAllGlobals()
     resetQuality()
     vi.restoreAllMocks()
   })
@@ -118,12 +119,11 @@ describe('nivel de partida', () => {
 
   it('funciona aunque el almacenamiento falle', () => {
     browser()
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+    const blocked = () => {
       throw new Error('bloqueado')
-    })
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('bloqueado')
-    })
+    }
+    vi.stubGlobal('localStorage', { getItem: blocked, setItem: blocked })
+    expect(initialLevel()).toBe('full')
     expect(() => rememberLevel('light')).not.toThrow()
     expect(initialLevel()).toBe('light')
   })

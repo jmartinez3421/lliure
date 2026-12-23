@@ -44,6 +44,14 @@ export type Shot = {
   /** Disco amplio de los ejercicios o su esterilla. */
   readonly floor: 'disc' | 'mat'
   readonly outfit?: WolfOutfit
+  /** Punto del ciclo marcado desde fuera; sustituye al reloj. */
+  readonly progressAt?: () => number
+  /** Al terminar un movimiento de una sola vez. */
+  readonly onEnd?: () => void
+  /** Al cambiar, el movimiento vuelve a empezar. */
+  readonly take?: number
+  /** 30 imágenes por segundo: sesiones largas. */
+  readonly calm?: boolean
 }
 
 /** `covered`: otra pantalla tiene el turno. `off`: no hay 3D. */
@@ -122,12 +130,15 @@ type Guest = {
   readonly onState: (state: SeatState) => void
   shot: Shot
   elapsed: number
+  ended: boolean
   azimuth: number
   goal: number
 }
 
 const progressOf = ({ shot, elapsed }: Guest) =>
-  shot.still ? (shot.clip.stillAt ?? 0) : elapsed / shot.clip.cycleDurationMs
+  shot.still
+    ? (shot.clip.stillAt ?? 0)
+    : (shot.progressAt?.() ?? elapsed / shot.clip.cycleDurationMs)
 
 /** Ángulo de partida del clip, al otro lado si trabaja el izquierdo. */
 const startOf = ({ clip, mirror }: Shot) =>
@@ -254,9 +265,13 @@ export function createStage(
     monitor.reset()
   }
 
+  /** Vigila de nuevo, con el listón que toca a lo que se enseña. */
+  const watch = () => {
+    if (level !== 'off') monitor = createMonitor(level, active?.shot.calm)
+  }
   const setLevel = (next: 'full' | 'light') => {
     level = next
-    monitor = createMonitor(next)
+    watch()
     const full = next === 'full'
     floki.setLevel(next)
     renderer.shadowMap.enabled = full
@@ -394,7 +409,8 @@ export function createStage(
   function step(now: number) {
     request = 0
     if (!active || level === 'off') return
-    if (level === 'light' && now - drawn < LIGHT_FRAME - SLACK) {
+    const slow = level === 'light' || active.shot.calm
+    if (slow && now - drawn < LIGHT_FRAME - SLACK) {
       schedule()
       return
     }
@@ -408,6 +424,16 @@ export function createStage(
         : MathUtils.damp(active.azimuth, active.goal, 9, (passed || 16) / 1000)
     }
     draw(active, now, passed)
+    const { shot } = active
+    if (
+      !active.ended &&
+      !shot.progressAt &&
+      shot.clip.loop === false &&
+      progressOf(active) >= 1
+    ) {
+      active.ended = true
+      shot.onEnd?.()
+    }
     if (moving()) {
       const next = pinned ? undefined : monitor.frame(now)
       if (next === 'off') {
@@ -457,6 +483,7 @@ export function createStage(
     onScreen = true
     fitted = ''
     rest()
+    watch()
     if (!next || level === 'off') {
       canvas.remove()
       return
@@ -513,6 +540,7 @@ export function createStage(
         shot,
         onState,
         elapsed: 0,
+        ended: false,
         azimuth,
         goal: azimuth,
       }
@@ -552,13 +580,17 @@ export function createStage(
       const release = seats.add(guest)
       return {
         update(next) {
-          const { clip, mirror } = guest.shot
+          const { clip, mirror, take, calm } = guest.shot
           guest.shot = next
-          if (next.clip !== clip) guest.elapsed = 0
+          if (next.clip !== clip || next.take !== take) {
+            guest.elapsed = 0
+            guest.ended = false
+          }
           if (next.clip !== clip || next.mirror !== mirror) {
             guest.azimuth = guest.goal = startOf(next)
           }
           if (active !== guest) return
+          if (next.calm !== calm) watch()
           rest()
           dirty = true
           schedule()
@@ -594,6 +626,7 @@ export function createStage(
           onState: () => undefined,
           shot,
           elapsed: 0,
+          ended: true,
           azimuth,
           goal: azimuth,
         },

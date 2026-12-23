@@ -70,10 +70,15 @@ export function rememberLevel(level: Level): void {
 }
 
 /** Vigila los fotogramas y dice a qué nivel bajar cuando no se llega. */
-export function createMonitor(level: 'full' | 'light'): {
+export function createMonitor(
+  level: 'full' | 'light',
+  /** Va a 30 a propósito: solo cuenta el límite del ligero. */
+  calm = false,
+): {
   frame(now: number): Level | undefined
   reset(): void
 } {
+  const floor = calm ? FLOOR.light : FLOOR[level]
   let from: number | undefined
   let previous = 0
   let frames = 0
@@ -96,7 +101,7 @@ export function createMonitor(level: 'full' | 'light'): {
       frames += 1
       const elapsed = now - from
       if (elapsed < 500) return undefined
-      slowFor = (frames * 1000) / elapsed < FLOOR[level] ? slowFor + elapsed : 0
+      slowFor = (frames * 1000) / elapsed < floor ? slowFor + elapsed : 0
       from = now
       frames = 0
       return slowFor >= PATIENCE ? NEXT[level] : undefined

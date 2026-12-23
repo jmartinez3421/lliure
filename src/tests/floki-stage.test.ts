@@ -17,6 +17,7 @@ import {
   type Stage,
   type StageRenderer,
 } from '@/components/mascot3d/stage'
+import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { exerciseClips } from '@/content/animations'
 import { fakeCanvas2d, flokiMesh } from './floki-mesh'
 
@@ -347,6 +348,41 @@ describe('escenario', () => {
     seat.leave()
     tick(2)
     expect(part('red-bandana')).toBeDefined()
+  })
+
+  it('un movimiento de una sola vez avisa al acabar, una vez', () => {
+    const wink = WOLF_CLIPS.find(({ id }) => id === 'floki-tap-wink')!
+    const onEnd = vi.fn()
+    stage.sit(host(), shot({ clip: wink, onEnd }), vi.fn())
+    tick(60)
+    expect(onEnd).not.toHaveBeenCalled()
+    tick(60)
+    expect(onEnd).toHaveBeenCalledOnce()
+  })
+
+  it('con ritmo externo sigue ese punto y no su reloj', () => {
+    const breathe = WOLF_CLIPS.find(({ id }) => id === 'floki-breathe-cycle')!
+    let at = 0.25
+    const seat = stage.sit(
+      host(),
+      shot({ clip: breathe, progressAt: () => at }),
+      vi.fn(),
+    )
+    tick(30)
+    expect(seat.progress()).toBe(0.25)
+    const chest = part('chest').scale.x
+    at = 1
+    tick(2)
+    expect(part('chest').scale.x).toBeGreaterThan(chest)
+  })
+
+  it('en calma va a 30 y no se queja de ir a 30', () => {
+    stage.sit(host(), shot({ calm: true }), vi.fn())
+    tick(600)
+    expect(views.length).toBeLessThan(310)
+    expect(stage.inspect().level).toBe('full')
+    tick(60, 1000 / 10)
+    expect(stage.inspect().level).not.toBe('full')
   })
 
   it('al pausar, la cola se queda donde estaba', () => {

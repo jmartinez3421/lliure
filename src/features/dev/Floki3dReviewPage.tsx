@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import { openStage } from '@/components/mascot3d/open-stage'
+import { photoFingerprint } from '@/components/mascot3d/photo-fingerprint'
 import type { Seat, Shot, Stage } from '@/components/mascot3d/stage'
 import { Select } from '@/components/ui/Select'
 import { exercisesById } from '@/content'
@@ -142,6 +144,30 @@ export function Floki3dReviewPage() {
       ),
     )
 
+  /** Fotos de fábrica: una por animación propia, sin accesorios. */
+  const makePhotos = async () => {
+    if (!stage) return
+    const pictures = Object.fromEntries(
+      WOLF_CLIPS.map((item) => [
+        item.id,
+        stage.snapshot(
+          shotOf(item, { still: true, marks: false, floor: 'mat' }),
+          480,
+        ),
+      ]),
+    )
+    const { default: mesh } =
+      await import('@/components/mascot3d/floki.mesh?inline')
+    const response = await fetch('/__floki/photos', {
+      method: 'POST',
+      body: JSON.stringify({
+        photos: pictures,
+        fingerprint: photoFingerprint(mesh),
+      }),
+    })
+    setStatus(await response.text())
+  }
+
   const measure = async () => {
     if (!stage) return
     setScrub(undefined)
@@ -245,6 +271,9 @@ export function Floki3dReviewPage() {
         </Action>
         <Action onPress={shoot} disabled={!stage}>
           Fotos: 4 momentos, 3 ángulos
+        </Action>
+        <Action onPress={() => void makePhotos()} disabled={!stage}>
+          Generar fotos de fábrica
         </Action>
         <Action
           onPress={() => void measure()}

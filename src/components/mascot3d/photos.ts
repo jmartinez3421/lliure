@@ -1,0 +1,70 @@
+import type { WolfOutfit } from '@/domain/mascot/types'
+
+const KEY = 'lliure.floki3d.photo.'
+
+// Como `open-stage.ts`: el build no las incluye mientras el 3D sea de desarrollo.
+const factory: Readonly<Record<string, string>> = import.meta.env.DEV
+  ? (await import('./factory-photos')).factoryPhotos
+  : {}
+
+/** Nombre de un conjunto; vacío si no lleva nada. */
+const nameOf = (outfit: WolfOutfit = {}): string =>
+  Object.entries(outfit)
+    .filter(([, id]) => id)
+    .map(([slot, id]) => `${slot}=${id}`)
+    .sort()
+    .join('&')
+
+type Kept = { outfit: string; picture: string }
+
+function kept(clipId: string): Kept | undefined {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY + clipId) ?? '')
+    const { outfit, picture } = (saved ?? {}) as Partial<Kept>
+    return typeof outfit === 'string' && picture?.startsWith('data:image/')
+      ? { outfit, picture }
+      : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/** La que hizo este aparato con esa ropa. */
+export function ownPhoto(
+  clipId: string,
+  outfit?: WolfOutfit,
+): string | undefined {
+  const wanted = nameOf(outfit)
+  if (!wanted) return undefined
+  const saved = kept(clipId)
+  return saved?.outfit === wanted ? saved.picture : undefined
+}
+
+/** Foto de Floki para enseñar mientras no se mueve: la propia o la de fábrica. */
+export function photoFor(
+  clipId: string,
+  outfit?: WolfOutfit,
+): string | undefined {
+  return ownPhoto(clipId, outfit) ?? factory[clipId]
+}
+
+/** Guarda la última foto con ropa de una animación. Sin ropa vale la de fábrica. */
+export function keepPhoto(
+  clipId: string,
+  outfit: WolfOutfit | undefined,
+  picture: string,
+): void {
+  const name = nameOf(outfit)
+  if (!name) return
+  try {
+    localStorage.setItem(
+      KEY + clipId,
+      JSON.stringify({ outfit: name, picture } satisfies Kept),
+    )
+  } catch {
+    // Sin sitio, la próxima vez se vuelve a ver la de fábrica un instante.
+  }
+}
+
+/** Si esa ropa cambia algo en la foto. */
+export const isDressed = (outfit?: WolfOutfit): boolean => nameOf(outfit) !== ''
