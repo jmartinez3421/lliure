@@ -1,13 +1,12 @@
 import type { WolfOutfit } from '@/domain/mascot/types'
+import { factoryPhotos, wornPhotos } from './factory-photos'
 
 const KEY = 'lliure.floki3d.photo.'
 /** Súbelo al cambiar la cara, la malla o un accesorio: caducan las guardadas. */
 const LOOK = 7
 
-// Como `open-stage.ts`: el build no las incluye mientras el 3D sea de desarrollo.
-const factory: Readonly<Record<string, string>> = import.meta.env.DEV
-  ? (await import('./factory-photos')).factoryPhotos
-  : {}
+/** La animación con la que se hacen las fotos de cada accesorio. */
+const RESTING = 'floki-idle-rebel'
 
 /** Nombre de un conjunto; vacío si no lleva nada. */
 const nameOf = (outfit: WolfOutfit = {}): string =>
@@ -44,12 +43,20 @@ export function ownPhoto(
   return saved?.outfit === wanted ? saved.picture : undefined
 }
 
-/** Foto de Floki para enseñar mientras no se mueve: la propia o la de fábrica. */
+/**
+ * Foto de Floki para enseñar mientras no se mueve: la propia o la de fábrica.
+ * Las de fábrica llevan un solo accesorio: manda el que se prueba (`trying`).
+ */
 export function photoFor(
   clipId: string,
   outfit?: WolfOutfit,
+  trying?: string,
 ): string | undefined {
-  return ownPhoto(clipId, outfit) ?? factory[clipId]
+  const own = ownPhoto(clipId, outfit)
+  if (own) return own
+  const worn = clipId === RESTING ? Object.values(outfit ?? {}) : []
+  const shown = [trying, ...worn].find((id) => id && wornPhotos[id])
+  return (shown && wornPhotos[shown]) || factoryPhotos[clipId]
 }
 
 /** Guarda la última foto con ropa de una animación. Sin ropa vale la de fábrica. */

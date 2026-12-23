@@ -1,8 +1,6 @@
 import { useReducedMotionConfig } from 'framer-motion'
 import { useEffect, useMemo, useRef } from 'react'
-import { WolfAnimation } from '@/components/mascot/WolfAnimation'
 import type { WolfAnimationClip, WolfOutfit } from '@/domain/mascot/types'
-import { openStage } from './open-stage'
 import { isDressed, keepPhoto, ownPhoto, photoFor } from './photos'
 import { TurnButton } from './TurnButton'
 import { useSeat } from './useSeat'
@@ -19,8 +17,8 @@ export type FlokiProps = {
   turnable?: boolean
   /** Está sobre un bloque de color. */
   onTone?: boolean
-  /** Se prueba algo que no es suyo: no se guarda foto. */
-  trying?: boolean
+  /** Accesorio que se prueba sin ser suyo: no se guarda foto. */
+  trying?: string
   /** Siempre foto: avisos pequeños. */
   photo?: boolean
   /** 30 imágenes por segundo: sesiones largas. */
@@ -36,25 +34,7 @@ const PHOTO = 480
  * otra pantalla o sin gráfica, una foto del mismo modelo. Es decorativo: lo que
  * cuenta está siempre en el texto.
  */
-export function Floki(props: FlokiProps) {
-  const { clip, outfit, paused, progressAt, onEnd, take, className } = props
-  // Versiones sin 3D: el dibujo de siempre.
-  return openStage ? (
-    <ModelFloki {...props} />
-  ) : (
-    <WolfAnimation
-      key={`${clip.id}/${take}`}
-      clip={clip}
-      outfit={outfit}
-      paused={paused}
-      progressAt={progressAt}
-      onEnd={onEnd}
-      className={className}
-    />
-  )
-}
-
-function ModelFloki({
+export function Floki({
   clip,
   outfit,
   paused = false,
@@ -63,7 +43,7 @@ function ModelFloki({
   take,
   turnable = false,
   onTone = false,
-  trying = false,
+  trying,
   photo = false,
   calm = false,
   className = '',
@@ -130,16 +110,17 @@ function ModelFloki({
     return () => clearTimeout(timer)
   }, [live, trying, clip, dressed, shot, stage])
 
+  // Con `span`: en Senda va dentro de un botón.
   return (
-    <div className={`relative aspect-square ${className}`}>
-      <div
+    <span className={`relative block aspect-square ${className}`}>
+      <span
         ref={host}
         aria-hidden="true"
         className={`absolute inset-0 ${turnable ? 'touch-pan-y' : ''} ${live ? '' : 'invisible'}`}
       />
       {live ? null : (
         <img
-          src={photoFor(clip.id, dressed)}
+          src={photoFor(clip.id, dressed, trying)}
           alt=""
           draggable={false}
           className="absolute inset-0 size-full"
@@ -148,6 +129,6 @@ function ModelFloki({
       {live && turnable ? (
         <TurnButton onTone={onTone} onTurn={() => seat.current?.turn()} />
       ) : null}
-    </div>
+    </span>
   )
 }

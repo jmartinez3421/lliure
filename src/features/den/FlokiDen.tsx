@@ -5,21 +5,16 @@ import { TactileButton } from '@/components/gamification/TactileButton'
 import { XPBar } from '@/components/gamification/XPBar'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { Floki } from '@/components/mascot3d/Floki'
-import { openStage } from '@/components/mascot3d/open-stage'
 import { TundraScene } from '@/components/mascot/TundraScene'
 import { IconTile } from '@/components/ui/IconTile'
 import {
-  BandanaIcon,
   BuffIcon,
   CloudHaloIcon,
   CrystalIcon,
-  GogglesIcon,
-  HeadbandIcon,
   MatIcon,
   NinjaBandIcon,
   ShieldIcon,
   SnowGogglesIcon,
-  SunIcon,
 } from '@/components/ui/icons'
 import type { Tone } from '@/components/ui/tones'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -35,18 +30,11 @@ const IDLE = WOLF_CLIPS.find((clip) => clip.id === 'floki-idle-rebel')!
 
 const COSMETIC: Record<string, { tone: Tone; icon: ReactNode }> = {
   'frost-shield': { tone: 'aurora', icon: <ShieldIcon /> },
-  'red-bandana': { tone: 'berry', icon: <BandanaIcon /> },
-  'rebel-headband': { tone: 'ember', icon: <HeadbandIcon /> },
-  'blizzard-goggles': { tone: 'glacier', icon: <GogglesIcon /> },
+  'red-bandana': { tone: 'mint', icon: <BuffIcon /> },
+  'rebel-headband': { tone: 'glacier', icon: <NinjaBandIcon /> },
+  'blizzard-goggles': { tone: 'ember', icon: <SnowGogglesIcon /> },
   'golden-mat': { tone: 'amber', icon: <MatIcon /> },
-  'aurora-aura': { tone: 'mint', icon: <SunIcon /> },
-  // Los accesorios en 3D tienen otro diseño que los del dibujo.
-  ...(openStage && {
-    'red-bandana': { tone: 'mint', icon: <BuffIcon /> },
-    'rebel-headband': { tone: 'glacier', icon: <NinjaBandIcon /> },
-    'blizzard-goggles': { tone: 'ember', icon: <SnowGogglesIcon /> },
-    'aurora-aura': { tone: 'aurora', icon: <CloudHaloIcon /> },
-  }),
+  'aurora-aura': { tone: 'aurora', icon: <CloudHaloIcon /> },
 }
 
 type FlokiDenProps = {
@@ -82,7 +70,7 @@ export function FlokiDen({ game, onBuy, onEquip }: FlokiDenProps) {
           <Floki
             turnable
             onTone
-            trying={selected?.slot !== undefined && !owned}
+            trying={selected?.slot && !owned ? selected.id : undefined}
             clip={IDLE}
             outfit={outfit}
             className="w-full max-w-64"

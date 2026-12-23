@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { FlokiIdle } from '@/components/mascot/FlokiIdle'
-import { openStage } from '@/components/mascot3d/open-stage'
 import { TundraScene } from '@/components/mascot/TundraScene'
 import { Carousel } from '@/components/ui/Carousel'
 import { ColorCard } from '@/components/ui/ColorCard'
@@ -66,10 +65,7 @@ export function CalmPage() {
               {t('pages.calm.subtitle')}
             </p>
           </header>
-          <FlokiIdle
-            mood="lotus"
-            className={`shrink-0 ${openStage ? 'mt-1 w-44' : '-mt-4 w-48'}`}
-          />
+          <FlokiIdle mood="lotus" className="mt-1 w-44 shrink-0" />
         </div>
       </div>
 

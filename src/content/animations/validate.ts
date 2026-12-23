@@ -28,6 +28,7 @@ export function validateAnimations(
     for (const issue of clipIssues(clip, exercise.regions)) {
       add('invalid-animation', `Animación: ${issue}`, clip.id)
     }
+    if (!clip.depth) add('missing-depth', 'Falta la parte 3D', clip.id)
     for (const issue of depthIssues(clip)) {
       add('invalid-animation', `Animación 3D: ${issue}`, clip.id)
     }

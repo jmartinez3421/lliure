@@ -3,12 +3,14 @@ import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { keepPhoto, photoFor } from '@/components/mascot3d/photos'
 import manifest from '@/components/mascot3d/photos/manifest.json'
 import { photoFingerprint } from '@/components/mascot3d/photo-fingerprint'
+import photosSource from '@/components/mascot3d/photos?raw'
+import { ARMORY } from '@/domain/gamification'
 import meshInline from '@/components/mascot3d/floki.mesh?inline'
 
 const bandana = { neck: 'red-bandana' }
 const mine = 'data:image/webp;base64,mia'
 const inlined = import.meta.glob<string>(
-  '../components/mascot3d/photos/*.webp',
+  '../components/mascot3d/photos/**/*.webp',
   { query: '?inline', import: 'default', eager: true },
 )
 
@@ -37,7 +39,9 @@ describe('fotos de Floki', () => {
     keepPhoto('floki-idle-rebel', bandana, mine)
     expect(photoFor('floki-idle-rebel', bandana)).toBe(mine)
     expect(photoFor('floki-idle-rebel')).toBe(plain)
-    expect(photoFor('floki-idle-rebel', { head: 'rebel-headband' })).toBe(plain)
+    expect(photoFor('floki-idle-rebel', { head: 'rebel-headband' })).not.toBe(
+      mine,
+    )
   })
 
   it('una foto con el aspecto antiguo ya no vale', () => {
@@ -56,13 +60,39 @@ describe('fotos de Floki', () => {
   })
 
   it('sin almacenamiento usa la de fábrica', () => {
-    const plain = photoFor('floki-idle-rebel')
+    const factory = photoFor('floki-idle-rebel', bandana)
     const full = () => {
       throw new Error('lleno')
     }
     vi.stubGlobal('localStorage', { getItem: full, setItem: full })
     expect(() => keepPhoto('floki-idle-rebel', bandana, mine)).not.toThrow()
-    expect(photoFor('floki-idle-rebel', bandana)).toBe(plain)
+    expect(photoFor('floki-idle-rebel', bandana)).toBe(factory)
     vi.unstubAllGlobals()
+  })
+
+  it.each(
+    ARMORY.filter((item) => item.slot).map((item) => [item.id, item.slot!]),
+  )('sin foto propia, con %s puesto se ve uno que lo lleva', (id, slot) => {
+    const plain = photoFor('floki-idle-rebel')
+    const worn = photoFor('floki-idle-rebel', { [slot]: id })
+    expect(worn).toBeTruthy()
+    expect(worn).not.toBe(plain)
+    const data = inlined[`../components/mascot3d/photos/worn/${id}.webp`]!
+    expect((data.length * 3) / 4).toBeLessThan(30_000)
+  })
+  it('con varios puestos manda el que se está probando', () => {
+    const outfit = { neck: 'red-bandana', mat: 'golden-mat' }
+    const only = (slot: string, id: string) =>
+      photoFor('floki-idle-rebel', { [slot]: id })
+    expect(photoFor('floki-idle-rebel', outfit, 'golden-mat')).toBe(
+      only('mat', 'golden-mat'),
+    )
+    expect(photoFor('floki-idle-rebel', outfit, 'red-bandana')).toBe(
+      only('neck', 'red-bandana'),
+    )
+  })
+  it('las fotos no esperan a nada al cargarse', () => {
+    // Un WebView antiguo no entiende `await` fuera de una función.
+    expect(photosSource).not.toMatch(/^[^\n]*\bawait import/m)
   })
 })

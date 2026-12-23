@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Exercise } from '@/domain/exercise/types'
 import { useExerciseAnimation } from '@/hooks/useExerciseAnimation'
-import { openStage } from '@/components/mascot3d/open-stage'
 import { Floki3d } from '@/components/mascot3d/Floki3d'
 import { WolfAnimation } from './WolfAnimation'
 
@@ -39,7 +38,7 @@ export function ExerciseDemo({
     <figure className={`flex flex-col items-center gap-1 ${className}`}>
       <div className="aspect-square h-full min-h-0 overflow-hidden rounded-3xl bg-surface">
         {animation ? (
-          openStage && animation.clip.depth ? (
+          animation.clip.depth ? (
             <Floki3d
               clip={animation.clip}
               mirror={side === 'left'}

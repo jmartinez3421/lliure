@@ -156,7 +156,7 @@ export function Floki3dReviewPage() {
 
   useEffect(() => {
     let gone = false
-    openStage?.().then(
+    openStage().then(
       (opened) => {
         if (!gone) setStage(opened)
       },
@@ -205,15 +205,21 @@ export function Floki3dReviewPage() {
     if (!stage) return
     // Con todo el detalle, vaya como vaya este navegador.
     stage.force('full')
-    const pictures = Object.fromEntries(
-      WOLF_CLIPS.map((item) => [
-        item.id,
-        stage.snapshot(
-          shotOf(item, { still: true, marks: false, floor: 'shade' }),
-          480,
-        ),
-      ]),
-    )
+    const picture = (item: WolfAnimationClip, outfit?: WolfOutfit) =>
+      stage.snapshot(
+        {
+          ...shotOf(item, { still: true, marks: false, floor: 'shade' }),
+          ...(outfit && { outfit }),
+        },
+        480,
+      )
+    const resting = WOLF_CLIPS.find(({ id }) => id === 'floki-idle-rebel')!
+    const pictures = Object.fromEntries([
+      ...WOLF_CLIPS.map((item) => [item.id, picture(item)] as const),
+      ...ARMORY.flatMap(({ id, slot }) =>
+        slot ? [[`worn/${id}`, picture(resting, { [slot]: id })] as const] : [],
+      ),
+    ])
     stage.force(undefined)
     const { default: mesh } =
       await import('@/components/mascot3d/floki.mesh?inline')

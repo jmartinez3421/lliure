@@ -49,16 +49,14 @@ beforeEach(() => {
 const seated = () => waitFor(() => expect(sat).toHaveLength(1))
 
 describe('Floki en cualquier pantalla', () => {
-  it('sin 3D en esta versión sale el dibujo de siempre, con su ropa', () => {
-    fake.open = undefined
-    render(<Floki clip={idle} outfit={{ neck: 'red-bandana' }} />)
-    expect(drawing()).toBeInTheDocument()
-    expect(
-      document.querySelector('[data-accessory="red-bandana"]'),
-    ).toBeInTheDocument()
-    expect(photo()).toBeNull()
+  it('dentro de un botón no mete bloques: solo texto y fotos', () => {
+    render(
+      <button type="button">
+        <Floki clip={idle} />
+      </button>,
+    )
+    expect(document.querySelector('button div')).toBeNull()
   })
-
   it('mientras carga enseña la foto; en vivo, la quita', async () => {
     render(<Floki clip={idle} />)
     expect(photo()).toHaveAttribute('alt', '')
@@ -128,7 +126,7 @@ describe('Floki en cualquier pantalla', () => {
 
   it('no guarda foto de lo que solo se prueba ni de un gesto', async () => {
     const outfit = { neck: 'red-bandana' }
-    render(<Floki clip={idle} outfit={outfit} trying />)
+    render(<Floki clip={idle} outfit={outfit} trying="red-bandana" />)
     await seated()
     act(() => sat[0]!.onState('live'))
     render(<Floki clip={wink} outfit={outfit} />)

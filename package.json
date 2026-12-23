@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && tsx scripts/validate-content.ts && vite build",
+    "build": "tsc -b && tsx scripts/validate-content.ts && vite build && tsx scripts/check-build.ts",
     "preview": "vite preview",
     "content:validate": "tsx scripts/validate-content.ts",
     "content:report": "tsx scripts/content-report.ts",

@@ -116,6 +116,8 @@ export function createSeats<T>(onChange: (active: T | undefined) => void): {
 
 const { degToRad: rad } = MathUtils
 const DRAG = 0.5
+/** Si la gráfica se pierde más veces, este aparato no puede con ella. */
+const MAX_LOSSES = 3
 const LIGHT_FRAME = 1000 / 30
 /** La pantalla no da el fotograma en el instante exacto. */
 const SLACK = 4
@@ -524,9 +526,31 @@ export function createStage(
       schedule()
     }
   }
+  /** Nivel que había al perder la gráfica: es a lo que se vuelve. */
+  let lostAt: 'full' | 'light' | undefined
+  let losses = 0
   const onLost = (event: Event) => {
+    // Android la retira en segundo plano; evitarlo por defecto permite que vuelva.
     event.preventDefault()
-    giveUp()
+    if (level === 'off') return
+    losses += 1
+    if (losses > MAX_LOSSES) {
+      giveUp()
+      return
+    }
+    lostAt = level
+    level = 'off'
+    cancelAnimationFrame(request)
+    request = 0
+    canvas.remove()
+    for (const guest of guests) guest.onState('off')
+  }
+  const onRestored = () => {
+    if (!lostAt) return
+    const before = lostAt
+    lostAt = undefined
+    setLevel(before)
+    enter(active)
   }
   const theme = new MutationObserver(() => {
     if (!active) return
@@ -539,6 +563,7 @@ export function createStage(
   })
   document.addEventListener('visibilitychange', onVisibility)
   canvas.addEventListener('webglcontextlost', onLost)
+  canvas.addEventListener('webglcontextrestored', onRestored)
   setLevel(start)
 
   return {
@@ -671,6 +696,7 @@ export function createStage(
       cancelAnimationFrame(request)
       document.removeEventListener('visibilitychange', onVisibility)
       canvas.removeEventListener('webglcontextlost', onLost)
+      canvas.removeEventListener('webglcontextrestored', onRestored)
       theme.disconnect()
       resizer?.disconnect()
       watcher?.disconnect()

@@ -538,16 +538,45 @@ describe('escenario', () => {
     delete document.documentElement.dataset.theme
   })
 
-  it('si el sistema retira la gráfica, vuelve el dibujo', () => {
-    const live = vi.fn()
-    stage.sit(host(), shot(), live)
-    tick(2)
+  const lose = () =>
     renderer.domElement.dispatchEvent(
       new Event('webglcontextlost', { cancelable: true }),
     )
-    expect(live).toHaveBeenLastCalledWith('off')
+  const restore = () =>
+    renderer.domElement.dispatchEvent(new Event('webglcontextrestored'))
+
+  it('si el sistema retira la gráfica sale el respaldo; al volver, Floki', () => {
+    const state = vi.fn()
+    stage.sit(host(), shot(), state)
+    tick(2)
+    lose()
+    expect(state).toHaveBeenLastCalledWith('off')
+    // Quien llega mientras tanto también espera con el respaldo.
     const late = vi.fn()
     stage.sit(host(), shot(), late)
     expect(late).toHaveBeenLastCalledWith('off')
+    const before = vi.mocked(renderer.render).mock.calls.length
+    tick(3)
+    expect(renderer.render).toHaveBeenCalledTimes(before)
+    restore()
+    tick(2)
+    expect(late).toHaveBeenLastCalledWith('live')
+    expect(stage.inspect().level).toBe('full')
+  })
+  it('pide que se la devuelvan: sin eso el navegador no lo intenta', () => {
+    const event = new Event('webglcontextlost', { cancelable: true })
+    renderer.domElement.dispatchEvent(event)
+    expect(event.defaultPrevented).toBe(true)
+  })
+  it('si la pierde una y otra vez, se queda con el respaldo', () => {
+    const state = vi.fn()
+    stage.sit(host(), shot(), state)
+    tick(2)
+    for (let i = 0; i < 4; i += 1) {
+      lose()
+      restore()
+      tick(2)
+    }
+    expect(state).toHaveBeenLastCalledWith('off')
   })
 })

@@ -175,6 +175,17 @@ describe('validación del 3D', () => {
     expect(depthIssues(back)).toContain('la cabeza atraviesa la pared')
   })
 
+  it('un ejercicio sin parte 3D hace fallar la validación', () => {
+    const flat = { ...ninety, depth: undefined }
+    const issues = validateAnimations(
+      exercises,
+      exerciseClips.map((clip) => (clip === ninety ? flat : clip)),
+    )
+    expect(issues.map(({ code, ref }) => `${code}:${ref}`)).toEqual([
+      'missing-depth:exercise:hip-90-90-switch',
+    ])
+  })
+
   it('un 3D imposible hace fallar la validación del contenido', () => {
     const broken = altered(() => ({ pelvis: [0, 5, -14] }))
     const issues = validateAnimations(

@@ -266,7 +266,7 @@ describe('Guarida', () => {
     expect(floki().dataset.turnable).toBe('true')
     // Se prueba antes de pagar.
     expect(worn()).toBe(true)
-    expect(floki().dataset.trying).toBe('true')
+    expect(floki().dataset.trying).toBe('red-bandana')
     expect(await repositories.gamification.list()).toHaveLength(1)
 
     await userEvent.click(

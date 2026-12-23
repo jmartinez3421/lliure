@@ -11,6 +11,12 @@ const NAMES = new Set([
   'floki-meditate-lotus',
   'floki-breathe-cycle',
   'floki-rest-supine',
+  // Una por accesorio de la armería, en reposo.
+  'worn/red-bandana',
+  'worn/rebel-headband',
+  'worn/blizzard-goggles',
+  'worn/golden-mat',
+  'worn/aurora-aura',
 ])
 const LOCAL = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1'])
 const LIMIT = 2_000_000
@@ -61,7 +67,7 @@ export function flokiPhotos(): Plugin {
               finish(400, 'Fotos no válidas')
               return
             }
-            mkdirSync(folder, { recursive: true })
+            mkdirSync(resolve(folder, 'worn'), { recursive: true })
             for (const [name, data] of entries) {
               writeFileSync(
                 resolve(folder, `${name}.webp`),

@@ -42,6 +42,8 @@ export default defineConfig({
     },
   },
   build: {
+    // El único trozo mayor es el 3D, que va bajo demanda: `scripts/check-build.ts`.
+    chunkSizeWarningLimit: 650,
     rollupOptions: {
       output: {
         codeSplitting: {

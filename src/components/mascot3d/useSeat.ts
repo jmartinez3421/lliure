@@ -30,18 +30,16 @@ export function useSeat(
   shot: Shot,
   { wanted = true, whenIdle = false }: Options = {},
 ): {
-  host: RefObject<HTMLDivElement | null>
+  host: RefObject<HTMLElement | null>
   phase: 'loading' | SeatState
   seat: RefObject<Seat | undefined>
   stage: RefObject<Stage | undefined>
 } {
-  const [supported] = useState(
-    () => wanted && openStage !== undefined && initialLevel() !== 'off',
-  )
+  const [supported] = useState(() => wanted && initialLevel() !== 'off')
   const [phase, setPhase] = useState<'loading' | SeatState>(
     supported ? 'loading' : 'off',
   )
-  const host = useRef<HTMLDivElement>(null)
+  const host = useRef<HTMLElement>(null)
   const seat = useRef<Seat | undefined>(undefined)
   const stage = useRef<Stage | undefined>(undefined)
   const latest = useRef(shot)
@@ -53,11 +51,10 @@ export function useSeat(
   }, [shot])
 
   useEffect(() => {
-    if (!supported || !openStage) return
-    const open = openStage
+    if (!supported) return
     let gone = false
     const start = () =>
-      open().then(
+      openStage().then(
         (opened) => {
           if (gone || !host.current) return
           stage.current = opened

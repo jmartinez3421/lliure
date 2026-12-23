@@ -39,7 +39,7 @@ type ClipSpec = {
   camera?: readonly [number, number, number]
   /** Fotograma para movimiento reducido; por defecto, el segundo. */
   still?: number
-  depth?: Depth
+  depth: Depth
 }
 
 /** Construye el clip de un ejercicio. */

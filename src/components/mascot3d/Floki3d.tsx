@@ -43,7 +43,7 @@ export function Floki3d({
 
   return (
     <div className={`relative ${className}`}>
-      <div
+      <span
         ref={host}
         aria-hidden="true"
         className={`absolute inset-0 touch-pan-y ${phase === 'off' ? 'invisible' : ''}`}
