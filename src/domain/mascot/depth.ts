@@ -46,6 +46,7 @@ export type Stance = {
   readonly head?: Turn
   readonly tail?: number
   readonly breath?: number
+  readonly ears?: readonly [L: number, R: number]
   readonly arms: Readonly<Record<Side, LimbKey>>
   readonly legs: Readonly<Record<Side, LimbKey>>
   readonly expression?: WolfExpression
@@ -67,6 +68,18 @@ export type Depth =
       }
     }
   | {
+      /** El clip de frente vale; se añade lo que avanza cada parte. */
+      readonly kind: 'front'
+      readonly camera: Camera3d
+      readonly toeOut: number
+      readonly forward: {
+        readonly knee: number
+        readonly ankle: number
+        readonly elbow: number
+        readonly wrist: number
+      }
+    }
+  | {
       /** Movimiento escrito en 3D. */
       readonly kind: 'own'
       readonly camera: Camera3d
@@ -74,7 +87,10 @@ export type Depth =
     }
 
 type Profile = Extract<Depth, { kind: 'profile' }>
+type Front = Extract<Depth, { kind: 'front' }>
 
+/** Giro de cabeza o tronco que el dibujo de frente cuenta de -1 a 1. */
+const FULL_TURN = 35
 const LEVEL: Turn = [0, 0, 0]
 /** Apertura de un pie plano si no se dice otra. */
 const TOE_OUT = 24
@@ -129,6 +145,58 @@ function profilePose(
       head: [joints.headRot, 0, 0],
       tail: joints.tailRot,
       breath: joints.breath,
+      ears: [joints.earLRot, joints.earRRot],
+      arms: { L: arm('L'), R: arm('R') },
+      legs: { L: leg('L'), R: leg('R') },
+    },
+    expression,
+  }
+}
+
+function frontPose(
+  clip: WolfAnimationClip,
+  { forward, toeOut }: Front,
+  progress: number,
+): { pose: Pose3d; expression: WolfExpression } {
+  const { joints, expression } = sampleClip(clip, progress)
+  const { bones } = solveSkeleton(joints, 'front')
+  const point = (id: BoneId, z: number): Vec3 => [
+    bones[id].x - STAGE / 2,
+    GROUND_Y - bones[id].y,
+    z,
+  ]
+  // En pantalla, girar a la derecha es ladearse hacia +X.
+  const lean = (degrees: number, twist = 0): Turn => [
+    0,
+    twist * FULL_TURN,
+    0 - degrees,
+  ]
+  const arm = (side: Side): LimbPose => ({
+    target: point(`paw${side}`, forward.wrist),
+    bend: subtract(
+      point(`forearm${side}`, forward.elbow),
+      point(`upperArm${side}`, 0),
+    ),
+  })
+  const leg = (side: Side): LimbPose => ({
+    target: point(`foot${side}`, forward.ankle),
+    bend: subtract(
+      point(`shin${side}`, forward.knee),
+      point(`thigh${side}`, 0),
+    ),
+    end: around(Y, OUT[side] * toeOut),
+  })
+  return {
+    pose: {
+      pelvis: point('pelvis', 0),
+      turn: fromTurn(lean(joints.pelvisRot)),
+      spine: lean(joints.spineRot),
+      chest: lean(joints.chestRot, joints.torsoTurn),
+      neck: lean(joints.neckRot),
+      head: lean(joints.headRot, joints.headTurn),
+      tail: joints.tailRot,
+      breath: joints.breath,
+      ears: [joints.earLRot, joints.earRRot],
       arms: { L: arm('L'), R: arm('R') },
       legs: { L: leg('L'), R: leg('R') },
     },
@@ -195,6 +263,10 @@ function ownPose({
     head: turn('head'),
     tail: mix(from.tail ?? 0, to.tail ?? 0, t),
     breath: mix(from.breath ?? 0, to.breath ?? 0, t),
+    ears: [
+      mix(from.ears?.[0] ?? 0, to.ears?.[0] ?? 0, t),
+      mix(from.ears?.[1] ?? 0, to.ears?.[1] ?? 0, t),
+    ],
     arms: limbs('arms'),
     legs: limbs('legs'),
   }
@@ -208,6 +280,7 @@ export function sampleDepth(
   const { depth } = clip
   if (!depth) return undefined
   if (depth.kind === 'profile') return profilePose(clip, depth, progress)
+  if (depth.kind === 'front') return frontPose(clip, depth, progress)
   const frames = framesAt(depth.stances, progress, clip.loop)
   return { pose: ownPose(frames), expression: frames.expression }
 }

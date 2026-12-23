@@ -29,6 +29,8 @@ export type Pose3d = {
   readonly head: Turn
   readonly tail: number
   readonly breath: number
+  /** Orejas en grados: positivo, caídas hacia fuera. */
+  readonly ears?: readonly [L: number, R: number]
   readonly arms: Readonly<Record<Side, LimbPose>>
   readonly legs: Readonly<Record<Side, LimbPose>>
 }
@@ -54,6 +56,8 @@ export const OUT = { L: 1, R: -1 } as const
 /** Separación lateral de las articulaciones. */
 const HIP = 14
 const SHOULDER = 30
+/** Lo que suben los hombros con el pecho lleno. */
+const SHRUG = 1.5
 /** Apertura natural de un pie apoyado y caída del que cuelga. */
 const TOE_OUT = 24
 const FOOT_DROP = 14
@@ -234,7 +238,11 @@ export function solvePose3d(pose: Pose3d): Solved3d {
   })
 
   const side = (key: Side) => {
-    const shoulder = on(chest, [OUT[key] * SHOULDER, BONE.chest - 13, 0])
+    const shoulder = on(chest, [
+      OUT[key] * SHOULDER,
+      BONE.chest - 13 + pose.breath * SHRUG,
+      0,
+    ])
     const arm = reach(shoulder, pose.arms[key], BONE.upperArm, BONE.forearm)
     const forearm = bone(arm.middle, arm.end)
     const hip = on(pelvis, [OUT[key] * HIP, -6, 0])
@@ -317,6 +325,7 @@ export function mirrorPose3d(pose: Pose3d): Pose3d {
     chest: turn(pose.chest),
     neck: turn(pose.neck),
     head: turn(pose.head),
+    ...(pose.ears && { ears: [pose.ears[1], pose.ears[0]] as const }),
     arms: { L: limb(pose.arms.R), R: limb(pose.arms.L) },
     legs: { L: limb(pose.legs.R), R: limb(pose.legs.L) },
   }

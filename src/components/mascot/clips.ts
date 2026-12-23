@@ -4,6 +4,7 @@ import type {
   WolfKeyframe,
   WolfView,
 } from '@/domain/mascot/types'
+import type { Depth, Stance } from '@/domain/mascot/depth'
 import { grounded } from '@/domain/mascot/skeleton'
 
 /** Fotograma apoyado en el suelo: basta con describir los ángulos. */
@@ -14,6 +15,14 @@ function pose(
   expression?: WolfKeyframe['expression'],
 ): WolfKeyframe {
   return { at, joints: grounded(joints, view), expression }
+}
+
+/** De pie y de frente, visto un poco de lado para que se note el volumen. */
+const STANDING: Depth = {
+  kind: 'front',
+  camera: { azimuth: -18, polar: 82, focus: 165, size: 400 },
+  toeOut: 14,
+  forward: { knee: 4, ankle: 0, elbow: -10, wrist: 6 },
 }
 
 /** De pie, de frente, con un brazo en jarra. */
@@ -32,6 +41,7 @@ const REBEL: Partial<JointAngles> = {
 
 const idleRebel: WolfAnimationClip = {
   id: 'floki-idle-rebel',
+  depth: STANDING,
   view: 'front',
   cycleDurationMs: 4800,
   highlightJoints: [],
@@ -67,6 +77,7 @@ const TIRED: Partial<JointAngles> = {
 
 const idleTired: WolfAnimationClip = {
   id: 'floki-idle-tired',
+  depth: STANDING,
   view: 'front',
   cycleDurationMs: 5600,
   highlightJoints: [],
@@ -86,6 +97,7 @@ const idleTired: WolfAnimationClip = {
 
 const tapWink: WolfAnimationClip = {
   id: 'floki-tap-wink',
+  depth: STANDING,
   view: 'front',
   cycleDurationMs: 1300,
   highlightJoints: [],
@@ -153,6 +165,17 @@ const CROUCH: Partial<JointAngles> = {
   ankleR: 24,
 }
 
+/** Los ángulos a mitad de camino entre dos posturas. */
+function halfway(
+  a: Partial<JointAngles>,
+  b: Partial<JointAngles>,
+): Partial<JointAngles> {
+  const names = Object.keys({ ...a, ...b }) as (keyof JointAngles)[]
+  return Object.fromEntries(
+    names.map((name) => [name, ((a[name] ?? 0) + (b[name] ?? 0)) / 2]),
+  )
+}
+
 function lifted(frame: WolfKeyframe, height: number): WolfKeyframe {
   const joints = frame.joints as JointAngles
   return { ...frame, joints: { ...joints, pelvisY: joints.pelvisY - height } }
@@ -160,6 +183,12 @@ function lifted(frame: WolfKeyframe, height: number): WolfKeyframe {
 
 const celebrateHowl: WolfAnimationClip = {
   id: 'floki-celebrate-howl',
+  depth: {
+    kind: 'profile',
+    camera: { azimuth: -48, polar: 80, focus: 175, size: 430 },
+    toeOut: 10,
+    width: { knee: 22, ankle: 18, elbow: 44, wrist: 46 },
+  },
   view: 'side',
   cycleDurationMs: 2400,
   highlightJoints: [],
@@ -178,6 +207,8 @@ const celebrateHowl: WolfAnimationClip = {
     pose('side', 0.36, { ...HOWL, kneeL: 16, kneeR: 16, hipL: 14, hipR: 8 }),
     pose('side', 0.6, { ...HOWL, headRot: -34, tailRot: 66, breath: 0.6 }),
     pose('side', 0.82, HOWL),
+    // A medio agacharse, apoyado: sin él, los pies se hundían al bajar.
+    pose('side', 0.91, halfway(HOWL, CROUCH)),
   ],
 }
 
@@ -207,8 +238,44 @@ const LOTUS_FULL: Partial<JointAngles> = {
   earRRot: -6,
 }
 
+/** En 3D las piernas se cruzan de verdad y las manos descansan en las rodillas. */
+const SEATED: Stance = {
+  at: 0,
+  pelvis: [0, 25, 0],
+  turn: [2, 0, 0],
+  spine: [4, 0, 0],
+  chest: [4, 0, 0],
+  neck: [-2, 0, 0],
+  head: [2, 0, 0],
+  tail: 18,
+  ears: [8, 8],
+  arms: {
+    L: { to: [48, 32, 40], bend: [0.7, 0, -1] },
+    R: { to: [-46, 32, 41], bend: [-0.7, 0, -1] },
+  },
+  legs: {
+    L: { to: [-6, 12, 42], bend: [1, 0, 0] },
+    R: { to: [6, 14, 27], bend: [-1, 0, 0] },
+  },
+  expression: 'zen-closed',
+}
+const FILLED: Stance = {
+  ...SEATED,
+  spine: [0, 0, 0],
+  chest: [-2, 0, 0],
+  neck: [2, 0, 0],
+  breath: 1,
+  ears: [-6, -6],
+}
+const SEATED_VIEW = { azimuth: 0, polar: 76, focus: 88, size: 300 } as const
+
 const meditateLotus: WolfAnimationClip = {
   id: 'floki-meditate-lotus',
+  depth: {
+    kind: 'own',
+    camera: SEATED_VIEW,
+    stances: [SEATED, { ...FILLED, at: 0.42 }],
+  },
   view: 'front',
   cycleDurationMs: 9000,
   highlightJoints: [],
@@ -221,6 +288,14 @@ const meditateLotus: WolfAnimationClip = {
 /** Va con la respiración: 0 = sin aire, 1 = pecho lleno (`breathFullness`). */
 const breatheCycle: WolfAnimationClip = {
   id: 'floki-breathe-cycle',
+  depth: {
+    kind: 'own',
+    camera: SEATED_VIEW,
+    stances: [
+      { ...SEATED, spine: [6, 0, 0], ears: [14, 14] },
+      { ...FILLED, at: 1 },
+    ],
+  },
   view: 'front',
   cycleDurationMs: 8000,
   highlightJoints: ['thoracic'],
@@ -257,6 +332,13 @@ const SUPINE: Partial<JointAngles> = {
 
 const restSupine: WolfAnimationClip = {
   id: 'floki-rest-supine',
+  depth: {
+    kind: 'profile',
+    camera: { azimuth: -58, polar: 70, focus: 50, size: 330 },
+    toeOut: 8,
+    neckLift: 4,
+    width: { knee: 18, ankle: 17, elbow: 44, wrist: 40 },
+  },
   view: 'side',
   cycleDurationMs: 7600,
   highlightJoints: [],

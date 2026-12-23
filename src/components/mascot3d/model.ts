@@ -225,7 +225,10 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
       const air = 1 + pose.breath * 0.045
       chest.scale.set(air, 1, air)
       neck.scale.set(1 / air, 1, 1 / air)
-      for (const ear of ears) ear.rotation.z = rad(sway * 1.5)
+      ears.forEach((ear, index) => {
+        const droop = pose.ears?.[index] ?? 0
+        ear.rotation.z = rad(sway * 1.5 + (index === 0 ? -droop : droop))
+      })
       for (const { id, item } of limbs) {
         item.position.set(...bones[id].position)
         item.quaternion.set(...bones[id].rotation)
