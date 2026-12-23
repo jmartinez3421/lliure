@@ -1,6 +1,8 @@
 import type { WolfOutfit } from '@/domain/mascot/types'
 
 const KEY = 'lliure.floki3d.photo.'
+/** Súbelo al cambiar la cara, la malla o un accesorio: caducan las guardadas. */
+const LOOK = 2
 
 // Como `open-stage.ts`: el build no las incluye mientras el 3D sea de desarrollo.
 const factory: Readonly<Record<string, string>> = import.meta.env.DEV
@@ -15,14 +17,16 @@ const nameOf = (outfit: WolfOutfit = {}): string =>
     .sort()
     .join('&')
 
-type Kept = { outfit: string; picture: string }
+type Kept = { look: number; outfit: string; picture: string }
 
 function kept(clipId: string): Kept | undefined {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(KEY + clipId) ?? '')
-    const { outfit, picture } = (saved ?? {}) as Partial<Kept>
-    return typeof outfit === 'string' && picture?.startsWith('data:image/')
-      ? { outfit, picture }
+    const { look, outfit, picture } = (saved ?? {}) as Partial<Kept>
+    return look === LOOK &&
+      typeof outfit === 'string' &&
+      picture?.startsWith('data:image/')
+      ? { look, outfit, picture }
       : undefined
   } catch {
     return undefined
@@ -59,7 +63,7 @@ export function keepPhoto(
   try {
     localStorage.setItem(
       KEY + clipId,
-      JSON.stringify({ outfit: name, picture } satisfies Kept),
+      JSON.stringify({ look: LOOK, outfit: name, picture } satisfies Kept),
     )
   } catch {
     // Sin sitio, la próxima vez se vuelve a ver la de fábrica un instante.

@@ -260,7 +260,7 @@ describe('Guarida', () => {
     const worn = () => floki().dataset.outfit!.includes('red-bandana')
 
     await userEvent.click(
-      screen.getByRole('button', { name: 'Probar Pañuelo Rojo Montaña' }),
+      screen.getByRole('button', { name: 'Probar Bandana Roja Montaña' }),
     )
     // En la Guarida se le puede dar la vuelta para verlo.
     expect(floki().dataset.turnable).toBe('true')
@@ -286,7 +286,7 @@ describe('Guarida', () => {
     const repositories = await setup({ events: [crystals(10)] })
     open('/den', repositories)
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Probar Cinta Rebelde' }),
+      await screen.findByRole('button', { name: 'Probar Cinta Ninja Rebelde' }),
     )
     expect(screen.getByText('Te faltan 50')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Conseguir/ })).toBeNull()

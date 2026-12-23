@@ -376,7 +376,7 @@ export function createStage(
       tailSide,
       seconds: shot.still || passed === undefined ? undefined : passed / 1000,
     })
-    floki.lookFrom(camera.position)
+    floki.lookFrom(camera.position, shot.still ? 0 : now)
     floki.setFace(sample.expression, lid)
 
     const marks = shot.marks

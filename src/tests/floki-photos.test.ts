@@ -40,6 +40,14 @@ describe('fotos de Floki', () => {
     expect(photoFor('floki-idle-rebel', { head: 'rebel-headband' })).toBe(plain)
   })
 
+  it('una foto con el aspecto antiguo ya no vale', () => {
+    keepPhoto('floki-idle-rebel', bandana, mine)
+    const key = localStorage.key(0)!
+    const saved = JSON.parse(localStorage.getItem(key)!) as object
+    localStorage.setItem(key, JSON.stringify({ ...saved, look: 1 }))
+    expect(photoFor('floki-idle-rebel', bandana)).not.toBe(mine)
+  })
+
   it('al cambiar de ropa sustituye a la anterior', () => {
     keepPhoto('floki-idle-rebel', bandana, 'data:image/webp;base64,vieja')
     keepPhoto('floki-idle-rebel', { head: 'rebel-headband' }, mine)

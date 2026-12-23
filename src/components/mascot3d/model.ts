@@ -27,7 +27,7 @@ import {
 } from '@/domain/mascot/pose3d'
 import { BONE } from '@/domain/mascot/skeleton'
 import type { WolfExpression, WolfOutfit } from '@/domain/mascot/types'
-import { createAccessory, disposeAccessory, placeBehind } from './accessories'
+import { burn, createAccessory, disposeAccessory } from './accessories'
 import { INK, createFace, type Lid } from './face'
 import type { FlokiMesh, MeshDetail, MeshPart } from './mesh-format'
 
@@ -49,8 +49,8 @@ export type FlokiModel = {
   setFace(expression: WolfExpression, lid: Lid): void
   /** Lo que lleva puesto; lo que no cambia, no se vuelve a crear. */
   wear(outfit: WolfOutfit): void
-  /** Desde dónde se mira: el aura va siempre detrás. */
-  lookFrom(eye: Vector3): void
+  /** Desde dónde se mira y cuándo: el ki arde siempre detrás. */
+  lookFrom(eye: Vector3, now?: number): void
   /** Guarda cómo está la cola; lo que devuelve la deja igual. */
   hold(): () => void
   dispose(): void
@@ -220,8 +220,6 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
     disposeAccessory(item)
     worn.delete(slot)
   }
-  const body = new Vector3()
-
   const turned = new Quaternion()
   const setTurn = (item: Object3D, [flex, twist, lean]: Turn) =>
     item.rotation.set(rad(flex), rad(twist), rad(lean), 'YXZ')
@@ -270,9 +268,17 @@ export function createFloki(mesh: FlokiMesh): FlokiModel {
         worn.set(slot, item)
       }
     },
-    lookFrom(eye) {
+    lookFrom(eye, now = 0) {
       const aura = worn.get('aura')
-      if (aura) placeBehind(aura, chest.getWorldPosition(body), eye)
+      if (!aura) return
+      const points = [
+        head.localToWorld(new Vector3(0, 41, 0)),
+        pelvis.getWorldPosition(new Vector3()),
+        ...limbs
+          .filter(({ id }) => id.startsWith('foot'))
+          .map(({ item }) => item.getWorldPosition(new Vector3())),
+      ]
+      burn(aura, points, eye, now)
     },
     hold() {
       const before = tail.quaternion.clone()

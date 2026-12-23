@@ -298,7 +298,7 @@ export const en = {
       items: {
         'frost-shield': 'Frost Shield',
         'red-bandana': 'Red Mountain Bandana',
-        'rebel-headband': 'Rebel Headband',
+        'rebel-headband': 'Rebel Ninja Headband',
         'blizzard-goggles': 'Blizzard Goggles',
         'golden-mat': 'Golden Mat',
         'aurora-aura': 'Aurora Aura',

@@ -301,8 +301,8 @@ export const ca: Translations = {
     armory: {
       items: {
         'frost-shield': 'Escut de Gebre',
-        'red-bandana': 'Mocador Vermell Muntanya',
-        'rebel-headband': 'Cinta Rebel',
+        'red-bandana': 'Bandana Vermella Muntanya',
+        'rebel-headband': 'Cinta Ninja Rebel',
         'blizzard-goggles': 'Ulleres de Torb',
         'golden-mat': 'Estora Daurada',
         'aurora-aura': 'Aura Boreal',

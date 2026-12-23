@@ -5,15 +5,20 @@ import { TactileButton } from '@/components/gamification/TactileButton'
 import { XPBar } from '@/components/gamification/XPBar'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { Floki } from '@/components/mascot3d/Floki'
+import { openStage } from '@/components/mascot3d/open-stage'
 import { TundraScene } from '@/components/mascot/TundraScene'
 import { IconTile } from '@/components/ui/IconTile'
 import {
   BandanaIcon,
+  BuffIcon,
   CrystalIcon,
   GogglesIcon,
   HeadbandIcon,
+  KiIcon,
   MatIcon,
+  NinjaBandIcon,
   ShieldIcon,
+  SnowGogglesIcon,
   SunIcon,
 } from '@/components/ui/icons'
 import type { Tone } from '@/components/ui/tones'
@@ -35,6 +40,13 @@ const COSMETIC: Record<string, { tone: Tone; icon: ReactNode }> = {
   'blizzard-goggles': { tone: 'glacier', icon: <GogglesIcon /> },
   'golden-mat': { tone: 'amber', icon: <MatIcon /> },
   'aurora-aura': { tone: 'mint', icon: <SunIcon /> },
+  // Los accesorios en 3D tienen otro diseño que los del dibujo.
+  ...(openStage && {
+    'red-bandana': { tone: 'berry', icon: <BuffIcon /> },
+    'rebel-headband': { tone: 'glacier', icon: <NinjaBandIcon /> },
+    'blizzard-goggles': { tone: 'aurora', icon: <SnowGogglesIcon /> },
+    'aurora-aura': { tone: 'mint', icon: <KiIcon /> },
+  }),
 }
 
 type FlokiDenProps = {

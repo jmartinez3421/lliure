@@ -689,3 +689,86 @@ export function TurnIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+/** Bandana tubular, arrugada en pliegues. */
+export function BuffIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M5 4.5c4.5 1.6 9.5 1.6 14 0 1.5 1.5 1 3 .5 4 1.8 1.5 2 3.5 1 5.2.8 2.3-3.5 6.3-8.5 6.3s-9.3-4-8.5-6.3c-1-1.7-.8-3.7 1-5.2-.5-1-1-2.5.5-4Z" />
+      <path
+        d="M4.5 8.7c4.5 2.2 10.5 2.2 15 0M3.7 13.8c5 2.7 11.6 2.7 16.6 0"
+        fill="none"
+        stroke="var(--tone-edge)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+/** Cinta ninja con su placa. */
+export function NinjaBandIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        fillOpacity="0.7"
+        d="M1 8.5c5-1.7 12-1.7 17 0l5-2.5-2 4 2 5-5-2.5c-5-1.7-12-1.7-17 0v-4Z"
+      />
+      <rect x="4" y="6" width="11" height="8.5" rx="1.5" />
+      <path
+        d="m8 8-1.2 4.5M10.2 8 9 12.5M12.4 8l-1.2 4.5"
+        fill="none"
+        stroke="var(--tone-edge)"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+/** Gafas de nieve de una sola lente. */
+export function SnowGogglesIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M0 10h3v4H0zM21 10h3v4h-3z" fillOpacity="0.7" />
+      <path d="M6 5.5h12a4 4 0 0 1 4 4V13a5 5 0 0 1-5 5c-2.5 0-3-2-5-2s-2.5 2-5 2a5 5 0 0 1-5-5V9.5a4 4 0 0 1 4-4Z" />
+      <path
+        d="M6.5 8h11a2 2 0 0 1 2 2v2.5a3 3 0 0 1-3 3c-1.7 0-2.5-2-4.5-2s-2.8 2-4.5 2a3 3 0 0 1-3-3V10a2 2 0 0 1 2-2Z"
+        fill="var(--tone-edge)"
+      />
+    </svg>
+  )
+}
+
+/** Ki: una llama de varias puntas. */
+export function KiIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 1c.6 2.5 1.8 3.5 2.6 5.5L16.5 4c.4 2.5 1.7 4 2.5 6l2-1.5c.6 3.5 0 6-1.5 9C18 20.7 15.5 22.5 12 22.5S6 20.7 4.5 17.5C3 14.5 2.4 12 3 8.5L5 10c.8-2 2.1-3.5 2.5-6l1.9 2.5C10.2 4.5 11.4 3.5 12 1Z" />
+      <path
+        d="M12 9c1.5 2.5 3.5 4 3.5 6.8 0 2.2-1.5 3.7-3.5 3.7s-3.5-1.5-3.5-3.7C8.5 13 10.5 11.5 12 9Z"
+        fill="var(--tone-edge)"
+      />
+    </svg>
+  )
+}

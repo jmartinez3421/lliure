@@ -1,4 +1,10 @@
-import { Mesh, Vector3, type BufferGeometry, type Object3D } from 'three'
+import {
+  Mesh,
+  Vector3,
+  type BufferGeometry,
+  type Object3D,
+  type Sprite,
+} from 'three'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createAccessory } from '@/components/mascot3d/accessories'
 import { drawnTriangles } from '@/components/mascot3d/mesh-format'
@@ -90,11 +96,46 @@ describe('accesorios en 3D', () => {
     }
   })
 
+  it('las gafas son de nieve: una sola lente', () => {
+    const lenses: Object3D[] = []
+    createAccessory('blizzard-goggles')!.traverse((part) => {
+      if (part.name === 'lens') lenses.push(part)
+    })
+    expect(lenses).toHaveLength(1)
+  })
+
+  it('la cinta ninja lleva su placa en la frente', () => {
+    const plate = createAccessory('rebel-headband')!.getObjectByName('plate')!
+    const at = plate.getWorldPosition(new Vector3())
+    // Delante del cráneo y por encima de las cejas.
+    expect(at.z).toBeGreaterThan(20)
+    expect(at.y).toBeGreaterThan(62)
+  })
+
+  it('el ki arde: cambia con el tiempo y crece con la postura', () => {
+    floki.wear({ aura: 'aurora-aura' })
+    const eye = new Vector3(0, 200, 700)
+    const flame = () => worn('aurora-aura')!.children[0] as Sprite
+    floki.lookFrom(eye, 0)
+    const first = flame().material.map
+    floki.lookFrom(eye, 100)
+    expect(flame().material.map).not.toBe(first)
+    const seated = flame().scale.y
+    floki.root.getObjectByName('pelvis')!.position.y += 100
+    floki.root.updateMatrixWorld(true)
+    floki.lookFrom(eye, 100)
+    expect(flame().scale.y).toBeGreaterThan(seated + 80)
+  })
+
   it('vestido del todo sigue dentro del presupuesto', () => {
-    const extra = ARMORY.filter(({ slot }) => slot && slot !== 'mat').reduce(
-      (sum, { id }) => sum + triangles(createAccessory(id)!),
-      0,
-    )
+    // En cada hueco solo cabe uno: cuenta el más pesado.
+    const heaviest = new Map<string, number>()
+    for (const { id, slot } of ARMORY) {
+      const item = createAccessory(id)
+      if (!item || !slot) continue
+      heaviest.set(slot, Math.max(heaviest.get(slot) ?? 0, triangles(item)))
+    }
+    const extra = [...heaviest.values()].reduce((sum, count) => sum + count, 0)
     expect(drawnTriangles(flokiMesh, 'full') + extra).toBeLessThan(150_000)
   })
 })

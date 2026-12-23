@@ -303,8 +303,8 @@ export const es: Translations = {
     armory: {
       items: {
         'frost-shield': 'Escudo de Escarcha',
-        'red-bandana': 'Pañuelo Rojo Montaña',
-        'rebel-headband': 'Cinta Rebelde',
+        'red-bandana': 'Bandana Roja Montaña',
+        'rebel-headband': 'Cinta Ninja Rebelde',
         'blizzard-goggles': 'Gafas Ventisca',
         'golden-mat': 'Esterilla Dorada',
         'aurora-aura': 'Aura Boreal',
