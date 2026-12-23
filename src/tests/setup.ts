@@ -2,6 +2,10 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { MotionGlobalConfig } from 'framer-motion'
 import { afterEach } from 'vitest'
+import { i18nReady } from '@/app/i18n'
+
+// Los idiomas se cargan bajo demanda: ningún test empieza sin textos.
+await i18nReady
 
 // En tests las animaciones son instantáneas: evita la WAAPI de happy-dom.
 MotionGlobalConfig.skipAnimations = true
