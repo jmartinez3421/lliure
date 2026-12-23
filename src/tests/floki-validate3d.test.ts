@@ -4,7 +4,7 @@ import { exerciseClips } from '@/content/animations'
 import { validateAnimations } from '@/content/animations/validate'
 import { sampleDepth, type Depth, type Stance } from '@/domain/mascot/depth'
 import { inFrame } from '@/domain/mascot/framing'
-import { around, solvePose3d } from '@/domain/mascot/pose3d'
+import { add, around, rotate, solvePose3d } from '@/domain/mascot/pose3d'
 import type { WolfAnimationClip } from '@/domain/mascot/types'
 import { depthIssues, lowestPoint } from '@/domain/mascot/validate3d'
 import { REVIEW_BATCHES } from '@/features/dev/review-batches'
@@ -21,6 +21,10 @@ const altered = (change: (stance: Stance) => Partial<Stance>) =>
       stances: own.stances.map((stance) => ({ ...stance, ...change(stance) })),
     },
   }) satisfies WolfAnimationClip
+
+/** Altura de las orejas sobre el cuello y desde dónde es un primer plano. */
+const EARS = 74
+const CLOSE_UP = 260
 
 describe('validación del 3D', () => {
   it('un clip sin parte 3D no tiene nada que revisar', () => {
@@ -105,18 +109,28 @@ describe('validación del 3D', () => {
     expect(depthIssues(rock)).toEqual([])
   })
 
-  const converted = REVIEW_BATCHES.slice(0, 1).flatMap(({ ids }) => ids)
+  const converted = REVIEW_BATCHES.slice(0, 2).flatMap(({ ids }) => ids)
   it.each(converted)('%s: en 3D, posible y con su zona a la vista', (id) => {
     const clip = exerciseClips.find((item) => item.id === id)!
     expect(clip.depth).toBeDefined()
     expect(depthIssues(clip)).toEqual([])
     const { camera } = clip.depth!
     for (const at of [0, 0.25, 0.5, 0.75]) {
-      const { marks } = solvePose3d(sampleDepth(clip, at)!.pose)
+      const { marks, bones } = solvePose3d(sampleDepth(clip, at)!.pose)
       const seen = clip.highlightJoints.flatMap((joint) =>
         marks[joint].filter((point) => inFrame(point, camera)),
       )
       expect(seen.length).toBeGreaterThan(0)
+      // Salvo en un primer plano, Floki se ve entero de entrada.
+      if (camera.size < CLOSE_UP) continue
+      const { position, rotation } = bones.head
+      for (const x of [-22, 22]) {
+        const ear = add(position, rotate([x, EARS, 0], rotation))
+        expect(inFrame(ear, camera), `oreja en ${at}`).toBe(true)
+      }
+      for (const id of ['footL', 'footR', 'pawL', 'pawR'] as const) {
+        expect(inFrame(bones[id].position, camera), `${id} en ${at}`).toBe(true)
+      }
     }
   })
 

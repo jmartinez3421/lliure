@@ -1,5 +1,6 @@
 import type { Depth, Stance } from '../../domain/mascot/depth'
 import type { SceneProp } from '../../domain/mascot/types'
+import { facing, lying, standing } from './depth-presets'
 import {
   FOOT,
   HAND,
@@ -274,6 +275,17 @@ export const hipClips = [
       },
     },
     frames: hold({ lift: 42 }, {}, { lift: 34 }),
+    depth: facing({
+      camera: { focus: 125, size: 340 },
+      toeOut: 28,
+      forward: { knee: 46, elbow: -10, wrist: 30 },
+      extra: () => ({
+        shift: [0, 0, -26],
+        pelvis: [34, 0, 0],
+        neck: [-14, 0, 0],
+        head: [-10, 0, 0],
+      }),
+    }),
   }),
   clip('deep-squat-pry', {
     view: 'front',
@@ -284,6 +296,17 @@ export const hipClips = [
       [0, { lift: 14, shift: -12 }, { face: 'focused' }],
       [0.5, { lift: 14, shift: 12 }],
     ],
+    depth: facing({
+      camera: { focus: 105, size: 320 },
+      toeOut: 26,
+      forward: { knee: 46, elbow: 24, wrist: 34 },
+      extra: (at) => ({
+        // El peso va de un lado a otro, algo más que en el dibujo.
+        shift: [-10 * Math.cos(2 * Math.PI * at), 0, -30],
+        pelvis: [22, 0, 0],
+        neck: [-10, 0, 0],
+      }),
+    }),
   }),
   clip('assisted-deep-squat-hold', {
     view: 'side',
@@ -323,6 +346,7 @@ export const hipClips = [
       [0.4, { pelvisRot: 0, hipR: -14, kneeR: 148, breath: 1 }],
       [0.7, { pelvisRot: 0, hipR: -16, kneeR: 146 }],
     ],
+    depth: standing({ camera: { focus: 128, size: 350 }, toeOut: 2 }),
   }),
   clip('half-kneeling-hip-flexor-glute-squeeze', {
     view: 'side',
@@ -340,6 +364,7 @@ export const hipClips = [
       { pelvisRot: -6, hipR: -22, kneeR: 74, ankleR: -62 },
       { hold: 0.4 },
     ),
+    depth: standing({ camera: { focus: 135, size: 350 }, toeOut: 2 }),
   }),
   clip('hip-airplane', {
     view: 'side',
@@ -371,6 +396,26 @@ export const hipClips = [
       },
       { hold: 0.2 },
     ),
+    depth: standing({
+      camera: { azimuth: -40, focus: 130, size: 370 },
+      toeOut: 2,
+      // La pelvis se abre y se cierra sobre la pierna de apoyo; de perfil no se veía.
+      extra: (at) => {
+        const open = 12 - 34 * Math.cos(2 * Math.PI * at)
+        return {
+          shift: [-10, -7, 0],
+          pelvis: [0, open, 0],
+          chest: [0, -open * 0.4, 0],
+          neck: [0, -open * 0.3, 0],
+          head: [0, -open * 0.3, 0],
+          hands: {
+            L: { on: 'pelvis', to: [27, 6, 4], bend: [1, 0.2, -0.4] },
+            R: { on: 'pelvis', to: [-27, 6, 4], bend: [-1, 0.2, -0.4] },
+          },
+          feet: { L: { on: 'pelvis', to: [15, -88, -48], bend: [0, 0, 1] } },
+        }
+      },
+    }),
   }),
   clip('hip-cars', {
     view: 'side',
@@ -437,6 +482,7 @@ export const hipClips = [
       [0.4, { pelvisRot: 58, hipR: 78, kneeR: 4, neckRot: -20, breath: 1 }],
       [0.75, { pelvisRot: 60, hipR: 80, kneeR: 4, neckRot: -20 }],
     ],
+    depth: standing({ camera: { focus: 145, size: 370 }, toeOut: 2 }),
   }),
   clip('dynamic-hamstring-sweep', {
     view: 'side',
@@ -448,6 +494,7 @@ export const hipClips = [
       { ...SUPINE, hipL: 2, kneeL: 2, hipR: 84, kneeR: 4, ankleR: 10 },
       { hold: 0.05 },
     ),
+    depth: lying({ camera: { focus: 70, size: 360 } }),
   }),
   clip('single-leg-rdl-reach', {
     view: 'side',
@@ -473,6 +520,7 @@ export const hipClips = [
         ...both({ shoulder: 92, elbow: 0 }),
       },
     ),
+    depth: standing({ toeOut: 2, camera: { azimuth: -60 } }),
   }),
   clip('split-squat-isometric', {
     view: 'side',
@@ -489,6 +537,7 @@ export const hipClips = [
       },
     },
     frames: hold({ pelvisRot: 4 }, { face: 'effort' }),
+    depth: standing({ toeOut: 2, camera: { focus: 140, size: 360 } }),
   }),
   clip('glute-bridge-march', {
     view: 'side',
@@ -522,6 +571,7 @@ export const hipClips = [
       bridge(19, { hipL: 30, kneeL: 6 }),
       { to: { face: 'effort' } },
     ),
+    depth: lying(),
   }),
   clip('hamstring-walkout', {
     view: 'side',
@@ -544,6 +594,7 @@ export const hipClips = [
       [0.8, bridge(15), { feet: { L: [302, FOOT], R: [280, FOOT] } }],
     ],
     still: 0.4,
+    depth: lying(),
   }),
   clip('copenhagen-plank-short-lever', {
     view: 'front',
@@ -596,6 +647,9 @@ export const hipClips = [
         kneeR: -20,
       },
     ),
+    depth: facing({
+      camera: { azimuth: -14, polar: 68, focus: 55, size: 400 },
+    }),
   }),
   clip('adductor-squeeze-isometric', {
     view: 'front',

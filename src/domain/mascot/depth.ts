@@ -6,10 +6,13 @@ import {
   X,
   Y,
   Z,
+  add,
   around,
   fromAxes,
   fromTurn,
   multiply,
+  rotate,
+  solvePose3d,
   subtract,
   unit,
   type LimbPose,
@@ -59,6 +62,16 @@ export type Stance = {
   readonly expression?: WolfExpression
 }
 
+/** Una mano o un pie fuera de donde lo deja el dibujo. */
+export type Placed = {
+  /** En el escenario o, con `on`, respecto a ese hueso y girando con él. */
+  readonly to: Vec3
+  readonly on?: 'pelvis' | 'spine' | 'chest' | 'head'
+  readonly bend?: Vec3
+  /** Giro de la mano (0 cuelga, 180 dedos arriba); si falta, sigue al hueso. */
+  readonly tilt?: number
+}
+
 type PerSide<T> = { readonly L?: T; readonly R?: T }
 /** Lo que se sale del plano del dibujo en un punto del ciclo. */
 export type Extra = {
@@ -75,9 +88,12 @@ export type Extra = {
   }>
   readonly toes?: PerSide<number>
   readonly bigToes?: PerSide<number>
-  /** Manos en otro sitio: dónde y con qué giro (0 cuelga, 180 dedos arriba). */
-  readonly hands?: PerSide<{ readonly to: Vec3; readonly tilt: number }>
+  /** Lo que se mueve el cuerpo entero. */
+  readonly shift?: Vec3
+  readonly hands?: PerSide<Placed>
+  readonly feet?: PerSide<Placed>
   /** Grados de más: flexión, giro lateral e inclinación. */
+  readonly pelvis?: Turn
   readonly spine?: Turn
   readonly chest?: Turn
   readonly neck?: Turn
@@ -106,6 +122,7 @@ export type Depth =
       readonly kind: 'front'
       readonly camera: Camera3d
       readonly toeOut: number
+      readonly extra?: (progress: number) => Extra
       readonly forward: {
         readonly knee: number
         readonly ankle: number
@@ -129,6 +146,32 @@ const LEVEL: Turn = [0, 0, 0]
 /** Apertura de un pie plano si no se dice otra. */
 const TOE_OUT = 24
 
+/** Lleva manos y pies a donde diga el ejercicio, ya con el tronco colocado. */
+function placed({ hands, feet }: Extra, pose: Pose3d): Pose3d {
+  if (!hands && !feet) return pose
+  const { bones } = solvePose3d(pose)
+  const move = (limb: LimbPose, spot: Placed | undefined): LimbPose => {
+    if (!spot) return limb
+    const { to, on, bend = limb.bend, tilt } = spot
+    const parent = on && bones[on]
+    return {
+      target: parent ? add(parent.position, rotate(to, parent.rotation)) : to,
+      bend: parent && spot.bend ? rotate(bend, parent.rotation) : bend,
+      ...(tilt !== undefined && {
+        end: multiply(parent?.rotation ?? around(X, 0), around(X, tilt)),
+      }),
+    }
+  }
+  return {
+    ...pose,
+    arms: {
+      L: move(pose.arms.L, hands?.L),
+      R: move(pose.arms.R, hands?.R),
+    },
+    legs: { L: move(pose.legs.L, feet?.L), R: move(pose.legs.R, feet?.R) },
+  }
+}
+
 function profilePose(
   clip: WolfAnimationClip,
   { width, toeOut, neckLift = 0, extra: extraAt }: Profile,
@@ -146,17 +189,14 @@ function profilePose(
   /** Separación de una articulación: la del ejercicio más la del momento. */
   const out = (name: keyof typeof width, side: Side) =>
     OUT[side] * (width[name] + (extra[name]?.[side] ?? 0))
-  const arm = (side: Side): LimbPose => {
-    const hand = extra.hands?.[side]
-    return {
-      target: hand?.to ?? point(`paw${side}`, out('wrist', side)),
-      bend: subtract(
-        point(`forearm${side}`, out('elbow', side)),
-        point(`upperArm${side}`, OUT[side] * SHOULDER),
-      ),
-      end: tilt(hand?.tilt ?? bones[`paw${side}`].rot),
-    }
-  }
+  const arm = (side: Side): LimbPose => ({
+    target: point(`paw${side}`, out('wrist', side)),
+    bend: subtract(
+      point(`forearm${side}`, out('elbow', side)),
+      point(`upperArm${side}`, OUT[side] * SHOULDER),
+    ),
+    end: tilt(bones[`paw${side}`].rot),
+  })
   const leg = (side: Side): LimbPose => {
     const { flex, roll = 0, yaw = 0 } = extra.foot?.[side] ?? {}
     const rot =
@@ -187,9 +227,9 @@ function profilePose(
     R: extra.toes?.R ?? joints.toeR,
   }
   return {
-    pose: {
-      pelvis: point('pelvis', 0),
-      turn: tilt(bones.pelvis.rot),
+    pose: placed(extra, {
+      pelvis: add(point('pelvis', 0), extra.shift ?? [0, 0, 0]),
+      turn: multiply(tilt(bones.pelvis.rot), fromTurn(extra.pelvis ?? LEVEL)),
       spine: turned('spine', joints.spineRot),
       chest: turned('chest', joints.chestRot),
       neck: turned('neck', joints.neckRot + neckLift),
@@ -207,29 +247,33 @@ function profilePose(
       grip: { L: joints.gripL, R: joints.gripR },
       arms: { L: arm('L'), R: arm('R') },
       legs: { L: leg('L'), R: leg('R') },
-    },
+    }),
     expression,
   }
 }
 
 function frontPose(
   clip: WolfAnimationClip,
-  { forward, toeOut }: Front,
+  { forward, toeOut, extra: extraAt }: Front,
   progress: number,
 ): { pose: Pose3d; expression: WolfExpression } {
   const { joints, expression } = sampleClip(clip, progress)
   const { bones } = solveSkeleton(joints, 'front')
+  const extra = extraAt?.(progress - Math.floor(progress)) ?? {}
   const point = (id: BoneId, z: number): Vec3 => [
     bones[id].x - STAGE / 2,
     GROUND_Y - bones[id].y,
     z,
   ]
   // En pantalla, girar a la derecha es ladearse hacia +X.
-  const lean = (degrees: number, twist = 0): Turn => [
-    0,
-    twist * FULL_TURN,
-    0 - degrees,
-  ]
+  const lean = (
+    name: 'pelvis' | 'spine' | 'chest' | 'neck' | 'head',
+    degrees: number,
+    turned = 0,
+  ): Turn => {
+    const [flex, twist, side] = extra[name] ?? LEVEL
+    return [flex, twist + turned * FULL_TURN, side - degrees]
+  }
   const arm = (side: Side): LimbPose => ({
     target: point(`paw${side}`, forward.wrist),
     bend: subtract(
@@ -246,13 +290,13 @@ function frontPose(
     end: around(Y, OUT[side] * toeOut),
   })
   return {
-    pose: {
-      pelvis: point('pelvis', 0),
-      turn: fromTurn(lean(joints.pelvisRot)),
-      spine: lean(joints.spineRot),
-      chest: lean(joints.chestRot, joints.torsoTurn),
-      neck: lean(joints.neckRot),
-      head: lean(joints.headRot, joints.headTurn),
+    pose: placed(extra, {
+      pelvis: add(point('pelvis', 0), extra.shift ?? [0, 0, 0]),
+      turn: fromTurn(lean('pelvis', joints.pelvisRot)),
+      spine: lean('spine', joints.spineRot),
+      chest: lean('chest', joints.chestRot, joints.torsoTurn),
+      neck: lean('neck', joints.neckRot),
+      head: lean('head', joints.headRot, joints.headTurn),
       tail: joints.tailRot,
       breath: joints.breath,
       ears: [joints.earLRot, joints.earRRot],
@@ -260,7 +304,7 @@ function frontPose(
       grip: { L: joints.gripL, R: joints.gripR },
       arms: { L: arm('L'), R: arm('R') },
       legs: { L: leg('L'), R: leg('R') },
-    },
+    }),
     expression,
   }
 }

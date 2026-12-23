@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { exerciseClips } from '@/content/animations'
-import { sampleDepth } from '@/domain/mascot/depth'
+import { sampleDepth, type Extra } from '@/domain/mascot/depth'
 import { eyeOf, inFrame } from '@/domain/mascot/framing'
 import { rotate, solvePose3d } from '@/domain/mascot/pose3d'
 
@@ -61,6 +61,77 @@ describe('lo que el perfil no puede contar', () => {
       }
     },
   )
+})
+
+/** Un ejercicio ya convertido, con otro añadido. */
+const withExtra = (extra: Extra) => {
+  const clip = exerciseClips.find(({ id }) => id === 'heel-walk')!
+  if (clip.depth?.kind !== 'profile') throw new Error('no es de perfil')
+  const { pose } = sampleDepth(
+    { ...clip, depth: { ...clip.depth, extra: () => extra } },
+    0,
+  )!
+  return { pose, ...solvePose3d(pose) }
+}
+
+describe('manos y pies respecto al cuerpo', () => {
+  it('una mano puesta en la cabeza la sigue cuando gira', () => {
+    const hands = { R: { on: 'head', to: [-20, 20, -8] } } as const
+    for (const twist of [0, 40]) {
+      const { bones, misses } = withExtra({ hands, chest: [0, twist, 0] })
+      const { position, rotation } = bones.head
+      const offset = rotate([-20, 20, -8], rotation)
+      for (const axis of [0, 1, 2] as const) {
+        expect(bones.pawR.position[axis]).toBeCloseTo(
+          position[axis] + offset[axis],
+          0,
+        )
+      }
+      expect(misses.armR).toBeLessThan(1)
+    }
+  })
+  it('la pelvis gira sobre su eje', () => {
+    const { bones } = withExtra({ pelvis: [0, 90, 0] })
+    expect(rotate([0, 0, 1], bones.pelvis.rotation)[0]).toBeGreaterThan(0.95)
+  })
+})
+
+describe('cadera y rodilla', () => {
+  it('el hip airplane abre y cierra la cadera con el pie quieto', () => {
+    const tilt = steps.map((step) => {
+      const { bones } = at('hip-airplane', step)
+      return bones.thighL.position[1] - bones.thighR.position[1]
+    })
+    expect(Math.max(...tilt)).toBeGreaterThan(10)
+    expect(Math.min(...tilt)).toBeLessThan(-5)
+    const foot = steps.map(
+      (step) => at('hip-airplane', step).bones.footR.position,
+    )
+    for (const axis of [0, 1, 2] as const) {
+      const values = foot.map((point) => point[axis])
+      expect(Math.max(...values) - Math.min(...values)).toBeLessThan(1)
+    }
+  })
+
+  it.each([
+    'step-down-slow',
+    'deceleration-step-down',
+    'split-squat-isometric',
+    'spanish-squat-isometric',
+    'adductor-sumo-stretch',
+    'deep-squat-pry',
+  ])('%s: la rodilla que trabaja no cae hacia dentro', (id) => {
+    for (const step of steps) {
+      const { thighR, shinR, footR } = at(id, step).bones
+      // Donde estaría la rodilla en línea recta de la cadera al tobillo.
+      const share =
+        (shinR.position[1] - footR.position[1]) /
+        (thighR.position[1] - footR.position[1])
+      const line =
+        footR.position[0] + (thighR.position[0] - footR.position[0]) * share
+      expect(shinR.position[0]).toBeLessThan(line + 2)
+    }
+  })
 })
 
 describe('encuadre', () => {

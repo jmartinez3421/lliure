@@ -1,6 +1,7 @@
 import type { Camera3d, Depth } from '../../domain/mascot/depth'
 
 type Profile = Extract<Depth, { kind: 'profile' }>
+type Front = Extract<Depth, { kind: 'front' }>
 type Overrides = Partial<Omit<Profile, 'kind' | 'camera' | 'width'>> & {
   camera?: Partial<Camera3d>
   width?: Partial<Profile['width']>
@@ -41,4 +42,19 @@ export const onAllFours = preset({
   camera: { azimuth: -55, polar: 72, focus: 70, size: 340 },
   toeOut: 0,
   width: { knee: 16, ankle: 16, elbow: 34, wrist: 32 },
+})
+/** Visto de frente: lo que el dibujo no dice es cuánto avanza cada parte. */
+export const facing = ({
+  camera,
+  forward,
+  ...rest
+}: Partial<Omit<Front, 'kind' | 'camera' | 'forward'>> & {
+  camera?: Partial<Camera3d>
+  forward?: Partial<Front['forward']>
+} = {}): Depth => ({
+  toeOut: 14,
+  ...rest,
+  kind: 'front',
+  camera: { azimuth: -28, polar: 78, focus: 163, size: 385, ...camera },
+  forward: { knee: 4, ankle: 0, elbow: -6, wrist: 4, ...forward },
 })
