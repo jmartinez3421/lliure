@@ -10,27 +10,12 @@ import {
   normalizeImportBundle,
   validateImportBundle,
 } from '@/application/services/export-import'
-import type { AppSettings } from '@/domain/profile/types'
 import {
   CONTENT_VERSION_KEY,
   type LliureDatabase,
   type StoredSettings,
 } from './db'
-
-function toAppSettings(stored: StoredSettings): AppSettings {
-  return {
-    theme: stored.theme,
-    locale: stored.locale,
-    haptics: stored.haptics,
-    sound: stored.sound,
-    voice: stored.voice,
-    analyticsConsent: stored.analyticsConsent ?? false,
-    weeklyGoal: stored.weeklyGoal,
-    quietHours: stored.quietHours,
-    disabledReminderKinds: stored.disabledReminderKinds,
-    reducedMotion: stored.reducedMotion ?? false,
-  }
-}
+import { toAppSettings } from './settings-mapper'
 
 export function createExportImportService(
   db: LliureDatabase,

@@ -20,22 +20,12 @@ import type { ReminderRepository } from '@/application/ports/reminders'
 import type { PersistedPlayer } from '@/domain/session/player'
 import type { CustomExercise } from '@/domain/exercise/custom'
 import { exercises, exercisesById, routines } from '@/content'
-import type { AppSettings, CustomRoutine } from '@/domain/profile/types'
+import type { CustomRoutine } from '@/domain/profile/types'
 import { nowIso } from '@/lib/time'
-import { type LliureDatabase, type StoredSettings } from './db'
+import { type LliureDatabase } from './db'
+import { toAppSettings } from './settings-mapper'
 
 const SETTINGS_ID = 'app'
-
-function toAppSettings(stored: StoredSettings): AppSettings {
-  return {
-    theme: stored.theme,
-    locale: stored.locale,
-    haptics: stored.haptics,
-    sound: stored.sound,
-    voice: stored.voice,
-    analyticsConsent: stored.analyticsConsent ?? false,
-  }
-}
 
 /** Quita los ids indicados de rutinas propias y favoritos de ejercicio. */
 async function removeCustomExerciseReferences(
