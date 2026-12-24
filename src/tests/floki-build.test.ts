@@ -15,6 +15,7 @@ const good = {
     file('floki-d.mesh', size(550)),
     file('floki-idle-rebel-e.webp', size(10)),
   ],
+  photos: ['floki-idle-rebel'],
 }
 const swap = (name: string, text?: string) => ({
   ...good,
@@ -33,6 +34,29 @@ describe('presupuesto del build', () => {
       'index-a.js: el 3D está en el arranque',
     ])
   })
+  it('avisa si se cuela en una pantalla que se carga aparte', () => {
+    const leaked = {
+      ...good,
+      files: [...good.files, file('Floki-f.js', 'WebGLRenderer')],
+    }
+    expect(buildIssues(leaked)).toEqual([
+      'Floki-f.js: lleva el 3D; solo puede ir en stage',
+    ])
+  })
+  it('avisa si el 3D pide algo fuera de la app', () => {
+    const remote = swap(
+      'stage-c.js',
+      'WebGLRenderer "http://www.w3.org/1999/xhtml" "https://cdn.ejemplo.com/a"',
+    )
+    expect(buildIssues(remote)).toEqual([
+      'stage-c.js: pide https://cdn.ejemplo.com',
+    ])
+  })
+  it('avisa si falta cualquiera de las fotos', () => {
+    expect(
+      buildIssues({ ...good, photos: ['floki-idle-rebel', 'golden-mat'] }),
+    ).toEqual(['falta la foto golden-mat'])
+  })
   it('avisa si un trozo del arranque pasa de 500 kB', () => {
     expect(buildIssues(swap('vendor-b.js', size(501)))[0]).toContain(
       'vendor-b.js',
@@ -42,7 +66,7 @@ describe('presupuesto del build', () => {
     expect(buildIssues(swap('stage-c.js'))).toEqual(['falta el 3D'])
     expect(buildIssues(swap('floki-d.mesh'))).toEqual(['falta la malla'])
     expect(buildIssues(swap('floki-idle-rebel-e.webp'))).toEqual([
-      'falta la foto de Senda',
+      'falta la foto floki-idle-rebel',
     ])
   })
   it('avisa si una foto pasa de 30 kB', () => {

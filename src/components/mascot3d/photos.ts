@@ -5,8 +5,11 @@ const KEY = 'lliure.floki3d.photo.'
 /** Súbelo al cambiar la cara, la malla o un accesorio: caducan las guardadas. */
 const LOOK = 7
 
-/** La animación con la que se hacen las fotos de cada accesorio. */
-const RESTING = 'floki-idle-rebel'
+/**
+ * Donde valen las fotos de cada accesorio, hechas en reposo: también al guiñar,
+ * para que no se le caiga la ropa a cada toque.
+ */
+const DRESSED = new Set(['floki-idle-rebel', 'floki-tap-wink'])
 
 /** Nombre de un conjunto; vacío si no lleva nada. */
 const nameOf = (outfit: WolfOutfit = {}): string =>
@@ -54,7 +57,7 @@ export function photoFor(
 ): string | undefined {
   const own = ownPhoto(clipId, outfit)
   if (own) return own
-  const worn = clipId === RESTING ? Object.values(outfit ?? {}) : []
+  const worn = DRESSED.has(clipId) ? Object.values(outfit ?? {}) : []
   const shown = [trying, ...worn].find((id) => id && wornPhotos[id])
   return (shown && wornPhotos[shown]) || factoryPhotos[clipId]
 }

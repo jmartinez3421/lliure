@@ -388,7 +388,7 @@ ADR 0051. `open-stage.ts` carga `three` y la malla bajo demanda, después de pin
 - **Escenario** (`src/components/mascot3d/stage.ts`): uno solo para toda la app. Se muda a la
   última pantalla que lo pide y vuelve a la anterior al cerrarla.
 - **Niveles** (`quality.ts`): completo, ligero y sin 3D. Baja solo si va lento. Si el sistema retira
-  la gráfica, sale el respaldo y Floki vuelve al recuperarla (hasta tres veces).
+  la gráfica, sale el respaldo y Floki vuelve al recuperarla (salvo más de tres veces en un minuto).
 - **En las pantallas** se usa `Floki` (`src/components/mascot3d/Floki.tsx`): en vivo si se puede y,
   si no, una foto del modelo. `ExerciseDemo` usa `Floki3d`, cuyo respaldo es el dibujo animado.
 - **Fotos** (`photos/`): una por animación propia y, en `worn/`, una por accesorio. Se rehacen con «Generar fotos de

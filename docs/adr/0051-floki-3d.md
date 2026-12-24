@@ -27,8 +27,9 @@ que apoya de canto. 41 ejercicios la fingían acortando brazos y piernas.
    ligero se recuerda en ese aparato; no se exporta.
 7. **Respaldo:** sin 3D, los ejercicios enseñan el dibujo animado y el resto, una foto del modelo;
    en la Guarida, con el accesorio que se prueba. Si Android retira la gráfica en segundo plano,
-   Floki vuelve al recuperarla; a la cuarta vez se queda el respaldo.
-8. **El build vigila el peso** (`scripts/check-build.ts`): `three` fuera del arranque, trozos
+   Floki vuelve al recuperarla; si la pierde más de tres veces en un minuto, se queda el
+   respaldo. Mientras carga un ejercicio se ve su foto y, si tarda más de 2,5 s, el dibujo.
+8. **El build vigila el peso** (`scripts/check-build.ts`): `three` solo en su trozo (`stage-*`), trozos
    iniciales de 500 kB como mucho, malla de 600 kB comprimidos y fotos de 30 kB.
 
 ## Consecuencias
@@ -38,7 +39,8 @@ que apoya de canto. 41 ejercicios la fingían acortando brazos y piernas.
   de Floki solo existen en 3D.
 - Al cambiar la cara, la malla o un accesorio hay que rehacer las fotos en `/dev/floki-3d` y subir
   `LOOK` en `photos.ts`.
-- Con varios accesorios puestos, la foto de un aparato sin 3D enseña uno solo.
+- Con varios accesorios puestos, la foto de un aparato sin 3D enseña uno solo, y solo en reposo o
+  al guiñar: cansado, en Calma y al celebrar sale sin ellos.
 - Medido a 60 imágenes por segundo en una Adreno 750. **En un móvil de gama baja no se ha medido:**
   ahí la red es la bajada automática de detalle.
 - El entorno de tests no tiene WebGL: el aspecto se revisa a mano en `/dev/floki-3d`.

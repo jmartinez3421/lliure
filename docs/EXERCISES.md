@@ -1558,7 +1558,7 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Momento:** pre-workout, dedicated
 - **Equipo:** Banda
 - **Dosis por defecto:** 3 × 35 s, descanso 45s
-- **Resumen:** Isométrico de cuádriceps con banda y espalda apoyada.
+- **Resumen:** Isométrico de cuádriceps con banda y la espalda recta.
 - **Regresión / progresión:** — / change-of-direction-brake-step
 - **Evidencia:** limited
 

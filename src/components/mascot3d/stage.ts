@@ -116,8 +116,12 @@ export function createSeats<T>(onChange: (active: T | undefined) => void): {
 
 const { degToRad: rad } = MathUtils
 const DRAG = 0.5
-/** Si la gráfica se pierde más veces, este aparato no puede con ella. */
+/**
+ * Perder la gráfica en segundo plano es normal en Android. Más de tres veces en
+ * un minuto, no: este aparato no puede con ella.
+ */
 const MAX_LOSSES = 3
+const LOSS_WINDOW = 60_000
 const LIGHT_FRAME = 1000 / 30
 /** La pantalla no da el fotograma en el instante exacto. */
 const SLACK = 4
@@ -528,13 +532,14 @@ export function createStage(
   }
   /** Nivel que había al perder la gráfica: es a lo que se vuelve. */
   let lostAt: 'full' | 'light' | undefined
-  let losses = 0
+  let losses: number[] = []
   const onLost = (event: Event) => {
     // Android la retira en segundo plano; evitarlo por defecto permite que vuelva.
     event.preventDefault()
     if (level === 'off') return
-    losses += 1
-    if (losses > MAX_LOSSES) {
+    const now = performance.now()
+    losses = [...losses.filter((at) => now - at < LOSS_WINDOW), now]
+    if (losses.length > MAX_LOSSES) {
       giveUp()
       return
     }
@@ -647,7 +652,10 @@ export function createStage(
       }
     },
     snapshot(shot, size) {
-      if (level === 'off') return undefined
+      // Recién perdida, el aviso puede no haber llegado: saldría en blanco.
+      const context = renderer.getContext() as Partial<WebGL2RenderingContext>
+      const gone = context.isContextLost?.()
+      if (level === 'off' || gone) return undefined
       const azimuth = startOf(shot)
       const side = tailSide
       const restore = floki.hold()

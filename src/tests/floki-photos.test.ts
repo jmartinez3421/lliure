@@ -3,7 +3,6 @@ import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { keepPhoto, photoFor } from '@/components/mascot3d/photos'
 import manifest from '@/components/mascot3d/photos/manifest.json'
 import { photoFingerprint } from '@/components/mascot3d/photo-fingerprint'
-import photosSource from '@/components/mascot3d/photos?raw'
 import { ARMORY } from '@/domain/gamification'
 import meshInline from '@/components/mascot3d/floki.mesh?inline'
 
@@ -12,6 +11,11 @@ const mine = 'data:image/webp;base64,mia'
 const inlined = import.meta.glob<string>(
   '../components/mascot3d/photos/**/*.webp',
   { query: '?inline', import: 'default', eager: true },
+)
+
+const sources = import.meta.glob<string>(
+  '../components/mascot3d/{photos,factory-photos,open-stage,useSeat,quality,Floki,Floki3d}.{ts,tsx}',
+  { query: '?raw', import: 'default', eager: true },
 )
 
 describe('fotos de Floki', () => {
@@ -91,8 +95,20 @@ describe('fotos de Floki', () => {
       only('neck', 'red-bandana'),
     )
   })
-  it('las fotos no esperan a nada al cargarse', () => {
-    // Un WebView antiguo no entiende `await` fuera de una función.
-    expect(photosSource).not.toMatch(/^[^\n]*\bawait import/m)
+  it('al guiñar no se le cae lo que lleva', () => {
+    expect(photoFor('floki-tap-wink', bandana)).toBe(
+      photoFor('floki-idle-rebel', bandana),
+    )
+    expect(photoFor('floki-tap-wink')).toContain('floki-tap-wink')
   })
+  it.each(Object.entries(sources))(
+    '%s no espera a nada al cargarse',
+    (_, text) => {
+      // Un WebView antiguo no entiende `await` fuera de una función: a principio
+      // de línea, sin sangrar.
+      expect(text).not.toMatch(
+        /^(?:(?:export )?(?:const|let) [^\n]*= |)\(?await\b/m,
+      )
+    },
+  )
 })

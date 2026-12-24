@@ -568,15 +568,32 @@ describe('escenario', () => {
     renderer.domElement.dispatchEvent(event)
     expect(event.defaultPrevented).toBe(true)
   })
-  it('si la pierde una y otra vez, se queda con el respaldo', () => {
+  const loseAndRecover = (times: number, minutesApart: number) => {
     const state = vi.fn()
+    let clock = 0
+    vi.spyOn(performance, 'now').mockImplementation(() => clock)
     stage.sit(host(), shot(), state)
     tick(2)
-    for (let i = 0; i < 4; i += 1) {
+    for (let i = 0; i < times; i += 1) {
+      clock += minutesApart * 60_000
       lose()
       restore()
       tick(2)
     }
-    expect(state).toHaveBeenLastCalledWith('off')
+    return state
+  }
+  it('si la pierde una y otra vez seguida, se queda con el respaldo', () => {
+    expect(loseAndRecover(4, 0.05)).toHaveBeenLastCalledWith('off')
+  })
+  it('perderla de vez en cuando, en segundo plano, es lo normal', () => {
+    expect(loseAndRecover(12, 30)).toHaveBeenLastCalledWith('live')
+  })
+  it('sin gráfica no hace fotos en blanco', () => {
+    stage.sit(host(), shot(), vi.fn())
+    tick(2)
+    // Se ha perdido, pero el aviso del sistema aún no ha llegado.
+    renderer.getContext = () =>
+      ({ isContextLost: () => true }) as WebGL2RenderingContext
+    expect(stage.snapshot(shot(), 100)).toBeUndefined()
   })
 })

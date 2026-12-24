@@ -91,6 +91,33 @@ describe('Floki 3D en un ejercicio', () => {
     }
   })
 
+  it('mientras carga se ve su foto, nunca un hueco', async () => {
+    fake.load = () => new Promise(() => undefined)
+    render(<ExerciseDemo exercise={ninety} />)
+    await waitFor(() =>
+      expect(document.querySelector('figure img')).toHaveAttribute(
+        'src',
+        expect.stringContaining('floki-idle-rebel'),
+      ),
+    )
+    expect(drawing()).toBeNull()
+  })
+
+  it('si la carga se alarga, sale el dibujo sin esperar más', async () => {
+    fake.load = () => new Promise(() => undefined)
+    render(<ExerciseDemo exercise={ninety} />)
+    await waitFor(() => expect(drawing()).toBeInTheDocument(), {
+      timeout: 4000,
+    })
+    expect(document.querySelector('figure img')).toBeNull()
+  })
+
+  it('en vivo no queda la foto debajo', async () => {
+    render(<ExerciseDemo exercise={ninety} />)
+    await waitFor(() => expect(sat).toHaveLength(1))
+    expect(document.querySelector('figure img')).toBeNull()
+  })
+
   it('si la carga falla sale el dibujo, sin error a la vista', async () => {
     fake.load = () => Promise.reject(new Error('sin red'))
     render(<ExerciseDemo exercise={ninety} />)

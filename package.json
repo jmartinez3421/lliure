@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "content:validate": "tsx scripts/validate-content.ts",
     "content:report": "tsx scripts/content-report.ts",
-    "content:docs": "tsx scripts/generate-catalog-doc.ts",
+    "content:docs": "tsx scripts/generate-catalog-doc.ts && tsx scripts/generate-exercises-doc.ts",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "prettier --write .",
