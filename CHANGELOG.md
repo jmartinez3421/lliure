@@ -2,7 +2,7 @@
 
 Todas las versiones relevantes de Lliure.
 
-## Sin publicar
+## 2.1.0 — 2026-12-24
 
 - **Floki en 3D** en toda la app (ADR 0051): los 118 ejercicios, Senda, Calma, la Guarida y las
   celebraciones. En los ejercicios y la Guarida se puede girar.

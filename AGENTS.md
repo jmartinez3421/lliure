@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Lliure 2.0** (`package.json` manda sobre la versión) — app de movilidad y calma **multideporte** (Vite + React 19 + TypeScript) con Floki, un lobo que hace los ejercicios. Mobile-first, offline-first, Android vía Capacitor. Cuatro destinos (Senda, Calma, Explorar, Guarida), i18n (es/ca/en), dominio tipado `strict`, contenido validado (**118 ejercicios con su animación, 50 rutinas, 11 evaluaciones, 13 prácticas de Calma**), persistencia Dexie **v15** con export/import **v4**, recomendador determinista, juego derivado del historial, reproductores restaurables y recordatorios locales.
+**Lliure 2.1** (`package.json` manda sobre la versión) — app de movilidad y calma **multideporte** (Vite + React 19 + TypeScript) con Floki, un lobo que hace los ejercicios. Mobile-first, offline-first, Android vía Capacitor. Cuatro destinos (Senda, Calma, Explorar, Guarida), i18n (es/ca/en), dominio tipado `strict`, contenido validado (**118 ejercicios con su animación, 50 rutinas, 11 evaluaciones, 13 prácticas de Calma**), persistencia Dexie **v15** con export/import **v4**, recomendador determinista, juego derivado del historial, reproductores restaurables y recordatorios locales.
 
 ## Commands
 
