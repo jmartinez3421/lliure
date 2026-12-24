@@ -259,7 +259,10 @@ export const ca: Translations = {
     },
     calmWeek: 'Calma aquesta setmana: {{count}} min',
   },
-  mascot: { generic: 'Moviment orientatiu: segueix les teves instruccions.' },
+  mascot: {
+    generic: 'Moviment orientatiu: segueix les teves instruccions.',
+    rotate: 'Gira en Floki',
+  },
   gamification: {
     floki: 'Floki',
     stats: 'El teu progrés',
@@ -298,11 +301,11 @@ export const ca: Translations = {
     armory: {
       items: {
         'frost-shield': 'Escut de Gebre',
-        'red-bandana': 'Mocador Vermell Muntanya',
-        'rebel-headband': 'Cinta Rebel',
+        'red-bandana': 'Bandana de Muntanya',
+        'rebel-headband': 'Cinta Ninja Rebel',
         'blizzard-goggles': 'Ulleres de Torb',
         'golden-mat': 'Estora Daurada',
-        'aurora-aura': 'Aura Boreal',
+        'aurora-aura': 'Halo Boreal',
       },
       error: {
         unknown: 'No és a l’armeria.',

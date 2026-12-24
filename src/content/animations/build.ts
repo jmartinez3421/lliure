@@ -1,3 +1,6 @@
+import type { Depth, Extra, LimbKey, Stance } from '../../domain/mascot/depth'
+import type { Vec3 } from '../../domain/mascot/pose3d'
+import { framesAt } from '../../domain/mascot/interpolate'
 import { ZERO_POSE, resolveRig } from '../../domain/mascot/skeleton'
 import type {
   HighlightJoint,
@@ -36,6 +39,7 @@ type ClipSpec = {
   camera?: readonly [number, number, number]
   /** Fotograma para movimiento reducido; por defecto, el segundo. */
   still?: number
+  depth: Depth
 }
 
 /** Construye el clip de un ejercicio. */
@@ -74,6 +78,7 @@ export function clip(id: string, spec: ClipSpec): WolfAnimationClip {
     scene: spec.scene,
     camera: spec.camera,
     stillAt: spec.still ?? frames[1]?.[0] ?? 0,
+    depth: spec.depth,
   }
 }
 
@@ -132,3 +137,89 @@ export const FOOT = 349
 export const HAND = 353
 /** Tobillo del pie de puntillas. */
 export const TIPTOE = 337
+
+const other = { pawL: 'pawR', pawR: 'pawL' } as const
+/** Una postura 3D con los lados cambiados. Restar de 0 evita el -0. */
+export function swapStance(stance: Stance, at: number): Stance {
+  const limb = ({ to, bend, yaw, on, ...rest }: LimbKey): LimbKey => ({
+    ...rest,
+    ...(on && { on: on === 'pawL' || on === 'pawR' ? other[on] : on }),
+    to: [0 - to[0], to[1], to[2]],
+    bend: [0 - bend[0], bend[1], bend[2]],
+    ...(yaw !== undefined && { yaw: 0 - yaw }),
+  })
+  const turn = (value: Stance['turn']): Stance['turn'] => [
+    value[0],
+    0 - value[1],
+    0 - value[2],
+  ]
+  const across = <T>(pair: { readonly L?: T; readonly R?: T }) => ({
+    ...(pair.R !== undefined && { L: pair.R }),
+    ...(pair.L !== undefined && { R: pair.L }),
+  })
+  const palm = <T extends { readonly to: Vec3 }>(value: T | undefined) =>
+    value && { ...value, to: [0 - value.to[0], value.to[1], value.to[2]] }
+  return {
+    ...stance,
+    at,
+    ...(stance.toes && { toes: { L: stance.toes.R, R: stance.toes.L } }),
+    ...(stance.grip && { grip: { L: stance.grip.R, R: stance.grip.L } }),
+    ...(stance.ears && { ears: [stance.ears[1], stance.ears[0]] as const }),
+    ...(stance.roll && { roll: across(stance.roll) }),
+    ...(stance.bent && { bent: across(stance.bent) }),
+    ...(stance.palms && {
+      palms: across({
+        L: palm(stance.palms.L),
+        R: palm(stance.palms.R),
+      }) as Stance['palms'],
+    }),
+    pelvis: [0 - stance.pelvis[0], stance.pelvis[1], stance.pelvis[2]],
+    turn: turn(stance.turn),
+    spine: stance.spine && turn(stance.spine),
+    chest: stance.chest && turn(stance.chest),
+    neck: stance.neck && turn(stance.neck),
+    head: stance.head && turn(stance.head),
+    arms: { L: limb(stance.arms.R), R: limb(stance.arms.L) },
+    legs: { L: limb(stance.legs.R), R: limb(stance.legs.L) },
+  }
+}
+
+/**
+ * Lo que se sale del plano, por momentos: entre uno y otro se pasa con la misma
+ * curva que el resto del movimiento. Cada número que aparezca en un momento
+ * debe aparecer en todos o valdrá 0 donde falte.
+ */
+export function keys(
+  frames: readonly (readonly [at: number, extra: Extra])[],
+): (progress: number) => Extra {
+  type Tree = { readonly [name: string]: unknown }
+  const mix = (a: unknown, b: unknown, t: number): unknown => {
+    const sample = a ?? b
+    if (typeof sample === 'number') {
+      const [from, to] = [Number(a ?? 0), Number(b ?? 0)]
+      return from + (to - from) * t
+    }
+    if (Array.isArray(sample)) {
+      return sample.map((_, index) =>
+        mix(
+          (a as Tree | undefined)?.[index],
+          (b as Tree | undefined)?.[index],
+          t,
+        ),
+      )
+    }
+    if (typeof sample !== 'object') return sample
+    const [from, to] = [(a ?? {}) as Tree, (b ?? {}) as Tree]
+    return Object.fromEntries(
+      [...new Set([...Object.keys(from), ...Object.keys(to)])].map((name) => [
+        name,
+        mix(from[name], to[name], t),
+      ]),
+    )
+  }
+  const timed = frames.map(([at, extra]) => ({ at, extra }))
+  return (progress) => {
+    const { from, to, t } = framesAt(timed, progress)
+    return mix(from.extra, to.extra, t) as Extra
+  }
+}

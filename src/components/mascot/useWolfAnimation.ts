@@ -15,9 +15,6 @@ type Options = {
   paused?: boolean
   /** Punto del ciclo (0..1) marcado desde fuera; sustituye al reloj. */
   progress?: number
-  /** Igual que `progress`, pero consultado en cada fotograma. */
-  progressAt?: () => number
-  onEnd?: () => void
 }
 
 /**
@@ -27,20 +24,10 @@ type Options = {
  */
 export function useWolfAnimation(
   clip: WolfAnimationClip,
-  { paused = false, progress, progressAt, onEnd }: Options = {},
+  { paused = false, progress }: Options = {},
 ): { ref: RefObject<SVGSVGElement | null>; frame: WolfFrame } {
   const ref = useRef<SVGSVGElement>(null)
   const reduced = useReducedMotionConfig() ?? false
-  const onEndRef = useRef(onEnd)
-  useEffect(() => {
-    onEndRef.current = onEnd
-  }, [onEnd])
-
-  const progressAtRef = useRef(progressAt)
-  useEffect(() => {
-    progressAtRef.current = progressAt
-  }, [progressAt])
-
   const still = reduced ? (clip.stillAt ?? 0) : (progress ?? 0)
   const frame = useMemo(() => sampleClip(clip, still), [clip, still])
   const [live, setLive] = useState<{
@@ -66,9 +53,7 @@ export function useWolfAnimation(
     const step = (now: number) => {
       elapsed.current += previous === undefined ? 0 : now - previous
       previous = now
-      const outside = progressAtRef.current?.()
-      const at = outside ?? elapsed.current / clip.cycleDurationMs
-      const next = sampleClip(clip, at)
+      const next = sampleClip(clip, elapsed.current / clip.cycleDurationMs)
       if (ref.current)
         applyPose(ref.current, next.joints, clip.view, clip.scene)
       setLive((current) =>
@@ -76,10 +61,6 @@ export function useWolfAnimation(
           ? current
           : { clip, expression: next.expression },
       )
-      if (outside === undefined && clip.loop === false && at >= 1) {
-        onEndRef.current?.()
-        return
-      }
       request = requestAnimationFrame(step)
     }
     request = requestAnimationFrame(step)

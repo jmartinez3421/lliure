@@ -127,39 +127,41 @@ const LAYOUT = {
  * Círculos [hueso, x, y, radio] que tocan el suelo o marcan la silueta. Sirven
  * para apoyar la figura y para saber cuánto ocupa.
  */
-const CONTACTS: Record<WolfView, readonly [BoneId, number, number, number][]> =
-  {
-    side: [
-      ['pelvis', -2, -2, 23],
-      ['spine', -2, -20, 21],
-      ['chest', -1, -20, 26],
-      ['head', 2, -36, 33],
-      ['head', 52, -28, 9],
-      ['forearmL', 0, 0, 10],
-      ['forearmR', 0, 0, 10],
-      ['pawL', 0, 8, 9],
-      ['pawR', 0, 8, 9],
-      ['shinL', 0, 0, 12],
-      ['shinR', 0, 0, 12],
-      ['footL', -6, 5, 8],
-      ['footR', -6, 5, 8],
-      ['toeL', 5, 1, 6],
-      ['toeR', 5, 1, 6],
-    ],
-    front: [
-      ['pelvis', 0, 0, 24],
-      ['chest', 0, -20, 30],
-      ['head', 0, -38, 40],
-      ['forearmL', 0, 0, 10],
-      ['forearmR', 0, 0, 10],
-      ['pawL', 0, 8, 9],
-      ['pawR', 0, 8, 9],
-      ['shinL', 0, 0, 12],
-      ['shinR', 0, 0, 12],
-      ['footL', 0, 3, 10],
-      ['footR', 0, 3, 10],
-    ],
-  }
+export const CONTACTS: Record<
+  WolfView,
+  readonly [BoneId, number, number, number][]
+> = {
+  side: [
+    ['pelvis', -2, -2, 23],
+    ['spine', -2, -20, 21],
+    ['chest', -1, -20, 26],
+    ['head', 2, -36, 33],
+    ['head', 52, -28, 9],
+    ['forearmL', 0, 0, 10],
+    ['forearmR', 0, 0, 10],
+    ['pawL', 0, 8, 9],
+    ['pawR', 0, 8, 9],
+    ['shinL', 0, 0, 12],
+    ['shinR', 0, 0, 12],
+    ['footL', -6, 5, 8],
+    ['footR', -6, 5, 8],
+    ['toeL', 5, 1, 6],
+    ['toeR', 5, 1, 6],
+  ],
+  front: [
+    ['pelvis', 0, 0, 24],
+    ['chest', 0, -20, 30],
+    ['head', 0, -38, 40],
+    ['forearmL', 0, 0, 10],
+    ['forearmR', 0, 0, 10],
+    ['pawL', 0, 8, 9],
+    ['pawR', 0, 8, 9],
+    ['shinL', 0, 0, 12],
+    ['shinR', 0, 0, 12],
+    ['footL', 0, 3, 10],
+    ['footR', 0, 3, 10],
+  ],
+}
 
 /** Signo de cada giro en pantalla, para que «positivo» signifique flexión. */
 const SIGNS = {

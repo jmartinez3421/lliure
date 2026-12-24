@@ -591,68 +591,6 @@ export function PlasterIcon({ className }: IconProps) {
   )
 }
 
-export function BandanaIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M2 6c6 2.5 14 2.5 20 0l-1.5 4L12 21 3.5 10 2 6Z" />
-      <path
-        d="M5 9.5c4.5 1.5 9.5 1.5 14 0"
-        fill="none"
-        stroke="var(--tone-edge)"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
-
-export function HeadbandIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M2 8c6-2.5 11-2.5 16 0v6c-5-2.5-10-2.5-16 0V8Z" />
-      <path fillOpacity="0.7" d="m18 9 5-3-1.5 5L23 16l-5-3V9Z" />
-    </svg>
-  )
-}
-
-export function GogglesIcon({ className }: IconProps) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <rect x="1" y="7" width="22" height="10" rx="5" />
-      <rect
-        x="4"
-        y="9.5"
-        width="6.5"
-        height="5"
-        rx="2.5"
-        fill="var(--tone-edge)"
-      />
-      <rect
-        x="13.5"
-        y="9.5"
-        width="6.5"
-        height="5"
-        rx="2.5"
-        fill="var(--tone-edge)"
-      />
-    </svg>
-  )
-}
-
 export function MatIcon({ className }: IconProps) {
   return (
     <svg
@@ -667,6 +605,104 @@ export function MatIcon({ className }: IconProps) {
       />
       <circle cx="5.5" cy="8.5" r="3.5" />
       <path d="M2 8.5V19h7V8.5Z" />
+    </svg>
+  )
+}
+
+/** Girar: una flecha que da la vuelta. */
+export function TurnIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M20 12c0 2.8-3.6 5-8 5s-8-2.2-8-5 3.6-5 8-5c2.3 0 4.4.6 5.9 1.6" />
+      <path d="M18.5 4v5h-5" />
+    </svg>
+  )
+}
+
+/** Bandana tubular, arrugada en pliegues. */
+export function BuffIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M5 4.5c4.5 1.6 9.5 1.6 14 0 1.5 1.5 1 3 .5 4 1.8 1.5 2 3.5 1 5.2.8 2.3-3.5 6.3-8.5 6.3s-9.3-4-8.5-6.3c-1-1.7-.8-3.7 1-5.2-.5-1-1-2.5.5-4Z" />
+      <path
+        d="M4.5 8.7c4.5 2.2 10.5 2.2 15 0M3.7 13.8c5 2.7 11.6 2.7 16.6 0"
+        fill="none"
+        stroke="var(--tone-edge)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+/** Cinta ninja con su placa. */
+export function NinjaBandIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        fillOpacity="0.7"
+        d="M1 8.5c5-1.7 12-1.7 17 0l5-2.5-2 4 2 5-5-2.5c-5-1.7-12-1.7-17 0v-4Z"
+      />
+      <rect x="4" y="6" width="11" height="8.5" rx="1.5" />
+      <path
+        d="m8 8-1.2 4.5M10.2 8 9 12.5M12.4 8l-1.2 4.5"
+        fill="none"
+        stroke="var(--tone-edge)"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+/** Gafas de nieve de una sola lente. */
+export function SnowGogglesIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M0 10h3v4H0zM21 10h3v4h-3z" fillOpacity="0.7" />
+      <path d="M6 5.5h12a4 4 0 0 1 4 4V13a5 5 0 0 1-5 5c-2.5 0-3-2-5-2s-2.5 2-5 2a5 5 0 0 1-5-5V9.5a4 4 0 0 1 4-4Z" />
+      <path
+        d="M6.5 8h11a2 2 0 0 1 2 2v2.5a3 3 0 0 1-3 3c-1.7 0-2.5-2-4.5-2s-2.8 2-4.5 2a3 3 0 0 1-3-3V10a2 2 0 0 1 2-2Z"
+        fill="var(--tone-edge)"
+      />
+    </svg>
+  )
+}
+
+/** Halo de humo: un arco cerrado por arriba, con lenguas hacia fuera. */
+export function CloudHaloIcon({ className }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M11 4.2c.2-1.6 1-2.7 2.2-3.7-.2 1.3 0 2.4.7 3.6 1.3.2 2.4.7 3.3 1.4.7-1.4 1.7-2.3 3-2.8-.6 1.4-.8 2.7-.6 4.2.8 1.1 1.2 2.3 1.3 3.6 1-.6 1.9-.9 3-.8-1.3 1-2.3 2.2-3 3.8-.6 2.8-3 4-3 6.3 0 1.3.7 2.3 2 3.2-3 .3-5.3-1.3-5.3-4 0-3.3 3-4.6 3-8.3 0-3.2-2.3-5.2-5.6-5.2S6.4 7.5 6.4 10.7c0 3.7 3 5 3 8.3 0 2.7-2.3 4.3-5.3 4 1.3-.9 2-1.9 2-3.2 0-2.3-2.4-3.5-3-6.3-.7-1.6-1.7-2.8-3-3.8 1.1-.1 2 .2 3 .8.1-1.3.5-2.5 1.3-3.6.2-1.5 0-2.8-.6-4.2 1.3.5 2.3 1.4 3 2.8C8 4.8 9.4 4.3 11 4.2Z" />
     </svg>
   )
 }

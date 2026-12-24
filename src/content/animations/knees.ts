@@ -1,4 +1,5 @@
 import type { SceneProp } from '../../domain/mascot/types'
+import { HANDS_ON_HIPS, standing } from './depth-presets'
 import { FOOT, both, clip, hold, rep, type Pose } from './build'
 
 /** Escalón de 28 unidades: el pie de apoyo (R) queda encima. */
@@ -41,6 +42,17 @@ export const kneeClips = [
       },
       { to: { face: 'effort' } },
     ),
+    depth: standing({
+      camera: { azimuth: -62, focus: 125, size: 370 },
+      toeOut: 0,
+      // Brazos cruzados sobre el pecho.
+      extra: () => ({
+        hands: {
+          L: { on: 'chest', to: [-12, 20, 27], bend: [1, -0.6, 0.2] },
+          R: { on: 'chest', to: [12, 26, 25], bend: [-1, -0.6, 0.2] },
+        },
+      }),
+    }),
   }),
   clip('nordic-hamstring-curl-assisted', {
     view: 'side',
@@ -71,6 +83,10 @@ export const kneeClips = [
         },
       ],
     ],
+    depth: standing({
+      camera: { azimuth: -62, focus: 105, size: 360 },
+      toeOut: 0,
+    }),
   }),
   clip('terminal-knee-extension', {
     view: 'side',
@@ -94,6 +110,11 @@ export const kneeClips = [
       { hipR: 0, kneeR: 0 },
       { hold: 0.4, to: { face: 'effort' } },
     ),
+    depth: standing({
+      extra: () => HANDS_ON_HIPS,
+      camera: { azimuth: -88 },
+      toeOut: 2,
+    }),
   }),
   clip('step-down-slow', {
     view: 'side',
@@ -126,6 +147,10 @@ export const kneeClips = [
       ],
     ],
     still: 0.6,
+    depth: standing({
+      camera: { azimuth: -46, focus: 172, size: 410 },
+      toeOut: 2,
+    }),
   }),
   clip('deceleration-step-down', {
     view: 'side',
@@ -141,27 +166,36 @@ export const kneeClips = [
         {
           pelvisRot: 28,
           neckRot: -12,
-          hipR: 84,
-          kneeR: 90,
+          hipR: 88,
+          kneeR: 104,
           ...both({ shoulder: -20, elbow: 40 }),
         },
-        { feet: { L: [226, FOOT] } },
+        { feet: { L: [218, FOOT] } },
       ],
     ],
+    depth: standing({
+      camera: { azimuth: -46, focus: 172, size: 410 },
+      toeOut: 2,
+    }),
   }),
   clip('spanish-squat-isometric', {
     view: 'side',
     ms: 5000,
     on: ['knees'],
     rig: {
-      anchor: { bone: 'pelvis', x: 146, y: 288 },
+      anchor: { bone: 'pelvis', x: 147, y: 264 },
       feet: { L: [198, FOOT], R: [192, FOOT] },
       flat: ['L', 'R'],
     },
     scene: [
       { kind: 'wall', x: 340, facing: 'left' },
+      { kind: 'band', from: { bone: 'shinL', x: -10, y: 4 }, to: [340, 300] },
       { kind: 'band', from: { bone: 'shinR', x: -10, y: 4 }, to: [340, 300] },
     ],
     frames: hold(both({ shoulder: 78, elbow: 12 }), { face: 'effort' }),
+    depth: standing({
+      camera: { azimuth: -84, focus: 130, size: 360 },
+      toeOut: 6,
+    }),
   }),
 ]

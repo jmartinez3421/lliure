@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FlokiBubble } from '@/components/gamification/FlokiBubble'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
 import { TundraScene } from '@/components/mascot/TundraScene'
-import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { Floki } from '@/components/mascot3d/Floki'
 import { FLOKI_TAP_KEYS, type FlokiLine } from '@/domain/gamification'
 import type { WolfOutfit } from '@/domain/mascot/types'
 import { useFeedback } from '@/hooks/useFeedback'
@@ -53,7 +53,7 @@ export function FlokiStage({
         <h1 className="text-3xl leading-tight tracking-tight">{title}</h1>
         {children}
       </header>
-      <div className="relative -mt-3 flex items-center gap-1 pr-4 pb-1">
+      <div className="relative mt-1 flex items-center gap-1 pr-4 pb-1">
         <button
           type="button"
           aria-label={t('floki.greet')}
@@ -65,8 +65,8 @@ export function FlokiStage({
           }}
           className="-ml-1 w-42 shrink-0 rounded-3xl transition-transform active:scale-95"
         >
-          <WolfAnimation
-            key={winking ? `wink-${taps}` : 'idle'}
+          <Floki
+            take={taps}
             clip={winking ? WINK : line.tired ? TIRED : REBEL}
             onEnd={() => setWinking(false)}
             outfit={outfit}

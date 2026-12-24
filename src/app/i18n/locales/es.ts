@@ -261,7 +261,10 @@ export const es: Translations = {
     },
     calmWeek: 'Calma esta semana: {{count}} min',
   },
-  mascot: { generic: 'Movimiento orientativo: sigue tus instrucciones.' },
+  mascot: {
+    generic: 'Movimiento orientativo: sigue tus instrucciones.',
+    rotate: 'Girar a Floki',
+  },
   gamification: {
     floki: 'Floki',
     stats: 'Tu progreso',
@@ -300,11 +303,11 @@ export const es: Translations = {
     armory: {
       items: {
         'frost-shield': 'Escudo de Escarcha',
-        'red-bandana': 'Pañuelo Rojo Montaña',
-        'rebel-headband': 'Cinta Rebelde',
+        'red-bandana': 'Bandana de Montaña',
+        'rebel-headband': 'Cinta Ninja Rebelde',
         'blizzard-goggles': 'Gafas Ventisca',
         'golden-mat': 'Esterilla Dorada',
-        'aurora-aura': 'Aura Boreal',
+        'aurora-aura': 'Halo Boreal',
       },
       error: {
         unknown: 'No está en la armería.',

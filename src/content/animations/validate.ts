@@ -1,6 +1,7 @@
 import type { Exercise } from '../../domain/exercise/types'
 import type { WolfAnimationClip } from '../../domain/mascot/types'
 import { clipIssues } from '../../domain/mascot/validate'
+import { depthIssues } from '../../domain/mascot/validate3d'
 import type { ContentIssue } from '../validation'
 
 /** Cada ejercicio necesita una animación válida, y solo una. */
@@ -26,6 +27,10 @@ export function validateAnimations(
     }
     for (const issue of clipIssues(clip, exercise.regions)) {
       add('invalid-animation', `Animación: ${issue}`, clip.id)
+    }
+    if (!clip.depth) add('missing-depth', 'Falta la parte 3D', clip.id)
+    for (const issue of depthIssues(clip)) {
+      add('invalid-animation', `Animación 3D: ${issue}`, clip.id)
     }
   }
   for (const { id } of exercises) {

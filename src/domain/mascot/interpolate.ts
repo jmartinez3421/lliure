@@ -17,25 +17,45 @@ function ease(t: number): number {
   return (1 - Math.cos(Math.PI * t)) / 2
 }
 
+type Timed = { readonly at: number; readonly expression?: WolfExpression }
+
+/** Entre qué fotogramas cae un punto del ciclo y cuánto va del uno al otro. */
+export function framesAt<T extends Timed>(
+  frames: readonly T[],
+  progress: number,
+  loop = true,
+): { from: T; to: T; t: number; expression: WolfExpression } {
+  const time = loop
+    ? progress - Math.floor(progress)
+    : Math.min(1, Math.max(0, progress))
+  let index = 0
+  while (index + 1 < frames.length && frames[index + 1]!.at <= time) {
+    index += 1
+  }
+  const from = frames[index]!
+  const last = index === frames.length - 1
+  const to = last ? (loop ? frames[0]! : from) : frames[index + 1]!
+  const end = last ? 1 : to.at
+  return {
+    from,
+    to,
+    t: end > from.at ? ease((time - from.at) / (end - from.at)) : 0,
+    expression:
+      frames.slice(0, index + 1).findLast((frame) => frame.expression)
+        ?.expression ?? DEFAULT_EXPRESSION,
+  }
+}
+
 /** Pose y expresión en un punto del ciclo (0..1; más allá, da la vuelta). */
 export function sampleClip(
   clip: WolfAnimationClip,
   progress: number,
 ): WolfFrame {
-  const { keyframes, loop = true } = clip
-  const time = loop
-    ? progress - Math.floor(progress)
-    : Math.min(1, Math.max(0, progress))
-
-  let index = 0
-  while (index + 1 < keyframes.length && keyframes[index + 1]!.at <= time) {
-    index += 1
-  }
-  const from = keyframes[index]!
-  const last = index === keyframes.length - 1
-  const to = last ? (loop ? keyframes[0]! : from) : keyframes[index + 1]!
-  const end = last ? 1 : to.at
-  const t = end > from.at ? ease((time - from.at) / (end - from.at)) : 0
+  const { from, to, t, expression } = framesAt(
+    clip.keyframes,
+    progress,
+    clip.loop,
+  )
 
   // Con apoyos, la pose parte de cero: la postura la describe el propio clip.
   const neutral = clip.rig ? ZERO_POSE : NEUTRAL[clip.view]
@@ -46,9 +66,6 @@ export function sampleClip(
     joints[name] = a + (b - a) * t
   }
 
-  const expression =
-    keyframes.slice(0, index + 1).findLast((frame) => frame.expression)
-      ?.expression ?? DEFAULT_EXPRESSION
   return {
     joints: clip.rig ? resolveRig(joints, clip.view, clip.rig) : joints,
     expression,

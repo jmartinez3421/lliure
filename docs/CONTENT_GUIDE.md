@@ -142,10 +142,11 @@ Además de `regions`/`methods`/`goals`, cada ejercicio debe declarar:
 `bun run content:report` muestra los huecos; el test de cobertura impide que vuelvan a
 crecer en `capacities`, `phases`, `complexity` e `impact`.
 
-## Animación de un ejercicio (ADR 0044)
+## Animación de un ejercicio (ADR 0044 y 0051)
 
 Cada ejercicio del catálogo necesita un clip con su mismo `id` en
-`src/content/animations`. Sin él, `content:validate` falla.
+`src/content/animations`, con su dibujo y su parte 3D (`depth`). Sin alguna de las dos,
+`content:validate` falla.
 
 1. Elige el archivo por patrón (`ankle`, `hips`, `knees`, `spine`, `shoulders`, `upper`,
    `dynamic`) y la vista: `side` (mira a la derecha) o `front`.
@@ -156,3 +157,35 @@ Cada ejercicio del catálogo necesita un clip con su mismo `id` en
    Lo que apunta a quien mira se dibuja con escorzo (`thighLenL: 0.35`).
 4. Trabaja con el lado derecho: el izquierdo sale en espejo.
 5. Míralo en `/dev/floki-lab` y pasa `bun run content:validate`.
+6. Añade `depth` (ver abajo): es lo que ve casi todo el mundo; el dibujo es el respaldo. Las
+   instrucciones mandan sobre los dos. Revísalo en `/dev/floki-3d`.
+
+### Llevarlo al 3D (`depth`)
+
+Empieza por el preajuste de su postura en `depth-presets.ts` y cambia solo lo suyo (cámara, `width`,
+`toeOut`): `standing`, `seated`, `lying`, `onAllFours` para clips de perfil y `facing` para los de
+frente. Si el dibujo no puede contar el gesto, escríbelo entero con `kind: 'own'`.
+
+- **`extra(progreso)`** añade lo que sale del plano: `pelvis`/`spine`/`chest`/`neck`/`head`
+  (flexión, giro, inclinación), `shift`, `foot`, `toes`/`bigToes`, `shoulders` (deslizamiento de la
+  escápula) y `hands`/`feet`. Para varios momentos usa `keys([[0, …], [0.5, …]])` y repite en todos
+  los mismos campos.
+- **`hands`/`feet`**: `to` va en el escenario o, con `on: 'head' | 'chest' | …`, pegado a ese hueso.
+  Sin `tilt` la mano sigue al antebrazo.
+  Con `aligned` la mano sigue la línea del brazo; con `straight`, el codo va estirado.
+- **`pivot`** gira la pelvis sobre la cadera de apoyo sin mover la rodilla; **`straight`** desliza los
+  hombros para que los brazos queden rectos; **`elbows`** fija hacia dónde doblan los codos.
+- **Posturas base** (`stances.ts`), para lo que se escribe entero en 3D: `uprightStance`,
+  `chairStance`, `halfKneelingStance`, `sideLyingStance` y `ninetyStance`; `inChair`, `headShot` y
+  `onSide` les ponen el encuadre y `swapStance` da el otro lado. Una mano no puede cambiar de `on`
+  entre posturas: el validador avisa.
+- **La palma** es el lado -Z de la mano. `palms` dice hacia dónde mira (`palmsTo([1, 0, 0])`, hacia
+  dentro las dos), `roll` la gira en grados y `bent` dobla la muñeca. Si la mano toca algo, que lo
+  toque la palma.
+- **Objetos** (`scene`): pared, cajón o mesa, silla, barra, pelota o rulo, banda y pesas se dibujan
+  solos. Una pared entre la cámara y Floki se vuelve cristal.
+- `content:validate` falla si un apoyo no llega, una mano de apoyo flota, algo cruza el suelo, la
+  cabeza cruza una pared o una mano o pesa se mete en la cabeza. Los tests exigen además que la zona
+  marcada y Floki entero salgan en el encuadre inicial, salvo en primeros planos.
+- La cabeza en 3D es más ancha que en el dibujo: las manos junto a ella van a unas 50 unidades del
+  centro, no a 30.

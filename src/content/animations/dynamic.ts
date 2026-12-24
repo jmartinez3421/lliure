@@ -1,4 +1,7 @@
-import { FOOT, both, clip, type Pose } from './build'
+import type { Depth, Extra, Stance } from '../../domain/mascot/depth'
+import { around, rotate, type Vec3 } from '../../domain/mascot/pose3d'
+import { palmsTo, standing } from './depth-presets'
+import { FOOT, both, clip, swapStance, type Pose } from './build'
 
 /** Recepción: cadera y rodillas dobladas, brazos atrás. */
 const LANDING: Pose = {
@@ -42,6 +45,385 @@ const STICK_L: Pose = {
   elbowL: 50,
 }
 
+/** Guardia, rodilla arriba y patada a la altura de `hip`. */
+const GUARD: Pose = {
+  hipL: 8,
+  kneeL: 12,
+  hipR: -16,
+  kneeR: 30,
+  ankleR: -10,
+  shoulderL: 70,
+  shoulderR: 50,
+  ...both({ elbow: 110 }),
+}
+const CHAMBER: Pose = {
+  pelvisRot: -6,
+  hipL: 4,
+  kneeL: 12,
+  hipR: 76,
+  kneeR: 94,
+  shoulderL: 70,
+  shoulderR: 30,
+  ...both({ elbow: 110 }),
+}
+const kick = (hip: number, back: number): Pose => ({
+  pelvisRot: back,
+  hipL: 12 + back,
+  kneeL: 12,
+  hipR: hip,
+  kneeR: 6,
+  ankleR: -30,
+  neckRot: 0 - back * 0.7,
+  shoulderL: 70,
+  shoulderR: -30,
+  elbowL: 110,
+  elbowR: 40,
+})
+
+/** Una postura de carrera mirando a `yaw`: el brazo contrario va delante. */
+function runner(
+  at: number,
+  {
+    pelvis,
+    yaw = 0,
+    lean = 8,
+    front,
+    legs,
+    ...rest
+  }: Pick<Stance, 'pelvis' | 'legs'> &
+    Partial<Stance> & {
+      yaw?: number
+      lean?: number
+      /** Brazo que va delante; sin él, los dos abiertos. */
+      front?: 'L' | 'R'
+    },
+): Stance {
+  const facing = around([0, 1, 0], yaw)
+  const arm = (side: 'L' | 'R') => {
+    const out = side === 'L' ? 1 : -1
+    const local: Vec3 = !front
+      ? [out * 64, 38, 16]
+      : front === side
+        ? [out * 26, 48, 54]
+        : [out * 46, 22, -20]
+    const [x, y, z] = rotate(local, facing)
+    return {
+      to: [pelvis[0] + x, pelvis[1] + y, pelvis[2] + z] as const,
+      bend: rotate([out * 0.4, -0.5, -1], facing),
+    }
+  }
+  return {
+    at,
+    pelvis,
+    turn: [lean, yaw, 0],
+    neck: [-lean * 0.6, 0, 0],
+    arms: { L: arm('L'), R: arm('R') },
+    legs,
+    ...rest,
+  }
+}
+/** Dos pasos, frenada con el pie de fuera, giro y salida en otra dirección. */
+const PLANTED_L = {
+  to: [18, 13, 0],
+  bend: [0.2, 0, 1],
+  end: 'flat',
+  yaw: 0,
+} as const
+const BRAKE: Stance['legs'] = {
+  L: PLANTED_L,
+  R: { to: [-58, 13, 34], bend: [-0.45, 0, 1], end: 'flat', yaw: -12 },
+}
+const CUT: Depth = {
+  kind: 'own',
+  camera: { azimuth: -30, polar: 76, focus: 158, size: 400 },
+  stances: [
+    runner(0, {
+      pelvis: [-6, 125, -44],
+      front: 'L',
+      legs: {
+        L: {
+          to: [14, 34, -96],
+          bend: [0, 0, 1],
+          end: 'flat',
+          yaw: 0,
+          pitch: 62,
+        },
+        R: { to: [-16, 13, -22], bend: [0, 0, 1], end: 'flat', yaw: 0 },
+      },
+      expression: 'focused',
+    }),
+    runner(0.16, {
+      pelvis: [-2, 122, -16],
+      front: 'R',
+      legs: {
+        L: PLANTED_L,
+        R: {
+          to: [-18, 42, -62],
+          bend: [0, 0, 1],
+          end: 'flat',
+          yaw: 0,
+          pitch: 58,
+        },
+      },
+    }),
+    runner(0.34, {
+      pelvis: [-8, 96, 0],
+      lean: 24,
+      front: 'L',
+      legs: BRAKE,
+      expression: 'effort',
+    }),
+    runner(0.46, { pelvis: [-6, 94, 0], lean: 24, front: 'L', legs: BRAKE }),
+    // Mientras gira, los brazos se abren para no cruzar el tronco.
+    runner(0.54, {
+      pelvis: [4, 100, 0],
+      yaw: 32,
+      lean: 20,
+      legs: {
+        L: {
+          to: [26, 26, 0],
+          bend: [0.7, 0.1, 0.7],
+          end: 'flat',
+          yaw: 34,
+          pitch: 14,
+        },
+        R: {
+          to: [-58, 14, 34],
+          bend: [0, 0, 1],
+          end: 'flat',
+          yaw: 14,
+          pitch: 8,
+        },
+      },
+    }),
+    runner(0.64, {
+      pelvis: [14, 108, 0],
+      yaw: 66,
+      lean: 18,
+      front: 'R',
+      legs: {
+        L: {
+          to: [46, 38, 2],
+          bend: [1, 0.2, 0.4],
+          end: 'flat',
+          yaw: 72,
+          pitch: 10,
+        },
+        R: {
+          to: [-56, 22, 34],
+          bend: [0.5, 0, 0.8],
+          end: 'flat',
+          yaw: 50,
+          pitch: 34,
+        },
+      },
+    }),
+    runner(0.8, {
+      pelvis: [34, 122, 8],
+      yaw: 74,
+      lean: 10,
+      front: 'L',
+      legs: {
+        L: { to: [40, 13, -4], bend: [1, 0, 0.3], end: 'flat', yaw: 74 },
+        R: {
+          to: [44, 58, 26],
+          bend: [1, 0.3, 0.3],
+          end: 'flat',
+          yaw: 74,
+          pitch: 30,
+        },
+      },
+      expression: 'focused',
+    }),
+    // Vuelve al principio también con los brazos abiertos.
+    runner(0.9, {
+      pelvis: [14, 124, -18],
+      yaw: 37,
+      lean: 8,
+      legs: {
+        L: {
+          to: [30, 26, -50],
+          bend: [0.5, 0, 0.8],
+          end: 'flat',
+          yaw: 37,
+          pitch: 30,
+        },
+        R: {
+          to: [10, 36, 4],
+          bend: [0.5, 0.2, 0.8],
+          end: 'flat',
+          yaw: 37,
+          pitch: 14,
+        },
+      },
+    }),
+  ],
+}
+
+/** Recepción sobre la pierna derecha, con la izquierda recogida detrás. */
+const STUCK: Stance = {
+  at: 0,
+  pelvis: [-44, 104, -12],
+  turn: [20, 0, 0],
+  neck: [-12, 0, 0],
+  tail: 8,
+  arms: {
+    L: { to: [6, 136, 26], bend: [0.7, -0.4, -0.6] },
+    R: { to: [-88, 142, 4], bend: [-0.4, -0.5, -1] },
+  },
+  legs: {
+    L: {
+      to: [-22, 40, -48],
+      bend: [0.2, 0, 1],
+      end: 'flat',
+      yaw: 4,
+      pitch: 58,
+    },
+    R: { to: [-52, 13, 2], bend: [-0.25, 0, 1], end: 'flat', yaw: -8 },
+  },
+  expression: 'effort',
+}
+/** En el aire, entre un lado y el otro. */
+const BOUND: Stance = {
+  ...STUCK,
+  pelvis: [0, 138, -4],
+  turn: [10, 0, 0],
+  neck: [-6, 0, 0],
+  arms: {
+    L: { to: [62, 176, 18], bend: [0.3, -1, -0.4] },
+    R: { to: [-62, 176, 18], bend: [-0.3, -1, -0.4] },
+  },
+  legs: {
+    L: { to: [34, 36, -14], bend: [0.3, 0, 1], end: 'flat', yaw: 6, pitch: 34 },
+    R: {
+      to: [-34, 36, -14],
+      bend: [-0.3, 0, 1],
+      end: 'flat',
+      yaw: -6,
+      pitch: 34,
+    },
+  },
+  expression: 'focused',
+}
+
+/** Desplazamiento lateral en guardia: dónde está la pelvis y cada pie. */
+const shuffle = (
+  at: number,
+  [x, height]: readonly [number, number],
+  feet: { L: readonly [number, number]; R: readonly [number, number] },
+  expression: Stance['expression'] = 'focused',
+): Stance => ({
+  at,
+  pelvis: [x, height, -16],
+  turn: [20, 0, 0],
+  neck: [-12, 0, 0],
+  tail: 8,
+  arms: {
+    L: { on: 'chest', to: [30, 8, 46], bend: [0.8, -1, -0.4] },
+    R: { on: 'chest', to: [-30, 8, 46], bend: [-0.8, -1, -0.4] },
+  },
+  legs: {
+    L: {
+      to: [feet.L[0], feet.L[1], 0],
+      bend: [0.45, 0, 1],
+      end: 'flat',
+      yaw: 10,
+    },
+    R: {
+      to: [feet.R[0], feet.R[1], 0],
+      bend: [-0.45, 0, 1],
+      end: 'flat',
+      yaw: -10,
+    },
+  },
+  expression,
+})
+
+/**
+ * Un golpe: `turn` va de -1 (cargado a su derecha) a 1 (acabado a su izquierda)
+ * y `size` es cuánto recorrido lleva.
+ */
+const swing = (
+  at: number,
+  turn: number,
+  size: number,
+  arms: (turn: number) => Pick<Stance, 'arms' | 'palms'>,
+): Stance => ({
+  at,
+  pelvis: [3 * turn * size, 118, -8],
+  turn: [14, 22 * turn * size, 0],
+  spine: [0, 10 * turn * size, 0],
+  chest: [0, 34 * turn * size, 0],
+  // La cabeza se queda mirando a la bola.
+  neck: [-6, -18 * turn * size, 0],
+  head: [0, -26 * turn * size, 0],
+  tail: 8,
+  grip: { L: 1, R: 1 },
+  legs: {
+    L: { to: [30, 13, 0], bend: [0.25, 0, 1], end: 'flat', yaw: 12 },
+    R: { to: [-30, 13, 0], bend: [-0.25, 0, 1], end: 'flat', yaw: -12 },
+  },
+  expression: turn > 0 ? 'effort' : 'focused',
+  ...arms(turn * size),
+})
+/** Un golpe corto y otro entero en cada ciclo. */
+const progression = (arms: Parameters<typeof swing>[3]) =>
+  ([0.4, 1] as const).flatMap((size, half) => {
+    const from = half / 2
+    return [
+      swing(from, 0, size, arms),
+      swing(from + 0.16, -1, size, arms),
+      swing(from + 0.27, 0.1, size, arms),
+      swing(from + 0.37, 1, size, arms),
+    ]
+  })
+const lerp = (from: Vec3, to: Vec3, t: number): Vec3 => [
+  from[0] + (to[0] - from[0]) * t,
+  from[1] + (to[1] - from[1]) * t,
+  from[2] + (to[2] - from[2]) * t,
+]
+/** Una mano: del costado, por delante, hasta el hombro contrario. */
+const oneHand = (turn: number): Pick<Stance, 'arms'> => ({
+  arms: {
+    R: {
+      on: 'chest',
+      to:
+        turn < 0
+          ? lerp([-38, 4, 66], [-100, 28, 6], -turn)
+          : lerp([-38, 4, 66], [26, 52, 50], turn),
+      bend: [-0.5, -1, -0.3],
+    },
+    L: { on: 'chest', to: [40, 8, 48], bend: [0.9, -1, -0.3] },
+  },
+})
+/** Las dos manos juntas, de un hombro al otro por abajo. */
+const twoHands = (turn: number): Pick<Stance, 'arms' | 'palms'> => {
+  const side = Math.sign(turn)
+  const [x, y, z] = lerp([0, -18, 58], [36 * side, 34, 48], Math.abs(turn))
+  return {
+    palms: palmsTo([1, 0, 0], 'chest'),
+    arms: {
+      L: { on: 'chest', to: [x + 6, y, z], bend: [0.8, -1, -0.2] },
+      R: { on: 'chest', to: [x - 6, y - 3, z], bend: [-0.8, -1, -0.2] },
+    },
+  }
+}
+const ACROSS = { azimuth: -14, polar: 76, focus: 158, size: 400 } as const
+
+/** Para volver a empezar, los pies suben por encima del borde del cajón. */
+const backOnBox = (at: number): Extra => {
+  const t = (at - 0.86) / 0.14
+  if (t <= 0) return {}
+  const way = t * t * (3 - 2 * t)
+  const [y, z] = [13 + 40 * way + 38 * Math.sin(Math.PI * way), 50 - 126 * way]
+  return {
+    feet: {
+      L: { to: [16, y, z], bend: [0, 0, 1], tilt: 0 },
+      R: { to: [-16, y, z], bend: [0, 0, 1], tilt: 0 },
+    },
+  }
+}
+
 export const dynamicClips = [
   clip('snap-down-to-stick', {
     view: 'side',
@@ -62,6 +444,7 @@ export const dynamicClips = [
       [0.72, LANDING],
     ],
     still: 0.3,
+    depth: standing({ camera: { focus: 178, size: 440 } }),
   }),
   clip('pogo-hop-low', {
     view: 'side',
@@ -83,6 +466,7 @@ export const dynamicClips = [
         },
       ],
     ],
+    depth: standing({ camera: { focus: 178, size: 440 }, toeOut: 4 }),
   }),
   clip('lateral-bound-stick', {
     view: 'front',
@@ -105,6 +489,18 @@ export const dynamicClips = [
       ],
     ],
     still: 0.5,
+    depth: {
+      kind: 'own',
+      camera: { ...ACROSS, focus: 168, size: 440 },
+      stances: [
+        STUCK,
+        { ...STUCK, at: 0.26 },
+        { ...BOUND, at: 0.38 },
+        swapStance(STUCK, 0.5),
+        swapStance(STUCK, 0.76),
+        { ...BOUND, at: 0.88 },
+      ],
+    },
   }),
   clip('drop-landing-stick', {
     view: 'side',
@@ -134,6 +530,11 @@ export const dynamicClips = [
       [0.86, { ...LANDING, shift: 88 }],
     ],
     still: 0.46,
+    depth: standing({
+      camera: { azimuth: -58, focus: 178, size: 470, ahead: 14 },
+      toeOut: 0,
+      extra: backOnBox,
+    }),
   }),
   clip('change-of-direction-brake-step', {
     view: 'side',
@@ -203,6 +604,7 @@ export const dynamicClips = [
       ],
     ],
     still: 0.45,
+    depth: CUT,
   }),
   clip('lateral-shuffle-brake', {
     view: 'front',
@@ -280,6 +682,23 @@ export const dynamicClips = [
       ],
     ],
     still: 0.48,
+    depth: {
+      kind: 'own',
+      camera: ACROSS,
+      stances: [
+        shuffle(0, [34, 110], { L: [62, 13], R: [6, 13] }),
+        shuffle(0.09, [24, 112], { L: [62, 13], R: [-16, 24] }),
+        shuffle(0.18, [10, 110], { L: [40, 22], R: [-34, 13] }),
+        shuffle(0.26, [-6, 110], { L: [16, 13], R: [-34, 13] }),
+        shuffle(0.36, [-20, 108], { L: [16, 13], R: [-60, 22] }),
+        shuffle(0.46, [-32, 94], { L: [16, 13], R: [-84, 13] }, 'effort'),
+        shuffle(0.68, [-32, 94], { L: [16, 13], R: [-84, 13] }, 'effort'),
+        shuffle(0.72, [-29, 98], { L: [16, 13], R: [-84, 23] }),
+        shuffle(0.78, [-14, 109], { L: [16, 13], R: [-62, 25] }),
+        shuffle(0.85, [0, 111], { L: [36, 22], R: [-47, 13] }),
+        shuffle(0.9, [14, 112], { L: [62, 13], R: [-28, 24] }),
+      ],
+    },
   }),
   clip('shadow-swing-progression', {
     view: 'front',
@@ -330,6 +749,7 @@ export const dynamicClips = [
       ],
     ],
     still: 0,
+    depth: { kind: 'own', camera: ACROSS, stances: progression(oneHand) },
   }),
   clip('practice-swing-progression', {
     view: 'front',
@@ -368,72 +788,25 @@ export const dynamicClips = [
       ],
     ],
     still: 0,
+    depth: { kind: 'own', camera: ACROSS, stances: progression(twoHands) },
   }),
   clip('shadow-kick-progression', {
     view: 'side',
-    ms: 2600,
+    ms: 5200,
     on: ['hips', 'ankles'],
     rig: { anchor: { bone: 'footL', x: 184, y: FOOT }, flat: ['L'] },
+    // Primero baja y luego algo más alta: es una progresión.
     frames: [
-      [
-        0,
-        {
-          hipL: 8,
-          kneeL: 12,
-          hipR: -16,
-          kneeR: 30,
-          ankleR: -10,
-          shoulderL: 70,
-          shoulderR: 50,
-          ...both({ elbow: 110 }),
-        },
-        { face: 'focused' },
-      ],
-      [
-        0.3,
-        {
-          pelvisRot: -8,
-          hipL: 2,
-          kneeL: 12,
-          hipR: 80,
-          kneeR: 96,
-          shoulderL: 70,
-          shoulderR: 30,
-          ...both({ elbow: 110 }),
-        },
-      ],
-      [
-        0.45,
-        {
-          pelvisRot: -20,
-          hipL: -8,
-          kneeL: 12,
-          hipR: 78,
-          kneeR: 6,
-          ankleR: -30,
-          neckRot: 14,
-          shoulderL: 70,
-          shoulderR: -30,
-          elbowL: 110,
-          elbowR: 40,
-        },
-        { face: 'effort' },
-      ],
-      [
-        0.62,
-        {
-          pelvisRot: -6,
-          hipL: 4,
-          kneeL: 12,
-          hipR: 74,
-          kneeR: 90,
-          shoulderL: 70,
-          shoulderR: 30,
-          ...both({ elbow: 110 }),
-        },
-        { face: 'focused' },
-      ],
+      [0, GUARD, { face: 'focused' }],
+      [0.14, CHAMBER],
+      [0.22, kick(48, -10), { face: 'effort' }],
+      [0.31, CHAMBER, { face: 'focused' }],
+      [0.46, GUARD],
+      [0.62, CHAMBER],
+      [0.71, kick(78, -20), { face: 'effort' }],
+      [0.81, CHAMBER, { face: 'focused' }],
     ],
-    still: 0.45,
+    still: 0.71,
+    depth: standing({ camera: { azimuth: -62, focus: 165, size: 420 } }),
   }),
 ]

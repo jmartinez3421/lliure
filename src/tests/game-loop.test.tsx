@@ -8,6 +8,7 @@ import { axe } from 'vitest-axe'
 import i18n from '@/app/i18n'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { routes } from '@/app/router/routes'
+import type { FlokiProps } from '@/components/mascot3d/Floki'
 import { exercises } from '@/content'
 import { crystalBalance, type GamificationEvent } from '@/domain/gamification'
 import { baselineCheckIn } from '@/domain/session/checkin'
@@ -19,6 +20,19 @@ import {
   type Repositories,
 } from '@/infrastructure/persistence/createRepositories'
 import { LliureDatabase } from '@/infrastructure/persistence/dexie/db'
+
+// Lo que lleva puesto se comprueba en lo que recibe Floki: en 3D no hay DOM.
+vi.mock('@/components/mascot3d/Floki', () => ({
+  Floki: ({ clip, outfit, turnable, trying }: FlokiProps) => (
+    <div
+      data-floki={clip.id}
+      data-outfit={JSON.stringify(outfit ?? {})}
+      data-turnable={turnable}
+      data-trying={trying}
+    />
+  ),
+}))
+const floki = () => document.querySelector<HTMLElement>('[data-floki]')!
 
 const databases: LliureDatabase[] = []
 beforeEach(async () => {
@@ -198,6 +212,7 @@ describe('celebración', () => {
     const log = session(5)
     show(log, await setup({ sessions: [log] }))
     expect(await screen.findByText('+60 XP')).toBeInTheDocument()
+    expect(floki().dataset.floki).toBe('floki-celebrate-howl')
   })
 
   it('permite recoger las misiones sin salir', async () => {
@@ -242,14 +257,16 @@ describe('Guarida', () => {
     const repositories = await setup({ events: [crystals(100)] })
     open('/den', repositories)
     await screen.findByRole('heading', { name: 'Armería' })
-    const worn = () =>
-      document.querySelector('[data-accessory="red-bandana"]') !== null
+    const worn = () => floki().dataset.outfit!.includes('red-bandana')
 
     await userEvent.click(
-      screen.getByRole('button', { name: 'Probar Pañuelo Rojo Montaña' }),
+      screen.getByRole('button', { name: 'Probar Bandana de Montaña' }),
     )
+    // En la Guarida se le puede dar la vuelta para verlo.
+    expect(floki().dataset.turnable).toBe('true')
     // Se prueba antes de pagar.
     expect(worn()).toBe(true)
+    expect(floki().dataset.trying).toBe('red-bandana')
     expect(await repositories.gamification.list()).toHaveLength(1)
 
     await userEvent.click(
@@ -269,7 +286,7 @@ describe('Guarida', () => {
     const repositories = await setup({ events: [crystals(10)] })
     open('/den', repositories)
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Probar Cinta Rebelde' }),
+      await screen.findByRole('button', { name: 'Probar Cinta Ninja Rebelde' }),
     )
     expect(screen.getByText('Te faltan 50')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^Conseguir/ })).toBeNull()

@@ -255,7 +255,10 @@ export const en = {
     },
     calmWeek: 'Calm this week: {{count}} min',
   },
-  mascot: { generic: 'Approximate movement: follow your own instructions.' },
+  mascot: {
+    generic: 'Approximate movement: follow your own instructions.',
+    rotate: 'Turn Floki',
+  },
   gamification: {
     floki: 'Floki',
     stats: 'Your progress',
@@ -294,11 +297,11 @@ export const en = {
     armory: {
       items: {
         'frost-shield': 'Frost Shield',
-        'red-bandana': 'Red Mountain Bandana',
-        'rebel-headband': 'Rebel Headband',
+        'red-bandana': 'Mountain Bandana',
+        'rebel-headband': 'Rebel Ninja Headband',
         'blizzard-goggles': 'Blizzard Goggles',
         'golden-mat': 'Golden Mat',
-        'aurora-aura': 'Aurora Aura',
+        'aurora-aura': 'Aurora Halo',
       },
       error: {
         unknown: 'Not in the armory.',

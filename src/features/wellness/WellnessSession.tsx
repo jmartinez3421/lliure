@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { WOLF_CLIPS } from '@/components/mascot/clips'
-import { WolfAnimation } from '@/components/mascot/WolfAnimation'
+import { Floki } from '@/components/mascot3d/Floki'
 import { ConfirmActionDialog } from '@/components/ui/ConfirmActionDialog'
 import { PlayPauseButton } from '@/features/player/PlayPauseButton'
 import { breathAt } from '@/domain/wellness/breath'
@@ -85,7 +85,8 @@ export function WellnessSession({
             active={!paused}
           />
         </div>
-        <WolfAnimation
+        <Floki
+          calm
           clip={breathing ? BREATHE : POSTURE[posture]}
           progressAt={breathing ? breath : undefined}
           paused={paused}

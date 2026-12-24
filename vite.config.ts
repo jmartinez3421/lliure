@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { resolve } from 'node:path'
+import { flokiPhotos } from './vite/floki-photos.ts'
 
 function pathResolve(dir: string) {
   return resolve(import.meta.dirname, '.', dir)
@@ -10,7 +11,8 @@ function pathResolve(dir: string) {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), flokiPhotos()],
+  assetsInclude: ['**/*.mesh'],
   server: {
     port: 3000,
     host: '0.0.0.0',
@@ -30,7 +32,7 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     setupFiles: ['./src/tests/setup.ts'],
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    include: ['{src,scripts}/**/*.{test,spec}.{ts,tsx}'],
     // Sin procesar CSS, salvo el tema: `theme-parity.test.ts` lee su texto.
     css: { include: [/lliure-theme\.css\?raw/] },
     coverage: {
@@ -40,6 +42,8 @@ export default defineConfig({
     },
   },
   build: {
+    // El único trozo mayor es el 3D, que va bajo demanda: `scripts/check-build.ts`.
+    chunkSizeWarningLimit: 650,
     rollupOptions: {
       output: {
         codeSplitting: {

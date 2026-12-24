@@ -65,7 +65,7 @@ export function CalmPage() {
               {t('pages.calm.subtitle')}
             </p>
           </header>
-          <FlokiIdle mood="lotus" className="-mt-4 w-48 shrink-0" />
+          <FlokiIdle mood="lotus" className="mt-1 w-44 shrink-0" />
         </div>
       </div>
 

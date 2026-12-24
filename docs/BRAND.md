@@ -72,15 +72,22 @@ Iguales en claro y oscuro. La clase `tone-*` fija el tono y dentro se usan `bg-t
 El reparto por contenido vive en `src/components/ui/tones.ts`; no elijas tonos en las
 pantallas si ya hay una función para ese contenido.
 
-### Floki (ADR 0043)
+### Floki (ADR 0051)
 
-Lobo siberiano dibujado a partir de un perro real: blanco crema, con gorro gris, franja blanca
-de la frente al hocico y banda oscura del ojo a la oreja; silla casi negra en el lomo con una
-franja clara tras el hombro; cola blanca y enroscada de base oscura; ojos marrones, orejas
-rosadas de canto fino y media sonrisa. Al celebrar saca la lengua. Sin arnés ni collar.
-Colores `--floki-*` en `globals.css`, solo para el dibujo. Contorno oscuro continuo y
-extremidades lejanas más oscuras. Expresiones: `smirk-rebel`, `focused`, `zen-closed`,
-`effort`, `howl-happy`, `sleepy` y `wink`.
+Lobo siberiano a partir de un perro real, en 3D y con estilo anime: color plano, contorno de
+tinta y mechones; nunca textura de pelo. Es **macho y rebelde**: ojos marrones rasgados, párpado
+caído, una ceja levantada y media sonrisa con colmillo. Ni dulce ni enfadado. Al celebrar saca la
+lengua. Blanco crema, gorro gris con franja blanca de la frente al hocico, banda oscura del ojo a
+la oreja, silla casi negra en el lomo, cola enroscada de base oscura y almohadillas oscuras en las
+manos. Sin arnés ni collar.
+
+- **La cola nunca tapa el ejercicio:** boca arriba se tiende al lado contrario de la cámara.
+- **Accesorios:** bandana tubular de camuflaje oscuro, gafas de nieve de una lente, cinta ninja con
+  un zarpazo propio, esterilla dorada y halo de humo que se cierra sobre la cabeza. En los
+  ejercicios no lleva ninguno.
+- **Expresiones:** `smirk-rebel`, `focused`, `zen-closed`, `effort`, `howl-happy`, `sleepy` y `wink`.
+- **El dibujo plano** (`--floki-*` en `globals.css`) queda solo como respaldo de los ejercicios donde
+  no hay 3D, con las cuatro primeras expresiones.
 
 ### Tono de respiración guiada
 

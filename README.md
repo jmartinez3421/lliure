@@ -10,7 +10,7 @@ Movilidad, calentamientos y calma adaptados a tu deporte y a cómo te levantas h
 Floki, un lobo siberiano, hace los ejercicios contigo.
 Sin cuentas, sin anuncios y sin conexión: todo se queda en tu móvil.
 
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v2.0.0-0a8f6b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/lliure/releases/latest)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v2.1.0-0a8f6b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/lliure/releases/latest)
 
 Android · Español, catalán e inglés · 100 % local
 
@@ -26,7 +26,7 @@ Android · Español, catalán e inglés · 100 % local
 
 - 🧭 **Abres y empiezas.** Dices cómo estás con un toque y tienes la sesión de hoy lista.
 - 🔄 **No repites siempre lo mismo.** Unos pocos ejercicios de tu objetivo se mantienen para que progreses; el resto va cambiando cada día.
-- 🐺 **Floki te lo enseña.** Los 118 ejercicios tienen su propia animación.
+- 🐺 **Floki te lo enseña.** Los 118 ejercicios tienen su propia animación en 3D, y puedes girarla para verla desde otro lado.
 - 🌿 **También para parar.** Respiraciones, meditaciones y silencio, sin conexión.
 - 🏔️ **Engancha sin castigar.** Experiencia, rachas y misiones, sin culpa. Saltarte algo por dolor nunca penaliza.
 - 🔒 **Tus datos son tuyos.** Nada sale del teléfono.
@@ -75,7 +75,7 @@ Cinco respiraciones, siete meditaciones guiadas y un temporizador. Floki marca e
 
 ### Un lobo con carácter
 
-Gana experiencia, sube **20 niveles**, completa misiones y consigue **20 insignias**. Con los cristales vistes a Floki en la armería: pañuelo, cinta, gafas de ventisca… Todo se paga con cristales, **nunca con dinero**. Si un día no puedes, los escudos protegen tu racha.
+Gana experiencia, sube **20 niveles**, completa misiones y consigue **20 insignias**. Con los cristales vistes a Floki en la armería: bandana, cinta ninja, gafas de ventisca… Todo se paga con cristales, **nunca con dinero**. Si un día no puedes, los escudos protegen tu racha.
 
 <p align="center">
   <img src="docs/img/guarida.png" width="230" alt="La Guarida, con el rango de Floki y la armería" />
@@ -95,20 +95,18 @@ Tu objetivo semanal, minutos, sensaciones y tendencias, con 11 evaluaciones de m
 
 ## Descarga
 
-1. Abre la [última versión en Releases](https://github.com/jmartinez3421/lliure/releases/latest) (ahora mismo **v2.0.0**).
-2. Descarga `Lliure_2.0.0.apk` en el móvil Android.
+1. Abre la [última versión en Releases](https://github.com/jmartinez3421/lliure/releases/latest) (ahora mismo **v2.1.0**).
+2. Descarga `Lliure_2.1.0.apk` en el móvil Android.
 3. Ábrelo y permite instalar apps de esta fuente si te lo pide.
 
 Para actualizar, instala el APK nuevo encima: tus datos se mantienen.
 
-## Novedades de la v2.0.0
+## Novedades de la v2.1.0
 
-- Floki, animado, en toda la app.
-- Aspecto nuevo, a todo color, e icono nuevo.
-- Sesiones que varían cada día y rutinas revisadas una a una.
-- Calma: respiraciones, meditaciones y temporizador.
-- Experiencia, rachas, misiones, insignias y armería.
-- Sonidos para ejercicios, descansos y recompensas.
+- Floki, en 3D en toda la app. En los ejercicios y la Guarida puedes girarlo.
+- Los 118 ejercicios, rehechos en 3D y revisados con sus instrucciones.
+- Bandana, cinta ninja, gafas de nieve y halo rediseñados.
+- En móviles que no pueden con el 3D, los ejercicios siguen animados en dibujo.
 
 El detalle, en el [historial de cambios](CHANGELOG.md).
 

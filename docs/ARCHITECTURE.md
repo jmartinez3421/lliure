@@ -25,7 +25,7 @@ src/
   infrastructure/{persistence,notifications,haptics,keep-awake,media,audio,analytics}/
   features/{onboarding,today,explore,routines,exercises,programs,player,wellness,
             gamification,den,progress,profile,data,dev}/
-  components/{ui,feedback,charts,motion,gamification,mascot}/
+  components/{ui,feedback,charts,motion,gamification,mascot,mascot3d}/
   content/{exercises,routines,assessments,programs,sources,animations,wellness}/
   hooks/  lib/  styles/  tests/
 ```
@@ -375,3 +375,29 @@ Reglas del contenido:
 - El validador comprueba ids/slugs, referencias, prescripciones, duración, textos en `es`
   y fuentes. El contenido inválido rompe el build.
 - Guía para editar contenido: `docs/CONTENT_GUIDE.md`.
+
+## Floki en 3D
+
+ADR 0051. `open-stage.ts` carga `three` y la malla bajo demanda, después de pintar;
+`scripts/check-build.ts` rompe el build si se cuelan en el arranque o pesan de más.
+
+- **Malla:** las formas viven en `scripts/floki3d`. `bun run floki:mesh` genera
+  `src/components/mascot3d/floki.mesh`; un test falla si se queda antigua o pasa de 600 kB.
+- **Postura** (`src/domain/mascot`, puro): `depth.ts` pasa del clip a la postura 3D, `pose3d.ts`
+  coloca los huesos y `validate3d.ts` avisa si algo es imposible.
+- **Escenario** (`src/components/mascot3d/stage.ts`): uno solo para toda la app. Se muda a la
+  última pantalla que lo pide y vuelve a la anterior al cerrarla.
+- **Niveles** (`quality.ts`): completo, ligero y sin 3D. Baja solo si va lento. Si el sistema retira
+  la gráfica, sale el respaldo y Floki vuelve al recuperarla (salvo más de tres veces en un minuto).
+- **En las pantallas** se usa `Floki` (`src/components/mascot3d/Floki.tsx`): en vivo si se puede y,
+  si no, una foto del modelo. `ExerciseDemo` usa `Floki3d`, cuyo respaldo es el dibujo animado.
+- **Fotos** (`photos/`): una por animación propia y, en `worn/`, una por accesorio. Se rehacen con «Generar fotos de
+  fábrica» en `/dev/floki-3d`; un test falla si cambian la malla o las animaciones. Si cambias la
+  cara, rehazlas a mano. Con accesorios, cada aparato guarda la suya en `localStorage`.
+- **Accesorios** (`accessories.ts`): cuelgan del cuello o la cabeza; el halo flota tras los hombros y la
+  esterilla es cosa del escenario. En los ejercicios no lleva ninguno. Bandana tubular, gafas de
+  nieve, cinta ninja con emblema propio (un zarpazo) y halo de humo, que se
+  recalcula en cada fotograma (`drift`). Si cambias uno, sube `LOOK` en
+  `photos.ts` para que caduquen las fotos guardadas.
+- **Herramientas de desarrollo:** `/dev/floki-3d` (cada clip en 3D junto a su dibujo e instrucciones,
+  expresiones, accesorios, fotos y medida) y `/dev/floki-lab` (ángulos del dibujo).

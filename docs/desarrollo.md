@@ -26,7 +26,8 @@ Persistencia Dexie **v15** con export/import y gestión en `/data`.
   check-in de un toque.
 - **Juego** (ADR 0041, 0042 y 0046): XP, niveles, racha con escudos, misiones, insignias y
   armería. Todo se deriva del historial; solo se guardan las decisiones.
-- **Floki** (ADR 0043 y 0044): un dibujo articulado y una animación por ejercicio.
+- **Floki** (ADR 0043 y 0044): un dibujo articulado y una animación por ejercicio. Después pasó a 3D
+  (ADR 0051) y el dibujo quedó como respaldo.
 - **Calma** (ADR 0045): respiraciones, meditaciones y temporizador sin conexión. Evidencia y
   límites en [`WELLNESS_RESEARCH.md`](WELLNESS_RESEARCH.md).
 - **Sonidos, entrenos variados y nuevo aspecto** (ADR 0048, 0049 y 0050).
