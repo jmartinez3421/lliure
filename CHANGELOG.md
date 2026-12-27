@@ -2,6 +2,11 @@
 
 Todas las versiones relevantes de Lliure.
 
+## Sin publicar
+
+- **Versión web instalable** (ADR 0052): en iPhone se añade a la pantalla de inicio desde Safari y
+  funciona sin conexión. Lista para desplegar en Vercel.
+
 ## 2.1.0 — 2026-12-24
 
 - **Floki en 3D** en toda la app (ADR 0051): los 118 ejercicios, Senda, Calma, la Guarida y las

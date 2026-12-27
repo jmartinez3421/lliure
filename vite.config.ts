@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { resolve } from 'node:path'
 import { flokiPhotos } from './vite/floki-photos.ts'
+import { serviceWorker } from './vite/service-worker.ts'
 
 function pathResolve(dir: string) {
   return resolve(import.meta.dirname, '.', dir)
@@ -11,7 +12,7 @@ function pathResolve(dir: string) {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), flokiPhotos()],
+  plugins: [react(), tailwindcss(), flokiPhotos(), serviceWorker()],
   assetsInclude: ['**/*.mesh'],
   server: {
     port: 3000,

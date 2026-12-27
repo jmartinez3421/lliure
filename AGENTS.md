@@ -51,6 +51,7 @@ Package manager is **Bun** (only `bun.lock`; no npm/yarn/pnpm lockfile). Use `bu
 - **Analítica local (ADR 0033)**: `AnalyticsProvider` inyectable sin estado de módulo (consentimiento **off por defecto**); eventos saneados en `analyticsEvents` (esquema Dexie **v11**) solo con consentimiento; `useAnalytics` lee del contexto (no-op sin proveedor); vista y export/borrado en `/data`; informe de diagnóstico sin datos personales.
 - **Rendimiento y robustez (ADR 0034)**: **code-splitting por ruta** (`React.lazy` + `Suspense`); movimiento reducido persistido (`AppSettings.reducedMotion`, esquema Dexie **v12**) además de `prefers-reduced-motion`; bundle inicial por debajo de 500 kB.
 - **Nativo (ADR 0017)**: `NativeShell` gestiona splash/status/atrás; háptica con `@capacitor/haptics`; pantalla encendida durante el entreno con `@capacitor-community/keep-awake` (nativo + Screen Wake Lock en web). **Gradle exige JDK 21** (con JDK 17 el build falla). Comandos y firma en `docs/RELEASE_ANDROID.md`.
+- **Versión web (ADR 0052)**: PWA en Vercel (`vercel.json`, `docs/RELEASE_WEB.md`). `vite/service-worker.ts` genera `sw.js` desde la plantilla `vite/sw.js` con **todo** el build en caché; una versión nueva espera a que se cierre la app (sin `skipWaiting`, para no mezclar trozos). `setupPwa` (`src/infrastructure/pwa`) lo registra solo en producción y fuera de nativo. Lo que se sirva desde otra carpeta que `assets/` o `icons/` y no exista devuelve la portada.
 - **Endurecimiento (ADR 0018)**: accesibilidad con axe (`src/tests/a11y.test.tsx`); usa `SectionTitle` (renderiza `<h2>`) en lugar de `Card.Title` (que usa `<h3>`) para no romper el orden de encabezados. El validador de contenido rechaza `BANNED_PHRASES` (lenguaje prohibido). Cobertura: `bun run test:coverage` (dominio/aplicación).
 - Detalle en `docs/ARCHITECTURE.md` y `docs/adr/`.
 
@@ -68,7 +69,7 @@ Package manager is **Bun** (only `bun.lock`; no npm/yarn/pnpm lockfile). Use `bu
 
 - `graphify-out/` es el grafo local de Graphify, ignorado por git — no commitear. Se genera con `graphify extract . --code-only` y se actualiza con `graphify update .`.
 - Fuente de verdad de producto/dominio: `context/guia-movilidad.md` (español). App educativa, no diagnóstica.
-- Docs de ingeniería: `docs/AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/BRAND.md`, `docs/CONTENT_GUIDE.md`, `docs/RELEASE_ANDROID.md`, `docs/TESTING.md`, `docs/adr/`.
+- Docs de ingeniería: `docs/AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/BRAND.md`, `docs/CONTENT_GUIDE.md`, `docs/RELEASE_ANDROID.md`, `docs/RELEASE_WEB.md`, `docs/TESTING.md`, `docs/adr/`.
 - Capacitor: appId `app.lliure.movilidad`, `webDir: dist`, Android minSdk 24 / target 36. APK/AAB y calidad nativa se abordan en la Fase 10.
 
 ## graphify

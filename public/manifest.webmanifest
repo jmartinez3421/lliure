@@ -2,6 +2,7 @@
   "name": "Lliure",
   "short_name": "Lliure",
   "lang": "es",
+  "id": "/",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F3F7F6",
