@@ -101,6 +101,8 @@ Tu objetivo semanal, minutos, sensaciones y tendencias, con 11 evaluaciones de m
 
 Para actualizar, instala el APK nuevo encima: tus datos se mantienen.
 
+**¿iPhone?** Lliure también funciona como web instalable, sin conexión. Mira [cómo publicarla e instalarla](docs/RELEASE_WEB.md).
+
 ## Novedades de la v2.1.0
 
 - Floki, en 3D en toda la app. En los ejercicios y la Guarida puedes girarlo.
