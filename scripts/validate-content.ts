@@ -1,6 +1,9 @@
 import { contentManifest } from '../src/content/content-manifest'
-import { exerciseClips } from '../src/content/animations'
-import { validateAnimations } from '../src/content/animations/validate'
+import { blockClips, exerciseClips } from '../src/content/animations'
+import {
+  validateAnimations,
+  validateBlockAnimations,
+} from '../src/content/animations/validate'
 import { wellnessProtocols } from '../src/content/wellness'
 import { validateWellness } from '../src/content/wellness/validate'
 import { validateContent } from '../src/content/validation'
@@ -8,6 +11,11 @@ import { validateContent } from '../src/content/validation'
 const issues = [
   ...validateContent(contentManifest),
   ...validateAnimations(contentManifest.exercises, exerciseClips),
+  ...validateBlockAnimations(
+    contentManifest.routines,
+    exerciseClips,
+    blockClips,
+  ),
   ...validateWellness(wellnessProtocols),
 ]
 const errors = issues.filter((issue) => issue.level === 'error')

@@ -1,7 +1,13 @@
 import type { SessionPhase } from '../../domain/sports/types'
 
 type Trio = { es: string; ca: string; en: string }
-type LabelBlock = { label: Trio; note: Trio; phase: SessionPhase }
+type LabelBlock = {
+  label: Trio
+  note: Trio
+  phase: SessionPhase
+  /** Clip que hace Floki: el de un ejercicio parecido o uno de `blocks.ts`. */
+  demo: string
+}
 
 /**
  * Bloques genéricos sin ficha en la biblioteca, compartidos por las rutinas.
@@ -21,6 +27,7 @@ export const LABELS = {
       en: 'Raise temperature and pulse with easy general activity.',
     },
     phase: 'raise',
+    demo: 'easy-jog',
   },
   warmUp: {
     label: {
@@ -34,6 +41,7 @@ export const LABELS = {
       en: 'Jog on the spot, skip gently or move in every direction, building up gradually.',
     },
     phase: 'raise',
+    demo: 'easy-jog',
   },
   easyRun: {
     label: {
@@ -47,6 +55,7 @@ export const LABELS = {
       en: 'Raise the heart rate gradually.',
     },
     phase: 'raise',
+    demo: 'easy-jog',
   },
   easyWalk: {
     label: {
@@ -60,6 +69,7 @@ export const LABELS = {
       en: 'Walk at a comfortable pace and finish slightly faster.',
     },
     phase: 'raise',
+    demo: 'easy-walk',
   },
   shadowboxing: {
     label: {
@@ -73,6 +83,7 @@ export const LABELS = {
       en: 'Move and throw easy air strikes to activate combat patterns.',
     },
     phase: 'raise',
+    demo: 'shadow-kick-progression',
   },
   pogoPivots: {
     label: {
@@ -86,6 +97,7 @@ export const LABELS = {
       en: 'Small hops and foot pivots for ankle and hip.',
     },
     phase: 'raise',
+    demo: 'pogo-hop-low',
   },
   legSwings: {
     label: {
@@ -99,6 +111,7 @@ export const LABELS = {
       en: 'Swing the leg forwards and backwards, controlled and without bouncing.',
     },
     phase: 'mobilise',
+    demo: 'hip-cars',
   },
   sprawls: {
     label: {
@@ -112,6 +125,7 @@ export const LABELS = {
       en: 'Level changes and progressive sprawls if the session requires it.',
     },
     phase: 'potentiate',
+    demo: 'snap-down-to-stick',
   },
   gobletSquat: {
     label: {
@@ -125,6 +139,7 @@ export const LABELS = {
       en: 'Light squat with a pause at the bottom to warm up the pattern.',
     },
     phase: 'potentiate',
+    demo: 'deep-squat-pry',
   },
   approachSets: {
     label: {
@@ -138,6 +153,7 @@ export const LABELS = {
       en: 'Ramp-up sets of the main movement, increasing load.',
     },
     phase: 'potentiate',
+    demo: 'deep-squat-pry',
   },
   specificRampUp: {
     label: {
@@ -151,6 +167,7 @@ export const LABELS = {
       en: 'Rehearse your sport’s movement, from easy to near session pace.',
     },
     phase: 'potentiate',
+    demo: 'easy-jog',
   },
   foamRoll: {
     label: {
@@ -164,6 +181,7 @@ export const LABELS = {
       en: 'Roll the calf with tolerable pressure. Skip it if you have no roller.',
     },
     phase: 'mobilise',
+    demo: 'straight-knee-calf-mobilization',
   },
   kneeForwardSplitSquat: {
     label: {
@@ -177,6 +195,7 @@ export const LABELS = {
       en: 'In a split stance, drive the knee past the foot keeping the heel down.',
     },
     phase: 'main',
+    demo: 'split-squat-isometric',
   },
   deepSplitSquat: {
     label: {
@@ -190,6 +209,7 @@ export const LABELS = {
       en: 'Long, deep split squat, as low as you can control the hip.',
     },
     phase: 'main',
+    demo: 'split-squat-isometric',
   },
   bandHinge: {
     label: {
@@ -203,6 +223,7 @@ export const LABELS = {
       en: 'Push the hips back with a long spine. A band helps you feel the pattern.',
     },
     phase: 'main',
+    demo: 'hamstring-hinge-stretch',
   },
   frontRackStretch: {
     label: {
@@ -216,6 +237,7 @@ export const LABELS = {
       en: 'Gentle wrist and shoulder stretch in the front-rack position.',
     },
     phase: 'cooldown',
+    demo: 'wrist-flexor-stretch',
   },
   walkOrBike: {
     label: {
@@ -229,6 +251,7 @@ export const LABELS = {
       en: 'Gentle movement to bring the pulse down.',
     },
     phase: 'recovery',
+    demo: 'easy-walk',
   },
   sideChildsPose: {
     label: {
@@ -242,6 +265,7 @@ export const LABELS = {
       en: 'Child’s pose shifted to one side to stretch the flank and lats.',
     },
     phase: 'cooldown',
+    demo: 'side-childs-pose',
   },
   ninetyNinetyHold: {
     label: {
@@ -255,6 +279,7 @@ export const LABELS = {
       en: 'Hold the 90/90 position relaxed, without forcing.',
     },
     phase: 'recovery',
+    demo: 'ninety-ninety-hold',
   },
   supineTwist: {
     label: {
@@ -268,6 +293,7 @@ export const LABELS = {
       en: 'Lying down, let the knees fall to one side in a gentle twist and breathe.',
     },
     phase: 'recovery',
+    demo: 'supine-twist-hold',
   },
   chinToChest: {
     label: {
@@ -281,6 +307,7 @@ export const LABELS = {
       en: 'Breathe slowly and bring the chin to the chest gently to relax the neck.',
     },
     phase: 'mobilise',
+    demo: 'chin-tuck',
   },
   chairExtension: {
     label: {
@@ -294,5 +321,6 @@ export const LABELS = {
       en: 'With hands behind the head, extend the upper back over the chair without arching the low back.',
     },
     phase: 'mobilise',
+    demo: 'seated-thoracic-rotation',
   },
 } satisfies Record<string, LabelBlock>

@@ -19,7 +19,6 @@ describe('player substitute control', () => {
           onSkip={() => undefined}
           onSubstitute={() => undefined}
           onFinish={() => undefined}
-          onAbandon={() => undefined}
         />
       </I18nextProvider>,
     )

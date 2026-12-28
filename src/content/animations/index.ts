@@ -1,5 +1,6 @@
 import type { WolfAnimationClip } from '../../domain/mascot/types'
 import { ankleClips } from './ankle'
+import { blockClips } from './blocks'
 import { dynamicClips } from './dynamic'
 import { hipClips } from './hips'
 import { kneeClips } from './knees'
@@ -20,3 +21,5 @@ export const exerciseClips: readonly WolfAnimationClip[] = [
   ...upperClips,
   ...dynamicClips,
 ]
+
+export { blockClips }

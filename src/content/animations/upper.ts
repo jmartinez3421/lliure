@@ -66,7 +66,7 @@ const pullRig = {
 } as const
 
 /** Paso de una caminata: `front` es el pie que va delante. */
-const stride = (front: Side, arms: Pose): Pose => {
+export const stride = (front: Side, arms: Pose): Pose => {
   const back: Side = front === 'L' ? 'R' : 'L'
   return {
     [`hip${front}`]: 22,
@@ -79,7 +79,7 @@ const stride = (front: Side, arms: Pose): Pose => {
     ...arms,
   }
 }
-const passing = (lifted: Side, arms: Pose): Pose => ({
+export const passing = (lifted: Side, arms: Pose): Pose => ({
   [`hip${lifted}`]: 28,
   [`knee${lifted}`]: 52,
   ...arms,
@@ -90,7 +90,7 @@ const walk = (arms: Pose, face: 'focused' | 'effort' = 'focused'): Frame[] => [
   [0.5, stride('L', arms)],
   [0.75, passing('R', arms)],
 ]
-const walkRig = { anchor: { bone: 'pelvis', x: 200 } } as const
+export const walkRig = { anchor: { bone: 'pelvis', x: 200 } } as const
 
 const QUAD = (tilt: number): Pose => ({
   pelvisRot: tilt,

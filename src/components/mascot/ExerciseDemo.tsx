@@ -5,7 +5,8 @@ import { Floki3d } from '@/components/mascot3d/Floki3d'
 import { WolfAnimation } from './WolfAnimation'
 
 type ExerciseDemoProps = {
-  exercise: Exercise
+  /** Un ejercicio o, en un bloque genérico, el id de su clip. */
+  exercise: Exercise | string
   /** Lado que trabaja; los clips están dibujados para el derecho. */
   side?: 'left' | 'right'
   paused?: boolean

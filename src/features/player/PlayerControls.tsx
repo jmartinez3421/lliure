@@ -17,7 +17,6 @@ type PlayerControlsProps = {
   onSkip: () => void
   onSubstitute?: () => void
   onFinish: () => void
-  onAbandon: () => void
 }
 
 function PreviousIcon() {
@@ -66,22 +65,6 @@ function FlagIcon() {
   )
 }
 
-function CloseIcon() {
-  return (
-    <svg
-      className="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M6 6l12 12M18 6L6 18" />
-    </svg>
-  )
-}
-
 export function PlayerControls({
   isPaused,
   canPrevious,
@@ -92,12 +75,11 @@ export function PlayerControls({
   onSkip,
   onSubstitute,
   onFinish,
-  onAbandon,
 }: PlayerControlsProps) {
   const { t } = useTranslation()
 
   return (
-    <div className="flex w-full flex-col items-center gap-4">
+    <div className="flex w-full flex-col items-center gap-3">
       <div className="flex items-center justify-center gap-7">
         <motion.div whileTap={tap} transition={spring}>
           <Button
@@ -133,12 +115,13 @@ export function PlayerControls({
         </motion.div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-1">
         {canSubstitute && onSubstitute ? (
           <motion.div whileTap={tapSmall} transition={spring}>
             <Button
               size="sm"
               variant="secondary"
+              className="px-2.5"
               aria-label={t('player.swapExercise')}
               onPress={onSubstitute}
             >
@@ -147,18 +130,15 @@ export function PlayerControls({
           </motion.div>
         ) : null}
         <motion.div whileTap={tapSmall} transition={spring}>
-          <Button size="sm" variant="tertiary" onPress={onFinish}>
-            <span className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="tertiary"
+            className="px-2.5"
+            onPress={onFinish}
+          >
+            <span className="flex items-center gap-1">
               <FlagIcon />
               {t('player.finish')}
-            </span>
-          </Button>
-        </motion.div>
-        <motion.div whileTap={tapSmall} transition={spring}>
-          <Button size="sm" variant="ghost" onPress={onAbandon}>
-            <span className="flex items-center gap-2 text-danger">
-              <CloseIcon />
-              {t('player.abandon')}
             </span>
           </Button>
         </motion.div>

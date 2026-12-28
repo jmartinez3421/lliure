@@ -30,6 +30,22 @@ const SKIP_REASONS: SkippedReason[] = [
   'other',
 ]
 
+function CloseIcon() {
+  return (
+    <svg
+      className="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  )
+}
+
 export function PlayerPage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
@@ -62,6 +78,9 @@ export function PlayerPage() {
     currentItem && currentItem.kind === 'exercise'
       ? byId.get(currentItem.exerciseId)
       : undefined
+  const currentDemo =
+    currentExercise ??
+    (currentItem?.kind === 'label' ? currentItem.demo : undefined)
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const instructions = currentExercise
     ? localizeList(currentExercise.instructions, locale)
@@ -98,8 +117,10 @@ export function PlayerPage() {
       ? player.steps[state.stepIndex + 1]
       : undefined
   const nextItem = nextStep ? player.plan?.items[nextStep.itemIndex] : undefined
-  const nextExercise =
-    nextItem?.kind === 'exercise' ? byId.get(nextItem.exerciseId) : undefined
+  const nextDemo =
+    nextItem?.kind === 'exercise'
+      ? byId.get(nextItem.exerciseId)
+      : nextItem?.demo
   const nextName = nextStep
     ? itemName(player.plan?.items[nextStep.itemIndex])
     : ''
@@ -144,7 +165,8 @@ export function PlayerPage() {
       className="mx-auto flex min-h-dvh w-full max-w-lg flex-col gap-4 p-4 text-foreground"
       style={{
         paddingTop: 'calc(var(--app-safe-top) + 1rem)',
-        paddingBottom: 'calc(var(--app-safe-bottom) + 1rem)',
+        // Entrenando, ese hueco lo pone la barra de controles anclada abajo.
+        paddingBottom: running ? 0 : 'calc(var(--app-safe-bottom) + 1rem)',
       }}
     >
       {state.status === 'idle' && settled ? (
@@ -159,8 +181,17 @@ export function PlayerPage() {
 
       {running && currentItem ? (
         <>
-          <header className="flex items-center justify-between gap-3 text-base">
-            <span className="truncate font-semibold text-muted">
+          <header className="-my-2 flex items-center gap-2 text-base">
+            <Button
+              isIconOnly
+              variant="ghost"
+              className="-ml-2 size-11 shrink-0 text-danger"
+              aria-label={t('player.abandon')}
+              onPress={() => setConfirmingAbandon(true)}
+            >
+              <CloseIcon />
+            </Button>
+            <span className="min-w-0 flex-1 truncate font-semibold text-muted">
               {planTitle}
             </span>
             <span className="shrink-0 font-display tabular-nums">
@@ -186,12 +217,12 @@ export function PlayerPage() {
             className="flex flex-1 flex-col items-center justify-center gap-3 text-center"
           >
             {currentStep?.isRest ? (
-              <div className="tone-glacier block-tone flex w-full flex-col items-center gap-4 p-5">
+              <div className="tone-glacier block-tone flex w-full flex-col items-center gap-2 p-4">
                 <p className="font-display text-2xl">{t('player.rest')}</p>
                 <PlayerTimer
                   remainingMs={player.currentRemainingMs}
                   durationMs={player.currentDurationMs}
-                  size={184}
+                  size={112}
                   onTone
                 />
                 {nextName ? (
@@ -199,13 +230,13 @@ export function PlayerPage() {
                     {t('player.nextUp', { name: nextName })}
                   </p>
                 ) : null}
-                {nextExercise ? (
+                {nextDemo ? (
                   <div className="rounded-3xl bg-surface text-foreground [--surface-tertiary:var(--border)]">
                     <ExerciseDemo
-                      exercise={nextExercise}
+                      exercise={nextDemo}
                       side={nextStep?.side}
                       paused={isPaused}
-                      className="h-40"
+                      className="h-32"
                     />
                   </div>
                 ) : null}
@@ -215,37 +246,37 @@ export function PlayerPage() {
               </div>
             ) : (
               <>
-                <h1 className="text-3xl leading-[1.1] tracking-tight text-balance">
+                <h1 className="text-[1.625rem] leading-[1.1] tracking-tight text-balance">
                   {itemName(currentItem)}
                 </h1>
 
                 {currentItem.kind === 'exercise' ? (
-                  <span className="flex flex-wrap items-center justify-center gap-2">
+                  <span className="flex flex-wrap items-center justify-center gap-1.5">
                     {currentStep?.side ? (
-                      <span className="tone-amber rounded-xl bg-tone px-3.5 py-1.5 font-display text-base text-tone-ink">
+                      <span className="tone-amber rounded-xl bg-tone px-3 py-1 font-display text-sm text-tone-ink">
                         {t(`player.side.${currentStep.side}`)}
                       </span>
                     ) : null}
-                    <span className="rounded-xl bg-accent-soft px-3.5 py-1.5 font-display text-lg text-accent tabular-nums">
-                      {formatPrescription(currentItem.prescription, t)}
-                    </span>
                     {typeof currentStep?.setIndex === 'number' ? (
-                      <span className="rounded-xl bg-surface-tertiary px-3.5 py-1.5 font-display text-base tabular-nums">
+                      <span className="rounded-xl bg-surface-tertiary px-3 py-1 font-display text-sm tabular-nums">
                         {t('player.set', {
                           current: currentStep.setIndex + 1,
                           total: currentItem.prescription.sets,
                         })}
                       </span>
                     ) : null}
+                    <span className="rounded-xl bg-accent-soft px-3 py-1 font-display text-base text-accent tabular-nums">
+                      {formatPrescription(currentItem.prescription, t)}
+                    </span>
                   </span>
                 ) : null}
 
-                {currentExercise ? (
+                {currentDemo ? (
                   <ExerciseDemo
-                    exercise={currentExercise}
+                    exercise={currentDemo}
                     side={currentStep?.side}
                     paused={isPaused}
-                    className="h-64"
+                    className="h-[clamp(9.75rem,100dvh-39rem,16rem)]"
                   />
                 ) : null}
 
@@ -253,7 +284,7 @@ export function PlayerPage() {
                   <PlayerTimer
                     remainingMs={player.currentRemainingMs}
                     durationMs={player.currentDurationMs}
-                    size={112}
+                    size={96}
                   />
                   {cue ? (
                     <div className="flex-1">
@@ -311,53 +342,57 @@ export function PlayerPage() {
             )}
           </motion.div>
 
-          {skipPrompt ? (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-            >
-              <Card>
-                <Card.Content>
-                  <p className="font-display text-xl">
-                    {t('player.skipReason.title')}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {SKIP_REASONS.map((reason) => (
+          <div
+            className="sticky bottom-0 z-10 -mx-4 bg-background px-4 pt-3"
+            style={{ paddingBottom: 'calc(var(--app-safe-bottom) + 0.75rem)' }}
+          >
+            {skipPrompt ? (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+              >
+                <Card>
+                  <Card.Content>
+                    <p className="font-display text-xl">
+                      {t('player.skipReason.title')}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {SKIP_REASONS.map((reason) => (
+                        <Button
+                          key={reason}
+                          size="sm"
+                          variant="secondary"
+                          onPress={() => chooseSkipReason(reason)}
+                        >
+                          {t(`player.skipReason.${reason}`)}
+                        </Button>
+                      ))}
                       <Button
-                        key={reason}
                         size="sm"
-                        variant="secondary"
-                        onPress={() => chooseSkipReason(reason)}
+                        variant="tertiary"
+                        onPress={() => chooseSkipReason()}
                       >
-                        {t(`player.skipReason.${reason}`)}
+                        {t('player.skipReason.none')}
                       </Button>
-                    ))}
-                    <Button
-                      size="sm"
-                      variant="tertiary"
-                      onPress={() => chooseSkipReason()}
-                    >
-                      {t('player.skipReason.none')}
-                    </Button>
-                  </div>
-                </Card.Content>
-              </Card>
-            </motion.div>
-          ) : (
-            <PlayerControls
-              isPaused={isPaused}
-              canPrevious={player.canGoPrevious}
-              canSubstitute={Boolean(currentExercise?.regressions[0])}
-              onPlay={player.play}
-              onPause={player.pause}
-              onPrevious={player.previous}
-              onSkip={handleSkip}
-              onSubstitute={player.substitute}
-              onFinish={player.complete}
-              onAbandon={() => setConfirmingAbandon(true)}
-            />
-          )}
+                    </div>
+                  </Card.Content>
+                </Card>
+              </motion.div>
+            ) : (
+              <PlayerControls
+                isPaused={isPaused}
+                canPrevious={player.canGoPrevious}
+                canSubstitute={Boolean(currentExercise?.regressions[0])}
+                onPlay={player.play}
+                onPause={player.pause}
+                onPrevious={player.previous}
+                onSkip={handleSkip}
+                onSubstitute={player.substitute}
+                onFinish={player.complete}
+              />
+            )}
+          </div>
         </>
       ) : null}
 

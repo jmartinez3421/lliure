@@ -48,7 +48,7 @@ const bridge = (tilt: number, more: Pose = {}): Pose => ({
 const BRIDGE = { bone: 'chest', x: 164 } as const
 
 /** Sentado de frente con una pierna delante (L) y la otra al lado (R). */
-const NINETY: Pose = {
+export const NINETY: Pose = {
   hipL: 80,
   kneeL: 164,
   thighLenL: 0.5,

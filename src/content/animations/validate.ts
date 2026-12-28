@@ -1,4 +1,5 @@
 import type { Exercise } from '../../domain/exercise/types'
+import type { RoutineTemplate } from '../../domain/routine/types'
 import type { WolfAnimationClip } from '../../domain/mascot/types'
 import { clipIssues } from '../../domain/mascot/validate'
 import { depthIssues } from '../../domain/mascot/validate3d'
@@ -37,4 +38,39 @@ export function validateAnimations(
     if (!seen.has(id)) add('missing-animation', 'Falta la animación', id)
   }
   return issues
+}
+
+/** Los bloques genéricos también se ven: cada uno declara un clip que existe. */
+export function validateBlockAnimations(
+  routines: readonly Pick<RoutineTemplate, 'id' | 'items'>[],
+  clips: readonly WolfAnimationClip[],
+  own: readonly WolfAnimationClip[],
+): ContentIssue[] {
+  const known = new Set([...clips, ...own].map(({ id }) => id))
+  const missing = routines.flatMap(({ id, items }) =>
+    items.flatMap((item): ContentIssue[] =>
+      item.kind === 'label' && !(item.demo && known.has(item.demo))
+        ? [
+            {
+              level: 'error',
+              code: 'missing-block-animation',
+              message: `Bloque sin animación: ${item.label.es}`,
+              ref: `routine:${id}`,
+            },
+          ]
+        : [],
+    ),
+  )
+  const broken = own.flatMap((clip) =>
+    [
+      ...clipIssues(clip),
+      ...(clip.depth ? depthIssues(clip) : ['falta la parte 3D']),
+    ].map((issue): ContentIssue => ({
+      level: 'error',
+      code: 'invalid-animation',
+      message: `Animación: ${issue}`,
+      ref: `block:${clip.id}`,
+    })),
+  )
+  return [...missing, ...broken]
 }

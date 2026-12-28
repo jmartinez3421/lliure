@@ -32,6 +32,7 @@ export type PlanItemSeed =
       note: Trio
       prescription?: Prescription
       phase?: SessionPhase
+      demo: string
     }
 
 export type PlanSeed = {
@@ -74,6 +75,7 @@ export function routineItems(seeds: PlanItemSeed[]): RoutineItem[] {
       note: toText(item.note),
       prescription: item.prescription,
       phase: item.phase,
+      demo: item.demo,
     }
   })
 }

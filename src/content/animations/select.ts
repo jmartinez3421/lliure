@@ -22,6 +22,15 @@ export type ExerciseAnimation = {
   generic: boolean
 }
 
+/** La de un bloque genérico: siempre orientativa. Los antiguos no la declaran. */
+export function clipForBlock(
+  demo: string,
+  clips: readonly WolfAnimationClip[],
+): ExerciseAnimation | undefined {
+  const clip = clips.find(({ id }) => id === demo)
+  return clip && { clip, generic: true }
+}
+
 /** La animación de un ejercicio; los propios usan la de su región principal. */
 export function clipForExercise(
   exercise: Pick<Exercise, 'id' | 'regions' | 'methods'>,

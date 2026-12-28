@@ -3,7 +3,7 @@ import type { ExerciseAnimation } from '@/content/animations/select'
 import type { Exercise } from '@/domain/exercise/types'
 
 type Library = {
-  select: (exercise: Exercise) => ExerciseAnimation
+  select: (subject: Exercise | string) => ExerciseAnimation | undefined
 }
 
 let library: Promise<Library> | undefined
@@ -14,8 +14,11 @@ function loadLibrary(): Promise<Library> {
     import('@/content/animations'),
     import('@/content/animations/select'),
   ]).then(
-    ([{ exerciseClips }, { clipForExercise }]) => ({
-      select: (exercise) => clipForExercise(exercise, exerciseClips),
+    ([{ blockClips, exerciseClips }, { clipForBlock, clipForExercise }]) => ({
+      select: (subject) =>
+        typeof subject === 'string'
+          ? clipForBlock(subject, [...blockClips, ...exerciseClips])
+          : clipForExercise(subject, exerciseClips),
     }),
     (error: unknown) => {
       // Permite reintentar en la próxima visita.
@@ -26,8 +29,9 @@ function loadLibrary(): Promise<Library> {
   return library
 }
 
+/** La animación de un ejercicio o, con el id de su clip, la de un bloque. */
 export function useExerciseAnimation(
-  exercise: Exercise | undefined,
+  subject: Exercise | string | undefined,
 ): ExerciseAnimation | undefined {
   const [loaded, setLoaded] = useState<Library | undefined>(undefined)
 
@@ -46,7 +50,7 @@ export function useExerciseAnimation(
   }, [])
 
   return useMemo(
-    () => (loaded && exercise ? loaded.select(exercise) : undefined),
-    [loaded, exercise],
+    () => (loaded && subject ? loaded.select(subject) : undefined),
+    [loaded, subject],
   )
 }

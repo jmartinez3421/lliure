@@ -64,6 +64,8 @@ Contenido inválido **rompe el build**.
 - Usa `RoutineTemplate` con `items` de dos formas:
   - `{ kind: 'exercise', exerciseId, prescription }` — referencia a la biblioteca.
   - `{ kind: 'label', label }` — bloque genérico de calentamiento (raise, respiración…).
+- Todo bloque declara `demo`: el clip orientativo que hace Floki (el de un ejercicio parecido o
+  uno de `animations/blocks.ts`). Sin él, `content:validate` falla.
 - Los bloques compartidos viven en `routines/labels.ts`. Si el movimiento ya es un ejercicio
   de la biblioteca, usa el ejercicio: trae animación y cuenta en el historial.
 - El validador rompe el build (ADR 0049) si `estimatedMinutes` se aleja más de un 20 % (o

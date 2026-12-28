@@ -32,14 +32,14 @@ import {
 } from './build'
 
 /** A cuatro patas: rodillas y manos fijas. */
-const QUAD: Pose = {
+export const QUAD: Pose = {
   pelvisRot: 70,
   neckRot: -32,
   headRot: -10,
   tailRot: 0,
   ...both({ hip: 70, knee: 90, ankle: -62 }),
 }
-const quadRig = {
+export const quadRig = {
   anchor: { bone: 'shinR', x: 138 },
   hands: { L: [246, HAND], R: [240, HAND] },
   palms: { L: 'floor', R: 'floor' },
@@ -56,7 +56,7 @@ const NAPE = {
 } as const
 
 /** Tumbado de lado mirando de frente; L es el lado de arriba. */
-const LYING: Pose = {
+export const LYING: Pose = {
   pelvisRot: -90,
   neckRot: 8,
   thighLenL: 0.45,
@@ -105,7 +105,7 @@ const openArm = (peak: number): Frame[] => [
     },
   ],
 ]
-const lyingRig = { anchor: { bone: 'pelvis', x: 218 } } as const
+export const lyingRig = { anchor: { bone: 'pelvis', x: 218 } } as const
 
 const CAT_COW: Frame[] = [
   [
@@ -242,7 +242,7 @@ const leaning = (at: number, breath: number) => {
  * Tumbado de lado, el brazo de arriba se abre y el pecho mira al techo. En
  * coordenadas del pecho, +X es el lado de arriba.
  */
-const opened = (at: number, amount: number, hand: Vec3) =>
+export const opened = (at: number, amount: number, hand: Vec3) =>
   sideLyingStance({
     at,
     spine: [0, 16 * amount, 0],

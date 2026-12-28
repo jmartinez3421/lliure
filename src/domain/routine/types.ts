@@ -34,6 +34,8 @@ export type RoutineLabelItem = {
   label: LocalizedText
   /** Descripción breve para mostrar durante el entreno. */
   note?: LocalizedText
+  /** Clip orientativo que hace Floki; falta en rutinas guardadas antes. */
+  demo?: string
   prescription?: Prescription
   /** Fase explícita; si falta, se usa un fallback por tipo de rutina. */
   phase?: SessionPhase
