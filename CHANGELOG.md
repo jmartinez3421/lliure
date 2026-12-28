@@ -2,10 +2,14 @@
 
 Todas las versiones relevantes de Lliure.
 
-## Sin publicar
+## 2.1.1 — 2026-12-28
 
+- **Controles del entreno siempre a la vista**: anterior, pausa y saltar van fijos abajo, y Floki,
+  el cronómetro y los textos se ajustan al alto del móvil. «Abandonar» pasa a la cabecera.
+- **Floki hace también los bloques genéricos** de las rutinas («Raise», «Sostén 90/90», «Child’s
+  pose lateral»…), que salían sin animación en 27 de las 50. El movimiento es orientativo.
 - **Versión web instalable** (ADR 0052): en iPhone se añade a la pantalla de inicio desde Safari y
-  funciona sin conexión. Lista para desplegar en Vercel.
+  funciona sin conexión.
 
 ## 2.1.0 — 2026-12-24
 
