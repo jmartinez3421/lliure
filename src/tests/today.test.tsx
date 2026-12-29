@@ -170,9 +170,7 @@ describe('today check-in', () => {
     await userEvent.click(tenMinutes)
     expect(tenMinutes).toHaveAttribute('aria-pressed', 'true')
 
-    const mobility = screen.getByRole('button', {
-      name: 'Movilidad general',
-    })
+    const mobility = screen.getByRole('button', { name: 'Cadera' })
     await userEvent.click(mobility)
     expect(mobility).toHaveAttribute('aria-pressed', 'true')
   })

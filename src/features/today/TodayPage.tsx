@@ -15,6 +15,7 @@ import { IconTile } from '@/components/ui/IconTile'
 import {
   BoltIcon,
   LotusIcon,
+  MatIcon,
   PlayIcon,
   StarIcon,
   TargetIcon,
@@ -55,6 +56,9 @@ import {
 } from '@/domain/recommendation/diff'
 import { generateRecommendation } from '@/domain/recommendation/engine'
 import { regionsForGoal } from '@/domain/recommendation/goal-regions'
+import { stretchedOn } from '@/domain/recommendation/dose'
+import { DEFAULT_RECOMMENDATION_POLICY as policy } from '@/domain/recommendation/policy'
+import type { ThemeId } from '@/domain/recommendation/themes'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
 import type { Recommendation } from '@/domain/recommendation/types'
 import {
@@ -69,7 +73,6 @@ import type {
 } from '@/domain/session/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
-import type { Goal } from '@/domain/shared/taxonomy'
 import { useStartSession } from '@/features/player/startSession'
 import { weekStartOf } from '@/features/onboarding/model'
 import { useGamification } from '@/hooks/useGamification'
@@ -84,6 +87,7 @@ import { FlokiStage } from './FlokiStage'
 import { DailyQuests } from './DailyQuests'
 import { QuickCheckIn } from './QuickCheckIn'
 import { SessionCard } from './SessionCard'
+import { StretchCard } from './StretchCard'
 import { YourRoutines } from './YourRoutines'
 
 const WEEKDAY_BY_INDEX: Weekday[] = [
@@ -156,7 +160,8 @@ export function TodayPage() {
   const [minutesOverride, setMinutesOverride] = useState<number | undefined>(
     undefined,
   )
-  const [focusGoal, setFocusGoal] = useState<Goal | undefined>(undefined)
+  const [focusTheme, setFocusTheme] = useState<ThemeId | undefined>(undefined)
+  const [stretchMinutes, setStretchMinutes] = useState(policy.stretchMinutes)
   const [sheetMode, setSheetMode] = useState<'why' | 'alternatives' | null>(
     null,
   )
@@ -256,27 +261,14 @@ export function TodayPage() {
     profile && now
       ? buildEffectiveCheckIn(
           todayCheckIn,
-          activeActivities[0],
+          // De noche, el deporte de la agenda ya ha pasado: toca estirar.
+          hour >= policy.nightHourStart ? undefined : activeActivities[0],
           profile.preferredSessionMinutes,
           now,
         )
       : undefined
 
   const hasSchedule = profile ? hasTrainingSchedule(profile) : false
-
-  // En un día libre de la agenda priorizamos recuperación; sin agenda manda el
-  // objetivo elegido. El resto de parámetros se mantienen.
-  const effectiveProfile =
-    profile && hasSchedule && !effectiveCheckIn?.nextActivity
-      ? {
-          ...profile,
-          goals: [
-            'recovery',
-            'general-mobility',
-            ...profile.goals,
-          ] as typeof profile.goals,
-        }
-      : profile
 
   // Programa activo (si lo hay): foco de la semana, siguiente rutina y regiones
   // que el programa ya trabaja (para que la recomendación diaria complemente).
@@ -304,9 +296,9 @@ export function TodayPage() {
   // Lo elegido en «Ajustar» manda: sin esto, pedir 20 min con una preferencia
   // de 10 seguía dando 10.
   const recommendationProfile =
-    effectiveProfile && minutesOverride
-      ? { ...effectiveProfile, preferredSessionMinutes: minutesOverride }
-      : effectiveProfile
+    profile && minutesOverride
+      ? { ...profile, preferredSessionMinutes: minutesOverride }
+      : profile
   const recommendationCheckIn =
     effectiveCheckIn && minutesOverride
       ? { ...effectiveCheckIn, availableMinutes: minutesOverride }
@@ -322,7 +314,8 @@ export function TodayPage() {
             recentCheckIns: checkIns,
             restrictions,
             focusRegions: programFocus,
-            focusGoal,
+            focusTheme,
+            stretchMinutes,
             now: new Date(nowMs),
           },
           { exercises, routines },
@@ -393,7 +386,7 @@ export function TodayPage() {
   // Vuelve a la duración y el foco de partida.
   function resetAdjust() {
     setMinutesOverride(undefined)
-    setFocusGoal(undefined)
+    setFocusTheme(undefined)
   }
 
   // Relee los datos (check-in, sesiones, restricciones…) y refresca la hora para
@@ -440,6 +433,7 @@ export function TodayPage() {
   // Con molestias no se empuja: el color también baja el tono.
   const sessionTone =
     hurting || recommendation?.status !== 'ready' ? 'glacier' : 'ember'
+  const stretchTone = sessionTone === 'glacier' ? 'glacier' : 'mint'
   const line = flokiLine({
     date: game.date,
     hour,
@@ -591,8 +585,8 @@ export function TodayPage() {
                 onOpenChange={setAdjustOpen}
                 minutes={minutesOverride}
                 onMinutesChange={setMinutesOverride}
-                focusGoal={focusGoal}
-                onFocusGoalChange={setFocusGoal}
+                focusTheme={focusTheme}
+                onFocusThemeChange={setFocusTheme}
                 onReset={resetAdjust}
                 onRecalculate={recalculate}
                 result={
@@ -623,6 +617,33 @@ export function TodayPage() {
             changes={changes}
             includePrimary={programIsPrimary}
           />
+        ) : null}
+
+        {recommendation?.stretch ? (
+          <TrailStep
+            tone={stretchTone}
+            icon={<MatIcon />}
+            done={now ? stretchedOn(sessions, exercises, now) : false}
+          >
+            <StretchCard
+              routine={recommendation.stretch}
+              tone={stretchTone}
+              minutes={stretchMinutes}
+              onMinutesChange={setStretchMinutes}
+              onStart={startSession}
+              sportName={
+                recommendation.stretchAfterSport &&
+                recommendationCheckIn?.nextActivity
+                  ? t(
+                      sportNameKey(
+                        sportCatalog,
+                        recommendationCheckIn.nextActivity.kind,
+                      ),
+                    )
+                  : undefined
+              }
+            />
+          </TrailStep>
         ) : null}
 
         <TrailStep tone="aurora" icon={<LotusIcon />} done={game.today.calm}>

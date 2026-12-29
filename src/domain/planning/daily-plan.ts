@@ -84,16 +84,8 @@ export function planDay(input: DailyPlanInput): DailyPlan {
       activity,
       startsInMinutes: 240,
     })
-    // En descanso priorizamos recuperación/movilidad general.
-    const planProfile: UserProfile =
-      activity === undefined
-        ? {
-            ...profile,
-            goals: ['recovery', 'general-mobility', ...profile.goals],
-          }
-        : profile
     return generateRecommendation(
-      { checkIn, profile: planProfile, recentSessions, now },
+      { checkIn, profile, recentSessions, now },
       catalog,
     )
   }

@@ -38,7 +38,7 @@ const recommendation: Recommendation = {
   status: 'ready',
   primary: {
     id: 'generated-primary',
-    titleKey: 'recommendation.routine.primary',
+    titleKey: 'recommendation.theme.hips',
     items: exerciseItems,
     estimatedMinutes: 10,
     origin: 'generated',
@@ -46,14 +46,14 @@ const recommendation: Recommendation = {
   alternatives: [
     {
       id: 'generated-alt-1',
-      titleKey: 'recommendation.routine.alternativeShorter',
+      titleKey: 'recommendation.theme.shoulders',
       items: [{ kind: 'label', label: { es: 'Bloque' } }],
       estimatedMinutes: 7,
       origin: 'generated',
     },
     {
       id: 'generated-alt-2',
-      titleKey: 'recommendation.routine.alternativeDifferent',
+      titleKey: 'recommendation.theme.legs',
       items: [{ kind: 'label', label: { es: 'Bloque' } }],
       estimatedMinutes: 4,
       origin: 'generated',
@@ -206,7 +206,7 @@ describe('RecommendationView', () => {
   it('titles the routine by its purpose when it has no name', async () => {
     await i18n.changeLanguage('es')
     const first = renderCard()
-    expect(screen.getByText('Recuperación y movilidad')).toBeInTheDocument()
+    expect(screen.getByText('Cadera')).toBeInTheDocument()
     first.unmount()
 
     renderCard({

@@ -310,19 +310,21 @@ describe('recommendation golden cases', () => {
   > = {
     'crossfit-neutral': {
       status: 'ready',
-      // Política v4 (ADR 0049): preparar, trabajar y soltar, sin gestos de
-      // deportes que no se practican.
+      // Política v5 (ADR 0053): cadera de protagonista y espalda de segunda;
+      // mover, estirar de pie al suelo, usar el rango y respirar.
       primary: [
-        'ankle-circle',
-        'cat-camel',
-        'seated-thoracic-rotation',
         'deep-squat-pry',
-        'bird-dog-reach',
-        'dead-bug-breathing',
-        'serratus-press-up',
-        'band-face-pull',
-        'nordic-hamstring-curl-assisted',
+        'hip-cars',
+        'cat-camel',
         'assisted-deep-squat-hold',
+        'half-kneeling-hip-flexor-glute-squeeze',
+        'frog-stretch',
+        'pigeon-stretch',
+        'bench-thoracic-extension',
+        'knees-to-chest-stretch',
+        'supine-twist-hold',
+        'cossack-squat',
+        'side-lying-breathing',
       ],
       reasons: [
         'recommendation.reason.green',
@@ -344,23 +346,25 @@ describe('recommendation golden cases', () => {
       reasons: [
         'recommendation.reason.imminentActivity',
         'recommendation.reason.green',
+        'recommendation.reason.sportToday',
         'recommendation.reason.duration',
       ],
     },
     'hiking-doms-calf': {
       status: 'ready',
-      // Sin excéntricos (agujetas) ni frenadas; el estiramiento cierra.
+      // Las agujetas del gemelo no quitan estirar; siguen sin entrar cargas.
       primary: [
-        'ankle-circle',
         'deep-squat-pry',
         'straight-knee-calf-mobilization',
-        'cat-camel',
-        'toe-yoga',
-        'dead-bug-breathing',
-        'single-leg-balance-y-reach',
+        'hip-cars',
+        'gastrocnemius-stretch',
+        'half-kneeling-hip-flexor-glute-squeeze',
+        'frog-stretch',
+        'pigeon-stretch',
+        'half-split-stretch',
+        'knees-to-chest-stretch',
         'cossack-squat',
-        'short-foot-hold',
-        'assisted-deep-squat-hold',
+        'side-lying-breathing',
       ],
       reasons: [
         'recommendation.reason.green',

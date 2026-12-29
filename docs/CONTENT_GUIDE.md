@@ -57,7 +57,10 @@ Contenido inválido **rompe el build**.
    `movements`, `methods`, `goals`, `sports`, `timing`, `equipment`, `instructions.es`,
    `cues.es`, `commonMistakes.es`, `stopSignals.es`, `defaultPrescription`, `evidence`.
 3. `regressions` y `progressions` son **ids** de otros ejercicios (deben existir).
-4. Ejecuta `bun run content:validate`.
+4. Si debe poder salir en «Movilidad» o «Estiramientos de hoy», etiquétalo en
+   `src/content/exercises/mobility.ts` (ADR 0053): `role`, `targets` (el primero es el principal) y
+   `posture`. Un `stretch` es siempre `static`; nada con impacto ni carga.
+5. Ejecuta `bun run content:validate`.
 
 ## Añadir una rutina
 

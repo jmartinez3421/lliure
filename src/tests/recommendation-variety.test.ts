@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { contentManifest } from '@/content/content-manifest'
 import { generateRecommendation } from '@/domain/recommendation/engine'
 import { DEFAULT_RECOMMENDATION_POLICY as policy } from '@/domain/recommendation/policy'
+import type { ThemeId } from '@/domain/recommendation/themes'
 import type { GeneratedRoutine } from '@/domain/recommendation/types'
 import { baselineCheckIn } from '@/domain/session/checkin'
 import type { UserProfile } from '@/domain/profile/types'
@@ -135,7 +136,7 @@ describe.each(Object.entries(PROFILES))(
       expect(steady.length).toBeGreaterThanOrEqual(2)
     })
 
-    it('covers the body along the week and several areas each day', () => {
+    it('covers the body along the week, not only the main area', () => {
       for (const week of weeks) {
         const regions = week.flatMap((day) =>
           day.exercises.flatMap((item) => item.regions),
@@ -146,7 +147,8 @@ describe.each(Object.entries(PROFILES))(
         (day) => new Set(day.exercises.map((item) => item.regions[0])).size,
       )
       const average = areas.reduce((sum, value) => sum + value, 0) / 28
-      expect(average).toBeGreaterThanOrEqual(2)
+      // Cada día manda una zona; el resto lo cubren los estiramientos.
+      expect(average).toBeGreaterThanOrEqual(1.4)
     })
 
     it('fills the time that was asked for', () => {
@@ -180,7 +182,7 @@ function recommend(
     profile?: Partial<UserProfile>
     checkIn?: Partial<DailyCheckIn>
     recentSessions?: SessionLog[]
-    focusGoal?: UserProfile['goals'][number]
+    focusTheme?: ThemeId
     now?: Date
   } = {},
 ) {
@@ -211,7 +213,7 @@ function recommend(
       },
       profile,
       recentSessions: over.recentSessions,
-      focusGoal: over.focusGoal,
+      focusTheme: over.focusTheme,
       now,
     },
     catalog,
@@ -284,7 +286,7 @@ describe('variety without breaking the rules', () => {
     const cases = [
       recommend({ checkIn: { energy: 1 } }),
       recommend({ now: new Date(2026, 9, 9, 22) }),
-      recommend({ focusGoal: 'recovery' }),
+      recommend({ profile: { goals: ['recovery'] } }),
     ]
     for (const result of cases) {
       for (const routine of [result.primary, ...result.alternatives]) {
@@ -332,13 +334,13 @@ describe('variety without breaking the rules', () => {
     const result = recommend({
       profile: { goals: ['ankle-dorsiflexion', 'general-mobility'] },
       checkIn: { nextActivity: { kind: 'running', startsInMinutes: 240 } },
-      focusGoal: 'recovery',
+      focusTheme: 'shoulders',
     })
-    const methods = routineIds(result.primary).flatMap(
-      (id) => byId.get(id)?.methods ?? [],
+    expect(result.primary?.titleKey).toBe('recommendation.theme.shoulders')
+    const regions = routineIds(result.primary).map(
+      (id) => byId.get(id)?.regions[0],
     )
-    expect(methods).toContain('breathing')
-    expect(methods).not.toContain('eccentric')
+    expect(regions).toContain('shoulder-scapula')
   })
 
   it('rests a library routine before proposing it again', () => {

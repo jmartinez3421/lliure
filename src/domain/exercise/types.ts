@@ -9,6 +9,7 @@ import type {
   Sport,
   Timing,
 } from '../shared/taxonomy'
+import type { MobilityTag } from './mobility'
 import type {
   MovementAction,
   MovementCapacity,
@@ -90,6 +91,8 @@ export type Exercise = {
    * sigue resolviéndose por id/slug (rutinas y logs antiguos no se rompen).
    */
   duplicateOf?: string
+  /** Si falta, no entra en las sesiones diarias de movilidad. */
+  mobility?: MobilityTag
   instructions: LocalizedList
   cues: LocalizedList
   commonMistakes: LocalizedList

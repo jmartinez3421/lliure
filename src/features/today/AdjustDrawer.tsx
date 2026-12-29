@@ -1,14 +1,14 @@
 import { Button, Modal, useOverlayState } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
-import type { Goal } from '@/domain/shared/taxonomy'
+import { THEME_IDS, type ThemeId } from '@/domain/recommendation/themes'
 
 type AdjustDrawerProps = {
   isOpen: boolean
   onOpenChange: (open: boolean) => void
   minutes?: number
   onMinutesChange: (minutes: number | undefined) => void
-  focusGoal?: Goal
-  onFocusGoalChange: (goal: Goal | undefined) => void
+  focusTheme?: ThemeId
+  onFocusThemeChange: (theme: ThemeId | undefined) => void
   onReset: () => void
   onRecalculate: () => void
   /** Resultado en vivo para el subtítulo; se omite si no hay rutina. */
@@ -16,14 +16,9 @@ type AdjustDrawerProps = {
 }
 
 const MINUTES = [5, 10, 15, 20]
-const FOCUS_GOALS: Goal[] = [
-  'general-mobility',
-  'recovery',
-  'end-range-strength',
-]
 
 /**
- * Hoja inferior para ajustar la recomendación del día: duración y foco se
+ * Hoja inferior para ajustar la recomendación del día: duración y zona se
  * aplican en vivo y la hoja se cierra sola al terminar, sin confirmaciones.
  */
 export function AdjustDrawer({
@@ -31,15 +26,15 @@ export function AdjustDrawer({
   onOpenChange,
   minutes,
   onMinutesChange,
-  focusGoal,
-  onFocusGoalChange,
+  focusTheme,
+  onFocusThemeChange,
   onReset,
   onRecalculate,
   result,
 }: AdjustDrawerProps) {
   const { t } = useTranslation()
   const state = useOverlayState({ isOpen, onOpenChange })
-  const hasAdjustments = minutes !== undefined || focusGoal !== undefined
+  const hasAdjustments = minutes !== undefined || focusTheme !== undefined
 
   const textAction =
     'text-xs font-medium text-muted underline-offset-4 hover:underline'
@@ -80,17 +75,19 @@ export function AdjustDrawer({
               </div>
 
               <div className="flex flex-wrap gap-1.5">
-                {FOCUS_GOALS.map((goal) => (
+                {THEME_IDS.map((theme) => (
                   <button
-                    key={goal}
+                    key={theme}
                     type="button"
-                    aria-pressed={focusGoal === goal}
+                    aria-pressed={focusTheme === theme}
                     onClick={() =>
-                      onFocusGoalChange(focusGoal === goal ? undefined : goal)
+                      onFocusThemeChange(
+                        focusTheme === theme ? undefined : theme,
+                      )
                     }
                     className="chip-key"
                   >
-                    {t(`enums.goals.${goal}`)}
+                    {t(`recommendation.theme.${theme}`)}
                   </button>
                 ))}
               </div>

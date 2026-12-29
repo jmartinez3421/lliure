@@ -1,6 +1,6 @@
 # Ejercicios
 
-Catálogo de Lliure (118 ejercicios), en español/catalán/inglés.
+Catálogo de Lliure (136 ejercicios), en español/catalán/inglés.
 Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-doc.ts`.
 
 ## Índice
@@ -125,6 +125,24 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 | 116 | **Desplazamiento lateral con frenado** | `lateral-shuffle-brake` | Rodilla, Tobillo y pie | Dinámico | 3 × 5 reps, descanso 45s |
 | 117 | **Estiramiento del elevador de la escápula** | `levator-scapulae-stretch` | Cuello | Estático | 2 × 30 s por lado, descanso 15s |
 | 118 | **Caminata de talones** | `heel-walk` | Tobillo y pie | Rango con carga | 3 × 20 reps, descanso 30s |
+| 119 | **Postura del niño lateral** | `side-childs-pose` | Columna torácica, Hombro y escápula | Estático | 2 × 30 s por lado, descanso 15s |
+| 120 | **Giro tumbado** | `supine-twist-hold` | Columna torácica, Cadera y aductores | Estático | 2 × 30 s por lado, descanso 15s |
+| 121 | **90/90 mantenido** | `ninety-ninety-hold` | Cadera y aductores | Estático | 2 × 40 s por lado, descanso 15s |
+| 122 | **Paloma** | `pigeon-stretch` | Cadera y aductores | Estático | 2 × 40 s por lado, descanso 15s |
+| 123 | **Rana** | `frog-stretch` | Cadera y aductores | Estático | 2 × 40 s, descanso 15s |
+| 124 | **Mariposa** | `butterfly-stretch` | Cadera y aductores | Estático | 2 × 40 s, descanso 15s |
+| 125 | **Lagarto** | `lizard-stretch` | Cadera y aductores | Estático | 2 × 40 s por lado, descanso 15s |
+| 126 | **Cuádriceps de pie** | `standing-quad-stretch` | Rodilla, Cadera y aductores | Estático | 2 × 30 s por lado, descanso 15s |
+| 127 | **Isquios tumbado** | `supine-hamstring-stretch` | Cadera y aductores | Estático | 2 × 40 s por lado, descanso 15s |
+| 128 | **Medio spagat** | `half-split-stretch` | Cadera y aductores, Rodilla | Estático | 2 × 40 s por lado, descanso 15s |
+| 129 | **Piernas abiertas sentado** | `seated-straddle-stretch` | Cadera y aductores | Estático | 2 × 40 s, descanso 15s |
+| 130 | **Esfinge** | `sphinx-stretch` | Columna torácica | Estático | 2 × 30 s, descanso 15s |
+| 131 | **Cachorro** | `puppy-stretch` | Hombro y escápula, Columna torácica | Estático | 2 × 40 s, descanso 15s |
+| 132 | **Pectoral en la pared** | `wall-pec-stretch` | Hombro y escápula | Estático | 2 × 30 s por lado, descanso 15s |
+| 133 | **Dorsal en la pared** | `wall-lat-stretch` | Hombro y escápula, Columna torácica | Estático | 2 × 30 s, descanso 15s |
+| 134 | **Planta del pie de rodillas** | `kneeling-toe-stretch` | Tobillo y pie | Estático | 2 × 25 s, descanso 15s |
+| 135 | **Rodillas al pecho** | `knees-to-chest-stretch` | Columna torácica, Cadera y aductores | Estático | 2 × 30 s, descanso 15s |
+| 136 | **Inclinación lateral de pie** | `standing-side-bend-stretch` | Columna torácica, Hombro y escápula | Estático | 2 × 25 s por lado, descanso 15s |
 
 ## Detalle
 
@@ -1677,3 +1695,227 @@ Generado desde `src/content/exercises` con `bunx tsx scripts/generate-exercises-
 - **Resumen:** Trabajo del tibial anterior caminando sobre los talones.
 - **Regresión / progresión:** — / cossack-squat
 - **Evidencia:** expert-practice
+
+### 119. Postura del niño lateral  `side-childs-pose`
+
+- **Regiones:** Columna torácica, Hombro y escápula
+- **Métodos:** Estático
+- **Objetivos:** Recuperación, Movilidad general, Flexión de hombro
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
+- **Resumen:** Estira el dorsal y el costado sentado sobre los talones.
+- **Evidencia:** limited
+
+### 120. Giro tumbado  `supine-twist-hold`
+
+- **Regiones:** Columna torácica, Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Recuperación, Movilidad general, Rotación torácica
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
+- **Resumen:** Giro suave de la espalda y el glúteo, tumbado y sin esfuerzo.
+- **Evidencia:** limited
+
+### 121. 90/90 mantenido  `ninety-ninety-hold`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Rotación de cadera, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s por lado, descanso 15s
+- **Resumen:** Rotación de cadera sentado, con las dos rodillas a 90°.
+- **Regresión / progresión:** — / pigeon-stretch
+- **Evidencia:** limited
+
+### 122. Paloma  `pigeon-stretch`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Rotación de cadera, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s por lado, descanso 15s
+- **Resumen:** Postura larga para glúteo y rotadores de la cadera.
+- **Regresión / progresión:** piriformis-stretch, ninety-ninety-hold / —
+- **Evidencia:** limited
+
+### 123. Rana  `frog-stretch`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Longitud de aductores, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s, descanso 15s
+- **Resumen:** Abre los aductores con las rodillas anchas y la cadera atrás.
+- **Regresión / progresión:** butterfly-stretch, adductor-rock-back / —
+- **Evidencia:** limited
+
+### 124. Mariposa  `butterfly-stretch`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Longitud de aductores, Rotación de cadera, Recuperación
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s, descanso 15s
+- **Resumen:** Aductores sentado, con las plantas de los pies juntas.
+- **Regresión / progresión:** — / frog-stretch
+- **Evidencia:** limited
+
+### 125. Lagarto  `lizard-stretch`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Rotación de cadera, Longitud de aductores, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s por lado, descanso 15s
+- **Resumen:** Zancada baja con las manos dentro: ingle y flexor de cadera.
+- **Regresión / progresión:** half-kneeling-hip-flexor-glute-squeeze / —
+- **Evidencia:** limited
+
+### 126. Cuádriceps de pie  `standing-quad-stretch`
+
+- **Regiones:** Rodilla, Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Control de rodilla, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
+- **Resumen:** Talón al glúteo con apoyo en la pared.
+- **Regresión / progresión:** — / couch-stretch
+- **Evidencia:** limited
+
+### 127. Isquios tumbado  `supine-hamstring-stretch`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Movilidad general, Recuperación, Control de rodilla
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s por lado, descanso 15s
+- **Resumen:** Isquiotibiales con la espalda apoyada y la pierna arriba.
+- **Evidencia:** limited
+
+### 128. Medio spagat  `half-split-stretch`
+
+- **Regiones:** Cadera y aductores, Rodilla
+- **Métodos:** Estático
+- **Objetivos:** Movilidad general, Control de rodilla
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s por lado, descanso 15s
+- **Resumen:** Isquiotibiales y gemelo con una rodilla en el suelo.
+- **Regresión / progresión:** supine-hamstring-stretch / —
+- **Evidencia:** limited
+
+### 129. Piernas abiertas sentado  `seated-straddle-stretch`
+
+- **Regiones:** Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Longitud de aductores, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s, descanso 15s
+- **Resumen:** Aductores e isquiotibiales a la vez, sentado en el suelo.
+- **Regresión / progresión:** butterfly-stretch / —
+- **Evidencia:** limited
+
+### 130. Esfinge  `sphinx-stretch`
+
+- **Regiones:** Columna torácica
+- **Métodos:** Estático
+- **Objetivos:** Extensión torácica, Recuperación
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s, descanso 15s
+- **Resumen:** Extensión suave de la espalda, boca abajo sobre los antebrazos.
+- **Evidencia:** limited
+
+### 131. Cachorro  `puppy-stretch`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** Estático
+- **Objetivos:** Flexión de hombro, Extensión torácica, Recuperación
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 40 s, descanso 15s
+- **Resumen:** Hombros y espalda alta: el pecho baja con los brazos largos.
+- **Evidencia:** limited
+
+### 132. Pectoral en la pared  `wall-pec-stretch`
+
+- **Regiones:** Hombro y escápula
+- **Métodos:** Estático
+- **Objetivos:** Rotación externa de hombro, Flexión de hombro, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 30 s por lado, descanso 15s
+- **Resumen:** Abre el pecho con el antebrazo apoyado en la pared.
+- **Evidencia:** limited
+
+### 133. Dorsal en la pared  `wall-lat-stretch`
+
+- **Regiones:** Hombro y escápula, Columna torácica
+- **Métodos:** Estático
+- **Objetivos:** Flexión de hombro, Extensión torácica, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Pared
+- **Dosis por defecto:** 2 × 30 s, descanso 15s
+- **Resumen:** Manos en la pared y cadera atrás: dorsal, tríceps y espalda alta.
+- **Evidencia:** limited
+
+### 134. Planta del pie de rodillas  `kneeling-toe-stretch`
+
+- **Regiones:** Tobillo y pie
+- **Métodos:** Estático
+- **Objetivos:** Dorsiflexión de tobillo, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 25 s, descanso 15s
+- **Resumen:** Estira la planta y los dedos del pie sentado sobre los talones.
+- **Evidencia:** limited
+
+### 135. Rodillas al pecho  `knees-to-chest-stretch`
+
+- **Regiones:** Columna torácica, Cadera y aductores
+- **Métodos:** Estático
+- **Objetivos:** Recuperación, Movilidad general
+- **Deportes:** Actividad general
+- **Momento:** dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 30 s, descanso 15s
+- **Resumen:** Suelta la zona lumbar y los glúteos, tumbado.
+- **Evidencia:** limited
+
+### 136. Inclinación lateral de pie  `standing-side-bend-stretch`
+
+- **Regiones:** Columna torácica, Hombro y escápula
+- **Métodos:** Estático
+- **Objetivos:** Movilidad general, Recuperación, Flexión de hombro
+- **Deportes:** Actividad general
+- **Momento:** morning, dedicated, night, post-workout
+- **Equipo:** Ninguno
+- **Dosis por defecto:** 2 × 25 s por lado, descanso 15s
+- **Resumen:** Alarga todo el costado, de la cadera a la mano.
+- **Evidencia:** limited

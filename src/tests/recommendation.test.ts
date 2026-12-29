@@ -332,7 +332,7 @@ describe('recommendation engine', () => {
     }
   })
 
-  it('labels alternatives by their real relation to the primary', () => {
+  it('offers other areas as alternatives, never more of the same', () => {
     const result = generateRecommendation(
       {
         checkIn: makeCheckIn({ availableMinutes: 20 }),
@@ -341,22 +341,11 @@ describe('recommendation engine', () => {
       },
       catalog,
     )
-    const allowed = new Set([
-      'recommendation.routine.alternative',
-      'recommendation.routine.alternativeShorter',
-      'recommendation.routine.alternativeDifferent',
-      'recommendation.routine.alternativeShorterDifferent',
-    ])
-    expect(result.alternatives.length).toBeGreaterThan(0)
-    for (const alternative of result.alternatives) {
-      expect(allowed.has(alternative.titleKey)).toBe(true)
-    }
-    expect(
-      result.alternatives.some(
-        (alternative) =>
-          alternative.titleKey !== 'recommendation.routine.alternative',
-      ),
-    ).toBe(true)
+    const themes = [result.primary, ...result.alternatives].map(
+      (routine) => routine?.themeId,
+    )
+    expect(result.alternatives).toHaveLength(2)
+    expect(new Set(themes).size).toBe(3)
   })
 
   it('is deterministic for identical inputs', () => {

@@ -76,11 +76,7 @@ export function simulateMonth(options: MonthOptions): SimulatedDay[] {
       weeklySessions: {},
       trainingDays: [],
       doubleDays: [],
-      // Hoy prioriza la recuperación en los días libres de quien tiene agenda.
-      goals:
-        options.schedule && !activity
-          ? ['recovery', 'general-mobility', ...options.goals]
-          : options.goals,
+      goals: options.goals,
       equipment: options.equipment,
       sensitiveRegions: [],
       preferredSessionMinutes: options.minutes,

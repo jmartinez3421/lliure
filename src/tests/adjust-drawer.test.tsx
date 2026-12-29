@@ -12,7 +12,7 @@ function renderDrawer(
     isOpen: true,
     onOpenChange: vi.fn(),
     onMinutesChange: vi.fn(),
-    onFocusGoalChange: vi.fn(),
+    onFocusThemeChange: vi.fn(),
     onReset: vi.fn(),
     onRecalculate: vi.fn(),
     result: { minutes: 10, exercises: 5 },
@@ -27,15 +27,15 @@ function renderDrawer(
 }
 
 describe('AdjustDrawer', () => {
-  it('applies the duration and the focus as you tap', async () => {
+  it('applies the duration and the area as you tap', async () => {
     await i18n.changeLanguage('es')
     const props = renderDrawer({ minutes: 10 })
 
     await userEvent.click(screen.getByRole('button', { name: '15 min' }))
     expect(props.onMinutesChange).toHaveBeenCalledWith(15)
 
-    await userEvent.click(screen.getByRole('button', { name: 'Recuperación' }))
-    expect(props.onFocusGoalChange).toHaveBeenCalledWith('recovery')
+    await userEvent.click(screen.getByRole('button', { name: 'Cadera' }))
+    expect(props.onFocusThemeChange).toHaveBeenCalledWith('hips')
   })
 
   it('closes with Done and with Recalculate', async () => {
@@ -59,7 +59,7 @@ describe('AdjustDrawer', () => {
           isOpen
           onOpenChange={vi.fn()}
           onMinutesChange={vi.fn()}
-          onFocusGoalChange={vi.fn()}
+          onFocusThemeChange={vi.fn()}
           onReset={vi.fn()}
           onRecalculate={vi.fn()}
         />

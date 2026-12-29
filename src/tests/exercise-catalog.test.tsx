@@ -72,7 +72,7 @@ describe('exercise catalog', () => {
 
     expect(await screen.findByText('Ejercicio propio')).toBeInTheDocument()
     expect(screen.getByText('custom')).toBeInTheDocument()
-    expect(screen.getByText('119')).toBeInTheDocument()
+    expect(screen.getByText('137')).toBeInTheDocument()
   })
 
   it('falls back to the factory catalog without a provider', () => {

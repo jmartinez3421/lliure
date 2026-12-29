@@ -396,6 +396,14 @@ export const ca: Translations = {
       title: 'Les teves rutines',
       all: 'Veure totes',
     },
+    stretch: {
+      kicker: 'A part i sense pressa',
+      hint: 'Només postures i respiració, per tot el cos.',
+      show: 'Mostra les {{count}} postures',
+      afterSport: 'Avui tens {{sport}}: deixa-ho per a després.',
+      duration: 'Durada dels estiraments',
+      start: 'Estirar',
+    },
     adjust: {
       title: 'Ajustar la recomanació',
       minutes: '{{count}} min',
@@ -757,7 +765,7 @@ export const ca: Translations = {
       modify: 'Sessió modificada',
       stop: 'Atura i busca valoració',
     },
-    primary: 'Rutina principal',
+    primary: 'Mobilitat d’avui',
     alternatives: 'Alternatives',
     why: 'Per què aquesta rutina?',
     excluded: 'Exclòs',
@@ -777,7 +785,7 @@ export const ca: Translations = {
       recentLoad:
         'Es té en compte la càrrega recent per no sobrecarregar el mateix teixit.',
       variety:
-        'Manté els exercicis centrals del teu objectiu i canvia la resta respecte als teus últims dies.',
+        'La zona torna diversos dies per setmana, però amb altres postures.',
       duration: 'Uns {{minutes}} minuts.',
       notEnoughTime: 'No hi ha prou temps per a una rutina segura.',
       persistentPain:
@@ -790,6 +798,10 @@ export const ca: Translations = {
       programFocus:
         'El teu programa ja treballa aquesta zona; aquí es prioritza la resta del cos.',
       stiffness: 'Rigidesa general: es prioritza la mobilitat.',
+      painNoStretch:
+        'Zones amb dolor: aquí només moviment suau, sense postures llargues.',
+      sportToday:
+        'Avui tens esport: abans, només moviment; les postures llargues, després.',
       painFilter:
         'Zones amb dolor: s’eviten salts, impactes i canvis de direcció aquí.',
     },
@@ -824,6 +836,19 @@ export const ca: Translations = {
       excluded: "Ara s'exclou",
     },
     exercises: '{{count}} exercicis',
+    dose: 'Aquesta setmana portes {{minutes}} de {{goal}} min estirant aquesta zona.',
+    doseDone:
+      'Aquesta setmana ja portes {{minutes}} min en aquesta zona. Fita complerta.',
+    stretch: 'Estiraments d’avui',
+    theme: {
+      hips: 'Maluc',
+      legs: 'Cames',
+      ankles: 'Turmells i peus',
+      shoulders: 'Espatlles i pit',
+      spine: 'Esquena',
+      neck: 'Coll i canells',
+      'full-body': 'Cos sencer',
+    },
     trace: {
       sportDemand: 'Encaixa amb la demanda dels teus esports.',
       nextSession: 'Prepara la propera sessió.',
@@ -837,7 +862,6 @@ export const ca: Translations = {
       soreness: 'Evita carregar zones amb agulletes.',
       tolerance: "L'has saltat sovint; es penalitza.",
       complement: 'Complementa el que ja treballa el teu programa.',
-      core: 'Peça central del teu objectiu: torna cada pocs dies.',
       rotation: 'L’has fet fa poc; deixa lloc a altres.',
     },
     exclusion: {
@@ -852,12 +876,7 @@ export const ca: Translations = {
       sport: 'Gest d’un esport que no practiques.',
     },
     routine: {
-      primary: 'Rutina principal',
       curated: 'Rutina de la biblioteca',
-      alternative: 'Una altra opció',
-      alternativeShorter: 'Alternativa: més curta',
-      alternativeDifferent: 'Alternativa: altre enfocament',
-      alternativeShorterDifferent: 'Alternativa: més curta i altre enfocament',
     },
   },
   plan: {

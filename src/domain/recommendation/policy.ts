@@ -55,8 +55,6 @@ export type RecommendationPolicy = {
   sorenessHeavyThreshold: number
   /** Penalización por cargar una zona con agujetas altas. */
   sorenessHeavyPenalty: number
-  /** Minutos entre alternativas respecto a la principal. */
-  alternativeMinutesStep: number
   /** Ventana (días) para analizar tolerancia histórica. */
   toleranceWindowDays: number
   /** Muestras mínimas para marcar un ejercicio como poco tolerado. */
@@ -79,34 +77,36 @@ export type RecommendationPolicy = {
   maxComplexityByLevel: Record<SportLevel, number>
   /** Días (contando hoy) sin repetir impacto tras una sesión que lo incluía. */
   impactRestDays: number
-  /** Excéntricos por sesión: son los que más agujetas dejan. */
-  maxEccentricPerSession: number
   /** Ventana (días) en la que un accesorio espera su turno. */
   rotationWindowDays: number
   /** Penalización a lo hecho hace nada; se desvanece con los días. */
   rotationPenalty: number
-  /** Días de semana en que puede repetirse un accesorio antes de saturar. */
-  maxAccessoryDays: number
-  /** Ejercicios estables del objetivo principal. */
-  coreSize: number
-  /** Cuántos del núcleo entran en una sesión. */
-  maxCorePerSession: number
-  /** Días mínimos entre dos usos de un ejercicio del núcleo. */
-  coreRestDays: number
-  /** Días por semana en que puede repetirse un ejercicio del núcleo. */
-  maxCoreDays: number
-  /** Impulso al núcleo cuando le toca volver. */
-  coreBonus: number
-  /** Penalización por parecerse a lo ya elegido en la misma sesión. */
-  redundancyPenalty: number
-  /** Peso del turno diario de los accesorios. */
+  /** Días en que puede repetirse un ejercicio dentro de la ventana. */
+  maxExerciseDays: number
+  /** Peso del turno diario. */
   dailyTurnWeight: number
-  /** Ejercicios por minuto pedido: pocos y con series, no un desfile. */
-  exercisesPerMinute: number
   /** Series máximas por ejercicio al completar el tiempo. */
   maxSets: number
-  /** Series que se pueden añadir a cada ejercicio para completar el tiempo. */
-  maxExtraSets: number
+  /** Lo más que se alarga una postura para completar el tiempo. */
+  maxHoldSeconds: number
+  /** Duración de una postura en contracción-relajación. */
+  contractRelaxSeconds: number
+  /** Impulso a las posturas que admiten contracción-relajación. */
+  contractRelaxBonus: number
+  /** Minutos a partir de los que la sesión cierra respirando. */
+  breatheMinutes: number
+  /** Parte de una sesión a partir de la que una zona es su protagonista. */
+  themeLeadShare: number
+  /** Lo que resta haber trabajado la zona ayer u hoy. */
+  themeRestPenalty: number
+  /** Minutos a partir de los que entra una segunda zona. */
+  secondThemeMinutes: number
+  /** Fracción del tiempo que se intenta cubrir cuando hay pocas opciones. */
+  sparseFillFactor: number
+  /** Parte del tiempo elegido que deben cubrir los estiramientos. */
+  stretchFillFactor: number
+  /** Duración de los estiramientos del día si no se elige otra. */
+  stretchMinutes: number
   /** Preferencia por el plan más específico del deporte (el primero de la lista). */
   templateSpecificityWeight: number
   /** Días antes de volver a proponer la misma rutina de la biblioteca. */
@@ -126,7 +126,7 @@ export type RecommendationPolicy = {
  * que ninguna capa los duplique (junto con `DEFAULT_SAFETY_POLICY`).
  */
 export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
-  version: '4.0.0',
+  version: '5.0.0',
   imminentActivityMinutes: 180,
   recentLoadHours: 48,
   amberVolumeMultiplier: 0.6,
@@ -136,7 +136,7 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   maxAlternatives: 2,
   maxExerciseShare: 0.25,
   minExercises: 3,
-  maxExercises: 12,
+  maxExercises: 14,
   trendDays: 7,
   trendMinSamples: 3,
   trendPainThreshold: 3,
@@ -147,7 +147,7 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   topRegionsThreshold: 0.4,
   imminentTargetMinutes: 10,
   doubleDayTargetMinutes: 8,
-  nightTargetMinutes: 10,
+  nightTargetMinutes: 20,
   minExerciseSeconds: 90,
   routineOverflowFactor: 1.15,
   routineFillFactor: 0.9,
@@ -155,7 +155,6 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   sorenessScoreWeight: 0.6,
   sorenessHeavyThreshold: 0.8,
   sorenessHeavyPenalty: 0.4,
-  alternativeMinutesStep: 3,
   toleranceWindowDays: 30,
   toleranceMinSamples: 2,
   toleranceSkipThreshold: 0.5,
@@ -172,20 +171,21 @@ export const DEFAULT_RECOMMENDATION_POLICY: RecommendationPolicy = {
   },
   maxComplexityByLevel: { beginner: 2, intermediate: 3, advanced: 5 },
   impactRestDays: 2,
-  maxEccentricPerSession: 2,
   rotationWindowDays: 5,
-  rotationPenalty: 0.35,
-  maxAccessoryDays: 3,
-  coreSize: 5,
-  maxCorePerSession: 3,
-  coreRestDays: 2,
-  maxCoreDays: 4,
-  coreBonus: 0.1,
-  redundancyPenalty: 0.06,
-  dailyTurnWeight: 0.08,
-  exercisesPerMinute: 0.5,
-  maxSets: 4,
-  maxExtraSets: 2,
+  rotationPenalty: 0.5,
+  maxExerciseDays: 3,
+  dailyTurnWeight: 0.12,
+  maxSets: 3,
+  maxHoldSeconds: 60,
+  contractRelaxSeconds: 45,
+  contractRelaxBonus: 0.3,
+  breatheMinutes: 8,
+  themeLeadShare: 0.5,
+  themeRestPenalty: 1.6,
+  secondThemeMinutes: 14,
+  sparseFillFactor: 0.8,
+  stretchFillFactor: 0.97,
+  stretchMinutes: 8,
   templateSpecificityWeight: 12,
   templateRestDays: 6,
   includeTrace: true,

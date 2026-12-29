@@ -203,6 +203,14 @@ body {
     box-shadow: 0 3px 0 0 var(--tone-edge);
   }
 
+  /* La elegida se hunde: fondo oscuro y borde de papel. */
+  .block-tone .chip-key[aria-pressed='true'] {
+    border-color: var(--tone-paper);
+    background-color: var(--tone-edge);
+    color: var(--tone-paper);
+    box-shadow: none;
+  }
+
   /* Botones de HeroUI: más altos, redondos y con canto. */
   .button {
     min-height: 2.75rem;

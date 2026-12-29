@@ -6,6 +6,7 @@ import { evidencePlans } from './evidence-plans'
 import { focusPlans } from './focus-plans'
 import { LABELS } from './labels'
 import { multisportPlans } from './multisport-plans'
+import { stretchPlans } from './stretch-plans'
 
 const baseRoutines: RoutineTemplate[] = [
   {
@@ -552,4 +553,5 @@ export const routines: RoutineTemplate[] = [
   ...evidencePlans,
   ...advancedPlans,
   ...focusPlans,
+  ...stretchPlans,
 ]

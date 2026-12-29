@@ -85,7 +85,7 @@ describe('persistence', () => {
   it('serves content without touching the database', async () => {
     const repos = createRepositories(freshDb())
     expect(await repos.exercises.list()).toHaveLength(136)
-    expect(await repos.routines.listTemplates()).toHaveLength(50)
+    expect(await repos.routines.listTemplates()).toHaveLength(54)
   })
 
   it('persists data across a reopen', async () => {

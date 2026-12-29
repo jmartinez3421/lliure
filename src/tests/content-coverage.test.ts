@@ -6,9 +6,9 @@ describe('content coverage', () => {
   it('summarises the catalogue without inventing counts', () => {
     const report = buildContentCoverage(contentManifest)
     expect(report.exercises.total).toBe(136)
-    expect(report.exercises.visible).toBe(110)
+    expect(report.exercises.visible).toBe(128)
     expect(report.exercises.duplicates).toBe(8)
-    expect(report.routines.total).toBe(50)
+    expect(report.routines.total).toBe(54)
     expect(report.sports).toHaveLength(36)
     expect(report.methods.map((method) => method.id)).toContain('pnf')
   })

@@ -26,7 +26,7 @@ describe('content manifest', () => {
 
   it('ships the expected exercise and routine counts', () => {
     expect(contentManifest.exercises).toHaveLength(136)
-    expect(contentManifest.routines).toHaveLength(50)
+    expect(contentManifest.routines).toHaveLength(54)
   })
 
   it('flags a routine that references a missing exercise', () => {

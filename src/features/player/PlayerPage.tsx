@@ -89,8 +89,13 @@ export function PlayerPage() {
     ? expandedId === currentExercise.id
     : false
   // Una sola pista a la vista; el resto, a un toque.
+  // La nota del día (contraer y soltar) va antes que la pista general.
+  const note =
+    currentItem?.kind === 'exercise' && currentItem.note
+      ? localize(currentItem.note, locale)
+      : undefined
   const cue = currentExercise
-    ? (localizeList(currentExercise.cues, locale)[0] ?? instructions[0])
+    ? (note ?? localizeList(currentExercise.cues, locale)[0] ?? instructions[0])
     : undefined
   const itemDescription = currentExercise
     ? localize(currentExercise.summary, locale)

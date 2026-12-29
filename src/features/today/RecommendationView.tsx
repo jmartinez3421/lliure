@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TactileButton } from '@/components/gamification/TactileButton'
-import { ExerciseInstructionsDialog } from '@/components/ui/ExerciseInstructionsDialog'
-import { CaretDownIcon, PlayIcon } from '@/components/ui/icons'
+import { PlayIcon } from '@/components/ui/icons'
 import type { Tone } from '@/components/ui/tones'
 import { estimatedXp } from '@/domain/gamification'
 import type {
@@ -13,8 +12,8 @@ import type { DailyCheckIn } from '@/domain/session/types'
 import type { SupportedLocale } from '@/domain/shared/locales'
 import { localize } from '@/domain/shared/localized'
 import { sportCatalog, sportNameKey } from '@/domain/sports'
-import { ExerciseList } from './ExerciseList'
 import { SessionCard } from './SessionCard'
+import { SessionExercises } from './SessionExercises'
 
 type RecommendationViewProps = {
   recommendation: Recommendation
@@ -49,8 +48,9 @@ export function RecommendationView({
 }: RecommendationViewProps) {
   const { t, i18n } = useTranslation()
   const locale = (i18n.resolvedLanguage ?? 'es') as SupportedLocale
-  const [showExercises, setShowExercises] = useState(false)
-  const [openExerciseId, setOpenExerciseId] = useState<string | null>(null)
+  // Cambiar la clave pliega la lista al empezar o al abrir una hoja.
+  const [round, setRound] = useState(0)
+  const fold = () => setRound((current) => current + 1)
   const primary = recommendation.primary
 
   if (!primary) {
@@ -64,7 +64,7 @@ export function RecommendationView({
 
   const title = primary.title
     ? localize(primary.title, locale)
-    : t(hasActivity ? 'plan.routine.preSport' : 'plan.routine.recovery')
+    : t(hasActivity ? 'plan.routine.preSport' : primary.titleKey)
 
   const contextChips: { key: string; label: string }[] = []
   if (hasActivity && checkIn?.nextActivity) {
@@ -78,125 +78,97 @@ export function RecommendationView({
     'flex min-h-11 items-center text-sm font-semibold underline underline-offset-4'
 
   return (
-    <>
-      <SessionCard
-        tone={tone}
-        kicker={t('recommendation.primary')}
-        title={title}
-        meta={[
-          t('recommendation.minutes', { count: primary.estimatedMinutes }),
-          t('recommendation.exercises', { count: exerciseItems.length }),
-          t('floki.xp', { value: estimatedXp(primary.estimatedMinutes) }),
-        ].join(' · ')}
-      >
-        {contextChips.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-1.5">
-            {contextChips.map((chip) => (
-              <span
-                key={chip.key}
-                className="inline-flex h-7 items-center rounded-lg bg-tone-edge px-2.5 text-xs font-semibold text-tone-paper"
-              >
-                {chip.label}
-              </span>
-            ))}
-          </div>
-        ) : null}
+    <SessionCard
+      tone={tone}
+      kicker={t('recommendation.primary')}
+      title={title}
+      meta={[
+        t('recommendation.minutes', { count: primary.estimatedMinutes }),
+        t('recommendation.exercises', { count: exerciseItems.length }),
+        t('floki.xp', { value: estimatedXp(primary.estimatedMinutes) }),
+      ].join(' · ')}
+    >
+      {recommendation.dose ? (
+        <p className="text-[15px]">
+          {t(
+            recommendation.dose.minutes >= recommendation.dose.goalMinutes
+              ? 'recommendation.doseDone'
+              : 'recommendation.dose',
+            {
+              minutes: recommendation.dose.minutes,
+              goal: recommendation.dose.goalMinutes,
+            },
+          )}
+        </p>
+      ) : null}
 
-        {onStart ? (
-          <TactileButton
-            variant={startVariant}
-            className="w-full"
-            onPress={() => {
-              setShowExercises(false)
-              onStart(primary)
-            }}
-          >
-            <PlayIcon />
-            {t('recommendation.start')}
-          </TactileButton>
-        ) : null}
-
-        {exerciseItems.length > 0 ? (
-          <div className="flex flex-col">
-            <button
-              type="button"
-              aria-expanded={showExercises}
-              aria-controls="today-session-exercises"
-              onClick={() => setShowExercises((current) => !current)}
-              className="flex min-h-12 w-full items-center gap-2.5 rounded-2xl bg-tone-edge px-4 text-[15px] font-semibold text-tone-paper"
+      {contextChips.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {contextChips.map((chip) => (
+            <span
+              key={chip.key}
+              className="inline-flex h-7 items-center rounded-lg bg-tone-edge px-2.5 text-xs font-semibold text-tone-paper"
             >
-              <span>
-                {showExercises
-                  ? t('today.exercises.hide')
-                  : t('today.exercises.show', {
-                      count: exerciseItems.length,
-                    })}
-              </span>
-              <CaretDownIcon
-                className={[
-                  'ml-auto h-3.5 w-3.5 transition-transform',
-                  showExercises ? 'rotate-180' : '',
-                ].join(' ')}
-              />
-            </button>
-            {showExercises ? (
-              <div
-                id="today-session-exercises"
-                className="mt-2 rounded-2xl bg-surface px-3 text-foreground"
-              >
-                <ExerciseList
-                  items={exerciseItems}
-                  onOpenExercise={setOpenExerciseId}
-                />
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
-        <div className="flex flex-wrap items-center justify-center gap-x-4">
-          {onAdjust ? (
-            <button
-              type="button"
-              onClick={() => {
-                setShowExercises(false)
-                onAdjust()
-              }}
-              className={textAction}
-            >
-              {t('recommendation.adjust')}
-            </button>
-          ) : null}
-          {onOpenWhy && recommendation.reasons.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => {
-                setShowExercises(false)
-                onOpenWhy()
-              }}
-              className={textAction}
-            >
-              {t('today.session.why')}
-            </button>
-          ) : null}
-          {onOpenAlternatives && recommendation.alternatives.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => {
-                setShowExercises(false)
-                onOpenAlternatives()
-              }}
-              className={textAction}
-            >
-              {t('today.session.other')}
-            </button>
-          ) : null}
+              {chip.label}
+            </span>
+          ))}
         </div>
-      </SessionCard>
+      ) : null}
 
-      <ExerciseInstructionsDialog
-        exerciseId={openExerciseId}
-        onClose={() => setOpenExerciseId(null)}
-      />
-    </>
+      {onStart ? (
+        <TactileButton
+          variant={startVariant}
+          className="w-full"
+          onPress={() => {
+            fold()
+            onStart(primary)
+          }}
+        >
+          <PlayIcon />
+          {t('recommendation.start')}
+        </TactileButton>
+      ) : null}
+
+      <SessionExercises key={round} items={exerciseItems} />
+
+      <div className="flex flex-wrap items-center justify-center gap-x-4">
+        {onAdjust ? (
+          <button
+            type="button"
+            onClick={() => {
+              fold()
+              onAdjust()
+            }}
+            className={textAction}
+          >
+            {t('recommendation.adjust')}
+          </button>
+        ) : null}
+        {onOpenWhy && recommendation.reasons.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              fold()
+              onOpenWhy()
+            }}
+            className={textAction}
+          >
+            {t('today.session.why')}
+          </button>
+        ) : null}
+        {onOpenAlternatives && recommendation.alternatives.length > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              fold()
+              onOpenAlternatives()
+            }}
+            className={textAction}
+          >
+            {t('today.session.other')}
+          </button>
+        ) : null}
+      </div>
+    </SessionCard>
   )
 }

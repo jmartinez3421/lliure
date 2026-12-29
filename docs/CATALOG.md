@@ -2,9 +2,9 @@
 
 > Generado automáticamente desde `src/content` con `bun run content:docs`. No editar a mano.
 
-Contenido v1.6.0 (2026-12-23).
+Contenido v1.7.0 (2026-12-23).
 
-## Ejercicios (118)
+## Ejercicios (136)
 
 | id | nombre (es) | regiones | métodos | dosis | duplicado de |
 | --- | --- | --- | --- | --- | --- |
@@ -126,8 +126,26 @@ Contenido v1.6.0 (2026-12-23).
 | `lateral-shuffle-brake` | Desplazamiento lateral con frenado | knee, ankle-foot | dynamic | 3 × 5 reps, descanso 45s |  |
 | `levator-scapulae-stretch` | Estiramiento del elevador de la escápula | neck | static | 2 × 30 seconds por lado, descanso 15s |  |
 | `heel-walk` | Caminata de talones | ankle-foot | loaded-rom | 3 × 20 reps, descanso 30s |  |
+| `side-childs-pose` | Postura del niño lateral | thoracic-spine, shoulder-scapula | static | 2 × 30 seconds por lado, descanso 15s |  |
+| `supine-twist-hold` | Giro tumbado | thoracic-spine, hip-adductors | static | 2 × 30 seconds por lado, descanso 15s |  |
+| `ninety-ninety-hold` | 90/90 mantenido | hip-adductors | static | 2 × 40 seconds por lado, descanso 15s |  |
+| `pigeon-stretch` | Paloma | hip-adductors | static | 2 × 40 seconds por lado, descanso 15s |  |
+| `frog-stretch` | Rana | hip-adductors | static | 2 × 40 seconds, descanso 15s |  |
+| `butterfly-stretch` | Mariposa | hip-adductors | static | 2 × 40 seconds, descanso 15s |  |
+| `lizard-stretch` | Lagarto | hip-adductors | static | 2 × 40 seconds por lado, descanso 15s |  |
+| `standing-quad-stretch` | Cuádriceps de pie | knee, hip-adductors | static | 2 × 30 seconds por lado, descanso 15s |  |
+| `supine-hamstring-stretch` | Isquios tumbado | hip-adductors | static | 2 × 40 seconds por lado, descanso 15s |  |
+| `half-split-stretch` | Medio spagat | hip-adductors, knee | static | 2 × 40 seconds por lado, descanso 15s |  |
+| `seated-straddle-stretch` | Piernas abiertas sentado | hip-adductors | static | 2 × 40 seconds, descanso 15s |  |
+| `sphinx-stretch` | Esfinge | thoracic-spine | static | 2 × 30 seconds, descanso 15s |  |
+| `puppy-stretch` | Cachorro | shoulder-scapula, thoracic-spine | static | 2 × 40 seconds, descanso 15s |  |
+| `wall-pec-stretch` | Pectoral en la pared | shoulder-scapula | static | 2 × 30 seconds por lado, descanso 15s |  |
+| `wall-lat-stretch` | Dorsal en la pared | shoulder-scapula, thoracic-spine | static | 2 × 30 seconds, descanso 15s |  |
+| `kneeling-toe-stretch` | Planta del pie de rodillas | ankle-foot | static | 2 × 25 seconds, descanso 15s |  |
+| `knees-to-chest-stretch` | Rodillas al pecho | thoracic-spine, hip-adductors | static | 2 × 30 seconds, descanso 15s |  |
+| `standing-side-bend-stretch` | Inclinación lateral de pie | thoracic-spine, shoulder-scapula | static | 2 × 25 seconds por lado, descanso 15s |  |
 
-## Rutinas (50)
+## Rutinas (54)
 
 | id | nombre (es) | tipo | min | items |
 | --- | --- | --- | --- | --- |
@@ -181,6 +199,10 @@ Contenido v1.6.0 (2026-12-23).
 | `core-trunk-12` | Tronco estable | focus | 11 | 8 |
 | `thoracic-mobility-10` | Espalda alta con movimiento | focus | 9 | 7 |
 | `landing-control-12` | Aterrizajes y frenadas | focus | 12 | 9 |
+| `hip-flexibility-12` | Elasticidad de cadera | focus | 12 | 6 |
+| `leg-flexibility-12` | Elasticidad de piernas | focus | 12 | 5 |
+| `shoulder-flexibility-9` | Elasticidad de hombros y pecho | focus | 9 | 6 |
+| `back-flexibility-9` | Espalda suelta | focus | 9 | 7 |
 
 ## Evaluaciones (11)
 
@@ -213,15 +235,15 @@ Contenido v1.6.0 (2026-12-23).
 
 ## Cobertura de metadatos (ejercicios)
 
-- regiones: 118/118
-- métodos: 118/118
-- objetivos: 118/118
-- capacidades: 118/118
-- acciones: 113/118
-- fases: 118/118
-- complejidad: 118/118
-- impacto: 118/118
-- alternativas: 118/118
-- media: 0/118
-- evidencia: 118/118
-- duplicados documentados: 8/118
+- regiones: 136/136
+- métodos: 136/136
+- objetivos: 136/136
+- capacidades: 136/136
+- acciones: 113/136
+- fases: 136/136
+- complejidad: 136/136
+- impacto: 136/136
+- alternativas: 136/136
+- media: 0/136
+- evidencia: 136/136
+- duplicados documentados: 8/136

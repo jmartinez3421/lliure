@@ -1,230 +1,342 @@
+import {
+  POSTURES,
+  type MobilityRole,
+  type MobilityTag,
+  type MobilityTarget,
+} from '../exercise/mobility'
 import { estimatePrescriptionSeconds } from '../exercise/prescription'
 import type { Exercise, Prescription } from '../exercise/types'
-import type { RoutineItem } from '../routine/types'
-import type { MobilityMoment } from './context'
+import type { RoutineExerciseItem } from '../routine/types'
+import type { TargetDose } from './dose'
 import type { RecommendationPolicy } from './policy'
+import { THEMES, type ThemeId } from './themes'
 
-/** Papel de un ejercicio en la sesión: preparar, trabajar o soltar. */
-export type SessionBlock = 'prepare' | 'work' | 'settle'
-
-/** Estructura de la sesión: un momento del día o un día de recuperación. */
-export type SessionShape = MobilityMoment | 'recovery'
-
-/**
- * Orden en que se eligen los bloques. El primero lleva el núcleo. Con poco
- * tiempo se queda lo esencial; con más, se completa sin perder el equilibrio.
- */
-const BLOCK_PATTERNS: Record<SessionShape, SessionBlock[]> = {
-  standalone: [
-    'work',
-    'prepare',
-    'work',
-    'settle',
-    'prepare',
-    'work',
-    'prepare',
-    'work',
-  ],
-  'pre-workout': ['prepare', 'work', 'prepare', 'prepare', 'work'],
-  morning: ['prepare', 'prepare', 'work', 'prepare', 'settle'],
-  'post-workout': ['settle', 'prepare', 'settle', 'settle'],
-  evening: ['settle', 'prepare', 'settle', 'settle', 'prepare'],
-  recovery: ['settle', 'prepare', 'prepare', 'settle', 'prepare', 'work'],
-}
-
-/** Bloques de reserva cuando el que toca se ha quedado sin candidatos. */
-const FALLBACK: Record<SessionBlock, SessionBlock[]> = {
-  prepare: ['prepare', 'work', 'settle'],
-  work: ['work', 'prepare', 'settle'],
-  settle: ['settle', 'prepare', 'work'],
-}
-
-export function blockOf(exercise: Exercise): SessionBlock {
-  const phases = exercise.phases ?? []
-  if (exercise.methods.includes('static') && phases.includes('cooldown')) {
-    return 'settle'
-  }
-  if (phases.includes('raise') || phases.includes('mobilise')) return 'prepare'
-  const works =
-    phases.includes('main') ||
-    phases.includes('potentiate') ||
-    phases.includes('activate')
-  if (works || phases.length === 0) return 'work'
-  return 'settle'
-}
-
-/** Bloque del que sale el núcleo en cada tipo de sesión. */
-export function coreBlock(shape: SessionShape): SessionBlock {
-  return BLOCK_PATTERNS[shape][0]
-}
+export type Candidate = { exercise: Exercise; score: number }
 
 export function isImpact(exercise: Exercise): boolean {
   return exercise.impact === 'moderate' || exercise.impact === 'high'
 }
 
-function isEccentric(exercise: Exercise): boolean {
-  return exercise.methods.includes('eccentric')
-}
+/** Candidato que puede entrar en una sesión diaria. */
+type Tagged = { exercise: Exercise; score: number; tag: MobilityTag }
+type Choice = Tagged & { prescription: Prescription }
 
-/** Respiración guiada pura (el dead bug respirado es trabajo de tronco). */
-function isBreathing(exercise: Exercise): boolean {
-  return exercise.methods.every((method) => method === 'breathing')
-}
+const tagged = (candidates: readonly Candidate[]): Tagged[] =>
+  candidates.flatMap(({ exercise, score }) =>
+    exercise.mobility ? [{ exercise, score, tag: exercise.mobility }] : [],
+  )
 
-/** Parecido entre dos ejercicios (0–1): zona principal, método y objetivo. */
-export function similarity(a: Exercise, b: Exercise): number {
-  const sameRegion = a.regions[0] === b.regions[0] ? 0.5 : 0
-  const sameMethod = a.methods.some((item) => b.methods.includes(item))
-    ? 0.25
-    : 0
-  const sameGoal = a.goals.some((item) => b.goals.includes(item)) ? 0.25 : 0
-  return sameRegion + sameMethod + sameGoal
-}
+/** Un hueco del guion: qué papel y en qué zona (la principal o la segunda). */
+type Slot = readonly [role: MobilityRole, zone: 'main' | 'second']
 
-export type Candidate = { exercise: Exercise; score: number }
-
-function redundancy(exercise: Exercise, chosen: Exercise[]): number {
-  return chosen.reduce((total, other) => total + similarity(exercise, other), 0)
-}
-
-/** Mejor candidato descontando lo que ya aporta la selección. */
-function pickBest(
-  candidates: Candidate[],
-  chosen: Exercise[],
-  policy: RecommendationPolicy,
-): Candidate | undefined {
-  let best: { candidate: Candidate; value: number } | undefined
-  for (const candidate of candidates) {
-    const value =
-      candidate.score -
-      policy.redundancyPenalty * redundancy(candidate.exercise, chosen)
-    if (!best || value > best.value) best = { candidate, value }
-  }
-  return best?.candidate
-}
+/** Ganar rango en una zona, bajar el ritmo o preparar un deporte. */
+export type SessionScript = 'range' | 'calm' | 'dynamic'
 
 /**
- * Núcleo del objetivo: pocos ejercicios, estables en el tiempo y distintos
- * entre sí, que se repiten cada pocos días para poder progresar.
+ * Los guiones, por orden de importancia: con poco tiempo se queda el principio y
+ * con más se completa. El orden en que se hacen lo decide `inOrder`.
  */
-export function selectCore(
-  candidates: Candidate[],
-  policy: RecommendationPolicy,
-): Set<string> {
-  const chosen: Exercise[] = []
-  while (chosen.length < policy.coreSize) {
-    const next = pickBest(
-      candidates.filter(({ exercise }) => !chosen.includes(exercise)),
-      chosen,
-      policy,
-    )
-    if (!next) break
-    chosen.push(next.exercise)
+const SCRIPTS: Readonly<Record<SessionScript, readonly Slot[]>> = {
+  // Entrar, ganar rango en la zona, usarlo y respirar.
+  range: [
+    ['open', 'main'],
+    ['stretch', 'main'],
+    ['stretch', 'main'],
+    ['breathe', 'main'],
+    ['stretch', 'main'],
+    ['open', 'second'],
+    ['active', 'main'],
+    ['stretch', 'second'],
+    ['open', 'main'],
+    ['stretch', 'main'],
+    ['stretch', 'second'],
+    ['active', 'second'],
+    ['stretch', 'main'],
+    ['stretch', 'second'],
+    ['open', 'second'],
+    ['stretch', 'main'],
+  ],
+  // Bajar el ritmo: más postura, sin trabajo activo.
+  calm: [
+    ['stretch', 'main'],
+    ['open', 'main'],
+    ['stretch', 'main'],
+    ['breathe', 'main'],
+    ['stretch', 'main'],
+    ['stretch', 'main'],
+    ['open', 'main'],
+    ['stretch', 'main'],
+    ['stretch', 'main'],
+    ['stretch', 'main'],
+    ['open', 'main'],
+    ['stretch', 'main'],
+    ['stretch', 'main'],
+  ],
+  // Antes de hacer deporte: nada de posturas largas.
+  dynamic: [
+    ['open', 'main'],
+    ['open', 'second'],
+    ['active', 'main'],
+    ['open', 'main'],
+    ['active', 'second'],
+    ['open', 'second'],
+    ['open', 'main'],
+    ['open', 'second'],
+    ['active', 'main'],
+    ['open', 'main'],
+    ['open', 'second'],
+    ['open', 'main'],
+  ],
+}
+
+const ROLE_ORDER: Readonly<Record<MobilityRole, number>> = {
+  open: 0,
+  stretch: 1,
+  active: 2,
+  breathe: 3,
+}
+
+/** Primero se mueve y al final se respira; dentro, de pie hacia el suelo. */
+const inOrder = (a: Choice, b: Choice) =>
+  ROLE_ORDER[a.tag.role] - ROLE_ORDER[b.tag.role] ||
+  POSTURES.indexOf(a.tag.posture) - POSTURES.indexOf(b.tag.posture)
+
+const secondsOf = (choices: readonly Choice[]) =>
+  choices.reduce(
+    (total, { prescription }) =>
+      total + estimatePrescriptionSeconds(prescription),
+    0,
+  )
+
+const toItem = ({ exercise, prescription }: Choice): RoutineExerciseItem => ({
+  kind: 'exercise',
+  exerciseId: exercise.id,
+  prescription,
+})
+
+/**
+ * El mejor para un papel y unas zonas. Va primero lo que menos se ha trabajado
+ * en la sesión y, a igualdad, lo que va más corto esta semana.
+ */
+function pick(
+  pool: readonly Tagged[],
+  chosen: readonly Choice[],
+  role: MobilityRole,
+  targets: readonly MobilityTarget[],
+  week: TargetDose,
+): Tagged | undefined {
+  const used = (target: MobilityTarget) =>
+    chosen.filter(({ tag }) => tag.role === role && tag.targets[0] === target)
+      .length
+  // Una sola respiración: es el cierre.
+  if (role === 'breathe' && chosen.some(({ tag }) => tag.role === role)) {
+    return undefined
   }
-  return new Set(chosen.map((exercise) => exercise.id))
+  let best: { item: Tagged; value: number } | undefined
+  for (const item of pool) {
+    if (item.tag.role !== role) continue
+    if (chosen.some(({ exercise }) => exercise === item.exercise)) continue
+    const [main, ...others] = item.tag.targets
+    const share =
+      main && targets.includes(main)
+        ? 1
+        : others.some((target) => targets.includes(target))
+          ? 0.4
+          : 0
+    if (role !== 'breathe' && share === 0) continue
+    const value =
+      item.score +
+      0.5 * share -
+      (main
+        ? 0.6 * used(main) + 0.2 * Math.min(1, (week.get(main) ?? 0) / 180)
+        : 0)
+    if (!best || value > best.value) best = { item, value }
+  }
+  return best?.item
+}
+
+/** Completa el tiempo: primero series y luego posturas algo más largas. */
+function fill(
+  choices: Choice[],
+  enough: number,
+  limit: number,
+  maxSets: number,
+  maxHold: number,
+): void {
+  const grow = (change: (choice: Choice) => Prescription | undefined) => {
+    for (const choice of choices) {
+      if (secondsOf(choices) >= enough) return
+      const next = change(choice)
+      if (!next) continue
+      const extra =
+        estimatePrescriptionSeconds(next) -
+        estimatePrescriptionSeconds(choice.prescription)
+      if (secondsOf(choices) + extra <= limit) choice.prescription = next
+    }
+  }
+  const longer = ({ prescription, tag }: Choice) =>
+    tag.role === 'stretch' && prescription.value < maxHold
+      ? { ...prescription, value: Math.min(maxHold, prescription.value + 5) }
+      : undefined
+  const more = ({ prescription, tag }: Choice) =>
+    tag.role !== 'breathe' && prescription.sets < maxSets
+      ? { ...prescription, sets: prescription.sets + 1 }
+      : undefined
+  for (let round = 0; round < 3; round += 1) grow(longer)
+  for (let round = 1; round < maxSets; round += 1) grow(more)
+  for (let round = 0; round < 6; round += 1) grow(longer)
 }
 
 export type ComposeInput = {
-  /** Candidatos seguros, de mayor a menor puntuación. */
-  candidates: Candidate[]
-  coreIds: Set<string>
-  shape: SessionShape
+  /** Candidatos seguros, con lo que conviene cada uno hoy. */
+  candidates: readonly Candidate[]
+  script: SessionScript
+  main: ThemeId
+  second: ThemeId
   targetSeconds: number
   /** Dosis del día de un ejercicio (nivel, precaución y descanso). */
   doseFor: (exercise: Exercise) => Prescription
-  /** Si puede completar el tiempo con una serie más (nunca con precaución). */
-  canAddSets: boolean
+  /** Con precaución no se completa el tiempo: la reducción es a propósito. */
+  canGrow: boolean
+  /** Una postura en contracción-relajación, si procede. */
+  contractRelax: boolean
+  week: TargetDose
   policy: RecommendationPolicy
 }
 
-type Choice = { exercise: Exercise; prescription: Prescription }
-
-/**
- * Compone la sesión eligiendo un ejercicio por bloque: respeta la estructura,
- * alterna zonas y métodos, limita el núcleo y el impacto y para al cubrir el
- * tiempo. Recibe solo candidatos que ya han pasado la seguridad.
- */
-export function composeSession(input: ComposeInput): RoutineItem[] {
-  const { candidates, coreIds, shape, targetSeconds, doseFor, policy } = input
-  const pattern = BLOCK_PATTERNS[shape]
+/** Rellena el guion de la zona con los candidatos seguros hasta cubrir el tiempo. */
+export function composeMobility(input: ComposeInput): RoutineExerciseItem[] {
+  const { script, targetSeconds, doseFor, policy, week } = input
+  const pool = tagged(input.candidates)
+    .filter(({ tag }) => script !== 'dynamic' || tag.role !== 'stretch')
+    // Si hoy toca PNF, que haya con qué hacerlo.
+    .map((item) =>
+      input.contractRelax && item.tag.contractRelax
+        ? { ...item, score: item.score + policy.contractRelaxBonus }
+        : item,
+    )
+  const zones = {
+    main: THEMES[input.main].targets,
+    second: THEMES[input.second].targets,
+  }
   const limit = targetSeconds * policy.routineOverflowFactor
   const enough = targetSeconds * policy.routineFillFactor
   const choices: Choice[] = []
-  const maxExercises = Math.min(
-    policy.maxExercises,
-    Math.max(
-      policy.minExercises,
-      Math.round((targetSeconds / 60) * policy.exercisesPerMinute),
-    ),
-  )
-  let seconds = 0
+  const put = (item: Tagged | undefined) => {
+    if (!item) return
+    const prescription = doseFor(item.exercise)
+    const seconds = estimatePrescriptionSeconds(prescription)
+    const fits = secondsOf(choices) + seconds <= limit
+    if (fits || choices.length < policy.minExercises) {
+      choices.push({ ...item, prescription })
+    }
+  }
 
-  const nextFor = (block: SessionBlock): Candidate | undefined => {
-    const chosen = choices.map((choice) => choice.exercise)
-    const coreCount = chosen.filter(({ id }) => coreIds.has(id)).length
-    const hasImpact = chosen.some(isImpact)
-    const hasBreathing = chosen.some(isBreathing)
-    const eccentricFull =
-      chosen.filter(isEccentric).length >= policy.maxEccentricPerSession
-    const available = candidates.filter(({ exercise }) => {
-      if (chosen.includes(exercise)) return false
-      if (hasImpact && isImpact(exercise)) return false
-      if (hasBreathing && isBreathing(exercise)) return false
-      if (eccentricFull && isEccentric(exercise)) return false
-      if (choices.length < policy.minExercises) return true
-      return seconds + estimatePrescriptionSeconds(doseFor(exercise)) <= limit
-    })
-    const accessories = available.filter(
-      ({ exercise }) => !coreIds.has(exercise.id),
-    )
-    const open =
-      coreCount >= policy.maxCorePerSession && accessories.length > 0
-        ? accessories
-        : available
-    for (const option of FALLBACK[block]) {
-      const best = pickBest(
-        open.filter(({ exercise }) => blockOf(exercise) === option),
-        chosen,
-        policy,
+  for (const [role, zone] of SCRIPTS[script]) {
+    if (role === 'breathe' && targetSeconds < policy.breatheMinutes * 60) {
+      continue
+    }
+    if (choices.length >= policy.maxExercises) break
+    if (choices.length >= policy.minExercises && secondsOf(choices) >= enough) {
+      break
+    }
+    put(pick(pool, choices, role, zones[zone], week))
+  }
+  // Pocas opciones (material, restricciones): mejor otra zona que media sesión.
+  const everywhere = Object.values(THEMES).flatMap(({ targets }) => targets)
+  for (const role of ['open', 'stretch', 'active'] as const) {
+    while (
+      choices.length < policy.maxExercises &&
+      (choices.length < policy.minExercises ||
+        secondsOf(choices) < enough * policy.sparseFillFactor)
+    ) {
+      const before = choices.length
+      put(pick(pool, choices, role, everywhere, week))
+      if (choices.length === before) break
+    }
+  }
+
+  if (input.canGrow) {
+    fill(choices, enough, limit, policy.maxSets, policy.maxHoldSeconds)
+  }
+  const items = choices.sort(inOrder)
+  const deep = input.contractRelax
+    ? items.find(
+        ({ tag }) =>
+          tag.contractRelax && zones.main.includes(tag.targets[0] ?? 'neck'),
       )
-      if (best) return best
+    : undefined
+  return items.map((choice) => {
+    const item = toItem(choice)
+    if (choice !== deep || !choice.tag.contractRelax) return item
+    const { prescription } = choice
+    return {
+      ...item,
+      note: choice.tag.contractRelax,
+      // Tres rondas de empujar, soltar y entrar necesitan este tiempo.
+      prescription: {
+        ...prescription,
+        value: Math.max(prescription.value, policy.contractRelaxSeconds),
+      },
     }
-    return undefined
-  }
+  })
+}
 
-  while (choices.length < maxExercises) {
-    if (choices.length >= policy.minExercises && seconds >= enough) break
-    const next = nextFor(pattern[choices.length % pattern.length])
-    if (!next) break
-    const prescription = doseFor(next.exercise)
-    choices.push({ exercise: next.exercise, prescription })
-    seconds += estimatePrescriptionSeconds(prescription)
-  }
+export type StretchInput = {
+  candidates: readonly Candidate[]
+  /** Lo que ya sale en la sesión de movilidad: aquí se busca otra cosa. */
+  exclude: ReadonlySet<string>
+  /** Zonas finas de más a menos urgente. */
+  priorities: readonly MobilityTarget[]
+  targetSeconds: number
+  doseFor: (exercise: Exercise) => Prescription
+  canGrow: boolean
+  week: TargetDose
+  policy: RecommendationPolicy
+}
 
-  // Si sobra tiempo, mejor una serie más (primero al trabajo principal) que
-  // otro ejercicio suelto.
-  if (input.canAddSets) {
-    const byPriority = [
-      ...choices.filter(({ exercise }) => blockOf(exercise) === 'work'),
-      ...choices.filter(({ exercise }) => blockOf(exercise) !== 'work'),
-    ].filter(({ exercise }) => !isImpact(exercise))
-    for (let round = 0; round < policy.maxExtraSets; round += 1) {
-      for (const choice of byPriority) {
-        const { prescription } = choice
-        const extra = estimatePrescriptionSeconds({ ...prescription, sets: 1 })
-        if (seconds >= enough) break
-        if (prescription.sets >= policy.maxSets || seconds + extra > limit) {
-          continue
-        }
-        choice.prescription = { ...prescription, sets: prescription.sets + 1 }
-        seconds += extra
+/**
+ * Estiramientos del día: una postura por zona, de pie hacia el suelo, y
+ * respiración para cerrar. Una serie larga de cada una.
+ */
+export function composeStretch(input: StretchInput): RoutineExerciseItem[] {
+  const { targetSeconds, doseFor, policy, week } = input
+  const all = tagged(input.candidates).filter(
+    ({ tag }) => tag.role === 'stretch' || tag.role === 'breathe',
+  )
+  const fresh = all.filter(({ exercise }) => !input.exclude.has(exercise.id))
+  const limit = targetSeconds * policy.routineOverflowFactor
+  const enough = targetSeconds * policy.stretchFillFactor
+  const choices: Choice[] = []
+  const put = (item: Tagged | undefined) => {
+    if (!item) return
+    const prescription = { ...doseFor(item.exercise), sets: 1 }
+    const seconds = estimatePrescriptionSeconds(prescription)
+    const fits = secondsOf(choices) + seconds <= limit
+    if (fits || choices.length < policy.minExercises) {
+      choices.push({ ...item, prescription })
+    }
+  }
+  put(pick(fresh, choices, 'breathe', [], week))
+  // Primero, una por zona; si aún falta tiempo o material, lo que quede.
+  for (const { pool, once } of [
+    { pool: fresh, once: true },
+    { pool: fresh, once: false },
+    { pool: all, once: false },
+  ]) {
+    for (const target of input.priorities) {
+      if (secondsOf(choices) >= enough) break
+      if (choices.length >= policy.maxExercises) break
+      // Lo que ya se ha estirado de paso deja sitio a otra zona.
+      if (once && choices.some(({ tag }) => tag.targets.includes(target))) {
+        continue
       }
+      put(pick(pool, choices, 'stretch', [target], week))
     }
   }
-
-  return choices.map(({ exercise, prescription }) => ({
-    kind: 'exercise',
-    exerciseId: exercise.id,
-    prescription,
-  }))
+  if (choices.filter(({ tag }) => tag.role === 'stretch').length < 2) return []
+  if (input.canGrow) {
+    fill(choices, enough, limit, 2, policy.maxHoldSeconds)
+  }
+  return choices.sort(inOrder).map(toItem)
 }

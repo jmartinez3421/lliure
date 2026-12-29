@@ -401,6 +401,14 @@ export const es: Translations = {
       title: 'Tus rutinas',
       all: 'Ver todas',
     },
+    stretch: {
+      kicker: 'Aparte y sin prisa',
+      hint: 'Solo posturas y respiración, por todo el cuerpo.',
+      show: 'Ver las {{count}} posturas',
+      afterSport: 'Hoy tienes {{sport}}: déjalo para después.',
+      duration: 'Duración de los estiramientos',
+      start: 'Estirar',
+    },
     adjust: {
       title: 'Ajustar la recomendación',
       minutes: '{{count}} min',
@@ -762,7 +770,7 @@ export const es: Translations = {
       modify: 'Sesión modificada',
       stop: 'Detente y busca valoración',
     },
-    primary: 'Rutina principal',
+    primary: 'Movilidad de hoy',
     alternatives: 'Alternativas',
     why: '¿Por qué esta rutina?',
     excluded: 'Excluido',
@@ -782,7 +790,7 @@ export const es: Translations = {
       recentLoad:
         'Se tiene en cuenta la carga reciente para no sobrecargar el mismo tejido.',
       variety:
-        'Mantiene los ejercicios centrales de tu objetivo y cambia los demás respecto a tus últimos días.',
+        'La zona vuelve varios días por semana, pero con otras posturas.',
       duration: 'Unos {{minutes}} minutos.',
       notEnoughTime: 'No hay tiempo suficiente para una rutina segura.',
       persistentPain:
@@ -795,6 +803,10 @@ export const es: Translations = {
       programFocus:
         'Tu programa ya trabaja esa zona; aquí se prioriza el resto del cuerpo.',
       stiffness: 'Rigidez general: se prioriza la movilidad.',
+      painNoStretch:
+        'Zonas con dolor: ahí solo movimiento suave, sin posturas largas.',
+      sportToday:
+        'Hoy tienes deporte: antes, solo movimiento; las posturas largas, después.',
       painFilter:
         'Zonas con dolor: se evitan saltos, impactos y cambios de dirección ahí.',
     },
@@ -829,6 +841,19 @@ export const es: Translations = {
       excluded: 'Ahora se excluye',
     },
     exercises: '{{count}} ejercicios',
+    dose: 'Esta semana llevas {{minutes}} de {{goal}} min estirando esta zona.',
+    doseDone:
+      'Esta semana ya llevas {{minutes}} min en esta zona. Meta cumplida.',
+    stretch: 'Estiramientos de hoy',
+    theme: {
+      hips: 'Cadera',
+      legs: 'Piernas',
+      ankles: 'Tobillos y pies',
+      shoulders: 'Hombros y pecho',
+      spine: 'Espalda',
+      neck: 'Cuello y muñecas',
+      'full-body': 'Cuerpo entero',
+    },
     trace: {
       sportDemand: 'Encaja con la demanda de tus deportes.',
       nextSession: 'Prepara la próxima sesión.',
@@ -842,7 +867,6 @@ export const es: Translations = {
       soreness: 'Evita cargar zonas con agujetas.',
       tolerance: 'Lo has saltado a menudo; se penaliza.',
       complement: 'Complementa lo que ya trabaja tu programa.',
-      core: 'Pieza central de tu objetivo: vuelve cada pocos días.',
       rotation: 'Lo has hecho hace poco; deja sitio a otros.',
     },
     exclusion: {
@@ -857,12 +881,7 @@ export const es: Translations = {
       sport: 'Gesto de un deporte que no practicas.',
     },
     routine: {
-      primary: 'Rutina principal',
       curated: 'Rutina de la biblioteca',
-      alternative: 'Otra opción',
-      alternativeShorter: 'Alternativa: más corta',
-      alternativeDifferent: 'Alternativa: otro enfoque',
-      alternativeShorterDifferent: 'Alternativa: más corta y otro enfoque',
     },
   },
   plan: {

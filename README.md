@@ -26,7 +26,7 @@ Android · Español, catalán e inglés · 100 % local
 
 - 🧭 **Abres y empiezas.** Dices cómo estás con un toque y tienes la sesión de hoy lista.
 - 🔄 **No repites siempre lo mismo.** Unos pocos ejercicios de tu objetivo se mantienen para que progreses; el resto va cambiando cada día.
-- 🐺 **Floki te lo enseña.** Los 118 ejercicios tienen su propia animación en 3D, y puedes girarla para verla desde otro lado.
+- 🐺 **Floki te lo enseña.** Los 136 ejercicios tienen su propia animación en 3D, y puedes girarla para verla desde otro lado.
 - 🌿 **También para parar.** Respiraciones, meditaciones y silencio, sin conexión.
 - 🏔️ **Engancha sin castigar.** Experiencia, rachas y misiones, sin culpa. Saltarte algo por dolor nunca penaliza.
 - 🔒 **Tus datos son tuyos.** Nada sale del teléfono.
@@ -53,7 +53,7 @@ El reproductor lleva los tiempos, las series, los lados y los descansos. Los son
   <img src="docs/img/celebracion.png" width="230" alt="Celebración al terminar la sesión" />
 </p>
 
-### Explora 50 rutinas y 118 ejercicios
+### Explora 54 rutinas y 136 ejercicios
 
 Antes de entrenar, zona a zona, para empezar el día o para soltar por la noche: cada rutina dice lo que dura de verdad y el material que pide. Hay **8 programas** de varias semanas y contenido para más de 30 deportes, de la fuerza y el running a la escalada, la raqueta o el combate. También puedes crear **tus propias rutinas y ejercicios**.
 

@@ -17,6 +17,7 @@ export type Source = {
     | 'meta-analysis'
     | 'randomised-trial'
     | 'narrative-review'
+    | 'expert-consensus'
   notes?: string
 }
 
@@ -170,14 +171,14 @@ export const sources: Source[] = [
     'S20',
     'Ingram LA et al. Optimising the Dose of Static Stretching to Improve Flexibility: A Systematic Review, Meta-analysis and Multivariate Meta-regression. Sports Med. 2025.',
     '39614059',
-    undefined,
+    '10.1007/s40279-024-02143-9',
     'meta-analysis',
   ),
   source(
     'S21',
     'Warneke K et al. Practical recommendations on stretching exercise: A Delphi consensus statement of international research experts. J Sport Health Sci. 2025.',
     '40513717',
-    undefined,
-    'narrative-review',
+    '10.1016/j.jshs.2025.101067',
+    'expert-consensus',
   ),
 ]

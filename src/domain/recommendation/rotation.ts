@@ -71,28 +71,22 @@ export function recentTemplateIds(
 }
 
 /**
- * Penalización por repetición. El núcleo descansa un día y vuelve (progresar
- * exige constancia); el resto espera su turno a lo largo de la semana.
+ * Penalización por repetición: la zona vuelve, pero con otra postura. Se
+ * desvanece con los días y crece si ya ha salido demasiado en la ventana.
  */
 export function repetitionPenalty(
   exposure: Exposure | undefined,
-  isCore: boolean,
   policy: RecommendationPolicy,
 ): number {
   if (!exposure) return 0
-  const maxDays = isCore ? policy.maxCoreDays : policy.maxAccessoryDays
-  const saturated = exposure.days >= maxDays ? policy.rotationPenalty : 0
-  if (isCore) {
-    return exposure.daysSince < policy.coreRestDays
-      ? policy.rotationPenalty + saturated
-      : saturated
-  }
+  const saturated =
+    exposure.days >= policy.maxExerciseDays ? policy.rotationPenalty : 0
   const freshness = Math.min(1, exposure.daysSince / policy.rotationWindowDays)
   return policy.rotationPenalty * (1 - freshness) + saturated
 }
 
 /**
- * Turno del día para los accesorios (0–1): recorre el catálogo con la fecha,
+ * Turno del día (0–1): recorre el catálogo con la fecha,
  * de modo que la propuesta cambia aunque ayer no se entrenara. Sin azar: el
  * mismo día da siempre el mismo turno.
  */

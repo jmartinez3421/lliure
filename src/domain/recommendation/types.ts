@@ -2,8 +2,9 @@ import type { Exercise } from '../exercise/types'
 import type { RoutineItem, RoutineTemplate } from '../routine/types'
 import type { Restriction, UserProfile } from '../profile/types'
 import type { DailyCheckIn, SessionLog } from '../session/types'
-import type { BodyRegion, Goal, Method } from '../shared/taxonomy'
+import type { BodyRegion, Method } from '../shared/taxonomy'
 import type { LocalizedText } from '../shared/localized'
+import type { ThemeId } from './themes'
 
 export type RecommendationStatus = 'ready' | 'modify' | 'stop'
 
@@ -23,6 +24,8 @@ export type GeneratedRoutine = {
   estimatedMinutes: number
   origin: 'template' | 'generated'
   templateId?: string
+  /** Zona protagonista de una sesión generada. */
+  themeId?: ThemeId
 }
 
 export type ExcludedMethod = {
@@ -44,7 +47,6 @@ export type RecommendationSignal =
   | 'soreness'
   | 'tolerance'
   | 'complement'
-  | 'core'
   | 'rotation'
 
 export type ScoreContribution = {
@@ -68,6 +70,12 @@ export type Recommendation = {
   status: RecommendationStatus
   primary?: GeneratedRoutine
   alternatives: GeneratedRoutine[]
+  /** Sesión aparte solo de estiramientos. */
+  stretch?: GeneratedRoutine
+  /** Hoy hay deporte: los estiramientos, mejor después. */
+  stretchAfterSport?: boolean
+  /** Lo estirado esta semana en la zona protagonista. */
+  dose?: { minutes: number; goalMinutes: number }
   reasons: RecommendationReason[]
   excludedMethods: ExcludedMethod[]
   safetyMessageKey?: string
@@ -92,7 +100,9 @@ export type RecommendationInput = {
    * del cuerpo en lugar de repetir el mismo foco.
    */
   focusRegions?: BodyRegion[]
-  /** Objetivo elegido a mano para hoy («Ajustar»): manda sobre el resto. */
-  focusGoal?: Goal
+  /** Zona elegida a mano para hoy («Ajustar»): manda sobre el resto. */
+  focusTheme?: ThemeId
+  /** Duración elegida para los estiramientos. */
+  stretchMinutes?: number
   now: Date
 }

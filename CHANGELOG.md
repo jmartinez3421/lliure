@@ -2,6 +2,19 @@
 
 Todas las versiones relevantes de Lliure.
 
+## Sin publicar
+
+- **Movilidad de hoy, con hilo** (ADR 0053): cada día manda una zona (cadera, piernas, espalda…) y la
+  sesión va de moverse a estirar, usar el rango y respirar. Fuera cargas, planchas y ejercicios
+  sueltos de dedos o antebrazo. «Ajustar» deja elegir la zona y «Otra opción» ofrece otras dos.
+- **Estiramientos de hoy**: tarjeta nueva en Senda, solo posturas y respiración, de 5, 8 o 12 minutos.
+  Si ese día hay deporte, avisa de dejarla para después.
+- **Minutos por zona**: la tarjeta dice cuánto has estirado esa zona esta semana.
+- **18 estiramientos nuevos** con Floki en 3D: paloma, rana, lagarto, mariposa, medio spagat, esfinge,
+  cachorro… y cuatro rutinas de elasticidad en la biblioteca.
+- **Contracción-relajación** en una postura por sesión a partir de nivel intermedio.
+- Los días libres ya no se quedan en «recuperación» y, de noche, una agenda ya pasada no pide calentar.
+
 ## 2.1.1 — 2026-12-28
 
 - **Controles del entreno siempre a la vista**: anterior, pausa y saltar van fijos abajo, y Floki,

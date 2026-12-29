@@ -383,6 +383,14 @@ export const en = {
       title: 'Your routines',
       all: 'See all',
     },
+    stretch: {
+      kicker: 'On its own, no rush',
+      hint: 'Just holds and breathing for the whole body.',
+      show: 'See the {{count}} positions',
+      afterSport: 'You have {{sport}} today: save this for afterwards.',
+      duration: 'Stretching duration',
+      start: 'Stretch',
+    },
     adjust: {
       title: 'Adjust the recommendation',
       minutes: '{{count}} min',
@@ -742,7 +750,7 @@ export const en = {
       modify: 'Modified session',
       stop: 'Stop and seek assessment',
     },
-    primary: 'Main routine',
+    primary: 'Today’s mobility',
     alternatives: 'Alternatives',
     why: 'Why this routine?',
     excluded: 'Excluded',
@@ -762,7 +770,7 @@ export const en = {
       recentLoad:
         'Recent load considered to avoid overloading the same tissue.',
       variety:
-        'Keeps the core exercises of your goal and changes the rest compared with your last few days.',
+        'The area comes back several days a week, but with different positions.',
       duration: 'About {{minutes}} minutes.',
       notEnoughTime: 'Not enough time for a safe routine.',
       persistentPain:
@@ -774,6 +782,10 @@ export const en = {
       programFocus:
         'Your program already works that area; here the rest of the body is prioritised.',
       stiffness: 'General stiffness: mobility is prioritised.',
+      painNoStretch:
+        'Painful areas: only gentle movement there, no long holds.',
+      sportToday:
+        'You have sport today: movement only before it, long holds after.',
       painFilter:
         'Painful areas: jumps, impacts and changes of direction are avoided there.',
     },
@@ -807,6 +819,19 @@ export const en = {
       excluded: 'Now excluded',
     },
     exercises: '{{count}} exercises',
+    dose: 'This week you have stretched this area for {{minutes}} of {{goal}} min.',
+    doseDone:
+      'You already have {{minutes}} min on this area this week. Goal reached.',
+    stretch: 'Today’s stretches',
+    theme: {
+      hips: 'Hips',
+      legs: 'Legs',
+      ankles: 'Ankles and feet',
+      shoulders: 'Shoulders and chest',
+      spine: 'Back',
+      neck: 'Neck and wrists',
+      'full-body': 'Full body',
+    },
     trace: {
       sportDemand: 'Fits your sports demands.',
       nextSession: 'Prepares the next session.',
@@ -820,7 +845,6 @@ export const en = {
       soreness: 'Avoids loading sore areas.',
       tolerance: 'You skipped it often; penalised.',
       complement: 'Complements what your program already works.',
-      core: 'Core piece of your goal: it comes back every few days.',
       rotation: 'You did it recently; it makes room for others.',
     },
     exclusion: {
@@ -835,12 +859,7 @@ export const en = {
       sport: 'Movement from a sport you do not practise.',
     },
     routine: {
-      primary: 'Main routine',
       curated: 'Library routine',
-      alternative: 'Another option',
-      alternativeShorter: 'Alternative: shorter',
-      alternativeDifferent: 'Alternative: different focus',
-      alternativeShorterDifferent: 'Alternative: shorter and different focus',
     },
   },
   plan: {
