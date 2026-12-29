@@ -62,8 +62,8 @@ unos 3 min por músculo, dentro del margen de los estudios.
 
 `side-childs-pose`, `supine-twist-hold`, `ninety-ninety-hold` (ya tenían animación), `pigeon-stretch`,
 `frog-stretch`, `butterfly-stretch`, `lizard-stretch`, `standing-quad-stretch`,
-`supine-hamstring-strap-stretch`, `half-split-stretch`, `seated-straddle-stretch`, `sphinx-stretch`,
-`puppy-stretch`, `wall-pec-stretch`, `overhead-triceps-stretch`, `kneeling-toe-stretch`,
+`supine-hamstring-stretch`, `half-split-stretch`, `seated-straddle-stretch`, `sphinx-stretch`,
+`puppy-stretch`, `wall-pec-stretch`, `wall-lat-stretch`, `kneeling-toe-stretch`,
 `knees-to-chest-stretch`, `standing-side-bend-stretch`.
 
 De la lista hablada, «figura 4 tumbado» y «enhebrar la aguja» ya existían con otro nombre

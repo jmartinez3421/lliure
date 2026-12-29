@@ -25,7 +25,7 @@ describe('content manifest', () => {
   })
 
   it('ships the expected exercise and routine counts', () => {
-    expect(contentManifest.exercises).toHaveLength(118)
+    expect(contentManifest.exercises).toHaveLength(136)
     expect(contentManifest.routines).toHaveLength(50)
   })
 

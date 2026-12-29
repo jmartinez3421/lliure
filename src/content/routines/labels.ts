@@ -253,48 +253,6 @@ export const LABELS = {
     phase: 'recovery',
     demo: 'easy-walk',
   },
-  sideChildsPose: {
-    label: {
-      es: 'Child’s pose lateral',
-      ca: 'Child’s pose lateral',
-      en: 'Side child’s pose',
-    },
-    note: {
-      es: 'Postura del niño desplazada a un lado para estirar el costado y el dorsal.',
-      ca: 'Postura del nen desplaçada a un costat per estirar el costat i el dorsal.',
-      en: 'Child’s pose shifted to one side to stretch the flank and lats.',
-    },
-    phase: 'cooldown',
-    demo: 'side-childs-pose',
-  },
-  ninetyNinetyHold: {
-    label: {
-      es: 'Sostén 90/90',
-      ca: 'Sosteniment 90/90',
-      en: '90/90 hold',
-    },
-    note: {
-      es: 'Mantén la posición 90/90 relajada, sin forzar.',
-      ca: 'Mantén la posició 90/90 de manera relaxada, sense forçar.',
-      en: 'Hold the 90/90 position relaxed, without forcing.',
-    },
-    phase: 'recovery',
-    demo: 'ninety-ninety-hold',
-  },
-  supineTwist: {
-    label: {
-      es: 'Supine twist cómodo',
-      ca: 'Supine twist còmode',
-      en: 'Comfortable supine twist',
-    },
-    note: {
-      es: 'Tumbado, deja caer las rodillas a un lado con un giro suave y respira.',
-      ca: 'Estirat, deixa caure els genolls a un costat amb un gir suau i respira.',
-      en: 'Lying down, let the knees fall to one side in a gentle twist and breathe.',
-    },
-    phase: 'recovery',
-    demo: 'supine-twist-hold',
-  },
   chinToChest: {
     label: {
       es: 'Respiración y barbilla al pecho',

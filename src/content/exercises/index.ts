@@ -14,6 +14,7 @@ import { multisportWristExercises } from './multisport-wrist'
 import { neckExercises } from './neck'
 import { p2Exercises } from './p2-exercises'
 import { shoulderExercises } from './shoulder'
+import { stretchExercises } from './stretches'
 import { thoracicExercises } from './thoracic'
 import { wristExercises } from './wrist'
 
@@ -35,6 +36,7 @@ export const exercises: Exercise[] = [
   ...evidenceBasedExercises,
   ...advancedExercises,
   ...p2Exercises,
+  ...stretchExercises,
 ]
 
 export const exercisesById: Map<string, Exercise> = new Map(

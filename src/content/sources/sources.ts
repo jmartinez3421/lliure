@@ -166,4 +166,18 @@ export const sources: Source[] = [
     '10.1016/j.jsams.2025.07.011',
     'meta-analysis',
   ),
+  source(
+    'S20',
+    'Ingram LA et al. Optimising the Dose of Static Stretching to Improve Flexibility: A Systematic Review, Meta-analysis and Multivariate Meta-regression. Sports Med. 2025.',
+    '39614059',
+    undefined,
+    'meta-analysis',
+  ),
+  source(
+    'S21',
+    'Warneke K et al. Practical recommendations on stretching exercise: A Delphi consensus statement of international research experts. J Sport Health Sci. 2025.',
+    '40513717',
+    undefined,
+    'narrative-review',
+  ),
 ]

@@ -90,13 +90,13 @@ const routineWith = (ids: string[]): CustomRoutine => ({
 describe('custom exercise persistence', () => {
   it('keeps factory list untouched and stores custom exercises separately', async () => {
     const { repositories } = makeRepositories()
-    expect(await repositories.exercises.list()).toHaveLength(118)
+    expect(await repositories.exercises.list()).toHaveLength(136)
     expect(await repositories.exercises.listCustom()).toEqual([])
 
     await repositories.exercises.saveCustom(customExercise('custom-1'))
 
     expect(await repositories.exercises.listCustom()).toHaveLength(1)
-    expect(await repositories.exercises.list()).toHaveLength(118)
+    expect(await repositories.exercises.list()).toHaveLength(136)
     expect(
       (await repositories.exercises.getCustomById('custom-1'))?.name.es,
     ).toBe('Ejercicio propio')

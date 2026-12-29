@@ -5,7 +5,7 @@ import { buildContentCoverage } from '@/content/coverage'
 describe('content coverage', () => {
   it('summarises the catalogue without inventing counts', () => {
     const report = buildContentCoverage(contentManifest)
-    expect(report.exercises.total).toBe(118)
+    expect(report.exercises.total).toBe(136)
     expect(report.exercises.visible).toBe(110)
     expect(report.exercises.duplicates).toBe(8)
     expect(report.routines.total).toBe(50)

@@ -79,6 +79,6 @@ describe('exercise catalog', () => {
     render(<Probe />)
     expect(screen.getByText('missing')).toBeInTheDocument()
     expect(screen.getByText('factory')).toBeInTheDocument()
-    expect(screen.getByText('118')).toBeInTheDocument()
+    expect(screen.getByText('136')).toBeInTheDocument()
   })
 })

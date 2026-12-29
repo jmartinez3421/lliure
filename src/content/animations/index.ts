@@ -6,6 +6,7 @@ import { hipClips } from './hips'
 import { kneeClips } from './knees'
 import { shoulderClips } from './shoulders'
 import { spineClips } from './spine'
+import { stretchClips } from './stretches'
 import { upperClips } from './upper'
 
 /**
@@ -20,6 +21,7 @@ export const exerciseClips: readonly WolfAnimationClip[] = [
   ...shoulderClips,
   ...upperClips,
   ...dynamicClips,
+  ...stretchClips,
 ]
 
 export { blockClips }
