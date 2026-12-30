@@ -2,7 +2,7 @@
 
 Todas las versiones relevantes de Lliure.
 
-## Sin publicar
+## 2.2.0 — 2026-12-30
 
 - **Movilidad de hoy, con hilo** (ADR 0053): cada día manda una zona (cadera, piernas, espalda…) y la
   sesión va de moverse a estirar, usar el rango y respirar. Fuera cargas, planchas y ejercicios

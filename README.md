@@ -10,7 +10,7 @@ Movilidad, calentamientos y calma adaptados a tu deporte y a cómo te levantas h
 Floki, un lobo siberiano, hace los ejercicios contigo.
 Sin cuentas, sin anuncios y sin conexión: todo se queda en tu móvil.
 
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v2.1.1-0a8f6b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/lliure/releases/latest)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v2.2.0-0a8f6b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jmartinez3421/lliure/releases/latest)
 
 Android · Español, catalán e inglés · 100 % local
 
@@ -95,19 +95,20 @@ Tu objetivo semanal, minutos, sensaciones y tendencias, con 11 evaluaciones de m
 
 ## Descarga
 
-1. Abre la [última versión en Releases](https://github.com/jmartinez3421/lliure/releases/latest) (ahora mismo **v2.1.1**).
-2. Descarga `Lliure_2.1.1.apk` en el móvil Android.
+1. Abre la [última versión en Releases](https://github.com/jmartinez3421/lliure/releases/latest) (ahora mismo **v2.2.0**).
+2. Descarga `Lliure_2.2.0.apk` en el móvil Android.
 3. Ábrelo y permite instalar apps de esta fuente si te lo pide.
 
 Para actualizar, instala el APK nuevo encima: tus datos se mantienen.
 
 **¿iPhone?** Lliure también funciona como web instalable, sin conexión. Mira [cómo publicarla e instalarla](docs/RELEASE_WEB.md).
 
-## Novedades de la v2.1.1
+## Novedades de la v2.2.0
 
-- Los controles del entreno están siempre a la vista, también en pantallas pequeñas.
-- Floki hace todos los pasos de las rutinas, también los bloques que salían sin animación.
-- Lliure se puede instalar en iPhone como web, sin conexión.
+- Movilidad de hoy: cada día una zona, con posturas largas y sin ejercicios de gimnasio.
+- Estiramientos de hoy: una sesión aparte de 5, 8 o 12 minutos por todo el cuerpo.
+- 18 estiramientos nuevos con Floki en 3D y cuatro rutinas de elasticidad.
+- Cuántos minutos llevas estirando cada zona esta semana.
 
 El detalle, en el [historial de cambios](CHANGELOG.md).
 
